@@ -504,6 +504,8 @@ def create_app(settings=None):
     register_operational_alerts(app,factory,human)
     from .operational_metrics import register_operational_metrics
     register_operational_metrics(app,factory,human)
+    from .collector_metrics import register_collector_metrics
+    register_collector_metrics(app,factory,settings,human)
     from .operational_monitor import register_operational_monitor
     register_operational_monitor(app,factory,settings,human)
     from .alert_notifications import register_alert_notifications

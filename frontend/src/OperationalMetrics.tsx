@@ -2,6 +2,7 @@ import { useState } from "react";
 import { api } from "./api";
 import { sessionContext, type ContextSnapshot } from "./sessionContext";
 import { verifyMetricsExport, type MetricsExport } from "./metricsExport";
+import { CollectorAccessStatus } from "./CollectorAccessStatus";
 export function OperationalMetrics() {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
@@ -44,6 +45,7 @@ export function OperationalMetrics() {
   return (
     <details className="ops-card">
       <summary>Operational metrics export</summary>
+      <CollectorAccessStatus />
       <p>
         Export eight fixed Prometheus gauges for this workspace and environment.
         Counts describe recorded operating conditions; they do not prove process
@@ -51,8 +53,9 @@ export function OperationalMetrics() {
         included.
       </p>
       <p>
-        Owner session access is required. The authenticated collector endpoint
-        is <code>/v1/operational-metrics</code>. This control does not start a
+        Owner session access is required for{" "}
+        <code>/v1/operational-metrics</code>. Dedicated collector access uses
+        the separate binding shown above. This control does not start a
         collector, configure machine credentials or send metrics anywhere.
       </p>
       <button className="btn btn-outline" disabled={busy} onClick={preview}>

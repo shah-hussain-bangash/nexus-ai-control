@@ -15,7 +15,7 @@ The browser verifies the declared format, scope, eight fixed metric families, en
 
 Both routes require a current authenticated owner session with the `members` permission. The normal runtime-context binding and current environment membership apply. They do not accept an arbitrary workspace/environment selector. Collector requests must use the same session and `X-Nexus-Environment`, `X-Nexus-Context-ID`, and `X-Nexus-Context-Revision` headers required by the app. Session expiry or a context change stops access instead of silently returning another scope.
 
-This increment does not create a machine principal, long-lived scrape credential, anonymous endpoint, collector, exporter process or network listener. Do not expose this route publicly or copy interactive owner credentials into shared monitoring configuration. A managed machine-authentication bridge and its deployment acceptance require separate work. No monitoring connection is configured by opening this panel.
+These owner-session routes do not mint collector credentials or start an external service. A separate optional [fixed-scope collector interface](SCOPED_COLLECTOR_ACCESS.md) now supports an operator-provisioned dedicated credential without browser-session reuse. Managed machine identity and deployment acceptance remain separate work. No monitoring connection is configured by opening this panel.
 
 ## Fixed metric contract
 
@@ -42,4 +42,4 @@ These gauges do not measure CPU, memory, network, request latency, uptime, all q
 
 Disposable API tests cover the fixed exposition grammar, gauges and content headers; source/tenant/environment isolation; stale-context rejection; owner-only reads; no receipt or business side effects; fixed errors on failed reads; invalid numeric data; and label injection rejection. Frontend tests cover byte checksums, scope/format/timestamp bounds, environment labels and unexpected series. The connected frontend build is checked. No external Prometheus server or `promtool` acceptance is claimed.
 
-This is local source development. No running app, actual records, credentials, persistent services, live monitoring destination, merge or deployment is changed. External collection, machine identity, logs/traces, process supervision and representative operational acceptance remain separate work.
+This is local source development. No running app, actual records, credentials, persistent services, live monitoring destination, merge or deployment is changed. External collection, managed machine identity, logs/traces, process supervision and representative operational acceptance remain separate work.

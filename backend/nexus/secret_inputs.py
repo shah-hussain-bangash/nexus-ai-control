@@ -10,6 +10,7 @@ STARTUP_SECRETS={
     'agent_secret':'Workload signing',
     'oidc_client_secret':'SSO client',
     'metrics_token':'Metrics authentication',
+    'operational_metrics_token':'Scoped operational metrics authentication',
 }
 
 
