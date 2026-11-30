@@ -4,10 +4,13 @@ ERROR_CODES=frozenset({
     'OCR_LANGUAGE_UNAVAILABLE','OCR_ENGINE_UNAVAILABLE','OCR_TIMEOUT','OCR_ENGINE_FAILED','IMAGE_LIMIT',
     'DOCX_CONTAINER_REJECTED','DOCX_CONTAINER_LIMIT','DOCX_XML_REJECTED','UNSUPPORTED_EXTRACTION_MODE',
     'CSV_TEXT_ENCODING','CSV_MALFORMED','CSV_ROW_LIMIT','CSV_COLUMN_LIMIT','CSV_COLUMN_MISMATCH','CSV_CELL_LIMIT',
+    'XLSX_CONTAINER_REJECTED','XLSX_CONTAINER_LIMIT','XLSX_XML_REJECTED','XLSX_MALFORMED',
+    'XLSX_UNSUPPORTED_CONTENT','XLSX_FORMULA_REJECTED','XLSX_HIDDEN_CONTENT',
+    'XLSX_SHEET_LIMIT','XLSX_ROW_LIMIT','XLSX_COLUMN_LIMIT','XLSX_CELL_LIMIT',
     'NO_EXTRACTABLE_TEXT','UNSUPPORTED_OR_MALFORMED_FILE','EXTRACTION_TIMEOUT',
     'EXTRACTOR_RESOURCE_OR_PROCESS_FAILURE','EXTRACTOR_RESULT_INVALID','REQUESTER_REVOKED','EXTRACTION_UNAVAILABLE',
 })
-INFO_FIELDS=frozenset({'method','pages','ocr_pages','review_required','extraction_mode','csv_rows','csv_columns'})
+INFO_FIELDS=frozenset({'method','pages','ocr_pages','review_required','extraction_mode','csv_rows','csv_columns','xlsx_sheets','xlsx_rows','xlsx_columns'})
 
 
 def normalize_result(value):
@@ -23,7 +26,13 @@ def normalize_result(value):
     if type(info) is not dict or not set(info).issubset(INFO_FIELDS):return invalid
     try:
         if '\x00' in text or len(text.encode('utf-8'))>32768:return invalid
+        if info.get('method')=='xlsx-stored-values' or any(k.startswith('xlsx_') for k in info):
+            if info.get('method')!='xlsx-stored-values' or any(k.startswith('csv_') for k in info):return invalid
+            for key,maximum in (('xlsx_sheets',4),('xlsx_rows',500),('xlsx_columns',32)):
+                if type(info.get(key)) is not int or not 1<=info[key]<=maximum:return invalid
+            if info.get('pages') is not None or type(info.get('ocr_pages')) is not int or info['ocr_pages']!=0 or info.get('review_required') is not True or info.get('extraction_mode')!='auto':return invalid
         if info.get('method')=='csv-text' or 'csv_rows' in info or 'csv_columns' in info:
+            if any(k.startswith('xlsx_') for k in info):return invalid
             if info.get('method')!='csv-text' or type(info.get('csv_rows')) is not int or not 1<=info['csv_rows']<=500 or type(info.get('csv_columns')) is not int or not 1<=info['csv_columns']<=32:return invalid
             if info.get('pages') is not None or info.get('ocr_pages')!=0 or info.get('review_required') is not True or info.get('extraction_mode')!='auto':return invalid
         if 'method' in info:

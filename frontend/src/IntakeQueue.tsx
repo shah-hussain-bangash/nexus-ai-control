@@ -16,6 +16,26 @@ function pending(scope: string) {
   }
 }
 const errorText: Record<string, string> = {
+  XLSX_CONTAINER_REJECTED:
+    "Use a table-only XLSX without macros, external links, embedded files or unsupported relationships.",
+  XLSX_CONTAINER_LIMIT:
+    "The workbook exceeds archive safety limits. Split or re-export it.",
+  XLSX_XML_REJECTED: "Workbook XML was rejected. Re-export a clean XLSX.",
+  XLSX_MALFORMED:
+    "Workbook structure is malformed or unsupported. Re-export a clean XLSX.",
+  XLSX_UNSUPPORTED_CONTENT:
+    "Remove merged cells, filters, drawings or unsupported cell content before intake.",
+  XLSX_FORMULA_REJECTED:
+    "Formula cells are not accepted. Review and export literal values first.",
+  XLSX_HIDDEN_CONTENT:
+    "Hidden sheets, rows or columns are not accepted. Review and unhide the source first.",
+  XLSX_SHEET_LIMIT: "XLSX supports at most four visible worksheets.",
+  XLSX_ROW_LIMIT:
+    "XLSX supports 500 rows total and row addresses through 500. Split the workbook.",
+  XLSX_COLUMN_LIMIT:
+    "XLSX supports columns A through AF (32). Split the workbook.",
+  XLSX_CELL_LIMIT:
+    "An XLSX cell exceeds 2048 UTF-8 bytes. Shorten or split it.",
   CSV_TEXT_ENCODING: "Use UTF-8 CSV text without binary control characters.",
   CSV_MALFORMED:
     "CSV quoting is malformed. Re-export comma-separated UTF-8 text.",
@@ -139,7 +159,7 @@ export function IntakeQueue({
       for (const byte of bytes) binary += String.fromCharCode(byte);
       setContent(btoa(binary));
       setFilename(file.name);
-      if (/\.(csv|docx)$/i.test(file.name)) setMode("auto");
+      if (/\.(csv|docx|xlsx)$/i.test(file.name)) setMode("auto");
       setTitle(file.name.replace(/\.[^.]+$/, ""));
       setError("");
     } catch (e) {
@@ -255,7 +275,7 @@ export function IntakeQueue({
     <section className="intake-queue" aria-label="Document processing queue">
       <header className="intake-heading">
         <div>
-          <small>PDF · DOCX · CSV · IMAGE OCR</small>
+          <small>PDF · DOCX · CSV · XLSX · IMAGE OCR</small>
           <h2>Extract. Review. Publish.</h2>
           <p>
             Queue a source file, inspect extracted text and approve publication
@@ -294,7 +314,7 @@ export function IntakeQueue({
           <span>
             {caps.ocr_enabled
               ? "OCR enabled · " + caps.ocr_languages_configured
-              : "OCR disabled · searchable PDF/DOCX/CSV available"}
+              : "OCR disabled · searchable PDF/DOCX/CSV/XLSX available"}
           </span>
           <span>Review expires after 24 hours</span>
         </div>
@@ -391,6 +411,15 @@ export function IntakeQueue({
                 <p>
                   CSV records: {detail.extraction.csv_rows} · columns:{" "}
                   {detail.extraction.csv_columns}. Values remain literal text.
+                </p>
+              )}
+              {detail.extraction?.method === "xlsx-stored-values" && (
+                <p>
+                  XLSX sheets: {detail.extraction.xlsx_sheets} · rows:{" "}
+                  {detail.extraction.xlsx_rows} · maximum columns:{" "}
+                  {detail.extraction.xlsx_columns}. Stored values only; number
+                  formats and date formats are not applied. Compare with the
+                  original workbook before publication.
                 </p>
               )}
               {detail.status === "processing" && (
@@ -510,7 +539,7 @@ export function IntakeQueue({
               Source file
               <input
                 type="file"
-                accept=".pdf,.docx,.png,.jpg,.jpeg,.csv"
+                accept=".pdf,.docx,.png,.jpg,.jpeg,.csv,.xlsx"
                 onChange={(e) => choose(e.target.files?.[0])}
               />
             </label>
@@ -541,7 +570,10 @@ export function IntakeQueue({
                 <option value="auto">
                   Extract text; OCR blank PDF pages if enabled
                 </option>
-                <option value="ocr" disabled={/\.(csv|docx)$/i.test(filename)}>
+                <option
+                  value="ocr"
+                  disabled={/\.(csv|docx|xlsx)$/i.test(filename)}
+                >
                   Force OCR for PDF/image
                 </option>
               </select>
@@ -556,6 +588,14 @@ export function IntakeQueue({
               32 columns and 2048 UTF-8 bytes per cell, within 32 KiB extracted
               text. The first record is included as data. Formulas remain
               literal text; no spreadsheet calculation occurs.
+            </p>
+            <p>
+              XLSX accepts up to four visible worksheets, 500 rows total,
+              columns A–AF and 2048 UTF-8 bytes per cell within 32 KiB extracted
+              text. Formulas, macros, external links, hidden content, merged
+              cells and filters are rejected. Stored numbers and date serials
+              are shown without spreadsheet formatting; review their meaning
+              against the original workbook.
             </p>
             <fieldset className="live-role-options">
               <legend>Reader roles after publication</legend>
