@@ -15,6 +15,7 @@ import "./environmentSetup.css";
 import { activationPayload, canActivateEnvironment } from "./environmentSwitch";
 import { EnvironmentAssetCopy } from "./EnvironmentAssetCopyPanel";
 import { ConnectorCheckPanel } from "./ConnectorCheckPanel";
+import { PolicyPromotionPanel } from "./PolicyPromotionPanel";
 import {
   canControlRuntime,
   runtimeControlPayload,
@@ -405,6 +406,15 @@ export function EnvironmentSetup({
           environment={inventory.current_environment}
         />
       )}
+      {inventory?.activation_enabled &&
+        !inventory.read_only &&
+        inventory.current_environment === "staging" && (
+          <PolicyPromotionPanel
+            key={`${me.user.org_id}:${me.user.id}:staging`}
+            me={me}
+            targets={inventory.items}
+          />
+        )}
       {editor && (
         <Modal
           title={
