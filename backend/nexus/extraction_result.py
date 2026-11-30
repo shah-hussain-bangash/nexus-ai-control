@@ -1,16 +1,18 @@
 """Normalize the extraction process protocol before persisting its output."""
+import unicodedata
 ERROR_CODES=frozenset({
     'FILE_SIZE_LIMIT','PDF_PAGE_LIMIT','EXTRACTED_TEXT_LIMIT','OCR_REQUIRED','OCR_DISABLED',
     'OCR_LANGUAGE_UNAVAILABLE','OCR_ENGINE_UNAVAILABLE','OCR_TIMEOUT','OCR_ENGINE_FAILED','IMAGE_LIMIT',
     'DOCX_CONTAINER_REJECTED','DOCX_CONTAINER_LIMIT','DOCX_XML_REJECTED','UNSUPPORTED_EXTRACTION_MODE',
     'CSV_TEXT_ENCODING','CSV_MALFORMED','CSV_ROW_LIMIT','CSV_COLUMN_LIMIT','CSV_COLUMN_MISMATCH','CSV_CELL_LIMIT',
+    'TEXT_ENCODING','TEXT_CONTROL_CHARACTERS',
     'XLSX_CONTAINER_REJECTED','XLSX_CONTAINER_LIMIT','XLSX_XML_REJECTED','XLSX_MALFORMED',
     'XLSX_UNSUPPORTED_CONTENT','XLSX_FORMULA_REJECTED','XLSX_HIDDEN_CONTENT',
     'XLSX_SHEET_LIMIT','XLSX_ROW_LIMIT','XLSX_COLUMN_LIMIT','XLSX_CELL_LIMIT',
     'NO_EXTRACTABLE_TEXT','UNSUPPORTED_OR_MALFORMED_FILE','EXTRACTION_TIMEOUT',
     'EXTRACTOR_RESOURCE_OR_PROCESS_FAILURE','EXTRACTOR_RESULT_INVALID','REQUESTER_REVOKED','EXTRACTION_UNAVAILABLE',
 })
-INFO_FIELDS=frozenset({'method','pages','ocr_pages','review_required','extraction_mode','csv_rows','csv_columns','xlsx_sheets','xlsx_rows','xlsx_columns'})
+INFO_FIELDS=frozenset({'method','pages','ocr_pages','review_required','extraction_mode','csv_rows','csv_columns','xlsx_sheets','xlsx_rows','xlsx_columns','text_encoding','text_rendering'})
 
 
 def normalize_result(value):
@@ -26,6 +28,11 @@ def normalize_result(value):
     if type(info) is not dict or not set(info).issubset(INFO_FIELDS):return invalid
     try:
         if '\x00' in text or len(text.encode('utf-8'))>32768:return invalid
+        if info.get('method') in ('plain-text','markdown-text') or 'text_encoding' in info or 'text_rendering' in info:
+            if info.get('method') not in ('plain-text','markdown-text') or any(k.startswith(('csv_','xlsx_')) for k in info):return invalid
+            if info.get('text_encoding')!='UTF-8' or info.get('text_rendering')!='literal':return invalid
+            if any(unicodedata.category(char)=='Cc' and char not in '\r\n\t' for char in text):return invalid
+            if info.get('pages') is not None or type(info.get('ocr_pages')) is not int or info['ocr_pages']!=0 or info.get('review_required') is not True or info.get('extraction_mode')!='auto':return invalid
         if info.get('method')=='xlsx-stored-values' or any(k.startswith('xlsx_') for k in info):
             if info.get('method')!='xlsx-stored-values' or any(k.startswith('csv_') for k in info):return invalid
             for key,maximum in (('xlsx_sheets',4),('xlsx_rows',500),('xlsx_columns',32)):

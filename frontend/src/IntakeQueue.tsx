@@ -16,6 +16,10 @@ function pending(scope: string) {
   }
 }
 const errorText: Record<string, string> = {
+  TEXT_ENCODING:
+    "Save this TXT or Markdown file as UTF-8, then upload it again.",
+  TEXT_CONTROL_CHARACTERS:
+    "The text contains binary control characters. Export a clean UTF-8 text file.",
   XLSX_CONTAINER_REJECTED:
     "Use a table-only XLSX without macros, external links, embedded files or unsupported relationships.",
   XLSX_CONTAINER_LIMIT:
@@ -159,7 +163,7 @@ export function IntakeQueue({
       for (const byte of bytes) binary += String.fromCharCode(byte);
       setContent(btoa(binary));
       setFilename(file.name);
-      if (/\.(csv|docx|xlsx)$/i.test(file.name)) setMode("auto");
+      if (/\.(csv|docx|xlsx|txt|md)$/i.test(file.name)) setMode("auto");
       setTitle(file.name.replace(/\.[^.]+$/, ""));
       setError("");
     } catch (e) {
@@ -413,6 +417,15 @@ export function IntakeQueue({
                   {detail.extraction.csv_columns}. Values remain literal text.
                 </p>
               )}
+              {["plain-text", "markdown-text"].includes(
+                detail.extraction?.method,
+              ) && (
+                <p>
+                  UTF-8 literal text. Markdown, HTML and links remain source
+                  text; nothing is rendered, fetched or executed. Review the
+                  content and reader access before publication.
+                </p>
+              )}
               {detail.extraction?.method === "xlsx-stored-values" && (
                 <p>
                   XLSX sheets: {detail.extraction.xlsx_sheets} · rows:{" "}
@@ -539,7 +552,7 @@ export function IntakeQueue({
               Source file
               <input
                 type="file"
-                accept=".pdf,.docx,.png,.jpg,.jpeg,.csv,.xlsx"
+                accept=".pdf,.docx,.png,.jpg,.jpeg,.csv,.xlsx,.txt,.md"
                 onChange={(e) => choose(e.target.files?.[0])}
               />
             </label>
@@ -572,7 +585,7 @@ export function IntakeQueue({
                 </option>
                 <option
                   value="ocr"
-                  disabled={/\.(csv|docx|xlsx)$/i.test(filename)}
+                  disabled={/\.(csv|docx|xlsx|txt|md)$/i.test(filename)}
                 >
                   Force OCR for PDF/image
                 </option>
