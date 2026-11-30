@@ -24,6 +24,8 @@ export function liveIntentScope(
     | "model-spend-policy"
     | "model-uncertainty-policy"
     | "model-cost-groups"
+    | "answer-retention-policy"
+    | "answer-retention-plan"
     | "audit-retention-policy"
     | "audit-retention-plan"
     | "signed-audit"

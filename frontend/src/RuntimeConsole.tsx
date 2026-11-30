@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ModelCostGroups } from "./ModelCostGroups";
+import { InferenceAnswerRetention } from "./InferenceAnswerRetention";
 import { ModelUncertaintyControls } from "./ModelUncertaintyControls";
 import { ModelSpendingControls } from "./ModelSpendingControls";
 import { BillingStatementReviews } from "./BillingStatementReviews";
@@ -617,6 +618,9 @@ export function RuntimeConsole({ me }: { me: Row }) {
       <ModelSpendingControls me={me} />
       <ModelUncertaintyControls me={me} />
       <ModelCostGroups me={me} />
+      {me.permissions?.includes("members") && (
+        <InferenceAnswerRetention me={me} />
+      )}
       <BillingStatementReviews me={me} calls={history.items} />
     </section>
   );

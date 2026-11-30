@@ -45,6 +45,12 @@ def visible_call(db, row, user=None):
     saved = result.get('result')
     if type(saved) is not dict:
         return result
+    marker = saved.get('answer_retention')
+    if type(marker) is dict:
+        result['result'] = {**{key: value for key, value in saved.items() if key not in ('answer', 'citations')},
+            'message': 'Answer and source excerpts were removed under an owner-reviewed retention plan. The original call and accounting remain; this intent will not run again.',
+            'citations': [], 'withheld': True, 'answer_removed': True}
+        return result
     citations = saved.get('citations', [])
     library = saved.get('evidence_source') == 'document_library' or (
         type(citations) is list and any(type(hit) is dict and hit.get('source_kind') == 'document_library'

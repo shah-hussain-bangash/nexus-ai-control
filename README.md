@@ -104,3 +104,5 @@ Operator-defined monthly model cost groups and ledger attribution: [guide](docs/
 Table-only workbook intake: [XLSX stored-value extraction and review](docs/XLSX_INTAKE.md).
 
 Optional periodic checks: [Operational monitor configuration and worker](docs/OPERATIONAL_MONITOR.md).
+
+Stored answers: [Reviewed inference answer retention](docs/INFERENCE_ANSWER_RETENTION.md).
