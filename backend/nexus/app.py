@@ -524,6 +524,8 @@ def create_app(settings=None):
     register_readiness(app, factory, settings, human)
     from .durable import register_durable
     register_durable(app,factory,settings,human)
+    from .plan_proposals import register_plan_proposals
+    register_plan_proposals(app,factory,settings,human)
     from .documents import register_documents
     register_documents(app,factory,settings,human)
     from .retrieval_checks import register_retrieval_checks

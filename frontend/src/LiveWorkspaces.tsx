@@ -18,6 +18,7 @@ import { registerNavigationGuard } from "./navigationGuard";
 import "./live.css";
 import { Modal } from "./RuntimeDialog";
 import { RunEvidencePanel } from "./RunEvidencePanel";
+import { PlanProposalPanel } from "./PlanProposalPanel";
 import { RunListRequests } from "./runListRequests";
 import { scheduleRun } from "./runSchedule";
 import { withSupplierCondition } from "./supplierCondition";
@@ -270,6 +271,23 @@ export function DurableExecution({
         </div>
       </div>
       <Alerts error={error} notice={notice} />
+      {canEdit && (
+        <PlanProposalPanel
+          key={scope}
+          me={me}
+          agents={agents}
+          tools={data.tools || []}
+          onQueued={(result) => {
+            setSelected(result.id);
+            setAttentionOnly(false);
+            setOffset(0);
+            setNotice(
+              "Reviewed proposal queued. Independent approvals and current worker permissions still apply.",
+            );
+            load();
+          }}
+        />
+      )}
       <label>
         <input
           type="checkbox"
