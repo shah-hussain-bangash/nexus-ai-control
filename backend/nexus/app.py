@@ -498,6 +498,8 @@ def create_app(settings=None):
     register_model_spending(app,factory,human)
     from .model_uncertainty import register_model_uncertainty
     register_model_uncertainty(app,factory,human)
+    from .cost_groups import register_cost_groups
+    register_cost_groups(app,factory,human)
     from .operational_alerts import register_operational_alerts
     register_operational_alerts(app,factory,human)
     from .signed_audit import register_signed_audit
