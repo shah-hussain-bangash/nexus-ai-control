@@ -62,3 +62,7 @@ python -m pytest tests/test_operational_alerts.py tests/test_runtime_operations.
 
 Run from `backend` in the review checkout with the test dependencies installed.
 Full acceptance, alert delivery drills, merges and deployment are separate work.
+
+The manual endpoints remain unchanged. A separately reviewed opt-in worker is
+available in [Periodic operational monitor](OPERATIONAL_MONITOR.md); its mutable
+latest observations do not replace these manual receipts.

@@ -102,3 +102,5 @@ Owner-managed admission pauses for recorded unknown model outcomes: [guide](docs
 Operator-defined monthly model cost groups and ledger attribution: [guide](docs/MODEL_COST_GROUPS.md).
 
 Table-only workbook intake: [XLSX stored-value extraction and review](docs/XLSX_INTAKE.md).
+
+Optional periodic checks: [Operational monitor configuration and worker](docs/OPERATIONAL_MONITOR.md).

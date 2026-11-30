@@ -27,6 +27,7 @@ export function liveIntentScope(
     | "audit-retention-policy"
     | "audit-retention-plan"
     | "signed-audit"
+    | "ops-monitor-policy"
     | "ops-alert-policy"
     | "ops-alert-sample"
     | "member-identity"
@@ -67,6 +68,7 @@ export async function sendLiveIntent<T extends { id: string; status: string }>(
           "SPEND_MODEL_CHANGED",
           "UNCERTAINTY_MODEL_CHANGED",
           "COST_GROUP_MODEL_CHANGED",
+          "MONITOR_ALERT_POLICY_CHANGED",
           "IDENTITY_ISSUER_CHANGED",
           "AUDIT_SIGNING_KEY_CHANGED",
           "SOURCE_CHANGED",
