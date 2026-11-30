@@ -12,6 +12,7 @@ import { OperationalMonitor } from "./OperationalMonitor";
 import { AlertNotifications } from "./AlertNotifications";
 import { AutomaticAlertRouting } from "./AutomaticAlertRouting";
 import { NotificationOutcomeReviews } from "./NotificationOutcomeReviews";
+import { InferenceServiceObjectives } from "./InferenceServiceObjectives";
 import { api } from "./api";
 type Row = Record<string, any>;
 export function RuntimeOperations({ me }: { me: Row }) {
@@ -193,6 +194,7 @@ export function RuntimeOperations({ me }: { me: Row }) {
       <OperationalMonitor me={me} />
       <AlertNotifications me={me} />
       <AutomaticAlertRouting me={me} />
+      <InferenceServiceObjectives me={me} />
       {me.permissions?.includes("members") && (
         <NotificationOutcomeReviews me={me} />
       )}

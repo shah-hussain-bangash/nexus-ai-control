@@ -29,6 +29,8 @@ export function liveIntentScope(
     | "audit-retention-policy"
     | "audit-retention-plan"
     | "signed-audit"
+    | "inference-objective-policy"
+    | "inference-objective-sample"
     | "notification-outcome-review"
     | "automatic-alert-route"
     | "alert-notification-policy"
