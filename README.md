@@ -108,3 +108,5 @@ Optional periodic checks: [Operational monitor configuration and worker](docs/OP
 Stored answers: [Reviewed inference answer retention](docs/INFERENCE_ANSWER_RETENTION.md).
 
 Alert delivery: [Explicit signed HTTPS alert webhook](docs/ALERT_WEBHOOK_DELIVERY.md).
+
+Periodic routing: [Owner-reviewed automatic alert queue and dispatcher](docs/AUTOMATIC_ALERT_ROUTING.md).

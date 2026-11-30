@@ -69,4 +69,6 @@ latest observations do not replace these manual receipts.
 
 Saved firing manual checks can be sent explicitly through the separately
 owner-enabled [alert webhook delivery](ALERT_WEBHOOK_DELIVERY.md) feature.
-Recording or periodically evaluating a check does not itself send a notification.
+Recording a manual check does not itself send a notification. Periodic monitor
+observations can queue events only under the separately reviewed
+[automatic routing](AUTOMATIC_ALERT_ROUTING.md) feature; a separate worker sends.

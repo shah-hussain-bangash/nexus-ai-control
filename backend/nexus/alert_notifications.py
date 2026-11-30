@@ -18,7 +18,7 @@ POLICY = 'alert_notification_policy'
 NOTICE = 'alert_notification'
 BOUNDARY = ('Explicit sending of a saved current-policy firing alert to one operator-provisioned scoped HTTPS receiver. '
             'Only coarse firing metrics are sent. Accepted means receiver protocol acknowledgement, not human notification or SLO acceptance. '
-            'No automatic sends, retries, fallback or remediation. Pending/unknown outcomes must be investigated before creating another intent.')
+            'Automatic periodic sends require a separate owner-reviewed route and worker. No retries, fallback or remediation. Pending/unknown outcomes must be investigated before creating another intent.')
 
 
 class PolicyInput(Note):
@@ -54,7 +54,8 @@ def current(db, user):
 def notice_view(row):
     return {'id': row.id, 'status': row.status, 'created': row.created,
         **{key: row.result[key] for key in ('policy_version', 'sample_id', 'payload', 'note')},
-        'settled_at': row.result.get('settled_at'), 'boundary': BOUNDARY}
+        'settled_at': row.result.get('settled_at'), 'source': row.result.get('source', 'manual'),
+        'cancel_reason': row.result.get('cancel_reason'), 'boundary': BOUNDARY}
 
 
 def own_intent(db, user, kind, key):

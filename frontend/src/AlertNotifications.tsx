@@ -248,6 +248,19 @@ export function AlertNotifications({ me }: { me: Row }) {
                 {new Date(row.created * 1000).toLocaleString()} · check{" "}
                 {row.sample_id}
               </p>
+              {row.status === "queued" && (
+                <p>
+                  Queued by an approved monitor route. A separate worker must
+                  recheck authorization and observations before sending.
+                </p>
+              )}
+              {row.status === "cancelled" && (
+                <p>
+                  Cancelled before transport. Review the route, access, current
+                  observation and signing input. This intent will not be
+                  retried.
+                </p>
+              )}
               {row.status === "accepted" && (
                 <p>
                   The receiver acknowledged this event. Human notification and

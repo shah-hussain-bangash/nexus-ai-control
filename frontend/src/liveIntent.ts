@@ -29,6 +29,7 @@ export function liveIntentScope(
     | "audit-retention-policy"
     | "audit-retention-plan"
     | "signed-audit"
+    | "automatic-alert-route"
     | "alert-notification-policy"
     | "alert-notification"
     | "ops-monitor-policy"
@@ -73,6 +74,7 @@ export async function sendLiveIntent<T extends { id: string; status: string }>(
           "UNCERTAINTY_MODEL_CHANGED",
           "COST_GROUP_MODEL_CHANGED",
           "MONITOR_ALERT_POLICY_CHANGED",
+          "ALERT_ROUTE_DEPENDENCY_CHANGED",
           "NOTIFICATION_DESTINATION_CHANGED",
           "NOTIFICATION_SAMPLE_STALE",
           "NOTIFICATION_SAMPLE_ALREADY_SENT",

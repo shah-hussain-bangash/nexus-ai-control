@@ -10,6 +10,7 @@ import {
 import { OperationalAlerts } from "./OperationalAlerts";
 import { OperationalMonitor } from "./OperationalMonitor";
 import { AlertNotifications } from "./AlertNotifications";
+import { AutomaticAlertRouting } from "./AutomaticAlertRouting";
 import { api } from "./api";
 type Row = Record<string, any>;
 export function RuntimeOperations({ me }: { me: Row }) {
@@ -190,6 +191,7 @@ export function RuntimeOperations({ me }: { me: Row }) {
       <OperationalAlerts me={me} />
       <OperationalMonitor me={me} />
       <AlertNotifications me={me} />
+      <AutomaticAlertRouting me={me} />
     </section>
   );
 }

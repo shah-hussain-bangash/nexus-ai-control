@@ -110,5 +110,7 @@ strict input validation, own idempotent recovery, organization/environment
 isolation, bounded transitions, concurrent passes and final-slot disabling.
 
 Explicit delivery of saved manual firing checks is documented in
-[Alert webhook delivery](ALERT_WEBHOOK_DELIVERY.md). Periodic observations do not
-automatically enqueue or send notifications.
+[Alert webhook delivery](ALERT_WEBHOOK_DELIVERY.md). Periodic observations queue
+notifications only under a separately owner-reviewed
+[automatic route](AUTOMATIC_ALERT_ROUTING.md). The monitor process never sends
+HTTP notifications itself.

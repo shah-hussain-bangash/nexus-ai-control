@@ -13,7 +13,7 @@ POLICY = 'operational_monitor_policy'
 STATE = 'operational_monitor_state'
 BOUNDARY = ('Opt-in periodic observations of seven local database signals by a separately started worker. '
             'Latest state and up to 20 recent status transitions are mutable operational records, not immutable evidence. '
-            'No external notifications, automatic remediation, process supervision, external telemetry or SLO acceptance. '
+            'No direct notification transport or remediation in this monitor process; separate owner-reviewed routing and a delivery worker are required. No process supervision, external telemetry or SLO acceptance. '
             'A recent check does not prove that every service is healthy.')
 
 
@@ -116,6 +116,8 @@ def run_monitor_once(factory, settings, org_id, environment):
                    'checked_at': timestamp, 'next_due_at': timestamp + policy['interval_seconds'],
                    'status': status, 'blocked_reason': reason, 'sample': sample,
                    'transitions': transitions[-20:]}
+        from .alert_routing import enqueue_observation
+        payload['routing'] = enqueue_observation(db, settings, context, sample, before, timestamp)
         if state:
             state.status = status
             state.result = payload

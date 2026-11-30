@@ -3,7 +3,9 @@
 Operations → Signals includes **Explicit alert webhook delivery**. An owner
 reviews/enables one server-provisioned receiver for an exact workspace/environment.
 An authorized operator can then explicitly send a saved current-policy firing
-check. Nothing sends automatically, including periodic monitor observations.
+check. This manual path does not send automatically. Separately owner-reviewed
+[automatic monitor routing](AUTOMATIC_ALERT_ROUTING.md) can queue periodic firing
+episodes for a separately started delivery worker.
 This feature uses the NEXUS alert receiver contract below; generic Slack, email,
 Teams or arbitrary webhook formats require a separately implemented receiver.
 
@@ -66,8 +68,9 @@ ID before deliberately recording/sending another check.
 
 A process interruption can leave pending state. This means delivery may have
 occurred; restarting, replaying or recovery will not resend it. No automatic
-outcome reconciliation, retry, fallback, notification scheduling or remediation
-is provided. The destination and signing key are pinned at admission so a
+outcome reconciliation, retry, fallback or remediation is provided. Scheduling
+is available only through the separately reviewed monitor route. The destination
+and signing key are pinned at admission so a
 concurrent settings mutation cannot redirect an in-flight payload.
 
 ## Receiver contract: nexus-alert-v1
@@ -151,5 +154,5 @@ Focused disposable checks:
 python -m pytest tests/test_alert_notifications.py tests/test_operational_alerts.py tests/test_operational_monitor.py tests/test_runtime_context.py -q
 ```
 
-Real receiver provisioning, automated routing, delivery investigation/reconciliation,
+Real receiver provisioning, delivery investigation/reconciliation,
 external notification acceptance and deployment remain separate work.
