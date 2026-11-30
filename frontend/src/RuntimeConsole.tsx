@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ModelCostGroups } from "./ModelCostGroups";
 import { InferenceAnswerRetention } from "./InferenceAnswerRetention";
+import { GeneratedAnswerReviews } from "./GeneratedAnswerReviews";
 import { ModelUncertaintyControls } from "./ModelUncertaintyControls";
 import { ModelSpendingControls } from "./ModelSpendingControls";
 import { BillingStatementReviews } from "./BillingStatementReviews";
@@ -622,6 +623,14 @@ export function RuntimeConsole({ me }: { me: Row }) {
         <InferenceAnswerRetention me={me} />
       )}
       <BillingStatementReviews me={me} calls={history.items} />
+      {(me.permissions?.includes("operate") ||
+        me.permissions?.includes("approve")) && (
+        <GeneratedAnswerReviews
+          key={`${me.user.org_id}:${me.user.id}:${me.environment}`}
+          me={me}
+          calls={history.items}
+        />
+      )}
     </section>
   );
 }
