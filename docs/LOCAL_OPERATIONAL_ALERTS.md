@@ -66,3 +66,7 @@ Full acceptance, alert delivery drills, merges and deployment are separate work.
 The manual endpoints remain unchanged. A separately reviewed opt-in worker is
 available in [Periodic operational monitor](OPERATIONAL_MONITOR.md); its mutable
 latest observations do not replace these manual receipts.
+
+Saved firing manual checks can be sent explicitly through the separately
+owner-enabled [alert webhook delivery](ALERT_WEBHOOK_DELIVERY.md) feature.
+Recording or periodically evaluating a check does not itself send a notification.

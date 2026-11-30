@@ -108,3 +108,7 @@ Checks cover default-disabled reads, fixed interval boundaries, stale status,
 threshold pinning, revocation, disabled historical state, owner/CSRF boundaries,
 strict input validation, own idempotent recovery, organization/environment
 isolation, bounded transitions, concurrent passes and final-slot disabling.
+
+Explicit delivery of saved manual firing checks is documented in
+[Alert webhook delivery](ALERT_WEBHOOK_DELIVERY.md). Periodic observations do not
+automatically enqueue or send notifications.

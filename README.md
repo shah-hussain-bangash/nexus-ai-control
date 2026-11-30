@@ -106,3 +106,5 @@ Table-only workbook intake: [XLSX stored-value extraction and review](docs/XLSX_
 Optional periodic checks: [Operational monitor configuration and worker](docs/OPERATIONAL_MONITOR.md).
 
 Stored answers: [Reviewed inference answer retention](docs/INFERENCE_ANSWER_RETENTION.md).
+
+Alert delivery: [Explicit signed HTTPS alert webhook](docs/ALERT_WEBHOOK_DELIVERY.md).

@@ -53,6 +53,12 @@ class Settings:
     business_ca_bundle: str = ''
     business_timeout_seconds: int = 10
     business_response_bytes: int = 262144
+    alert_webhook_enabled: int = 0
+    alert_webhook_url: str = ''
+    alert_webhook_host: str = ''
+    alert_webhook_workspace: str = ''
+    alert_webhook_environment: str = ''
+    alert_webhook_secret_env: str = 'NEXUS_ALERT_WEBHOOK_KEY'
     ingestion_in_action_worker: int = 1
     ingestion_ocr_enabled: int = 0
     tesseract_command: str = 'tesseract'
@@ -74,7 +80,7 @@ class Settings:
                 continue
             v = os.getenv('NEXUS_' + k.upper())
             if v is not None:
-                values[k] = int(v) if k in ('session_seconds', 'live_inference', 'ollama_enabled', 'ollama_embedding_enabled', 'ollama_rerank_enabled', 'inference_max_output', 'inference_response_bytes', 'inference_requests_per_minute', 'inference_max_inflight', 'business_timeout_seconds', 'business_response_bytes', 'ingestion_ocr_enabled', 'ingestion_timeout_seconds', 'ingestion_in_action_worker') else v
+                values[k] = int(v) if k in ('session_seconds', 'alert_webhook_enabled', 'live_inference', 'ollama_enabled', 'ollama_embedding_enabled', 'ollama_rerank_enabled', 'inference_max_output', 'inference_response_bytes', 'inference_requests_per_minute', 'inference_max_inflight', 'business_timeout_seconds', 'business_response_bytes', 'ingestion_ocr_enabled', 'ingestion_timeout_seconds', 'ingestion_in_action_worker') else v
         settings=cls(**values)
         settings._secret_input_sources={key:source('NEXUS_'+key.upper()) for key in STARTUP_SECRETS}
         return settings
@@ -86,6 +92,8 @@ class Settings:
         if not self.tesseract_command or len(self.tesseract_command)>500 or any(ord(c)<32 for c in self.tesseract_command):raise RuntimeError('Invalid operator Tesseract command.')
         from .business_connector import validate_business
         validate_business(self)
+        from .alert_webhook import validate_webhook
+        validate_webhook(self)
         if self.metrics_token and len(self.metrics_token)<32:raise RuntimeError('Metrics token must contain at least 32 characters.')
         if len(self.secret) < 32 or len(self.agent_secret) < 32 or self.secret == self.agent_secret:
             raise RuntimeError('Generate distinct runtime secrets first: python -m nexus.cli init')
