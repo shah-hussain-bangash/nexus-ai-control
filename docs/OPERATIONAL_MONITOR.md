@@ -114,3 +114,8 @@ Explicit delivery of saved manual firing checks is documented in
 notifications only under a separately owner-reviewed
 [automatic route](AUTOMATIC_ALERT_ROUTING.md). The monitor process never sends
 HTTP notifications itself.
+
+For missing or inactive environments, the monitor now skips its pass and leaves
+existing observations unchanged. It does not queue, sample, resume a runtime or
+write a fresh blocked-state heartbeat there. See
+[Environment lifecycle guards](ENVIRONMENT_BACKGROUND_WORK_GUARDS.md).

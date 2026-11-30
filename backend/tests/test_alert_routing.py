@@ -184,7 +184,7 @@ def test_dependency_versions_csrf_and_scope_are_enforced(ctx,configured):
     auth(ctx,org='other')
     assert ctx['client'].get(BASE).json()['policy']['version']==0
     assert ctx['client'].get(BASE+'/history').json()['items']==[]
-    assert dispatch(ctx,env='development')['status']=='idle'
+    assert dispatch(ctx,env='development')['status']=='environment_unavailable'
 
 
 def test_capacity_preserves_monitor_reading_and_reserves_policy_disable(ctx,configured):

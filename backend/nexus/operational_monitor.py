@@ -5,7 +5,7 @@ from pydantic import Field
 from sqlalchemy import func, select, update
 from . import operational_alerts as alerts
 from .db import CURRENT_SCHEMA, SchemaVersion, Organization, User, WorkbenchRun, now
-from .runtime_context import bind_runtime_context, environment_user_allowed, runtime_environment, validate_context
+from .runtime_context import bind_runtime_context, environment_user_allowed, runtime_environment, validate_context, worker_environment_available
 from .security import PERMISSIONS, digest, fail
 from .service import audit, canonical
 
@@ -89,6 +89,8 @@ def run_monitor_once(factory, settings, org_id, environment):
         locked = db.execute(update(Organization).where(Organization.id == org_id).values(name=Organization.name))
         if not locked.rowcount:
             return {'status': 'workspace_unavailable', 'sampled': False}
+        if not worker_environment_available(db, org_id, environment, allow_non_staging=settings.mode == 'local'):
+            return {'status': 'environment_unavailable', 'sampled': False}
         context = type('MonitorContext', (), {'org_id': org_id})()
         row = current(db, context, POLICY, 'active')
         policy = policy_view(row)

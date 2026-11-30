@@ -114,3 +114,5 @@ Periodic routing: [Owner-reviewed automatic alert queue and dispatcher](docs/AUT
 Delivery investigations: [Owner-reported uncertain-outcome reviews](docs/NOTIFICATION_OUTCOME_REVIEWS.md).
 
 Recorded performance: [Inference completion and duration objectives](docs/INFERENCE_SERVICE_OBJECTIVES.md).
+
+Runtime lifecycle: [Background-work pause and retirement guards](docs/ENVIRONMENT_BACKGROUND_WORK_GUARDS.md).

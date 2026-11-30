@@ -67,6 +67,11 @@ and dispatch audits are event-based; unchanged polls do not append audit events.
 
 ## Rechecks and outcomes
 
+For missing or inactive environments, the dispatcher leaves queued records
+unchanged and skips the pass entirely; see
+[Environment lifecycle guards](ENVIRONMENT_BACKGROUND_WORK_GUARDS.md). The
+cancellation checks below apply while the environment is active.
+
 Before HTTP transport, the dispatcher cancels unclaimed work when the route,
 monitor or delivery policy changed/disabled; a configuring owner lost access;
 the receiver changed/unavailable; the latest monitor observation is not firing,

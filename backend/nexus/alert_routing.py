@@ -12,7 +12,7 @@ from . import alert_notifications as notices
 from .alert_webhook import CONTRACT, deliver, profile, signing_key
 from .audit_retention import Note, Recover, lock
 from .db import CURRENT_SCHEMA, SchemaVersion, Organization, User, WorkbenchRun, now, uid
-from .runtime_context import bind_runtime_context, environment_user_allowed, runtime_environment, validate_context
+from .runtime_context import bind_runtime_context, environment_user_allowed, runtime_environment, validate_context, worker_environment_available
 from .security import PERMISSIONS, digest, fail
 from .service import audit, canonical
 
@@ -127,6 +127,8 @@ def run_delivery_once(factory, settings, org, env, *, transport=None):
         changed = db.execute(update(Organization).where(Organization.id == org).values(name=Organization.name))
         if not changed.rowcount:
             return {'status': 'workspace_unavailable', 'attempted': False}
+        if not worker_environment_available(db, org, env, allow_non_staging=settings.mode == 'local'):
+            return {'status': 'environment_unavailable', 'attempted': False}
         context = SimpleNamespace(org_id=org)
         row = db.scalar(notices.rows(db, context, notices.NOTICE).where(WorkbenchRun.status == 'queued')
             .order_by(WorkbenchRun.created, WorkbenchRun.id).limit(1).with_for_update())

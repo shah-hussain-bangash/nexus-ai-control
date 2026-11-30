@@ -170,7 +170,7 @@ def test_worker_observations_and_configuration_are_environment_scoped(ctx, monke
     call(ctx, 'unknown', 900, env='development', key='foreign-env')
     call(ctx, 'unknown', 900, org='other', key='foreign-org')
     assert tick(ctx)['status'] == 'clear'
-    assert tick(ctx, environment='development')['status'] == 'disabled'
+    assert tick(ctx, environment='development')['status'] == 'environment_unavailable'
     auth(ctx)
     assert ctx['client'].get(BASE).json()['state']['sample']['values']['unknown_inference_count'] == 0
     assert ctx['client'].get(BASE, headers={'X-Nexus-Workspace': 'other'}).status_code == 403

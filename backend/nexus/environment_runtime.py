@@ -2,8 +2,8 @@
 from fastapi import Request
 from pydantic import Field,field_validator
 from typing import Literal
-from sqlalchemy import select,func,delete
-from .db import Action,DurableRun,IngestionJob,InferenceCall,SessionRecord,SessionRuntimeContext,WorkspaceEnvironment,EnvironmentAssignment,now
+from sqlalchemy import select,func,delete,or_
+from .db import Action,DurableRun,IngestionJob,InferenceCall,WorkbenchRun,SessionRecord,SessionRuntimeContext,WorkspaceEnvironment,EnvironmentAssignment,now
 from .schemas import Strict
 from .security import fail
 from .runtime_context import runtime_environment,switching_enabled
@@ -13,8 +13,17 @@ from .service import audit
 # admission is enabled; completed history is never deleted by these controls.
 TERMINAL={Action:('verified','failed','denied','blocked','cancelled','rejected','changes_requested','expired'),
           DurableRun:('succeeded','failed','cancelled','rejected','expired'),
-          IngestionJob:('published','failed','cancelled','archived','expired'),
+          IngestionJob:('indexed','published','failed','cancelled','archived','expired'),
           InferenceCall:('completed','reconciled')}
+
+# Collection records and policies are metadata, not runnable jobs. Their child
+# build jobs are counted separately. Direct interrupted retrieval is fenced;
+# interrupted durable builds remain resumable and must still block lifecycle.
+WORKBENCH_TERMINAL={
+    'retrieval_operations':(('hybrid_search','neural_index_build'),('completed','failed','interrupted')),
+    'neural_index_jobs':(('neural_index_job',),('completed','failed','cancelled')),
+    'alert_notifications':(('alert_notification',),('accepted','cancelled')),
+}
 
 def runtime_review(db,org,key):
     # Core queries intentionally inspect the target from the initiating owner's
@@ -22,7 +31,11 @@ def runtime_review(db,org,key):
     counts={}
     for model,terminal in TERMINAL.items():
         table=model.__table__
-        counts[table.name]=db.scalar(select(func.count()).select_from(table).where(table.c.org_id==org,table.c.env==key,table.c.status.not_in(terminal)))
+        counts[table.name]=db.scalar(select(func.count()).select_from(table).where(table.c.org_id==org,table.c.env==key,or_(table.c.status.is_(None),table.c.status.not_in(terminal))))
+    table=WorkbenchRun.__table__
+    for name,(kinds,terminal) in WORKBENCH_TERMINAL.items():
+        counts[name]=db.scalar(select(func.count()).select_from(table).where(table.c.org_id==org,table.c.env==key,
+            table.c.kind.in_(kinds),or_(table.c.status.is_(None),table.c.status.not_in(terminal))))
     sessions=db.scalar(select(func.count()).select_from(SessionRecord).join(SessionRuntimeContext,SessionRuntimeContext.session_id==SessionRecord.id).where(
         SessionRuntimeContext.org_id==org,SessionRuntimeContext.environment==key,SessionRecord.expires>now()))
     return {'unfinished_work':counts,'selected_sessions':sessions}
