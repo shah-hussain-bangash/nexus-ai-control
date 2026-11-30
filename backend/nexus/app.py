@@ -502,6 +502,8 @@ def create_app(settings=None):
     register_cost_groups(app,factory,human)
     from .operational_alerts import register_operational_alerts
     register_operational_alerts(app,factory,human)
+    from .operational_metrics import register_operational_metrics
+    register_operational_metrics(app,factory,human)
     from .operational_monitor import register_operational_monitor
     register_operational_monitor(app,factory,settings,human)
     from .alert_notifications import register_alert_notifications
