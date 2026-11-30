@@ -110,3 +110,5 @@ Stored answers: [Reviewed inference answer retention](docs/INFERENCE_ANSWER_RETE
 Alert delivery: [Explicit signed HTTPS alert webhook](docs/ALERT_WEBHOOK_DELIVERY.md).
 
 Periodic routing: [Owner-reviewed automatic alert queue and dispatcher](docs/AUTOMATIC_ALERT_ROUTING.md).
+
+Delivery investigations: [Owner-reported uncertain-outcome reviews](docs/NOTIFICATION_OUTCOME_REVIEWS.md).

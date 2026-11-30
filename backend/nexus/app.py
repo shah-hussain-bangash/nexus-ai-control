@@ -508,6 +508,8 @@ def create_app(settings=None):
     register_alert_notifications(app,factory,settings,human)
     from .alert_routing import register_alert_routing
     register_alert_routing(app,factory,settings,human)
+    from .notification_reviews import register_notification_reviews
+    register_notification_reviews(app,factory,human)
     from .signed_audit import register_signed_audit
     register_signed_audit(app,factory,settings,human)
     from .audit_retention import register_audit_retention

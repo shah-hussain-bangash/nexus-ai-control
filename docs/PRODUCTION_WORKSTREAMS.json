@@ -108,7 +108,7 @@
       "title": "Telemetry, alerts & SLOs",
       "area": "Operations",
       "delivery": "partial",
-      "required_evidence": "Environment-scoped owner thresholds, manual receipts and opt-in separately operated periodic database monitoring with pinned policies, stale-reading status and bounded recent transitions are implemented. Explicit owner-enabled signed HTTPS delivery of saved firing alerts with durable intents and no retries is implemented. Opt-in owner-pinned periodic firing-episode routing with a bounded queue and separately started one-attempt dispatcher is implemented. Deployment process supervision, external logs/metrics/traces, live notification delivery drills and service-objective acceptance remain.",
+      "required_evidence": "Environment-scoped owner thresholds, manual receipts and opt-in separately operated periodic database monitoring with pinned policies, stale-reading status and bounded recent transitions are implemented. Explicit owner-enabled signed HTTPS delivery of saved firing alerts with durable intents and no retries is implemented. Opt-in owner-pinned periodic firing-episode routing with a bounded queue and separately started one-attempt dispatcher is implemented. Append-only owner-reported uncertain-delivery reviews with correction history and stale-transport detection are implemented. Deployment process supervision, external logs/metrics/traces, independent live notification verification and service-objective acceptance remain.",
       "workspace": "observability"
     },
     {

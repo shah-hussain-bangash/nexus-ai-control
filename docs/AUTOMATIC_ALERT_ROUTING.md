@@ -89,6 +89,10 @@ restarting will not replay it. Investigation and outcome reconciliation remain
 operator work. Automatic routing does not promise guaranteed delivery, exactly
 once receiver effects, human notification or service objectives.
 
+Owners can record their findings using the separate
+[uncertain-outcome review](NOTIFICATION_OUTCOME_REVIEWS.md) panel. Such reports
+do not settle transport, revive events, retry sends or verify receiver claims.
+
 ## Dashboard and APIs
 
 The dashboard shows enabled/blocked state, reviewed/current dependency versions,
