@@ -76,7 +76,7 @@
       "title": "Usage & cost governance",
       "area": "Runtime",
       "delivery": "partial",
-      "required_evidence": "Owner-entered selected-call statement comparison, saved discrepancy records, stale-ledger detection and owner-managed model-route admission ceilings are implemented. Provider-verified invoice/account reconciliation, retention policies and provider-account aggregation remain.",
+      "required_evidence": "Owner-entered selected-call statement comparison, discrepancy/stale-ledger records, model-route admission ceilings and operator-defined monthly cost groups with exact ledger totals and unassigned attribution are implemented. Provider-verified invoice/account reconciliation, retention policies and provider-account aggregation remain.",
       "workspace": "usage"
     },
     {
