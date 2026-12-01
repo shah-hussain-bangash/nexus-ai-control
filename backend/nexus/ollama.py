@@ -1,5 +1,4 @@
 """Opt-in local Ollama adapter. Fixed numeric loopback; never pulls models."""
-import json
 import re
 import time
 
@@ -8,6 +7,7 @@ import httpx
 from .security import fail
 from .provider_failure import ProviderFailure
 from .completion_contract import text as completion_text, no_tools
+from .provider_json import decode as decode_provider_json
 
 
 BASE_URL = 'http://127.0.0.1:11434'
@@ -54,7 +54,8 @@ def response(app, model, messages, max_tokens, temperature, timeout, max_bytes):
                 if time.monotonic() >= deadline or length > max_bytes:
                     raise ValueError('ollama_response_limit_or_deadline')
                 parts.append(part)
-            value = json.loads(b''.join(parts))
+            value = decode_provider_json(b''.join(parts),
+                'ollama_metadata_json_invalid' if path == '/api/show' else 'ollama_completion_json_invalid')
         if time.monotonic() >= deadline or type(value) is not dict:
             raise ValueError('ollama_invalid_or_late_response')
         return value

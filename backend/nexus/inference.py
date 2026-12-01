@@ -26,6 +26,7 @@ from .workbench import asset_for, retrieve, check_guardrail, validate_config
 from .inference_evidence import retrieve_evidence, sources_current, visible_call
 from .provider_failure import ProviderFailure, classify as classify_failure, sanitize as safe_failure
 from .completion_contract import hosted as validate_completion
+from .provider_json import decode as decode_provider_json
 
 
 MAX_INPUT_GUARDRAILS = 100
@@ -112,7 +113,7 @@ def provider_response(app, url, headers, payload, timeout, max_bytes):
                 if length > max_bytes:
                     raise ValueError('provider_response_limit')
                 parts.append(part)
-            data = json.loads(b''.join(parts))
+            data = decode_provider_json(b''.join(parts))
     result = validate_completion(data, payload.get('max_completion_tokens'))
     # Body reads alone do not cover JSON decoding, validation or stream cleanup.
     # A late result is uncertain: provider usage may already have occurred.

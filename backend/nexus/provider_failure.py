@@ -6,6 +6,8 @@ CATEGORIES = frozenset({'timeout', 'transport_error', 'access_rejected', 'rate_l
     'response_limit', 'deadline_exceeded', 'response_boundary', 'local_model_rejected', 'unclassified'})
 STAGES = frozenset({'completion', 'local_metadata', 'adapter'})
 INTERNAL_CODES = {
+    'ollama_metadata_json_invalid': ('response_invalid', 'local_metadata'),
+    'ollama_completion_json_invalid': ('response_invalid', 'completion'),
     'provider_deadline': ('deadline_exceeded', 'completion'),
     'provider_response_limit': ('response_limit', 'completion'),
     'provider_response_invalid': ('response_invalid', 'completion'),
