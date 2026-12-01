@@ -76,7 +76,7 @@
       "title": "Usage & cost governance",
       "area": "Runtime",
       "delivery": "partial",
-      "required_evidence": "Owner-entered selected-call statement comparison, discrepancy/stale-ledger records, model-route admission ceilings and operator-defined monthly cost groups with exact ledger totals and unassigned attribution are implemented. Provider-verified invoice/account reconciliation, retention policies and provider-account aggregation remain.",
+      "required_evidence": "Owner-entered selected-call statement comparison, discrepancy/stale-ledger records, model-route admission ceilings and operator-defined monthly cost groups with exact ledger totals and unassigned attribution are implemented. Owner-reviewed preview-bound completed-call answer/excerpt retention with holds and preserved replay/accounting is implemented. Provider-verified invoice/account reconciliation, broader retention policies and provider-account aggregation remain.",
       "workspace": "usage"
     },
     {
@@ -92,7 +92,7 @@
       "title": "Workspace & environment lifecycle",
       "area": "Governance",
       "delivery": "partial",
-      "required_evidence": "Local lifecycle, membership isolation, reviewed prompt/guardrail/workflow copying with pinned reference remapping, and model/connector draft copies with cleared credential references and reset connector permissions are implemented. Receipt recovery is preserved. Pilot lifecycle, general runtime configuration promotion and deployment acceptance remain.",
+      "required_evidence": "Local lifecycle, membership isolation, reviewed prompt/guardrail/workflow copying with pinned reference remapping, and model/connector draft copies with cleared credential references and reset connector permissions are implemented. Receipt recovery is preserved. Lifecycle busy review includes retrieval, durable index jobs and notification intents, with inactive-environment fences for the monitor and dispatcher. Pilot lifecycle, general runtime configuration promotion and deployment acceptance remain.",
       "workspace": "settings"
     },
     {
@@ -108,7 +108,7 @@
       "title": "Telemetry, alerts & SLOs",
       "area": "Operations",
       "delivery": "partial",
-      "required_evidence": "Environment-scoped owner threshold policies, manual database evaluations and versioned local receipts are implemented. Continuous monitoring, external logs/metrics/traces, notification delivery drills and service-objective acceptance remain.",
+      "required_evidence": "Environment-scoped owner thresholds, manual receipts and opt-in separately operated periodic database monitoring with pinned policies, stale-reading status and bounded recent transitions are implemented. Explicit owner-enabled signed HTTPS delivery of saved firing alerts with durable intents and no retries is implemented. Opt-in owner-pinned periodic firing-episode routing with a bounded queue and separately started one-attempt dispatcher is implemented. Append-only owner-reported uncertain-delivery reviews with correction history and stale-transport detection are implemented. Owner-configured recorded-inference completion/timeliness objectives with matured rolling windows, minimum volume and exact saved measurements are implemented. Deployment process supervision, external logs/metrics/traces, independent live notification verification and representative service-objective acceptance remain.",
       "workspace": "observability"
     },
     {

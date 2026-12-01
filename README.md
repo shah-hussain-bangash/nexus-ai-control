@@ -102,3 +102,17 @@ Owner-managed admission pauses for recorded unknown model outcomes: [guide](docs
 Operator-defined monthly model cost groups and ledger attribution: [guide](docs/MODEL_COST_GROUPS.md).
 
 Table-only workbook intake: [XLSX stored-value extraction and review](docs/XLSX_INTAKE.md).
+
+Optional periodic checks: [Operational monitor configuration and worker](docs/OPERATIONAL_MONITOR.md).
+
+Stored answers: [Reviewed inference answer retention](docs/INFERENCE_ANSWER_RETENTION.md).
+
+Alert delivery: [Explicit signed HTTPS alert webhook](docs/ALERT_WEBHOOK_DELIVERY.md).
+
+Periodic routing: [Owner-reviewed automatic alert queue and dispatcher](docs/AUTOMATIC_ALERT_ROUTING.md).
+
+Delivery investigations: [Owner-reported uncertain-outcome reviews](docs/NOTIFICATION_OUTCOME_REVIEWS.md).
+
+Recorded performance: [Inference completion and duration objectives](docs/INFERENCE_SERVICE_OBJECTIVES.md).
+
+Runtime lifecycle: [Background-work pause and retirement guards](docs/ENVIRONMENT_BACKGROUND_WORK_GUARDS.md).

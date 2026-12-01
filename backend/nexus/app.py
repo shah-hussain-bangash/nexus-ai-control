@@ -502,10 +502,22 @@ def create_app(settings=None):
     register_cost_groups(app,factory,human)
     from .operational_alerts import register_operational_alerts
     register_operational_alerts(app,factory,human)
+    from .operational_monitor import register_operational_monitor
+    register_operational_monitor(app,factory,settings,human)
+    from .alert_notifications import register_alert_notifications
+    register_alert_notifications(app,factory,settings,human)
+    from .alert_routing import register_alert_routing
+    register_alert_routing(app,factory,settings,human)
+    from .notification_reviews import register_notification_reviews
+    register_notification_reviews(app,factory,human)
+    from .service_objectives import register_service_objectives
+    register_service_objectives(app,factory,human)
     from .signed_audit import register_signed_audit
     register_signed_audit(app,factory,settings,human)
     from .audit_retention import register_audit_retention
     register_audit_retention(app,factory,human)
+    from .inference_retention import register_inference_retention
+    register_inference_retention(app,factory,human)
     from .secret_inputs import register_secret_inputs
     register_secret_inputs(app,factory,settings,human)
     from .readiness import register_readiness

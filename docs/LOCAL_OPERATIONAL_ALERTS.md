@@ -62,3 +62,13 @@ python -m pytest tests/test_operational_alerts.py tests/test_runtime_operations.
 
 Run from `backend` in the review checkout with the test dependencies installed.
 Full acceptance, alert delivery drills, merges and deployment are separate work.
+
+The manual endpoints remain unchanged. A separately reviewed opt-in worker is
+available in [Periodic operational monitor](OPERATIONAL_MONITOR.md); its mutable
+latest observations do not replace these manual receipts.
+
+Saved firing manual checks can be sent explicitly through the separately
+owner-enabled [alert webhook delivery](ALERT_WEBHOOK_DELIVERY.md) feature.
+Recording a manual check does not itself send a notification. Periodic monitor
+observations can queue events only under the separately reviewed
+[automatic routing](AUTOMATIC_ALERT_ROUTING.md) feature; a separate worker sends.
