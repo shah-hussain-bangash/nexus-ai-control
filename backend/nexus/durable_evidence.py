@@ -10,6 +10,7 @@ from .service import canonical, verify
 from .schemas import ActionInput, SupplierArguments, PurchaseArguments
 from .check_evidence import require, timestamp
 from .durable_conditions import SupplierCondition, condition_result
+from .evidence_verifier import verify_proposal_origin
 
 BOUNDARY = ('Unsigned recorded-state snapshot, not authenticated evidence or current server state. '
     'Workflow completion does not establish customer acceptance or production readiness. '
@@ -117,6 +118,13 @@ def build_evidence(rows, actor):
                          'binding_source':'recorded_workflow'},
             'steps':steps,'boundary':BOUNDARY}
         if start is not None:payload['run']['scheduled_start_at_utc']=timestamp(start)
+        origin={'status':'not_recorded'}
+        if 'proposal_source' in run.definition:
+            source=run.definition['proposal_source']
+            require(type(source) is dict and set(source)=={'call_id','preview_digest'})
+            origin={'status':'recorded',**source}
+        verify_proposal_origin(origin)
+        payload['run']['proposal_origin']=origin
     except (KeyError, TypeError, ValueError, OverflowError, OSError, AttributeError):
         fail(409,'RUN_EVIDENCE_INCONSISTENT','Recorded workflow evidence is inconsistent; inspect the run and execution ledger.')
     return {'payload':payload,'integrity':{'algorithm':'sha256','canonicalization':'sorted-ascii-json-v1',

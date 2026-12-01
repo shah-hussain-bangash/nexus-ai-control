@@ -108,6 +108,17 @@ def sha256(value):
     require(type(value) is str and bool(re.fullmatch('[a-f0-9]{64}', value)))
 
 
+def verify_proposal_origin(value):
+    require(type(value) is dict)
+    if value.get('status') == 'not_recorded':
+        fields(value, 'status')
+    else:
+        fields(value, 'status call_id preview_digest')
+        require(value['status'] == 'recorded')
+        require(type(value['call_id']) is str and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', value['call_id']))
+        sha256(value['preview_digest'])
+
+
 def verify_run_report(p, integrity, workspace, account, environment):
     fields(p, 'format format_version exported_at_utc source_release schema_version scope run connector steps boundary')
     require(p['format']=='nexus-durable-run-evidence' and type(p['format_version']) is int and p['format_version']==1)
@@ -119,6 +130,8 @@ def verify_run_report(p, integrity, workspace, account, environment):
     names='id status version cursor definition_sha256 recoveries cancel_requested created_at_utc updated_at_utc'
     if 'scheduled_start_at_utc' in run:
         names+=' scheduled_start_at_utc';utc(run['scheduled_start_at_utc'])
+    if 'proposal_origin' in run:
+        names+=' proposal_origin';verify_proposal_origin(run['proposal_origin'])
     fields(run,names)
     text(run['id'],100);integer(run['version'],1);integer(run['cursor']);sha256(run['definition_sha256'])
     integer(run['recoveries']);require(type(run['cancel_requested']) is bool)
@@ -191,7 +204,9 @@ def verify_run_report(p, integrity, workspace, account, environment):
         'run_id':run['id'],'scope':p['scope'],'connector_mode':p['connector']['mode'],'status':run['status'],
         'step_count':len(steps),'recorded_action_count':len(actions),'recorded_verified_actions':verified,
         'recorded_unverified_actions':len(actions)-verified,'recorded_condition_outcome_count':conditions,
-        'skipped_step_count':skipped,'audit_history_included':False,'checksum':result,'boundary':BOUNDARY}
+        'skipped_step_count':skipped,'audit_history_included':False,
+        'proposal_origin_status':run.get('proposal_origin',{}).get('status','not_recorded'),
+        'checksum':result,'boundary':BOUNDARY}
 
 
 def verify_report(value, *, workspace=None, account=None, environment=None):
