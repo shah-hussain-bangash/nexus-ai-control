@@ -4,6 +4,7 @@ export function modelUncertaintyRequest(
   limits: Record<string, string>,
   note: string,
   paused: Record<string, boolean> = {},
+  pending: Record<string, string> = {},
 ) {
   if (!Number.isSafeInteger(version) || version < 0)
     throw Error("Reload the current policy.");
@@ -19,6 +20,15 @@ export function modelUncertaintyRequest(
     if (value && !limits[id]?.trim())
       throw Error(
         "Set a 1–100 outcome limit for each paused route. It applies after resuming.",
+      );
+  }
+  for (const [id, value] of Object.entries(pending)) {
+    if (
+      value.trim() &&
+      (!/^[1-9][0-9]?$|^100$/.test(value) || !limits[id]?.trim())
+    )
+      throw Error(
+        "Use a 1–100 pending-call limit on a route with an outcome limit.",
       );
   }
   const inventory = new Map(models.map((model) => [model.id, model]));
@@ -44,6 +54,7 @@ export function modelUncertaintyRequest(
         expected_model_version: model.version,
         unknown_limit: Number(value),
         ...(paused[id] ? { paused: true } : {}),
+        ...(pending[id]?.trim() ? { pending_limit: Number(pending[id]) } : {}),
       };
     });
   if (rules.length > 100) throw Error("Configure at most 100 model routes.");

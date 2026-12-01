@@ -97,3 +97,41 @@ test("manual pause is explicit and retains the limit used after resuming", () =>
     modelUncertaintyRequest(2, models, { "model-route": "3" }, note),
   );
 });
+
+test("optional pending limits are bounded and omitted for legacy requests", () => {
+  const request = modelUncertaintyRequest(
+    2,
+    models,
+    { "model-route": "3" },
+    note,
+    {},
+    { "model-route": "2" },
+  );
+  assert.equal(request.rules[0].pending_limit, 2);
+  for (const value of ["0", "101", "true", "1.5", "01", " 1 "]) {
+    assert.throws(() =>
+      modelUncertaintyRequest(
+        2,
+        models,
+        { "model-route": "3" },
+        note,
+        {},
+        { "model-route": value },
+      ),
+    );
+  }
+  assert.throws(() =>
+    modelUncertaintyRequest(2, models, {}, note, {}, { "model-route": "1" }),
+  );
+  assert.deepEqual(
+    modelUncertaintyRequest(
+      2,
+      models,
+      { "model-route": "3" },
+      note,
+      {},
+      { "model-route": "" },
+    ),
+    modelUncertaintyRequest(2, models, { "model-route": "3" }, note),
+  );
+});

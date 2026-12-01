@@ -10,13 +10,14 @@ from .security import fail,digest
 from .service import canonical,audit
 
 KIND='model_uncertainty_policy'
-BOUNDARY='Owner-controlled route pauses and admission limits over recorded unknown inference outcomes in this environment, across all months and route versions. No retries, fallback, provider health probe or cancellation of already admitted calls. Pending calls retain existing concurrency/reservation controls. This is not provider acceptance or a guarantee against overlapping failures.'
+BOUNDARY='Owner-controlled route pauses and admission limits over recorded unknown inference outcomes in this environment, across all months and route versions. No retries, fallback, provider health probe or cancellation of already admitted calls. Optional route limits count all recorded pending calls, including stale calls, across months and route versions; they do not measure live provider concurrency. Workspace concurrency/reservation controls still apply. This is not provider acceptance or a guarantee against overlapping failures.'
 
 class Rule(Strict):
     model_id:str=Field(pattern=r'^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$')
     expected_model_version:int=Field(strict=True,ge=1)
     unknown_limit:int=Field(strict=True,ge=1,le=100)
     paused:bool=Field(default=False,strict=True)
+    pending_limit:int|None=Field(default=None,strict=True,ge=1,le=100)
 
 class Policy(Strict):
     expected_version:int=Field(strict=True,ge=0)
@@ -48,6 +49,12 @@ def snapshot(row):
 def unknown_counts(db,user):
     return dict(db.execute(select(InferenceCall.asset_id,func.count()).where(InferenceCall.org_id==user.org_id,InferenceCall.env==runtime_environment(db,user.org_id),InferenceCall.status=='unknown').group_by(InferenceCall.asset_id)).all())
 
+def pending_counts(db,user):
+    return dict(db.execute(select(InferenceCall.asset_id,func.count()).where(
+        InferenceCall.org_id==user.org_id,InferenceCall.env==runtime_environment(db,user.org_id),
+        InferenceCall.status=='pending').group_by(InferenceCall.asset_id)).all())
+
+
 def enforce(db,user,model_id):
     # Caller holds the workspace admission lock; its new pending row is not an
     # unknown outcome. Concurrent calls admitted earlier cannot be undone here.
@@ -58,16 +65,22 @@ def enforce(db,user,model_id):
     if rule.get('paused',False):fail(429,'MODEL_ROUTE_PAUSED','An owner paused new admissions for this route. Ask an owner to review the policy. Existing outcomes and reservations are unchanged. No new provider request was sent.')
     count=unknown_counts(db,user).get(model_id,0)
     if count>=rule['unknown_limit']:fail(429,'MODEL_UNCERTAINTY_LIMIT','Recorded unknown outcomes reached this route limit. Ask an owner to reconcile the existing outcomes or review the policy. No new provider request was sent.')
-    return {'policy_id':policy.id,'policy_version':policy.result['version'],'model_id':model_id,'unknown_limit':rule['unknown_limit'],'unknown_before_admission':count}
+    receipt={'policy_id':policy.id,'policy_version':policy.result['version'],'model_id':model_id,'unknown_limit':rule['unknown_limit'],'unknown_before_admission':count}
+    if rule.get('pending_limit') is not None:
+        # Admission already flushed the new row under the workspace lock.
+        pending=pending_counts(db,user).get(model_id,0)
+        if pending>rule['pending_limit']:fail(429,'MODEL_PENDING_LIMIT','This route reached its recorded pending-call limit. Review existing calls before creating new work. No new provider request was sent.')
+        receipt.update(pending_limit=rule['pending_limit'],pending_after_admission=pending)
+    return receipt
 
 def register_model_uncertainty(app,factory,human):
     @app.get('/v1/model-uncertainty-controls')
     def inspect(request:Request):
         with factory() as db:
-            user=human(request,db,False,'export');policy=snapshot(current(db,user));limits={item['model_id']:item for item in policy['rules']};counts=unknown_counts(db,user)
+            user=human(request,db,False,'export');policy=snapshot(current(db,user));limits={item['model_id']:item for item in policy['rules']};counts=unknown_counts(db,user);pending=pending_counts(db,user)
             models=db.scalars(select(WorkspaceAsset).where(WorkspaceAsset.org_id==user.org_id,WorkspaceAsset.env==runtime_environment(db,user.org_id),WorkspaceAsset.kind=='model').order_by(WorkspaceAsset.name,WorkspaceAsset.id).limit(501)).all()
             if len(models)>500:fail(409,'UNCERTAINTY_MODEL_CAPACITY','Review the bounded model inventory before loading controls.')
-            return {**policy,'models':[{'id':model.id,'name':model.name,'version':model.version,'status':model.status,'unknown_calls':counts.get(model.id,0),'unknown_limit':limits.get(model.id,{}).get('unknown_limit'),'paused':bool(limits.get(model.id,{}).get('paused',False)),'blocked':bool(model.id in limits and (limits[model.id].get('paused',False) or counts.get(model.id,0)>=limits[model.id]['unknown_limit']))} for model in models],
+            return {**policy,'models':[{'id':model.id,'name':model.name,'version':model.version,'status':model.status,'unknown_calls':counts.get(model.id,0),'unknown_limit':limits.get(model.id,{}).get('unknown_limit'),'paused':bool(limits.get(model.id,{}).get('paused',False)),'pending_calls':pending.get(model.id,0),'pending_limit':limits.get(model.id,{}).get('pending_limit'),'blocked':bool(model.id in limits and (limits[model.id].get('paused',False) or counts.get(model.id,0)>=limits[model.id]['unknown_limit'] or (limits[model.id].get('pending_limit') is not None and pending.get(model.id,0)>=limits[model.id]['pending_limit'])))} for model in models],
                 'scope':{'workspace_id':user.org_id,'environment':runtime_environment(db,user.org_id)},'boundary':BOUNDARY}
 
     @app.get('/v1/model-uncertainty-controls/history')
@@ -90,6 +103,7 @@ def register_model_uncertainty(app,factory,human):
         # Keep historical request fingerprints and explicit false equivalent to omission.
         for rule in payload['rules']:
             if not rule['paused']:rule.pop('paused')
+            if rule['pending_limit'] is None:rule.pop('pending_limit')
         fingerprint=digest(canonical(payload))
         with factory.begin() as db:
             user=human(request,db,True,'members');db.execute(update(Organization).where(Organization.id==user.org_id).values(name=Organization.name))
@@ -106,7 +120,7 @@ def register_model_uncertainty(app,factory,human):
                 model=db.scalar(select(WorkspaceAsset).where(WorkspaceAsset.id==rule.model_id,WorkspaceAsset.org_id==user.org_id,WorkspaceAsset.env==runtime_environment(db,user.org_id),WorkspaceAsset.kind=='model'))
                 if not model or model.status=='archived':fail(404,'UNCERTAINTY_MODEL_NOT_FOUND','A selected model route is unavailable.')
                 if model.version!=rule.expected_model_version:fail(409,'UNCERTAINTY_MODEL_CHANGED','Reload the selected model route before setting its limit.')
-                rules.append({'model_id':model.id,'reviewed_model_version':model.version,'unknown_limit':rule.unknown_limit,**({'paused':True} if rule.paused else {})})
+                rules.append({'model_id':model.id,'reviewed_model_version':model.version,'unknown_limit':rule.unknown_limit,**({'paused':True} if rule.paused else {}),**({'pending_limit':rule.pending_limit} if rule.pending_limit is not None else {})})
             if active:active.status='superseded'
             row=WorkbenchRun(org_id=user.org_id,env=runtime_environment(db,user.org_id),author_id=user.id,kind=KIND,status='active',duration_ms=0,result={'key':digest(idempotency_key),'fingerprint':fingerprint,'version':version+1,'rules':rules,'note':body.note})
             db.add(row);db.flush();audit(db,user.org_id,user.id,'inference.uncertainty_policy_changed',detail={'policy_id':row.id,'version':version+1,'routes':len(rules)})
