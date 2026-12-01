@@ -20,7 +20,7 @@
       "title": "Durable agent execution",
       "area": "Engineering",
       "delivery": "partial",
-      "required_evidence": "Bounded pause/resume, approvals, cancellation, one-time scheduled starts, verified-supplier allowlist conditions, lease recovery, unsigned scoped run-evidence snapshots and a disposable synthetic agent-workflow drill are implemented. Autonomous planning, customer-workflow and deployment acceptance remain.",
+      "required_evidence": "Bounded pause/resume, approvals, cancellation, one-time scheduled starts, verified-supplier allowlist conditions, lease recovery, unsigned scoped run-evidence snapshots, human-reviewed saved-model workflow proposals with current-source checks and a disposable synthetic agent-workflow drill are implemented. Autonomous planning loops, generated-plan quality, customer-workflow and deployment acceptance remain.",
       "workspace": "agentRuns"
     },
     {
@@ -28,7 +28,7 @@
       "title": "Document ingestion & OCR",
       "area": "Knowledge",
       "delivery": "partial",
-      "required_evidence": "Authorized intake, local parsers, reviewed publication, bounded UTF-8 CSV and table-only XLSX stored-value extraction, OCR controls, deletion propagation and disposable intake checks are implemented. OCR quality, additional file formats and deployment acceptance remain.",
+      "required_evidence": "Authorized intake, local parsers, reviewed publication, queued literal UTF-8 TXT/Markdown extraction, bounded UTF-8 CSV and table-only XLSX stored-value extraction, OCR controls, deletion propagation and disposable intake checks are implemented. OCR quality, additional file formats and deployment acceptance remain.",
       "workspace": "documents"
     },
     {
@@ -52,7 +52,7 @@
       "title": "Bilingual answer evaluation",
       "area": "Knowledge",
       "delivery": "partial",
-      "required_evidence": "Reviewer-labelled keyword and saved indexed-search metrics, precision targets, saved-run and same-query indexed-review comparisons, synthetic retrieval checks and a disposable English/Arabic answer-control exercise with optional installed local Ollama are implemented. Independent generated-answer quality, grounding, refusal, broader poisoning and representative pilot acceptance remain.",
+      "required_evidence": "Reviewer-labelled keyword and saved indexed-search metrics, precision targets, saved-run and same-query indexed-review comparisons, independent-account human labels on saved generated answers with current-source checks, synthetic retrieval checks and a disposable English/Arabic answer-control exercise with optional installed local Ollama are implemented. Representative generated-answer quality, grounding, refusal, broader poisoning, reviewer agreement and pilot acceptance remain.",
       "workspace": "evaluationlab"
     },
     {

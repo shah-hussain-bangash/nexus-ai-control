@@ -214,6 +214,19 @@ test("queued intake recovery is isolated by request kind, organization and autho
   assert.equal(new Set(scopes).size, 4);
 });
 
+test("reviewed text intake accepts plain TXT and Markdown names without changing direct text limits", () => {
+  for (const name of ["manual.txt", "runbook.MD", "دليل.md"])
+    assert.equal(queuedFileMetadata({ name, size: 1048576 }).filename, name);
+  assert.throws(() => intakeMetadata({ name: "manual.txt", size: 32769 }));
+  for (const name of [
+    "../manual.txt",
+    "folder\\manual.md",
+    "manual.md.exe",
+    "manual.html",
+  ])
+    assert.throws(() => queuedFileMetadata({ name, size: 100 }));
+});
+
 test("Search and member recovery stay scoped; definitive pre-admission conflicts allow revised intent", async () => {
   const s = storage();
   for (const kind of [

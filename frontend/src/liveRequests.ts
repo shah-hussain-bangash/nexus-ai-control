@@ -98,10 +98,12 @@ export function runControls(run: { status: string; can_retry?: boolean }) {
 
 export function queuedFileMetadata(file: { name: string; size: number }) {
   if (
-    !/^[^/\\]+\.(pdf|docx|png|jpe?g|csv|xlsx)$/i.test(file.name) ||
+    !/^[^/\\]+\.(pdf|docx|png|jpe?g|csv|xlsx|txt|md)$/i.test(file.name) ||
     file.name.length > 120
   )
-    throw Error("Choose a plain PDF, DOCX, PNG, JPEG, CSV or XLSX filename.");
+    throw Error(
+      "Choose a plain PDF, DOCX, PNG, JPEG, CSV, XLSX, TXT or MD filename.",
+    );
   if (file.size < 1 || file.size > 1048576)
     throw Error("File intake supports 1 byte to 1 MiB.");
   return { filename: file.name, bytes: file.size };

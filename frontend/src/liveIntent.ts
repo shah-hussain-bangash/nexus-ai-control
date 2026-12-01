@@ -9,6 +9,8 @@ type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 export function liveIntentScope(
   kind:
     | "run"
+    | "plan-proposal"
+    | "answer-review"
     | "document"
     | "document-update"
     | "retrieval-check"
@@ -73,6 +75,14 @@ export async function sendLiveIntent<T extends { id: string; status: string }>(
       (status === 409 &&
         [
           "STALE_VERSION",
+          "ANSWER_REVIEW_SOURCE_UNAVAILABLE",
+          "ANSWER_REVIEW_SOURCE_CHANGED",
+          "ANSWER_REVIEW_INTENT_CANCELLED",
+          "PROPOSAL_CHANGED",
+          "PROPOSAL_CONFIRMATION",
+          "PROPOSAL_SOURCE_UNAVAILABLE",
+          "PROPOSAL_AGENT_INACTIVE",
+          "PROPOSAL_TOOL_UNAVAILABLE",
           "SPEND_MODEL_CHANGED",
           "UNCERTAINTY_MODEL_CHANGED",
           "COST_GROUP_MODEL_CHANGED",
