@@ -26,7 +26,7 @@ from .workbench import asset_for, retrieve, check_guardrail, validate_config
 from .inference_evidence import retrieve_evidence, sources_current, visible_call
 from .provider_failure import ProviderFailure, classify as classify_failure, sanitize as safe_failure
 from .completion_contract import hosted as validate_completion
-from .provider_json import decode as decode_provider_json
+from .provider_json import decode as decode_provider_json, validate_media
 
 
 MAX_INPUT_GUARDRAILS = 100
@@ -106,6 +106,7 @@ def provider_response(app, url, headers, payload, timeout, max_bytes):
             if time.monotonic() >= deadline: raise ValueError('provider_deadline')
             if response.status_code != 200:
                 raise ProviderFailure(response.status_code)
+            validate_media(response.headers)
             parts = []; length = 0
             for part in response.iter_bytes():
                 if time.monotonic() >= deadline: raise ValueError('provider_deadline')

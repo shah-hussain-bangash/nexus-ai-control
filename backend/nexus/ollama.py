@@ -7,7 +7,7 @@ import httpx
 from .security import fail
 from .provider_failure import ProviderFailure
 from .completion_contract import text as completion_text, no_tools
-from .provider_json import decode as decode_provider_json
+from .provider_json import decode as decode_provider_json, validate_media
 
 
 BASE_URL = 'http://127.0.0.1:11434'
@@ -48,6 +48,8 @@ def response(app, model, messages, max_tokens, temperature, timeout, max_bytes):
                            timeout=httpx.Timeout(remaining, connect=min(10, remaining))) as result:
             if result.status_code != 200:
                 raise ProviderFailure(result.status_code, 'local_metadata' if path == '/api/show' else 'completion')
+            validate_media(result.headers,
+                'ollama_metadata_json_invalid' if path == '/api/show' else 'ollama_completion_json_invalid')
             parts = []; length = 0
             for part in result.iter_bytes():
                 length += len(part)

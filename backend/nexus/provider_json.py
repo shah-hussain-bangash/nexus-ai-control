@@ -1,8 +1,27 @@
 """Strict decoding after the adapter's bounded response read."""
 import json
 import math
+import re
 
 MAX_DEPTH = 64
+
+
+def validate_media(headers, code='provider_response_invalid'):
+    """A declared non-streaming JSON type is required when the header exists.
+
+    Missing headers keep legacy compatibility. Parameters do not select the
+    decoder: actual bodies always pass through the strict UTF-8 JSON decoder.
+    """
+    values = headers.get_list('content-type')
+    if not values:
+        return
+    if len(values) != 1:
+        raise ValueError(code)
+    value = values[0]
+    media = value.split(';', 1)[0].strip().lower()
+    if (len(value) > 512 or any(ord(c) < 32 and c != '\t' or ord(c) == 127 for c in value) or
+            not re.fullmatch(r"application/(?:json|[!#$%&'*+.^_`|~0-9a-z-]+\+json)", media)):
+        raise ValueError(code)
 
 
 def unique_object(pairs):
