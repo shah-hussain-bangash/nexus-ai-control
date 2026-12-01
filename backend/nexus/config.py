@@ -1,6 +1,6 @@
-"""Environment-only runtime configuration. Secrets are created by `nexus.cli init`."""
+"""Environment configuration with optional operator-mounted secret files."""
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass,field
 from pathlib import Path
 
 
@@ -34,6 +34,12 @@ class Settings:
     live_inference: int = 0
     ollama_enabled: int = 0
     ollama_models: str = ''
+    ollama_embedding_enabled: int = 0
+    ollama_embedding_model: str = ''
+    ollama_embedding_digest: str = ''
+    ollama_rerank_enabled: int = 0
+    ollama_rerank_model: str = ''
+    ollama_rerank_digest: str = ''
     provider_hosts: str = ''
     provider_prices: str = '{}'
     monthly_budget_usd: str = '0'
@@ -47,23 +53,41 @@ class Settings:
     business_ca_bundle: str = ''
     business_timeout_seconds: int = 10
     business_response_bytes: int = 262144
+    alert_webhook_enabled: int = 0
+    alert_webhook_url: str = ''
+    alert_webhook_host: str = ''
+    alert_webhook_workspace: str = ''
+    alert_webhook_environment: str = ''
+    alert_webhook_secret_env: str = 'NEXUS_ALERT_WEBHOOK_KEY'
     ingestion_in_action_worker: int = 1
     ingestion_ocr_enabled: int = 0
     tesseract_command: str = 'tesseract'
     ingestion_ocr_languages: str = 'eng'
     ingestion_timeout_seconds: int = 30
+    audit_signing_key_file: str = ''
     metrics_token: str = ''  
+    operational_metrics_token: str = field(default='', repr=False)
+    operational_metrics_workspace: str = ''
+    operational_metrics_environment: str = ''
+    operational_metrics_owner_id: str = ''
+    _secret_input_sources: dict = field(default_factory=dict,init=False,repr=False)
 
     @classmethod
     def from_env(cls):
         load_env()
-        keys = cls.__dataclass_fields__
+        from .secret_inputs import STARTUP_SECRETS,read_secret,source
+        keys = {key for key,value in cls.__dataclass_fields__.items() if value.init}
         values = {}
         for k in keys:
+            if k in STARTUP_SECRETS:
+                values[k]=read_secret('NEXUS_'+k.upper())
+                continue
             v = os.getenv('NEXUS_' + k.upper())
             if v is not None:
-                values[k] = int(v) if k in ('session_seconds', 'live_inference', 'ollama_enabled', 'inference_max_output', 'inference_response_bytes', 'inference_requests_per_minute', 'inference_max_inflight', 'business_timeout_seconds', 'business_response_bytes', 'ingestion_ocr_enabled', 'ingestion_timeout_seconds', 'ingestion_in_action_worker') else v
-        return cls(**values)
+                values[k] = int(v) if k in ('session_seconds', 'alert_webhook_enabled', 'live_inference', 'ollama_enabled', 'ollama_embedding_enabled', 'ollama_rerank_enabled', 'inference_max_output', 'inference_response_bytes', 'inference_requests_per_minute', 'inference_max_inflight', 'business_timeout_seconds', 'business_response_bytes', 'ingestion_ocr_enabled', 'ingestion_timeout_seconds', 'ingestion_in_action_worker') else v
+        settings=cls(**values)
+        settings._secret_input_sources={key:source('NEXUS_'+key.upper()) for key in STARTUP_SECRETS}
+        return settings
 
     def validate(self):
         import re
@@ -72,7 +96,11 @@ class Settings:
         if not self.tesseract_command or len(self.tesseract_command)>500 or any(ord(c)<32 for c in self.tesseract_command):raise RuntimeError('Invalid operator Tesseract command.')
         from .business_connector import validate_business
         validate_business(self)
+        from .alert_webhook import validate_webhook
+        validate_webhook(self)
         if self.metrics_token and len(self.metrics_token)<32:raise RuntimeError('Metrics token must contain at least 32 characters.')
+        from .collector_metrics import validate_collector
+        validate_collector(self)
         if len(self.secret) < 32 or len(self.agent_secret) < 32 or self.secret == self.agent_secret:
             raise RuntimeError('Generate distinct runtime secrets first: python -m nexus.cli init')
         if self.oidc_ca_bundle and not Path(self.oidc_ca_bundle).is_file():
@@ -84,6 +112,16 @@ class Settings:
         if self.live_inference not in (0, 1) or not 1 <= self.inference_max_output <= 32768 or not 4096 <= self.inference_response_bytes <= 4194304:
             raise RuntimeError('Invalid inference runtime limits.')
         from .ollama import valid_model_tag
+        embedding_pair = bool(self.ollama_embedding_model or self.ollama_embedding_digest)
+        if (self.ollama_embedding_enabled not in (0, 1) or
+                embedding_pair and (not valid_model_tag(self.ollama_embedding_model) or type(self.ollama_embedding_digest) is not str or not re.fullmatch(r'[a-f0-9]{64}',self.ollama_embedding_digest)) or
+                self.ollama_embedding_enabled and (self.mode != 'local' or not embedding_pair)):
+            raise RuntimeError('Local neural search requires local mode, an explicit embedding model:tag and its 64-character digest.')
+        rerank_pair=bool(self.ollama_rerank_model or self.ollama_rerank_digest)
+        if (self.ollama_rerank_enabled not in (0,1) or
+            rerank_pair and (not valid_model_tag(self.ollama_rerank_model) or type(self.ollama_rerank_digest) is not str or not re.fullmatch(r'[a-f0-9]{64}',self.ollama_rerank_digest)) or
+            self.ollama_rerank_enabled and (self.mode!='local' or not rerank_pair)):
+            raise RuntimeError('Local reranking requires local mode, an explicit model:tag and its 64-character digest.')
         if self.ollama_enabled not in (0, 1):
             raise RuntimeError('OLLAMA_ENABLED must be 0 or 1.')
         local_models = [item.strip() for item in self.ollama_models.split(',') if item.strip()]

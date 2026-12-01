@@ -18,6 +18,14 @@ class Selection(Strict):
     reviewed:bool=Field(default=False,strict=True)
 
 def response_context_valid(request,factory,settings):
+    metrics=getattr(request.state,'authenticated_metrics_context',None)
+    if metrics:
+        user_id,org,environment=metrics
+        if (settings.operational_metrics_owner_id,settings.operational_metrics_workspace,settings.operational_metrics_environment)!=(user_id,org,environment):return False
+        with factory() as db:
+            user=db.get(User,user_id)
+            if not (user and user.org_id==org and user.active and user.role=='owner' and
+                    environment_user_allowed(db,user_id,org,environment,allow_non_staging=switching_enabled(settings))):return False
     workload=getattr(request.state,'authenticated_workload_context',None)
     if workload:
         agent_id,org,environment,generation,owner_id=workload

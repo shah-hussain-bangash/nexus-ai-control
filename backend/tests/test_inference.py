@@ -256,13 +256,14 @@ def test_provider_deadline_fences_completion_and_preserves_recovery(ctx,monkeypa
     def handler(request):
         if phase=='headers':clock[0]=100.0+elapsed
         return httpx.Response(200,stream=TimedBody())
+    original_decode = inference.decode_provider_json
     def decode(data):
-        result=json.loads(data)
+        result=original_decode(data)
         if phase=='decode' and isinstance(data,bytes):clock[0]=100.0+elapsed
         return result
     # Patch only this module's references; neither the OS clock nor other modules change.
     monkeypatch.setattr(inference,'time',SimpleNamespace(monotonic=lambda:clock[0],time=time.time,perf_counter=time.perf_counter))
-    monkeypatch.setattr(inference,'json',SimpleNamespace(loads=decode,dumps=json.dumps))
+    monkeypatch.setattr(inference,'decode_provider_json',decode)
     h,b,sent=setup(ctx,monkeypatch,handler)
     response=ctx['client'].post('/v1/inference',headers=h,json=b)
     assert response.status_code==200,response.text

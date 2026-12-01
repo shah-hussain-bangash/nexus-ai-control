@@ -2,9 +2,24 @@
 
 NEXUS is a control plane for AI agents that request access to enterprise tools and data. It evaluates policy, routes sensitive actions to an independent reviewer, and records the outcome after a worker verifies the result.
 
-**Release** 0.16.2 candidate · database schema 11 · local development and synthetic verification. Deployment acceptance is open.
+The current review source uses database schema 12 and supports governed runtime
+environment switching. Preserve your private configuration and database when
+updating; older installations may require a backed-up schema upgrade. See the
+[current production roadmap](docs/PRODUCTION_ROADMAP.md) for delivered scope and
+remaining acceptance work.
+
+**Release** 0.16.2 candidate · database schema 12 · local development and synthetic verification. Deployment acceptance is open.
 
 [Running portal](#running-portal) · [Enterprise architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Engineering case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Run locally](#run-locally) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
+
+**Phase 1 connector development:** the [synthetic Business v1 reference gateway](docs/PHASE1_BUSINESS_REFERENCE.md)
+provides scoped, persistent operation receipts and a developer example through
+`npm run dev:business-reference`. It does not connect or accept a customer system.
+
+**Local pilot on this PC:** follow [local pilot acceptance](docs/LOCAL_PILOT_ACCEPTANCE.md).
+Use `npm run pilot:check` for read-only checks and `npm run test:answers:local`
+for the small synthetic English/Arabic Ollama exercise. Automated passes do not
+grant customer or production acceptance.
 
 ## Running portal
 
@@ -81,12 +96,35 @@ The [local pilot runbook](docs/LOCAL_PILOT_ACCEPTANCE.md) has the repeatable che
 <summary>Implementation guides and verification references</summary>
 
 - [Implemented source and verification](docs/IMPLEMENTATION_REPORT.md)
+- [Durable run evidence snapshots](docs/DURABLE_RUN_EVIDENCE.md)
+- [Workflow attention filter](docs/DURABLE_RUN_ATTENTION.md)
+- [One-time durable workflow start](docs/DURABLE_SCHEDULED_START.md)
+- [Bounded supplier allowlist condition](docs/DURABLE_SUPPLIER_CONDITION.md)
+- [Offline workflow report verification](docs/OFFLINE_RUN_EVIDENCE.md)
 - [All production gaps and ordered next work](docs/PRODUCTION_GAPS_0_16_0.md)
 - [Every planned function and connected boundary](docs/FUNCTION_IMPLEMENTATION_MAP_0_16_0.csv)
 - [Local hybrid retrieval](docs/HYBRID_RETRIEVAL_0_16_0.md)
+- [Local neural embedding foundation](docs/LOCAL_NEURAL_EMBEDDING_FOUNDATION.md)
+- [Authorized local neural search](docs/AUTHORIZED_LOCAL_NEURAL_SEARCH.md)
+- [Owner-managed model-route spending limits](docs/MODEL_SPENDING_LIMITS.md) — enforced admission ceilings and unresolved-reservation accounting.
+- [Owner-entered billing statement comparison](docs/BILLING_STATEMENT_COMPARISON.md) — selected-call discrepancies without ledger changes.
+- [Larger-corpus index collections](docs/INDEX_BUILD_COLLECTIONS.md) — queue up to 256 passages across bounded snapshots.
+- [Optional local model reranking](docs/LOCAL_MODEL_RERANKING.md) — reorder existing passages with a pinned local model.
+- [Checkpointed background index builds](docs/BACKGROUND_INDEX_BUILDS.md) — queue, pause/resume, cancel and publish bounded snapshots.
+- [Bounded multi-index search](docs/MULTI_INDEX_SEARCH.md) — one query embedding across up to eight saved snapshots.
+- [Saved indexed-review comparison](docs/INDEXED_REVIEW_COMPARISON.md) — matching-query metrics without rerunning a model.
+- [Saved indexed-search quality reviews](docs/INDEXED_SEARCH_QUALITY_REVIEWS.md) — reviewer labels and measurements without model execution.
+- [Stored neural index runtime](docs/RUNTIME_NEURAL_INDEXES.md) — build, query and recover scoped snapshots.
+- [Persistent vector storage foundation](docs/PERSISTENT_VECTOR_STORAGE.md) — schema 12; separate migration required before applying this source.
+- [Combined local-pilot integration review](docs/PILOT_INTEGRATION_REVIEW.md)
+- [One result per document](docs/RETRIEVAL_SOURCE_DIVERSITY.md)
+- [Read-only identical indexed-text review](docs/DOCUMENT_COPY_REVIEW.md)
+- [One result per document in keyword search](docs/LEXICAL_SOURCE_DIVERSITY.md)
+- [Saved quality checks for document-diverse search](docs/RETRIEVAL_DIVERSITY_EVALUATION.md)
 - [Hybrid completion and concurrent source changes](docs/HYBRID_COMPLETION_ORDERING.md)
 - [Local ranking response validation](docs/RANKING_RESPONSE_VALIDATION.md)
 - [Disposable synthetic retrieval test](docs/SYNTHETIC_RETRIEVAL_DRILL.md) — `npm run test:retrieval`
+- [Offline English and Arabic answer review](docs/SYNTHETIC_ANSWER_EVALUATION.md) — synthetic fixtures, citation checks and response-bound reviewer labels
 - [Combined synthetic knowledge test](docs/SYNTHETIC_KNOWLEDGE_DRILL.md) — `npm run test:knowledge`
 - [Synthetic file-ingestion test](docs/SYNTHETIC_INGESTION_DRILL.md) — `npm run test:ingestion`
 - [File-worker completion deadlines](docs/INGESTION_COMPLETION_DEADLINES.md)
@@ -103,9 +141,47 @@ The [local pilot runbook](docs/LOCAL_PILOT_ACCEPTANCE.md) has the repeatable che
 - [Streaming backup checksums](docs/BACKUP_STREAMING_CHECKSUMS.md) — verify payloads using bounded reads
 - [Maintenance preview](docs/MAINTENANCE_PREVIEW.md) — preview cleanup without initializing or upgrading a database
 - [Request rejection events](docs/REQUEST_REJECTION_EVENTS.md) — correlate oversized-request errors in structured logs
+- [Offline recovery evidence checker](docs/OFFLINE_RECOVERY_EVIDENCE.md) — inspect a provided version-2 evidence pack without running NEXUS
 - [All synthetic drills in one command](docs/SYNTHETIC_SUITE.md) — `npm run test:synthetic`
 - [Synthetic recovered-application test](docs/SYNTHETIC_RECOVERY_DRILL.md) — `npm run test:recovery`
+- [Disposable Docker recovery and restart](docs/DISPOSABLE_DOCKER_RECOVERY.md) — `npm run test:docker-recovery` from a clean checkout
 - [Current UI baseline](docs/UI_BASELINE_0_16_0.json)
 - [Historical machine-readable verification](docs/VERIFICATION.json)
 
 </details>
+
+The agreed design inventory remains 18 areas / 216 function previews. Design records, walkthrough roles/environments and exported review markers do not activate backend integrations. The isolated demo-preview harness blocks runtime writes; frontend and backend contain the authenticated application.
+
+**Full enterprise production readiness is not claimed.** The current roadmap has 1 implemented workstream awaiting acceptance and 17 partial workstreams, with deployment acceptance still open. Read the current roadmap before rollout. No real customer, IdP, cloud or provider account was changed by this release.
+
+Local Operations alert thresholds and manual check receipts: [guide](docs/LOCAL_OPERATIONAL_ALERTS.md).
+
+Optional signed audit metadata and offline trusted-key verification: [guide](docs/SIGNED_AUDIT_EVIDENCE.md).
+
+Owner-managed holds and explicit expired signed-audit payload retention: [guide](docs/AUDIT_PAYLOAD_RETENTION.md).
+
+Optional mounted credential files and redacted source status: [guide](docs/MOUNTED_SECRET_INPUTS.md).
+
+Reviewed existing-member SSO bindings and pilot prebinding: [guide](docs/REVIEWED_IDENTITY_BINDINGS.md).
+
+Bounded CSV intake, review and publication: [guide](docs/CSV_INTAKE.md).
+
+Owner-managed admission pauses for recorded unknown model outcomes: [guide](docs/MODEL_UNCERTAINTY_CONTROLS.md).
+
+Operator-defined monthly model cost groups and ledger attribution: [guide](docs/MODEL_COST_GROUPS.md).
+
+Table-only workbook intake: [XLSX stored-value extraction and review](docs/XLSX_INTAKE.md).
+
+Optional periodic checks: [Operational monitor configuration and worker](docs/OPERATIONAL_MONITOR.md).
+
+Stored answers: [Reviewed inference answer retention](docs/INFERENCE_ANSWER_RETENTION.md).
+
+Alert delivery: [Explicit signed HTTPS alert webhook](docs/ALERT_WEBHOOK_DELIVERY.md).
+
+Periodic routing: [Owner-reviewed automatic alert queue and dispatcher](docs/AUTOMATIC_ALERT_ROUTING.md).
+
+Delivery investigations: [Owner-reported uncertain-outcome reviews](docs/NOTIFICATION_OUTCOME_REVIEWS.md).
+
+Recorded performance: [Inference completion and duration objectives](docs/INFERENCE_SERVICE_OBJECTIVES.md).
+
+Runtime lifecycle: [Background-work pause and retirement guards](docs/ENVIRONMENT_BACKGROUND_WORK_GUARDS.md).

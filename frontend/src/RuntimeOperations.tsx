@@ -7,9 +7,16 @@ import {
   Database,
   LockKeyhole,
 } from "lucide-react";
+import { OperationalAlerts } from "./OperationalAlerts";
+import { OperationalMonitor } from "./OperationalMonitor";
+import { AlertNotifications } from "./AlertNotifications";
+import { AutomaticAlertRouting } from "./AutomaticAlertRouting";
+import { NotificationOutcomeReviews } from "./NotificationOutcomeReviews";
+import { InferenceServiceObjectives } from "./InferenceServiceObjectives";
+import { OperationalMetrics } from "./OperationalMetrics";
 import { api } from "./api";
 type Row = Record<string, any>;
-export function RuntimeOperations() {
+export function RuntimeOperations({ me }: { me: Row }) {
   const [data, setData] = useState<Row | null>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
@@ -183,6 +190,19 @@ export function RuntimeOperations() {
             </p>
           </div>
         </>
+      )}
+      <OperationalAlerts me={me} />
+      <OperationalMonitor me={me} />
+      <AlertNotifications me={me} />
+      <AutomaticAlertRouting me={me} />
+      <InferenceServiceObjectives me={me} />
+      {me.permissions?.includes("members") && (
+        <OperationalMetrics
+          key={`${me.user.org_id}:${me.user.id}:${me.environment}`}
+        />
+      )}
+      {me.permissions?.includes("members") && (
+        <NotificationOutcomeReviews me={me} />
       )}
     </section>
   );
