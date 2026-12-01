@@ -3,6 +3,7 @@ import { ModelCostGroups } from "./ModelCostGroups";
 import { InferenceAnswerRetention } from "./InferenceAnswerRetention";
 import { GeneratedAnswerReviews } from "./GeneratedAnswerReviews";
 import { ProviderFailureNotice } from "./ProviderFailureNotice";
+import { CompletionOutcomeNotice } from "./CompletionOutcomeNotice";
 import { ModelUncertaintyControls } from "./ModelUncertaintyControls";
 import { ModelSpendingControls } from "./ModelSpendingControls";
 import { BillingStatementReviews } from "./BillingStatementReviews";
@@ -440,6 +441,10 @@ export function RuntimeConsole({ me }: { me: Row }) {
                 value={result.result.failure}
                 status={result.status}
               />
+              <CompletionOutcomeNotice
+                result={result.result}
+                status={result.status}
+              />
             </div>
           )}
           <div className="runtime-history-heading">
@@ -568,6 +573,10 @@ export function RuntimeConsole({ me }: { me: Row }) {
                   )}
                   <ProviderFailureNotice
                     value={c.result.failure}
+                    status={c.status}
+                  />
+                  <CompletionOutcomeNotice
+                    result={c.result}
                     status={c.status}
                   />
                   {["unknown", "pending"].includes(c.status) &&

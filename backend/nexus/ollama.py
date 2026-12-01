@@ -7,6 +7,7 @@ import httpx
 
 from .security import fail
 from .provider_failure import ProviderFailure
+from .completion_contract import text as completion_text, no_tools
 
 
 BASE_URL = 'http://127.0.0.1:11434'
@@ -80,7 +81,7 @@ def response(app, model, messages, max_tokens, temperature, timeout, max_bytes):
         data = request(client, '/api/chat', payload)
     message = data.get('message')
     if (data.get('done') is not True or data.get('model') != model or type(message) is not dict or
-            message.get('role') != 'assistant' or message.get('tool_calls')):
+            message.get('role') != 'assistant' or not no_tools(message)):
         raise ValueError('ollama_invalid_output')
     answer = message.get('content')
     ins, outs = data.get('prompt_eval_count'), data.get('eval_count')
@@ -89,7 +90,11 @@ def response(app, model, messages, max_tokens, temperature, timeout, max_bytes):
             type(outs) is not int or not 0 <= outs <= max_tokens):
         raise ValueError('ollama_invalid_output_or_usage')
     reason = data.get('done_reason', '')
-    if type(reason) is not str or len(reason) > 60 or time.monotonic() >= deadline:
+    completion_text(answer,'ollama_invalid_output_or_usage')
+    if type(reason) is not str or reason not in ('','stop','length'):
+        raise ValueError('ollama_invalid_output')
+    if time.monotonic() >= deadline:
         raise ValueError('ollama_invalid_or_late_completion')
     return {'answer': answer, 'input_tokens': ins, 'output_tokens': outs,
-            'provider_request_id': '', 'finish_reason': reason}
+            'provider_request_id': '', 'finish_reason': reason,
+            'response_state':'truncated' if reason=='length' else 'answer'}

@@ -64,6 +64,8 @@ def source(db, user, id):
     evidence = {'answer': saved['answer'], 'citations': saved.get('citations', []),
         'evidence_source': saved.get('evidence_source'), 'call_id': row.id, 'author_id': row.author_id,
         'model_id': row.asset_id, 'model_version': row.asset_version, 'request_hash': row.request_hash}
+    if 'response_state' in saved:
+        evidence['response_state'] = saved['response_state']
     return {'call_id': row.id, 'author_id': row.author_id, 'model_id': row.asset_id,
         'model_version': row.asset_version, 'answer': saved['answer'], 'citations': saved.get('citations', []),
         'source_digest': digest(canonical(evidence)), 'independent_account': row.author_id != user.id,
