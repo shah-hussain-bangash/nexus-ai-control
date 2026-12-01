@@ -20,7 +20,7 @@
       "title": "Durable agent execution",
       "area": "Engineering",
       "delivery": "partial",
-      "required_evidence": "Bounded pause/resume, approvals, cancellation, one-time scheduled starts, verified-supplier allowlist conditions, lease recovery, unsigned scoped run-evidence snapshots, human-reviewed saved-model workflow proposals with immutable source/preview identity, allowlisted origin metadata in unsigned workflow evidence and current-source checks and a disposable synthetic agent-workflow drill are implemented. Autonomous planning loops, generated-plan quality, customer-workflow and deployment acceptance remain.",
+      "required_evidence": "Bounded pause/resume, approvals, cancellation, one-time scheduled starts, verified-supplier allowlist conditions, lease recovery, unsigned scoped run-evidence snapshots, human-reviewed saved-model workflow proposals with immutable source/preview identity, allowlisted origin metadata in unsigned workflow evidence and current-source checks with explicit preview discard and stale-review invalidation and a disposable synthetic agent-workflow drill are implemented. Autonomous planning loops, generated-plan quality, customer-workflow and deployment acceptance remain.",
       "workspace": "agentRuns"
     },
     {
