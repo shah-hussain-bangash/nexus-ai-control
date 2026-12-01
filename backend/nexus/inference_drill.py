@@ -14,7 +14,7 @@ import uuid
 import httpx
 from fastapi.testclient import TestClient
 from sqlalchemy import select,func
-from . import __version__,inference
+from . import __version__,inference,secret_inputs
 from .app import create_app
 from .business_connector import MockBusiness
 from .cli import seed
@@ -59,6 +59,7 @@ def run_drill(directory):
     def denied_network(*args,**kwargs):raise DrillFailure('network_dispatch_blocked')
     def provider(request):
         if str(request.url)!='https://api.openai.com/v1/chat/completions':raise DrillFailure('unexpected_mock_route')
+        if request.headers.get('Authorization')!='Bearer disposable-transport-only':raise DrillFailure('unexpected_mock_credential')
         sent.append(json.loads(request.content))
         if scenario[0]=='timeout':raise httpx.ReadTimeout('private synthetic upstream detail',request=request)
         if scenario[0]=='malformed':return httpx.Response(200,json={**payload,'choices':[{'message':None}]})
@@ -81,7 +82,7 @@ def run_drill(directory):
         with app.state.factory.begin() as db:db.get(WorkspaceAsset,model_id).config=config
     try:
         # Both patches are restored on every exit. No operator environment/key is read.
-        with patch.object(inference,'os',SimpleNamespace(environ={'NEXUS_PROVIDER_DRILL_KEY':'disposable-transport-only'})), \
+        with patch.object(secret_inputs,'os',SimpleNamespace(environ={'NEXUS_PROVIDER_DRILL_KEY':'disposable-transport-only'})), \
              patch.object(inference,'period',lambda:'2000-01'), \
              patch.object(httpx.HTTPTransport,'handle_request',denied_network):
             app=create_app(settings);app.state.provider_transport=httpx.MockTransport(provider)

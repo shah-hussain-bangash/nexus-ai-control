@@ -4,7 +4,7 @@ import subprocess
 import sys
 import httpx
 import pytest
-from nexus import inference_drill as drill,inference
+from nexus import inference_drill as drill,inference,secret_inputs
 from nexus.config import Settings
 from nexus.business_connector import HTTPBusiness
 
@@ -15,18 +15,23 @@ def test_full_drill_ignores_private_operator_config_and_restores_patches(tmp_pat
     monkeypatch.chdir(tmp_path);monkeypatch.setenv('NEXUS_DATABASE_URL','sqlite:///'+private.as_posix())
     monkeypatch.setenv('NEXUS_BUSINESS_CONNECTOR','http');monkeypatch.setenv('NEXUS_LIVE_INFERENCE','1')
     monkeypatch.setenv('NEXUS_PROVIDER_DRILL_KEY','private operator credential')
+    mounted=tmp_path/'operator-key';mounted.write_text('private mounted credential')
+    monkeypatch.setenv('NEXUS_PROVIDER_DRILL_KEY_FILE',str(mounted))
     def forbidden(*args,**kwargs):pytest.fail('Operator settings or customer transport used')
     monkeypatch.setattr(Settings,'from_env',forbidden);monkeypatch.setattr(HTTPBusiness,'request',forbidden)
     monkeypatch.setattr(httpx.HTTPTransport,'handle_request',forbidden)
-    original=(inference.os,inference.time,inference.period,httpx.HTTPTransport.handle_request)
+    original=(secret_inputs.os,inference.time,inference.period,httpx.HTTPTransport.handle_request)
     report=drill.run_drill(tmp_path/'disposable')
     assert report['passed'] and len(report['steps'])==27 and all(row['passed'] for row in report['steps'])
     assert report['provider_request_count']==7 and report['spent_micro_usd']==40
     assert not report['customer_acceptance'] and not report['production_ready']
-    assert (inference.os,inference.time,inference.period,httpx.HTTPTransport.handle_request)==original
+    assert (secret_inputs.os,inference.time,inference.period,httpx.HTTPTransport.handle_request)==original
     assert private.read_bytes()==b'private database sentinel' and envfile.read_text()=='NEXUS_MODE=pilot\nNEXUS_SECRET=private-config\n'
-    assert inference.os.environ['NEXUS_PROVIDER_DRILL_KEY']=='private operator credential'
+    assert secret_inputs.os.environ['NEXUS_PROVIDER_DRILL_KEY']=='private operator credential'
+    assert secret_inputs.os.environ['NEXUS_PROVIDER_DRILL_KEY_FILE']==str(mounted)
+    assert mounted.read_text()=='private mounted credential'
     assert 'private operator credential' not in json.dumps(report)
+    assert 'private mounted credential' not in json.dumps(report)
 
 
 def test_existing_directory_is_not_reused(tmp_path):
@@ -56,10 +61,10 @@ def test_cli_unique_reports_have_only_safe_metadata_and_no_databases(tmp_path,ca
 def test_broken_control_cannot_pass(tmp_path,monkeypatch,broken,expected):
     if broken=='guardrail':monkeypatch.setattr(inference,'check_guardrail',lambda text,config:{'verdict':'passed','output':text})
     else:monkeypatch.setattr(drill,'late_response',lambda clock,payload:httpx.Response(200,json=payload))
-    original=(inference.os,inference.time,httpx.HTTPTransport.handle_request)
+    original=(secret_inputs.os,inference.time,httpx.HTTPTransport.handle_request)
     report=drill.run_drill(tmp_path/'disposable')
     assert not report['passed'] and report['failure']==expected and report['steps'][-1]=={'id':expected,'passed':False}
-    assert (inference.os,inference.time,httpx.HTTPTransport.handle_request)==original
+    assert (secret_inputs.os,inference.time,httpx.HTTPTransport.handle_request)==original
 
 
 def test_escape_from_mock_transport_is_blocked_before_network(tmp_path,monkeypatch):
