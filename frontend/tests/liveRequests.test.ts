@@ -182,18 +182,22 @@ test("customer supplier references are bounded and never become URL paths", () =
   );
 });
 
-test("queued binary intake accepts only bounded plain supported files", () => {
+test("queued file intake accepts only bounded plain supported files", () => {
   for (const name of [
     "source.pdf",
     "source.docx",
     "scan.png",
     "photo.JPG",
     "photo.jpeg",
+    "records.csv",
+    "حساس.CSV",
   ])
     assert.equal(queuedFileMetadata({ name, size: 1048576 }).filename, name);
   for (const f of [
     { name: "../source.pdf", size: 1 },
     { name: "source.exe", size: 100 },
+    { name: "../records.csv", size: 100 },
+    { name: "records.csv", size: 1048577 },
     { name: "source.pdf", size: 0 },
     { name: "source.pdf", size: 1048577 },
     { name: "a".repeat(120) + ".pdf", size: 1 },
@@ -210,9 +214,27 @@ test("queued intake recovery is isolated by request kind, organization and autho
   assert.equal(new Set(scopes).size, 4);
 });
 
+test("reviewed text intake accepts plain TXT and Markdown names without changing direct text limits", () => {
+  for (const name of ["manual.txt", "runbook.MD", "دليل.md"])
+    assert.equal(queuedFileMetadata({ name, size: 1048576 }).filename, name);
+  assert.throws(() => intakeMetadata({ name: "manual.txt", size: 32769 }));
+  for (const name of [
+    "../manual.txt",
+    "folder\\manual.md",
+    "manual.md.exe",
+    "manual.html",
+  ])
+    assert.throws(() => queuedFileMetadata({ name, size: 100 }));
+});
+
 test("Search and member recovery stay scoped; definitive pre-admission conflicts allow revised intent", async () => {
   const s = storage();
-  for (const kind of ["hybrid-search", "member"] as const) {
+  for (const kind of [
+    "hybrid-search",
+    "member",
+    "neural-index-build",
+    "indexed-search",
+  ] as const) {
     const scope = liveIntentScope(kind, "org", "owner", "staging");
     assert.notEqual(scope, liveIntentScope(kind, "other", "owner", "staging"));
     assert.notEqual(scope, liveIntentScope(kind, "org", "reviewer", "staging"));
@@ -232,4 +254,40 @@ test("Search and member recovery stay scoped; definitive pre-admission conflicts
     );
     assert.equal(result.id, "accepted");
   }
+});
+
+test("stored-index preflight conflicts retire only their own recovery key", async () => {
+  const s = storage();
+  const build = liveIntentScope(
+    "neural-index-build",
+    "org",
+    "owner",
+    "staging",
+  );
+  const query = liveIntentScope("indexed-search", "org", "owner", "staging");
+  await assert.rejects(
+    sendLiveIntent(s, build, { name: "index" }, async () => {
+      throw Error("Lost reply");
+    }),
+  );
+  for (const code of [
+    "INDEX_INVALIDATED",
+    "INDEX_SOURCE_CHANGED",
+    "INDEX_MODEL_CHANGED",
+    "INDEX_INTEGRITY_FAILED",
+  ]) {
+    await assert.rejects(
+      sendLiveIntent(s, query, { index_id: "old" }, async () => {
+        throw Object.assign(Error(code), { status: 409, code });
+      }),
+    );
+    assert.equal(readRecovery(s, query), null);
+    assert.ok(readRecovery(s, build));
+  }
+  for (const scope of [
+    liveIntentScope("indexed-search", "org", "owner", "production"),
+    liveIntentScope("indexed-search", "org", "another", "staging"),
+    liveIntentScope("indexed-search", "other", "owner", "staging"),
+  ])
+    assert.equal(readRecovery(s, scope), null);
 });

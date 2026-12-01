@@ -10,9 +10,10 @@ import re
 from collections import Counter
 from pathlib import PurePosixPath
 from typing import Literal
-from fastapi import Request,Header,Query
+from fastapi import Request,Response,Header,Query
 from pydantic import Field,field_validator
 from sqlalchemy import select,update,delete,func
+from sqlalchemy.orm import aliased
 from .schemas import Strict
 from .db import KnowledgeDocument,DocumentChunk,Organization,User,DocumentUpdate,IngestionJob,now,public
 from .security import fail,digest,PERMISSIONS
@@ -121,7 +122,7 @@ def allowed_docs(db,user,environment=None):
     rows=db.scalars(select(KnowledgeDocument).where(KnowledgeDocument.org_id==user.org_id,KnowledgeDocument.env==environment,KnowledgeDocument.status=='indexed').order_by(KnowledgeDocument.created.desc())).all()
     return [doc for doc in rows if can_read(doc,user,environment)]
 
-def search_documents(db,user,query,top_k,environment=None):
+def search_documents(db,user,query,top_k,environment=None,*,one_per_document=False):
     environment=runtime_environment(db,user.org_id,environment)
     docs=allowed_docs(db,user,environment);by_id={d.id:d for d in docs}
     terms=list(dict.fromkeys(search_tokens(query)))[:64]
@@ -138,7 +139,14 @@ def search_documents(db,user,query,top_k,environment=None):
         if score:
             doc=by_id[chunk.document_id]
             ranked.append({'document_id':doc.id,'document_version':doc.version,'title':doc.title,'filename':doc.filename,'chunk':chunk.position+1,'excerpt':chunk.text,'sha256':chunk.content_hash,'score':round(score,5),'citation':f'{doc.id}:v{doc.version}:chunk{chunk.position+1}'})
-    return sorted(ranked,key=lambda r:(-r['score'],r['document_id'],r['chunk']))[:top_k]
+    ordered=sorted(ranked,key=lambda r:(-r['score'],r['document_id'],r['chunk']))
+    if one_per_document:
+        seen=set();distinct=[]
+        for hit in ordered:
+            if hit['document_id'] not in seen:
+                seen.add(hit['document_id']);distinct.append(hit)
+        ordered=distinct
+    return ordered[:top_k]
 
 def register_documents(app,factory,settings,human):
     @app.get('/v1/documents')
@@ -167,9 +175,9 @@ def register_documents(app,factory,settings,human):
             return metadata(doc)
 
     @app.get('/v1/documents/search')
-    def search(request:Request,q:str=Query(min_length=2,max_length=1000),top_k:int=Query(5,ge=1,le=10)):
+    def search(request:Request,q:str=Query(min_length=2,max_length=1000),top_k:int=Query(5,ge=1,le=10),one_per_document:bool=False):
         with factory() as db:
-            user=human(request,db);return {'items':search_documents(db,user,q,top_k),'method':'ACL-filtered BM25-style lexical ranking','normalization_version':NORMALIZATION_VERSION,'provider_calls':0}
+            user=human(request,db);return {'items':search_documents(db,user,q,top_k,one_per_document=one_per_document),'method':'ACL-filtered BM25-style lexical ranking'+('; highest-ranked passage per document' if one_per_document else ''),'one_per_document':one_per_document,'normalization_version':NORMALIZATION_VERSION,'provider_calls':0}
 
     @app.post('/v1/documents/recover')
     def recover(body:Recover,request:Request):
@@ -187,11 +195,41 @@ def register_documents(app,factory,settings,human):
             provenance=None if not intake else {'original_filename':intake.filename,'original_sha256':intake.original_sha256,'original_bytes':intake.original_bytes,'extraction':intake.extraction,'published_version':intake.published_version,'current_version_matches':intake.published_version==doc.version}
             return {**metadata(doc),'content':doc.content,'can_manage':can_manage(doc,user,runtime_environment(db,user.org_id)),'provenance':provenance}
 
+    @app.get('/v1/documents/{id}/copies')
+    def copies(id:str,request:Request,response:Response,expected_version:int=Query(...,ge=1),offset:int=Query(0,ge=0,le=10000),limit:int=Query(20,ge=1,le=50)):
+        with factory() as db:
+            user=human(request,db);environment=runtime_environment(db,user.org_id)
+            candidate=aliased(KnowledgeDocument)
+            # One statement snapshots source version, candidates and their ACLs together.
+            # Admission is bounded to 200 active documents per workspace/environment.
+            rows=db.execute(select(KnowledgeDocument,candidate).outerjoin(candidate,
+                (candidate.org_id==KnowledgeDocument.org_id)&(candidate.env==KnowledgeDocument.env)&
+                (candidate.status=='indexed')&(candidate.content_hash==KnowledgeDocument.content_hash)&
+                (candidate.id!=KnowledgeDocument.id)).where(
+                    KnowledgeDocument.id==id,KnowledgeDocument.org_id==user.org_id,
+                    KnowledgeDocument.env==environment,KnowledgeDocument.status=='indexed'
+                ).order_by(candidate.created.desc(),candidate.id)).all()
+            source=rows[0][0] if rows else None
+            if not source or not can_read(source,user,environment):fail(404,'DOCUMENT_NOT_FOUND','Document not found in your authorized scope.')
+            if source.version!=expected_version:fail(409,'STALE_VERSION','The source changed. Refresh it before reviewing copies.')
+            if digest(source.content)!=source.content_hash:fail(409,'DOCUMENT_INTEGRITY_FAILED','The indexed source cannot be verified. Review its integrity before comparing copies.')
+            # Apply visibility before equality, count and pagination. A digest match alone is insufficient.
+            visible=[copy for _,copy in rows if copy is not None and can_read(copy,user,environment) and copy.content==source.content]
+            fields=('id','title','filename','language','version','updated')
+            response.headers['Cache-Control']='no-store'
+            return {'scope':{'workspace_id':user.org_id,'account_id':user.id,'environment':environment},
+                'source':{'id':source.id,'version':source.version,'content_sha256':source.content_hash},
+                'items':[{key:getattr(copy,key) for key in fields} for copy in visible[offset:offset+limit]],
+                'visible_count':len(visible),'offset':offset,'next_offset':offset+limit if len(visible)>offset+limit else None,
+                'boundary':'Read-only exact indexed-text comparison of currently readable records. Different formatting, near copies and original binary files are not compared. No records are merged or deleted.'}
+
     @app.put('/v1/documents/{id}/access')
     def access(id:str,body:Access,request:Request):
         with factory.begin() as db:
             user=human(request,db,True,'operate');db.execute(update(Organization).where(Organization.id==user.org_id).values(name=Organization.name));doc=document_for(db,id,user,True)
             if doc.version!=body.expected_version:fail(409,'STALE_VERSION','Document permissions changed. Refresh before applying access changes.')
+            from .neural_index_store import invalidate_source
+            invalidate_source(db,user.org_id,doc.env,doc.id)
             validate_members(db,user.org_id,body.allowed_users)
             doc.allowed_roles=sorted(set(body.allowed_roles));doc.allowed_users=sorted(set(body.allowed_users));doc.version+=1;doc.updated=now()
             db.execute(update(DocumentChunk).where(DocumentChunk.document_id==doc.id,DocumentChunk.org_id==doc.org_id,DocumentChunk.env==doc.env).values(document_version=doc.version))
@@ -202,6 +240,8 @@ def register_documents(app,factory,settings,human):
         with factory.begin() as db:
             user=human(request,db,True,'operate');db.execute(update(Organization).where(Organization.id==user.org_id).values(name=Organization.name));doc=document_for(db,id,user,True)
             if doc.version!=body.expected_version:fail(409,'STALE_VERSION','Document changed. Refresh before deletion.')
+            from .neural_index_store import invalidate_source
+            invalidate_source(db,user.org_id,doc.env,doc.id)
             db.execute(delete(DocumentChunk).where(DocumentChunk.document_id==doc.id,DocumentChunk.org_id==user.org_id,DocumentChunk.env==runtime_environment(db,user.org_id)));doc.content='';doc.status='deleted';doc.version+=1;doc.updated=now()
             audit(db,user.org_id,user.id,'document.deleted',detail={'document_id':doc.id,'version':doc.version,'note':body.note.strip()})
             return {'id':doc.id,'status':'deleted','chunks_removed':True,'boundary':'Content is logically removed from active storage and retrieval. Backup/WAL erasure and retention policy remain deployment responsibilities.'}
@@ -229,6 +269,8 @@ def register_documents(app,factory,settings,human):
                 return {**previous.receipt,'current_version':doc.version,'replayed':True}
             if doc.version!=body.expected_version:fail(409,'STALE_VERSION','The source or permissions changed. Refresh and review the new source before replacing content.')
             raw,text=decode(body);old_hash=doc.content_hash
+            from .neural_index_store import invalidate_source
+            invalidate_source(db,user.org_id,doc.env,doc.id)
             db.execute(delete(DocumentChunk).where(DocumentChunk.document_id==id,DocumentChunk.org_id==user.org_id,DocumentChunk.env==runtime_environment(db,user.org_id)))
             doc.title=body.title;doc.filename=body.filename;doc.language=body.language;doc.content=text;doc.content_hash=digest(text);doc.byte_count=len(raw);doc.version+=1;doc.updated=now()
             index_document(db,doc);db.flush()

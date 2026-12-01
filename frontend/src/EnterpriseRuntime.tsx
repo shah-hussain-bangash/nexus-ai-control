@@ -1,8 +1,15 @@
+import { IdentityBindingAdmin } from "./IdentityBindingAdmin";
 import { useEffect, useState } from "react";
 import { api } from "./api";
 import { Modal } from "./RuntimeDialog";
 import { liveIntentScope, sendLiveIntent } from "./liveIntent";
 import { readRecovery, acknowledgeRecovery } from "./inferenceRecovery";
+import { IndexedSearchReview } from "./IndexedSearchReview";
+import { LocalReranking } from "./LocalReranking";
+import { IndexCollections } from "./IndexCollections";
+import { BackgroundIndexJobs } from "./BackgroundIndexJobs";
+import { NeuralIndexPanel } from "./NeuralIndexPanel";
+import { hybridSearchRequest } from "./hybridSearchRequest";
 import "./live.css";
 import "./enterpriseRuntime.css";
 type Row = Record<string, any>;
@@ -52,6 +59,15 @@ export function HybridRetrieval({ me }: { me: Row }) {
     [dimensions, setDimensions] = useState(8),
     [threshold, setThreshold] = useState(0.15),
     [top, setTop] = useState(5),
+    [onePerDocument, setOnePerDocument] = useState(false),
+    [collectionChoice, setCollectionChoice] = useState<{
+      ids: string[];
+      nonce: number;
+    }>({ ids: [], nonce: 0 }),
+    [neural, setNeural] = useState(false),
+    [neuralAvailable, setNeuralAvailable] = useState(false),
+    [neuralModel, setNeuralModel] = useState(""),
+    [neuralDigest, setNeuralDigest] = useState(""),
     [result, setResult] = useState<Row | null>(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -67,6 +83,11 @@ export function HybridRetrieval({ me }: { me: Row }) {
   }
   async function load() {
     try {
+      const capabilities = await api("/v1/hybrid-search/capabilities");
+      setNeuralAvailable(capabilities.neural_embeddings === true);
+      setNeuralModel(capabilities.neural_model || "");
+      setNeuralDigest(capabilities.neural_model_digest || "");
+      if (capabilities.neural_embeddings !== true) setNeural(false);
       const all: Row[] = [];
       let at: number | null = 0;
       while (at !== null) {
@@ -113,20 +134,21 @@ export function HybridRetrieval({ me }: { me: Row }) {
           <p className="eyebrow">CONNECTED RUNTIME</p>
           <h2>Find evidence across your documents</h2>
           <p>
-            Local hybrid search combines corpus-fitted LSA similarity and BM25
-            keyword ranking. Results are source excerpts with versioned
-            citations.
+            Choose default LSA/BM25 search or operator-enabled local neural
+            similarity. Results are source excerpts with versioned citations.
           </p>
           <p>
-            Arabic search ignores common vowel marks and spelling variants. Read
-            the source excerpt for the exact original wording.
+            LSA/BM25 search normalizes common Arabic spelling variants. Neural
+            language behavior depends on the selected model. Read the original
+            excerpt.
           </p>
         </div>
       </div>
       <div className="ops-alert">
-        Bounded local search: up to 20 documents, 128 chunks and 1,024 terms. No
-        neural embeddings, translation, persistent vector index or generated
-        answers. Scores are rankings, not confidence.
+        Bounded local search: up to 20 documents. Default LSA supports 128
+        chunks; opt-in neural search supports 32 passages and a pinned local
+        model. Stored indexes are available below after operator setup. No
+        generated answers. Scores are not confidence.
       </div>
       <Alerts error={error} notice={notice} />
       <div className="live-grid">
@@ -134,41 +156,62 @@ export function HybridRetrieval({ me }: { me: Row }) {
           className="panel runtime-card"
           onSubmit={(e) => {
             e.preventDefault();
+            const body = hybridSearchRequest({
+              neural,
+              query,
+              sources: docs
+                .filter((d) => selected.includes(d.id))
+                .map((d) => ({ id: d.id, version: d.version })),
+              dimensions,
+              weight,
+              threshold,
+              top,
+              onePerDocument,
+            });
             void act(() =>
-              sendLiveIntent(
-                sessionStorage,
-                intent.scope,
-                {
-                  query,
-                  sources: docs
-                    .filter((d) => selected.includes(d.id))
-                    .map((d) => ({ id: d.id, version: d.version })),
-                  dimensions,
-                  semantic_weight: weight,
-                  min_score: threshold,
-                  top_k: top,
-                },
-                (key) =>
-                  api(
-                    "/v1/hybrid-search",
-                    "POST",
-                    {
-                      query,
-                      sources: docs
-                        .filter((d) => selected.includes(d.id))
-                        .map((d) => ({ id: d.id, version: d.version })),
-                      dimensions,
-                      semantic_weight: weight,
-                      min_score: threshold,
-                      top_k: top,
-                    },
-                    key,
-                  ),
+              sendLiveIntent(sessionStorage, intent.scope, body, (key) =>
+                api("/v1/hybrid-search", "POST", body, key),
               ),
             );
           }}
         >
           <h3>Search setup</h3>
+          <label className="field">
+            <span>Search method</span>
+            <select
+              value={neural ? "local_neural" : "local_lsa"}
+              disabled={busy}
+              onChange={(e) => setNeural(e.target.value === "local_neural")}
+            >
+              <option value="local_lsa">LSA and keyword ranking</option>
+              <option value="local_neural" disabled={!neuralAvailable}>
+                Local neural similarity
+                {!neuralAvailable ? " — operator setup required" : ""}
+              </option>
+            </select>
+          </label>
+          {neural && (
+            <p>
+              Configured local model: {neuralModel}. This search sends
+              authorized text to local Ollama; model quality has not been
+              accepted.
+            </p>
+          )}
+          <label className="runtime-check">
+            <input
+              type="checkbox"
+              checked={onePerDocument}
+              disabled={busy}
+              onChange={(e) => setOnePerDocument(e.target.checked)}
+            />
+            <span>
+              One result per document
+              <small>
+                Keep the highest-ranked qualifying chunk from each document.
+                This can return fewer results than requested.
+              </small>
+            </span>
+          </label>
           <label className="field">
             <span>Evidence question or search terms</span>
             <textarea
@@ -229,6 +272,7 @@ export function HybridRetrieval({ me }: { me: Row }) {
                 max={32}
                 required
                 value={dimensions}
+                disabled={neural}
                 onChange={(e) => setDimensions(Number(e.target.value))}
               />
             </label>
@@ -241,6 +285,7 @@ export function HybridRetrieval({ me }: { me: Row }) {
                 step="0.05"
                 required
                 value={weight}
+                disabled={neural}
                 onChange={(e) => setWeight(Number(e.target.value))}
               />
             </label>
@@ -299,28 +344,80 @@ export function HybridRetrieval({ me }: { me: Row }) {
             <>
               <p>
                 <strong>{result.status}</strong> · {result.duration_ms} ms ·{" "}
-                {result.source_count} sources · {result.corpus_chunks} chunks ·
-                rank {result.rank}
+                {result.source_count} sources · {result.corpus_chunks} chunks ·{" "}
+                {result.index_count ? `${result.index_count} indexes · ` : ""}
+                {["local_neural", "local_indexed"].includes(
+                  result.parameters?.retrieval_mode,
+                )
+                  ? "neural similarity"
+                  : `rank ${result.rank}`}
               </p>
               {result.error_code && <p role="alert">{result.error_code}</p>}
+              <p>{result.method}</p>
+              {result.parameters?.reranking && (
+                <p>
+                  Passage order from {result.parameters.reranking.rerank_model}.
+                  Original similarity scores are retained and may no longer
+                  descend in this order. Reranking HTTP calls{" "}
+                  {result.provider_calls ?? "unknown"}; original search HTTP
+                  calls {result.parent_provider_calls ?? "unknown"}.
+                  <code className="live-hash">
+                    Reranking digest {result.parameters.reranking.rerank_digest}
+                  </code>
+                </p>
+              )}
+              {["local_neural", "local_indexed"].includes(
+                result.parameters?.retrieval_mode,
+              ) && (
+                <p>
+                  Model {result.parameters.embedding_model} ·{" "}
+                  {result.embedding_dimensions} embedding dimensions · local
+                  HTTP requests {result.provider_calls ?? "unconfirmed"}
+                  <code className="live-hash">
+                    Model digest {result.parameters.embedding_digest}
+                  </code>
+                </p>
+              )}
+              <p>
+                {result.parameters?.one_per_document === true
+                  ? "Recorded mode: one result per document."
+                  : "Recorded mode: multiple chunks per document allowed."}
+              </p>
               {result.normalization_current === false && (
                 <p role="status">
                   This saved search used an earlier text-matching method. Run a
-                  new search to use the current Arabic matching rules.
+                  new search to use the current retrieval method.
                 </p>
               )}
               {result.items?.map((hit: Row) => (
                 <article className="runtime-hit" key={hit.citation}>
-                  <h4>{hit.title}</h4>
+                  <h4>
+                    {hit.rerank_position
+                      ? `Model order ${hit.rerank_position}: `
+                      : ""}
+                    {hit.title}
+                  </h4>
                   <p className="runtime-citation">{hit.citation}</p>
                   <p className="runtime-excerpt">{hit.excerpt}</p>
                   <dl>
-                    <dt>Combined score</dt>
+                    <dt>
+                      {["local_neural", "local_indexed"].includes(
+                        result.parameters?.retrieval_mode,
+                      )
+                        ? "Neural similarity"
+                        : "Combined score"}
+                    </dt>
                     <dd>{hit.score.toFixed(3)}</dd>
                     <dt>Semantic similarity</dt>
                     <dd>{hit.semantic_score.toFixed(3)}</dd>
                     <dt>Keyword score</dt>
-                    <dd>{hit.lexical_score.toFixed(3)}</dd>
+                    <dd>
+                      {["local_neural", "local_indexed"].includes(
+                        result.parameters?.retrieval_mode,
+                      )
+                        ? "Not used"
+                        : hit.lexical_score.toFixed(3)}
+                    </dd>
                   </dl>
                 </article>
               ))}
@@ -340,6 +437,51 @@ export function HybridRetrieval({ me }: { me: Row }) {
           )}
         </section>
       </div>
+      <IndexCollections
+        me={me}
+        sources={docs
+          .filter((d) => selected.includes(d.id))
+          .map((d) => ({ id: d.id, version: d.version }))}
+        enabled={neuralAvailable}
+        model={neuralModel}
+        digest={neuralDigest}
+        onSelect={(ids) =>
+          setCollectionChoice((previous) => ({
+            ids,
+            nonce: previous.nonce + 1,
+          }))
+        }
+      />
+      <BackgroundIndexJobs
+        me={me}
+        sources={docs
+          .filter((d) => selected.includes(d.id))
+          .map((d) => ({ id: d.id, version: d.version }))}
+        enabled={neuralAvailable}
+      />
+      <NeuralIndexPanel
+        selection={collectionChoice}
+        me={me}
+        sources={docs
+          .filter((d) => selected.includes(d.id))
+          .map((d) => ({ id: d.id, version: d.version }))}
+        enabled={neuralAvailable}
+        model={neuralModel}
+        digest={neuralDigest}
+        onSearch={(row) => {
+          setResult(row);
+          void refresh(0).catch((e) => setError(message(e)));
+        }}
+      />
+      <LocalReranking
+        me={me}
+        run={result}
+        onResult={(row) => {
+          setResult(row);
+          void refresh(0).catch((e) => setError(message(e)));
+        }}
+      />
+      <IndexedSearchReview me={me} run={result} documents={docs} />
       <section className="panel runtime-card">
         <div className="live-actions">
           <h3>Search receipts</h3>
@@ -478,6 +620,7 @@ export function MemberAdmin({ me }: { me: Row }) {
       aria-label="Account and session administration"
     >
       <Alerts error={!modal ? error : ""} notice={notice} />
+      <IdentityBindingAdmin me={me} onChanged={refresh} />
       {owner && (
         <section className="panel runtime-card">
           <div className="live-actions">

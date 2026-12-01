@@ -1,3 +1,6 @@
+import { SecretInputStatus } from "./SecretInputStatus";
+import { AuditRetention } from "./AuditRetention";
+import { SignedAuditEvidence } from "./SignedAuditEvidence";
 import { DurableExecution, DocumentLibrary } from "./LiveWorkspaces";
 import { PlatformScope } from "./PlatformScope";
 import { ProductBoundary } from "./ProductBoundary";
@@ -1571,6 +1574,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   Export JSON
                 </button>
               </div>
+              <SignedAuditEvidence key={recoveryPanelKey(me)} me={me} />
+              <AuditRetention key={recoveryPanelKey(me)} me={me} />
               <div className="audit-search search">
                 <Search size={17} />
                 <input
@@ -1773,7 +1778,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               <React.Suspense
                 fallback={<p role="status">Loading operating signals…</p>}
               >
-                <RuntimeOperations />
+                <RuntimeOperations key={recoveryPanelKey(me)} me={me} />
               </React.Suspense>
               <section className="operations-intro">
                 <div>
@@ -1827,9 +1832,10 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               <Suspense
                 fallback={<p role="status">Loading account controls…</p>}
               >
-                <MemberAdmin me={me} />
+                <MemberAdmin key={recoveryPanelKey(me)} me={me} />
                 <EnvironmentSetup key={`${me.user.org_id}:${me.user.id}`} me={{ user: me.user }} />
               </Suspense>
+              <SecretInputStatus key={recoveryPanelKey(me)} me={me} />
               <div className="settings-grid">
                 <section className="panel settings-card">
                   <h2>Environment & controls</h2>

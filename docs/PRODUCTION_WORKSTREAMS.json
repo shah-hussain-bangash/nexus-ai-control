@@ -12,7 +12,7 @@
       "title": "Customer business connectors",
       "area": "Engineering",
       "delivery": "partial",
-      "required_evidence": "HTTP adapter, governed supplier checks, receipt recovery, approval-bound dispatch, unsigned evidence downloads and a disposable synthetic approval/idempotency/recovery/isolation drill are implemented. Real customer sandbox, purchase/idempotency/isolation acceptance and deployment evidence remain.",
+      "required_evidence": "HTTP adapter, governed supplier checks, receipt recovery, approval-bound dispatch, unsigned evidence downloads, synthetic drills and a separate developer reference gateway with scoped durable receipts are implemented. Real customer mapping, sandbox purchase/idempotency/isolation acceptance and deployment evidence remain.",
       "workspace": "connectors"
     },
     {
@@ -20,7 +20,7 @@
       "title": "Durable agent execution",
       "area": "Engineering",
       "delivery": "partial",
-      "required_evidence": "Bounded pause/resume, approvals, cancellation, lease recovery and a disposable synthetic agent-workflow drill are implemented. Autonomous planning, customer-workflow and deployment acceptance remain.",
+      "required_evidence": "Bounded pause/resume, approvals, cancellation, one-time scheduled starts, verified-supplier allowlist conditions, lease recovery, unsigned scoped run-evidence snapshots, human-reviewed saved-model workflow proposals with immutable source/preview identity, allowlisted origin metadata in unsigned workflow evidence and current-source checks with explicit preview discard and stale-review invalidation and a disposable synthetic agent-workflow drill are implemented. Autonomous planning loops, generated-plan quality, customer-workflow and deployment acceptance remain.",
       "workspace": "agentRuns"
     },
     {
@@ -28,7 +28,7 @@
       "title": "Document ingestion & OCR",
       "area": "Knowledge",
       "delivery": "partial",
-      "required_evidence": "Authorized intake, local parsers, reviewed publication, OCR controls, deletion propagation and a disposable DOCX/PDF ingestion drill are implemented. OCR quality, broader file compatibility and deployment acceptance remain.",
+      "required_evidence": "Authorized intake, local parsers, reviewed publication, queued literal UTF-8 TXT/Markdown extraction, bounded UTF-8 CSV and table-only XLSX stored-value extraction, OCR controls, deletion propagation and disposable intake checks are implemented. OCR quality, additional file formats and deployment acceptance remain.",
       "workspace": "documents"
     },
     {
@@ -36,7 +36,7 @@
       "title": "Semantic retrieval & reranking",
       "area": "Knowledge",
       "delivery": "partial",
-      "required_evidence": "Local ACL-first LSA/BM25 retrieval, Arabic normalization and a disposable combined knowledge drill are implemented. Neural embeddings/vector indexing, scalable retrieval, reranking and bilingual relevance acceptance remain.",
+      "required_evidence": "ACL-first LSA/BM25, document diversity, disabled-by-default local neural ranking and scoped stored-vector build/query APIs with dashboard controls, durable receipts, invalidation, bounded multi-index search, checkpointed background builds, bounded larger-corpus collections and optional local model passage reranking are implemented. Larger-scale indexing and representative model/bilingual/reranking acceptance remain.",
       "workspace": "knowledge"
     },
     {
@@ -44,7 +44,7 @@
       "title": "Document-level permissions",
       "area": "Knowledge",
       "delivery": "partial",
-      "required_evidence": "Source ACL enforcement across retrieval, indexing and deletion.",
+      "required_evidence": "Source ACL enforcement across retrieval, indexing and deletion, plus read-only exact indexed-text copy review with visibility-filtered counts. Source ACL federation and representative deployment acceptance remain.",
       "workspace": "documents"
     },
     {
@@ -52,7 +52,7 @@
       "title": "Bilingual answer evaluation",
       "area": "Knowledge",
       "delivery": "partial",
-      "required_evidence": "Reviewer-labelled retrieval metrics, precision targets, saved-run comparisons, synthetic retrieval checks and a disposable English/Arabic answer-control exercise with optional installed local Ollama are implemented. Independent generated-answer quality, grounding, refusal, broader poisoning and representative pilot acceptance remain.",
+      "required_evidence": "Reviewer-labelled keyword and saved indexed-search metrics, precision targets, saved-run and same-query indexed-review comparisons, independent-account human labels on saved generated answers with current-source checks, synthetic retrieval checks and a disposable English/Arabic answer-control exercise with optional installed local Ollama are implemented. Representative generated-answer quality, grounding, refusal, broader poisoning, reviewer agreement and pilot acceptance remain.",
       "workspace": "evaluationlab"
     },
     {
@@ -60,7 +60,7 @@
       "title": "Provider resilience",
       "area": "Runtime",
       "delivery": "partial",
-      "required_evidence": "Bounded response validation, elapsed-time completion checks, uncertain-outcome accounting and a disposable synthetic inference-control drill are implemented. Model-specific failure behavior, streaming/fallback if required, and live provider acceptance remain.",
+      "required_evidence": "Declared JSON media checks and strict UTF-8 provider JSON with unique keys, finite numbers and bounded nesting, typed non-streaming completion validation, explicit truncated/refused/filtered outcomes with scoped history filters and workflow-admission guards, elapsed-time completion checks, private fixed-category/stage/HTTP-status failure diagnostics preserved through usage reconciliation, uncertain-outcome accounting, owner-managed manual route pauses, optional per-route recorded-pending limits and admission limits over recorded unknown outcomes and disposable synthetic inference checks are implemented. Broader model-specific failure behavior, streaming/fallback if required, and live provider acceptance remain.",
       "workspace": "models"
     },
     {
@@ -76,7 +76,7 @@
       "title": "Usage & cost governance",
       "area": "Runtime",
       "delivery": "partial",
-      "required_evidence": "Invoice reconciliation, evidence retention and account-level cost controls.",
+      "required_evidence": "Owner-entered selected-call statement comparison, discrepancy/stale-ledger records, model-route admission ceilings and operator-defined monthly cost groups with exact ledger totals and unassigned attribution are implemented. Owner-reviewed preview-bound completed-call answer/excerpt retention with holds and preserved replay/accounting is implemented. Provider-verified invoice/account reconciliation, broader retention policies and provider-account aggregation remain.",
       "workspace": "usage"
     },
     {
@@ -84,7 +84,7 @@
       "title": "Identity & workload lifecycle",
       "area": "Governance",
       "delivery": "partial",
-      "required_evidence": "IdP provisioning/offboarding, verified MFA and workload federation.",
+      "required_evidence": "Owner-reviewed existing-member subject binding/clearing, workspace-wide deactivation/session revocation, recoverable receipts and exact pilot SSO prebinding are implemented. Automated IdP provisioning/offboarding, verified MFA acceptance, workload federation and deployment acceptance remain.",
       "workspace": "settings"
     },
     {
@@ -92,7 +92,7 @@
       "title": "Workspace & environment lifecycle",
       "area": "Governance",
       "delivery": "partial",
-      "required_evidence": "Local lifecycle, membership isolation and reviewed prompt/guardrail/workflow draft copying with pinned reference remapping and receipt recovery are implemented. Pilot lifecycle, general configuration promotion and deployment acceptance remain.",
+      "required_evidence": "Local lifecycle, membership isolation, reviewed prompt/guardrail/workflow copying with pinned reference remapping, model/connector draft copies with cleared credential references and reset connector permissions, and owner-reviewed reference business-limit promotion from staging to idle local targets are implemented. Receipt recovery is preserved. Lifecycle busy review includes retrieval, durable index jobs and notification intents, with inactive-environment fences for the monitor and dispatcher. Pilot lifecycle, other runtime configuration promotion and deployment acceptance remain.",
       "workspace": "settings"
     },
     {
@@ -100,7 +100,7 @@
       "title": "Secrets & network isolation",
       "area": "Governance",
       "delivery": "partial",
-      "required_evidence": "Managed-secret injection, rotation and deployment-enforced egress isolation.",
+      "required_evidence": "Optional bounded mounted-file inputs for startup authentication and per-dispatch provider/business credentials, conflict rejection and owner-only source status are implemented. Managed-secret custody, rotation acceptance and deployment-enforced egress isolation remain.",
       "workspace": "connectors"
     },
     {
@@ -108,7 +108,7 @@
       "title": "Telemetry, alerts & SLOs",
       "area": "Operations",
       "delivery": "partial",
-      "required_evidence": "External logs/metrics/traces, service objectives and operator notification drills.",
+      "required_evidence": "Environment-scoped owner thresholds, manual receipts and opt-in separately operated periodic database monitoring with pinned policies, stale-reading status and bounded recent transitions are implemented. Explicit owner-enabled signed HTTPS delivery of saved firing alerts with durable intents and no retries is implemented. Opt-in owner-pinned periodic firing-episode routing with a bounded queue and separately started one-attempt dispatcher is implemented. Append-only owner-reported uncertain-delivery reviews with correction history and stale-transport detection are implemented. Owner-configured recorded-inference completion/timeliness objectives with matured rolling windows, minimum volume and exact saved measurements are implemented. Owner-authenticated fixed operational-gauge Prometheus export, verified dashboard snapshot downloads and a disabled-by-default dedicated collector credential bound to an active owner/workspace/environment are implemented. Deployment process supervision, external collection/machine identity/logs/traces, independent live notification verification and representative service-objective acceptance remain.",
       "workspace": "observability"
     },
     {
@@ -116,7 +116,7 @@
       "title": "Audit integrity & retention",
       "area": "Governance",
       "delivery": "partial",
-      "required_evidence": "Unsigned supplier-check exports and offline format/checksum verification are implemented. Immutable off-host archive, authenticated evidence, retention rules and deployment acceptance remain.",
+      "required_evidence": "Unsigned supplier-check/workflow checksum exports and optional Ed25519 audit-metadata snapshots with independently trusted-key offline verification are implemented. Owner-managed explicit expired signed-snapshot payload retention, holds and preview-bound removal receipts are implemented. Signing-key trust/custody acceptance, immutable off-host archive, broader authenticated evidence, general retention rules and deployment acceptance remain.",
       "workspace": "audit"
     },
     {

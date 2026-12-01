@@ -65,6 +65,15 @@ def switching_enabled(settings):
     return settings is not None and settings.mode=='local'
 
 
+def worker_environment_available(db, org_id, environment, allow_non_staging=False):
+    """Metadata fence only; caller holds the shared workspace admission lock."""
+    validate_context(org_id, environment)
+    if environment != CURRENT_ENVIRONMENT and not allow_non_staging:
+        return False
+    row = db.get(WorkspaceEnvironment, (org_id, environment))
+    return bool(row and row.state == 'active')
+
+
 def environment_user_allowed(db, user_id, org_id, environment=CURRENT_ENVIRONMENT,allow_non_staging=False):
     if environment != CURRENT_ENVIRONMENT and not allow_non_staging:
         return False

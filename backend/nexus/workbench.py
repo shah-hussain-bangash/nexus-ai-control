@@ -150,7 +150,7 @@ def validate_config(kind, data):
             from .ollama import validate_config as validate_ollama
             validate_ollama(config)
             return config
-        if config['credential_ref'] and not re.fullmatch(r'env:[A-Z][A-Z0-9_]{2,70}',config['credential_ref']):
+        if config['credential_ref'] and (not re.fullmatch(r'env:[A-Z][A-Z0-9_]{2,70}',config['credential_ref']) or config['credential_ref'].endswith('_FILE')):
             fail(422,'SECRET_REFERENCE_REQUIRED','Use an env:VARIABLE_NAME reference. Never enter a credential value.')
         if config['endpoint']:
             u=urlsplit(config['endpoint'])
@@ -319,7 +319,7 @@ def register_workbench(app,factory,settings,human):
         with factory() as db:
             u=human(request,db)
             records=db.scalars(select(WorkspaceAsset).where(WorkspaceAsset.org_id==u.org_id,WorkspaceAsset.env==runtime_environment(db,u.org_id)).order_by(WorkspaceAsset.updated.desc()).limit(500)).all()
-            runs=db.scalars(select(WorkbenchRun).where(WorkbenchRun.org_id==u.org_id,WorkbenchRun.env==runtime_environment(db,u.org_id),WorkbenchRun.kind.notin_(('hybrid_search','member_provision','environment_asset_copy','connector_check_intake'))).order_by(WorkbenchRun.created.desc()).limit(100)).all()
+            runs=db.scalars(select(WorkbenchRun).where(WorkbenchRun.org_id==u.org_id,WorkbenchRun.env==runtime_environment(db,u.org_id),WorkbenchRun.kind.notin_(('environment_policy_promotion','inference_answer_review','inference_answer_retention_policy','inference_answer_retention_hold','inference_answer_retention_plan','model_cost_group_policy','model_uncertainty_policy','member_identity_binding','audit_payload_retention_policy','audit_payload_retention_hold','audit_payload_retention_plan','signed_audit_metadata','inference_service_objective_policy','inference_service_objective_sample','alert_delivery_review','automatic_alert_route','alert_notification_policy','alert_notification','operational_monitor_policy','operational_monitor_state','operational_alert_policy','operational_alert_sample','inference_spend_policy','billing_statement_review','neural_index_collection','neural_index_job','indexed_search_review','neural_index_build','hybrid_search','member_provision','environment_asset_copy','connector_check_intake'))).order_by(WorkbenchRun.created.desc()).limit(100)).all()
             return {'assets':[public(r) for r in records],'runs':[public(r) for r in runs],'mode':settings.mode,'schema_version':CURRENT_SCHEMA,'boundaries':{'provider_connected':False,'provider_execution_enabled':bool(settings.live_inference),'cloud_deployed':False,'retrieval':'Local BM25','workflow_execution':'Dry run only; governed action dispatcher remains separate'}}
 
     @app.post('/v1/workbench',status_code=201)

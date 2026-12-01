@@ -492,10 +492,46 @@ def create_app(settings=None):
     register_workbench(app, factory, settings, human)
     from .inference import register_inference
     register_inference(app, factory, settings, human)
+    from .billing_reviews import register_billing_reviews
+    register_billing_reviews(app,factory,human)
+    from .model_spending import register_model_spending
+    register_model_spending(app,factory,human)
+    from .model_uncertainty import register_model_uncertainty
+    register_model_uncertainty(app,factory,human)
+    from .cost_groups import register_cost_groups
+    register_cost_groups(app,factory,human)
+    from .operational_alerts import register_operational_alerts
+    register_operational_alerts(app,factory,human)
+    from .operational_metrics import register_operational_metrics
+    register_operational_metrics(app,factory,human)
+    from .collector_metrics import register_collector_metrics
+    register_collector_metrics(app,factory,settings,human)
+    from .operational_monitor import register_operational_monitor
+    register_operational_monitor(app,factory,settings,human)
+    from .alert_notifications import register_alert_notifications
+    register_alert_notifications(app,factory,settings,human)
+    from .alert_routing import register_alert_routing
+    register_alert_routing(app,factory,settings,human)
+    from .notification_reviews import register_notification_reviews
+    register_notification_reviews(app,factory,human)
+    from .service_objectives import register_service_objectives
+    register_service_objectives(app,factory,human)
+    from .signed_audit import register_signed_audit
+    register_signed_audit(app,factory,settings,human)
+    from .audit_retention import register_audit_retention
+    register_audit_retention(app,factory,human)
+    from .inference_retention import register_inference_retention
+    register_inference_retention(app,factory,human)
+    from .secret_inputs import register_secret_inputs
+    register_secret_inputs(app,factory,settings,human)
     from .readiness import register_readiness
     register_readiness(app, factory, settings, human)
     from .durable import register_durable
     register_durable(app,factory,settings,human)
+    from .plan_proposals import register_plan_proposals
+    register_plan_proposals(app,factory,settings,human)
+    from .answer_reviews import register_answer_reviews
+    register_answer_reviews(app,factory,human)
     from .documents import register_documents
     register_documents(app,factory,settings,human)
     from .retrieval_checks import register_retrieval_checks
@@ -506,8 +542,20 @@ def create_app(settings=None):
     register_ingestion(app,factory,settings,human)
     from .membership import register_membership
     register_membership(app,factory,settings,human)
+    from .identity_bindings import register_identity_bindings
+    register_identity_bindings(app,factory,settings,human)
     from .hybrid import register_hybrid
     register_hybrid(app,factory,settings,human)
+    from .neural_index_runtime import register_neural_indexes
+    register_neural_indexes(app,factory,settings,human)
+    from .neural_index_jobs import register_index_jobs
+    register_index_jobs(app,factory,settings,human)
+    from .index_collections import register_index_collections
+    register_index_collections(app,factory,settings,human)
+    from .rerank_runtime import register_reranking
+    register_reranking(app,factory,settings,human)
+    from .indexed_search_reviews import register_indexed_search_reviews
+    register_indexed_search_reviews(app,factory,human)
     from .environments import register_environments
     from .session_context import register_session_context, response_context_valid
     register_session_context(app,factory,settings,human)
@@ -516,6 +564,8 @@ def create_app(settings=None):
     register_environment_runtime(app,factory,settings,human)
     from .environment_asset_copy import register_environment_asset_copy
     register_environment_asset_copy(app,factory,settings,human)
+    from .policy_promotion import register_policy_promotion
+    register_policy_promotion(app,factory,settings,human)
     from .connector_checks import register_connector_checks
     register_connector_checks(app,factory,settings,human)
     @app.get('/v1/runtime-context')
