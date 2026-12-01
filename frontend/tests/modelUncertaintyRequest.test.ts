@@ -67,3 +67,33 @@ test("route failure recovery is separate from spend policy, actor and environmen
     liveIntentScope("model-uncertainty-policy", "org", "owner", "development"),
   );
 });
+
+test("manual pause is explicit and retains the limit used after resuming", () => {
+  const request = modelUncertaintyRequest(
+    2,
+    models,
+    { "model-route": "3" },
+    note,
+    { "model-route": true },
+  );
+  assert.deepEqual(request.rules[0], {
+    model_id: "model-route",
+    expected_model_version: 3,
+    unknown_limit: 3,
+    paused: true,
+  });
+  assert.throws(() =>
+    modelUncertaintyRequest(2, models, {}, note, { "model-route": true }),
+  );
+  assert.throws(() =>
+    modelUncertaintyRequest(2, models, { foreign: "1" }, note, {
+      foreign: true,
+    }),
+  );
+  assert.deepEqual(
+    modelUncertaintyRequest(2, models, { "model-route": "3" }, note, {
+      "model-route": false,
+    }),
+    modelUncertaintyRequest(2, models, { "model-route": "3" }, note),
+  );
+});

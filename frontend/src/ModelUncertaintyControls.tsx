@@ -8,6 +8,7 @@ export function ModelUncertaintyControls({ me }: { me: Row }) {
   const [data, setData] = useState<Row | null>(null),
     [history, setHistory] = useState<Row[]>([]),
     [limits, setLimits] = useState<Record<string, string>>({});
+  const [paused, setPaused] = useState<Record<string, boolean>>({});
   const [note, setNote] = useState(""),
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false);
@@ -29,6 +30,11 @@ export function ModelUncertaintyControls({ me }: { me: Row }) {
     if (sequence !== generation.current) return;
     setData(current);
     setHistory(previous.items);
+    setPaused(
+      Object.fromEntries(
+        current.rules.map((rule: Row) => [rule.model_id, rule.paused === true]),
+      ),
+    );
     setLimits(
       Object.fromEntries(
         current.rules.map((rule: Row) => [
@@ -113,6 +119,7 @@ export function ModelUncertaintyControls({ me }: { me: Row }) {
                   data.models,
                   limits,
                   note,
+                  paused,
                 );
                 return sendLiveIntent(sessionStorage, scope, body, (key) =>
                   api("/v1/model-uncertainty-controls", "PUT", body, key),
@@ -127,15 +134,33 @@ export function ModelUncertaintyControls({ me }: { me: Row }) {
                 </legend>
                 <p>
                   {model.unknown_calls} recorded unknown outcomes ·{" "}
-                  {model.blocked
-                    ? "new admissions paused"
-                    : model.unknown_limit
-                      ? "below configured limit"
-                      : "no added limit"}
+                  {model.paused
+                    ? "owner pause active"
+                    : model.blocked
+                      ? "unknown-outcome limit reached"
+                      : model.unknown_limit
+                        ? "below configured limit"
+                        : "no added limit"}
                 </p>
                 <label className="field">
                   <span>
-                    Pause at or above this count (1–100; blank removes limit)
+                    Pause new requests until an owner resumes this route
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={paused[model.id] ?? false}
+                    onChange={(e) =>
+                      setPaused((before) => ({
+                        ...before,
+                        [model.id]: e.target.checked,
+                      }))
+                    }
+                  />
+                </label>
+                <label className="field">
+                  <span>
+                    Unknown-outcome limit after resuming (1–100; blank removes
+                    limit when owner pause is off)
                   </span>
                   <input
                     inputMode="numeric"
@@ -177,10 +202,13 @@ export function ModelUncertaintyControls({ me }: { me: Row }) {
             )}
           </form>
           <p>
-            To reduce unknown counts, review the original outcomes and use the
-            existing owner reconciliation workflow. Updating this policy does
-            not settle charges or change those records. Calls already admitted
-            may still finish or fail.
+            Owner pauses block only new admissions and do not cancel work
+            already admitted. Set an unknown-outcome limit before saving a
+            pause; it remains effective after resuming. To reduce unknown
+            counts, review the original outcomes and use the existing owner
+            reconciliation workflow. Updating this policy does not settle
+            charges or change those records. Calls already admitted may still
+            finish or fail.
           </p>
           <p>
             Pending calls are not counted here; existing concurrency,

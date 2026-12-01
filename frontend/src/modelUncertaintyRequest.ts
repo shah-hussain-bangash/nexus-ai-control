@@ -3,6 +3,7 @@ export function modelUncertaintyRequest(
   models: { id: string; version: number; status: string }[],
   limits: Record<string, string>,
   note: string,
+  paused: Record<string, boolean> = {},
 ) {
   if (!Number.isSafeInteger(version) || version < 0)
     throw Error("Reload the current policy.");
@@ -12,6 +13,14 @@ export function modelUncertaintyRequest(
     /[\u0000-\u001f\u007f]/.test(note)
   )
     throw Error("Use a visible 10–1000 character reason.");
+  for (const [id, value] of Object.entries(paused)) {
+    if (typeof value !== "boolean")
+      throw Error("Use a true or false pause state.");
+    if (value && !limits[id]?.trim())
+      throw Error(
+        "Set a 1–100 outcome limit for each paused route. It applies after resuming.",
+      );
+  }
   const inventory = new Map(models.map((model) => [model.id, model]));
   const rules = Object.entries(limits)
     .filter(([, value]) => value.trim() !== "")
@@ -34,6 +43,7 @@ export function modelUncertaintyRequest(
         model_id: id,
         expected_model_version: model.version,
         unknown_limit: Number(value),
+        ...(paused[id] ? { paused: true } : {}),
       };
     });
   if (rules.length > 100) throw Error("Configure at most 100 model routes.");
