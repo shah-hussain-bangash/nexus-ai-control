@@ -123,11 +123,14 @@ def serialize(db,run):
     data['boundary']='Persistent bounded execution with a pinned business destination. Autonomous model planning and arbitrary customer protocol mapping remain outside this engine.'
     return data
 
-def create_run(db,settings,user,body,key):
+def create_run(db,settings,user,body,key,proposal_source=None):
     if not key or not 8<=len(key)<=128:fail(422,'IDEMPOTENCY_KEY_REQUIRED','Use an 8–128 character idempotency key.')
     # Serialize organization admission before the idempotency and quota reads.
     db.execute(update(Organization).where(Organization.id==user.org_id).values(name=Organization.name))
     request={**body.model_dump(),'destination':connector_identity(settings)}
+    # Server-owned provenance joins the immutable definition and request hash.
+    # Generic API bodies cannot supply this field (RunInput is strict).
+    if proposal_source is not None:request['proposal_source']=proposal_source
     # Preserve the exact legacy immediate-run fingerprint, including nested nulls.
     if body.start_at is None:request.pop('start_at')
     for step in request['steps']:
