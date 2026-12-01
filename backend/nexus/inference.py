@@ -147,11 +147,11 @@ def register_inference(app, factory, settings, human):
             return {'budget_scope':'workspace','admission_scope':'workspace','environment':environment,'enabled': bool(settings.live_inference or settings.ollama_enabled), 'hosted_provider_enabled': bool(settings.live_inference), 'local_ollama_enabled': bool(settings.ollama_enabled), 'period': period(), 'currency': 'USD', 'limit_micro_usd': micro(settings.monthly_budget_usd), 'held_micro_usd': budget.held if budget else 0, 'spent_micro_usd': budget.spent if budget else 0, 'completed_calls': completed, 'calls': [visible_call(db,c,user) for c in calls], 'max_output_tokens': settings.inference_max_output, 'requests_per_minute': settings.inference_requests_per_minute, 'max_inflight': settings.inference_max_inflight, 'boundary': 'Hosted inference uses operator token rates. Local Ollama records zero provider-token cost, excluding hardware and electricity. No business tools. Cloud readiness is not certified.'}
 
     @app.get('/v1/inference-calls')
-    def history(request:Request,q:str=Query('',max_length=120),status:Literal['all','pending','completed','unknown','reconciled']='all',limit:int=Query(10,ge=1,le=25),cursor:str=Query('',max_length=2048)):
+    def history(request:Request,q:str=Query('',max_length=120),status:Literal['all','pending','completed','unknown','reconciled']='all',limit:int=Query(10,ge=1,le=25),cursor:str=Query('',max_length=2048),outcome:Literal['all','answer','truncated','refused','filtered','unclassified']='all'):
         from .inference_history import page
         with factory() as db:
             user=human(request,db)
-            return page(db,settings,user.org_id,q,status,limit,cursor,user=user)
+            return page(db,settings,user.org_id,q,status,limit,cursor,user=user,outcome=outcome)
 
     @app.post('/v1/inference/recover')
     def recover(body:RecoverInput,request:Request):
