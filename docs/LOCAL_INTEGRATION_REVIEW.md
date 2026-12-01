@@ -25,12 +25,15 @@ These seven draft PRs are contiguous review slices of the 25 local commits. Each
 | 5 | [#108](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/108) | 3 | `cc250381e68eca4c904bdd2c1e328cdb0d389644` | Reviewed policy promotion and fixed-scope metrics |
 | 6 | [#109](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/109) | 7 | `06e35bbfa8fae7854a5d1424f6fa169b1263a29a` | Provider contracts, response validation and admission guards |
 | 7 | [#110](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/110) | 3 | `f7b90590df8b4f3a9f07a9c33dc3539d7f5542b4` | Proposal origin, evidence binding and stale-review lifecycle |
+| 8 | [#112](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/112) | 1 | `68d755f910ec2ad02e80f93239516c27abb6cf09` | Repair synthetic inference drill isolation after secret-loader refactor |
 
 Earlier dependency chain: #83 is the local-pilot foundation, #84–#103 extend that foundation in their existing order. Those PR branches are preserved. In particular, #83's branch is the base of #84; moving it to the complete candidate would collapse #84's review diff. A separate `codex/local-pilot-integration-20261201` branch therefore targets main for combined acceptance. The separate integration PR is the proposed merge gate; review slices are decomposition, not instructions to merge a large dependency chain blindly.
 
 Review the existing foundation and #84–#103, then #104–#110, then the combined integration diff against current main. Approval is required before merging the combined candidate. Any base/head change requires rechecking the exact proposed source and its CI; a green intermediate run does not establish final integration acceptance.
 
 ## Evidence and acceptance boundaries
+
+The initial combined candidate `d90567c569d056ce609b8df2bdd09105b837e5ff` reproduced failures in the synthetic inference drill: it patched the removed `inference.os` attribute instead of the current credential loader. PR #112 repairs the disposable drill and its restoration assertions, verifies that mock traffic uses only the disposable credential, and adds a mounted-credential sentinel to the operator-preservation regression. Production inference/permission code is unchanged by this repair. Ten drill checks passed; the strengthened preservation check plus secret-input suite passed 20 checks with one Windows symlink-permission skip. The full initial run is retained separately; those results must not be attributed to this repaired candidate.
 
 Historical local acceptance at f7b9059 used Windows, Python 3.14.8, Node 24.21.0 and Chrome 158.0.8127.37. It recorded 252 scoped backend checks passed / 2 skipped, 16 durable checks passed, 5 supplemental checks passed, 206 frontend checks passed and 26 native recovery checks passed. This is historical evidence for that exact source, not the combined candidate's test result.
 
