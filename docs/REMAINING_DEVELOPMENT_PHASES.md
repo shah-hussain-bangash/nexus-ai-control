@@ -1,0 +1,18 @@
+# Remaining development work queue
+
+This queue follows the source-defined workstreams in `backend/nexus/readiness.py`. It separates software work from later target-environment acceptance. It does not declare a complete production system or turn a dashboard preview into implemented infrastructure.
+
+The selected scope remains a local pilot on this PC, the local reference business gateway, and synthetic recovery tests. Continue source development in review checkouts. Actual records, credentials, live integrations, merges and deployments require their own concrete maintenance/release scope.
+
+| Development area | Current source baseline | Remaining engineering / dependency |
+| --- | --- | --- |
+| Provider resilience — started here | Fixed private failure diagnostics now accompany existing uncertain-outcome accounting, route spending and uncertainty admission controls. | Broader provider-specific response/failure contracts and controlled admission behaviour. Add streaming/fallback only if an agreed workflow requires it; never blindly replay uncertain calls. Live provider acceptance follows source work. |
+| Bounded model-assisted workflows | Saved model JSON can be inspected and explicitly admitted to the governed durable engine; purchases require independent approval. | A complete scoped planning lifecycle and generated-plan validation need an agreed bounded workflow. Arbitrary autonomous tool execution is not enabled by this queue. Customer protocol mapping remains dependent on a selected system; keep the reference gateway for now. |
+| Knowledge intake and retrieval scale | Reviewed TXT/Markdown/CSV/XLSX and existing document/OCR intake, ACL checks, local/hybrid/neural indexing and scoped evaluation controls exist. | Additional agreed formats, larger-corpus engineering and source-permission federation. A real source's mapping requires its authorization contract. Representative bilingual/answer/OCR quality is acceptance work after the relevant code is ready. |
+| Identity and runtime configuration | Membership/SSO binding, deactivation, design copying and local reference business-limit promotion exist. | Automated IdP provisioning/offboarding, workload federation and other configuration-promotion families need their concrete provider/configuration contracts. No IdP account or live configuration is changed here. |
+| Governance and retention | Route budgets/cost groups, statement comparison, reviewed answer/audit payload retention and signed metadata tooling exist. | Broader retention rules, immutable archive adapters, provider-account aggregation and verified billing interfaces. Custody/trust and real provider statements remain operator inputs, not synthetic proof. |
+| Operations and delivery | Operational monitoring/notification controls, scoped metrics export and a separate fixed-scope collector credential exist; isolated recovery tooling remains synthetic. | External collection/logs/traces, process supervision and deployment lifecycle integrations. Actual scheduled backups remain outside the selected synthetic-only recovery scope. No real collector or deployment starts automatically. |
+
+After each bounded source increment, run focused engineering checks and retain its reviewed revision/results. This verification supports development; it is not the later independent acceptance phase.
+
+Keep customer sandbox acceptance, representative generated-answer/plan quality, real SSO/MFA/rotation, live alert delivery, measured RPO/RTO, staging rollback, independent security/load/accessibility and release sign-off separately pending until their real evidence exists.

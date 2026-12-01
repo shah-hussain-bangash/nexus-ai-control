@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ModelCostGroups } from "./ModelCostGroups";
 import { InferenceAnswerRetention } from "./InferenceAnswerRetention";
 import { GeneratedAnswerReviews } from "./GeneratedAnswerReviews";
+import { ProviderFailureNotice } from "./ProviderFailureNotice";
 import { ModelUncertaintyControls } from "./ModelUncertaintyControls";
 import { ModelSpendingControls } from "./ModelSpendingControls";
 import { BillingStatementReviews } from "./BillingStatementReviews";
@@ -435,6 +436,10 @@ export function RuntimeConsole({ me }: { me: Row }) {
                   · chunk {c.chunk}
                 </small>
               ))}
+              <ProviderFailureNotice
+                value={result.result.failure}
+                status={result.status}
+              />
             </div>
           )}
           <div className="runtime-history-heading">
@@ -561,6 +566,10 @@ export function RuntimeConsole({ me }: { me: Row }) {
                       <p>{c.result.answer}</p>
                     </details>
                   )}
+                  <ProviderFailureNotice
+                    value={c.result.failure}
+                    status={c.status}
+                  />
                   {["unknown", "pending"].includes(c.status) &&
                     me.user.role === "owner" && (
                       <details>

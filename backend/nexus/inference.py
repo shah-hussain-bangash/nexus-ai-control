@@ -24,6 +24,7 @@ from .security import fail
 from .service import audit
 from .workbench import asset_for, retrieve, check_guardrail, validate_config
 from .inference_evidence import retrieve_evidence, sources_current, visible_call
+from .provider_failure import ProviderFailure, classify as classify_failure, sanitize as safe_failure
 
 
 MAX_INPUT_GUARDRAILS = 100
@@ -102,7 +103,7 @@ def provider_response(app, url, headers, payload, timeout, max_bytes):
         with client.stream('POST', url, headers=headers, json=payload) as response:
             if time.monotonic() >= deadline: raise ValueError('provider_deadline')
             if response.status_code != 200:
-                raise ValueError('provider_non_success')
+                raise ProviderFailure(response.status_code)
             parts = []; length = 0
             for part in response.iter_bytes():
                 if time.monotonic() >= deadline: raise ValueError('provider_deadline')
@@ -141,6 +142,8 @@ def settle(db, row, ins, outs, status, result):
     runtime_environment(db,row.org_id,row.env)
     for control in ('spend_control','uncertainty_control'):
         if row.result.get(control):result={**result,control:row.result[control]}
+    if status == 'reconciled' and row.result.get('failure'):
+        result = {**result, 'failure': safe_failure(row.result['failure'])}
     charged = cost(ins, outs, {'input': row.input_rate, 'output': row.output_rate})
     changed = db.execute(update(InferenceCall).where(InferenceCall.id == row.id, InferenceCall.org_id == row.org_id, InferenceCall.env == row.env, InferenceCall.status.in_(('pending', 'unknown'))).values(status=status, charged=charged, input_tokens=ins, output_tokens=outs, result=result))
     if changed.rowcount != 1:
@@ -307,14 +310,15 @@ def register_inference(app, factory, settings, human):
                 settle(db, row, result['input_tokens'], result['output_tokens'], 'completed', result)
                 row.duration_ms = round((time.perf_counter()-started)*1000, 3)
                 audit(db, row.org_id, author, 'inference.completed', detail={'call_id': call_id, 'charged_micro_usd': row.charged},env=row.env)
-        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as error:
+            failure = classify_failure(error)
             with factory.begin() as db:
                 row = db.scalar(select(InferenceCall).where(InferenceCall.id==call_id,InferenceCall.org_id==org,InferenceCall.env==environment).with_for_update())
                 if not row:fail(409,'CALL_CONTEXT_CHANGED','The stored call context changed; its reservation needs operator review.')
                 if row.status!='pending':fail(409,'CALL_ALREADY_SETTLED','This call was already settled; refresh its evidence.')
                 row.status = 'unknown'; row.duration_ms = round((time.perf_counter()-started)*1000, 3)
-                row.result = {**{control:row.result[control] for control in ('spend_control','uncertainty_control') if row.result.get(control)},'message': 'Provider outcome is uncertain. Reservation retained. Do not create a duplicate request; an owner must reconcile provider usage.', 'citations': []}
-                audit(db, row.org_id, author, 'inference.unknown', detail={'call_id': call_id},env=row.env)
+                row.result = {**{control:row.result[control] for control in ('spend_control','uncertainty_control') if row.result.get(control)},'message': 'Provider outcome is uncertain. Reservation retained. Do not create a duplicate request; an owner must reconcile provider usage.', 'citations': [], 'failure': failure}
+                audit(db, row.org_id, author, 'inference.unknown', detail={'call_id': call_id, 'failure': failure},env=row.env)
 
         # Commit provider accounting before rechecking delivery access. Revocation
         # cannot undo an outbound call, but must prevent its answer being returned.

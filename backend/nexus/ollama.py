@@ -6,6 +6,7 @@ import time
 import httpx
 
 from .security import fail
+from .provider_failure import ProviderFailure
 
 
 BASE_URL = 'http://127.0.0.1:11434'
@@ -45,7 +46,7 @@ def response(app, model, messages, max_tokens, temperature, timeout, max_bytes):
         with client.stream('POST', BASE_URL + path, json=payload,
                            timeout=httpx.Timeout(remaining, connect=min(10, remaining))) as result:
             if result.status_code != 200:
-                raise ValueError('ollama_non_success')
+                raise ProviderFailure(result.status_code, 'local_metadata' if path == '/api/show' else 'completion')
             parts = []; length = 0
             for part in result.iter_bytes():
                 length += len(part)
