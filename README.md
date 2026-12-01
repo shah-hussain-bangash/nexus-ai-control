@@ -84,6 +84,7 @@ The [local pilot runbook](docs/LOCAL_PILOT_ACCEPTANCE.md) has the repeatable che
 - [All production gaps and ordered next work](docs/PRODUCTION_GAPS_0_16_0.md)
 - [Every planned function and connected boundary](docs/FUNCTION_IMPLEMENTATION_MAP_0_16_0.csv)
 - [Local hybrid retrieval](docs/HYBRID_RETRIEVAL_0_16_0.md)
+- [One result per document in keyword search](docs/LEXICAL_SOURCE_DIVERSITY.md)
 - [Hybrid completion and concurrent source changes](docs/HYBRID_COMPLETION_ORDERING.md)
 - [Local ranking response validation](docs/RANKING_RESPONSE_VALIDATION.md)
 - [Disposable synthetic retrieval test](docs/SYNTHETIC_RETRIEVAL_DRILL.md) — `npm run test:retrieval`
