@@ -82,7 +82,8 @@ publication idempotency, provenance, ACLs and failed-source archival. Existing
 intake/cancellation/deadline checks are retained. OCR checks may skip when the
 operator's OCR engine/language data is unavailable; CSV has no OCR dependency.
 
-This feature does not provide XLSX/TSV support, macro execution, malware scanning,
+XLSX is covered separately in [XLSX intake](XLSX_INTAKE.md).
+This CSV feature does not provide TSV support, macro execution, malware scanning,
 external source synchronization, OCR quality acceptance or production certification.
 No actual customer file, live account, database, credentials or running app is
 changed by this development increment.
