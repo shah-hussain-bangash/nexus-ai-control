@@ -66,6 +66,10 @@ class Settings:
     ingestion_timeout_seconds: int = 30
     audit_signing_key_file: str = ''
     metrics_token: str = ''  
+    operational_metrics_token: str = field(default='', repr=False)
+    operational_metrics_workspace: str = ''
+    operational_metrics_environment: str = ''
+    operational_metrics_owner_id: str = ''
     _secret_input_sources: dict = field(default_factory=dict,init=False,repr=False)
 
     @classmethod
@@ -95,6 +99,8 @@ class Settings:
         from .alert_webhook import validate_webhook
         validate_webhook(self)
         if self.metrics_token and len(self.metrics_token)<32:raise RuntimeError('Metrics token must contain at least 32 characters.')
+        from .collector_metrics import validate_collector
+        validate_collector(self)
         if len(self.secret) < 32 or len(self.agent_secret) < 32 or self.secret == self.agent_secret:
             raise RuntimeError('Generate distinct runtime secrets first: python -m nexus.cli init')
         if self.oidc_ca_bundle and not Path(self.oidc_ca_bundle).is_file():

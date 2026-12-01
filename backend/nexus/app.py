@@ -502,6 +502,10 @@ def create_app(settings=None):
     register_cost_groups(app,factory,human)
     from .operational_alerts import register_operational_alerts
     register_operational_alerts(app,factory,human)
+    from .operational_metrics import register_operational_metrics
+    register_operational_metrics(app,factory,human)
+    from .collector_metrics import register_collector_metrics
+    register_collector_metrics(app,factory,settings,human)
     from .operational_monitor import register_operational_monitor
     register_operational_monitor(app,factory,settings,human)
     from .alert_notifications import register_alert_notifications
@@ -560,6 +564,8 @@ def create_app(settings=None):
     register_environment_runtime(app,factory,settings,human)
     from .environment_asset_copy import register_environment_asset_copy
     register_environment_asset_copy(app,factory,settings,human)
+    from .policy_promotion import register_policy_promotion
+    register_policy_promotion(app,factory,settings,human)
     from .connector_checks import register_connector_checks
     register_connector_checks(app,factory,settings,human)
     @app.get('/v1/runtime-context')

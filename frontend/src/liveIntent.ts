@@ -11,6 +11,7 @@ export function liveIntentScope(
     | "run"
     | "plan-proposal"
     | "answer-review"
+    | "policy-promotion"
     | "document"
     | "document-update"
     | "retrieval-check"
@@ -75,6 +76,13 @@ export async function sendLiveIntent<T extends { id: string; status: string }>(
       (status === 409 &&
         [
           "STALE_VERSION",
+          "POLICY_PROMOTION_CHANGED",
+          "POLICY_PROMOTION_TARGET_BUSY",
+          "POLICY_PROMOTION_POLICY_UNAVAILABLE",
+          "POLICY_PROMOTION_INVALID_LIMITS",
+          "POLICY_PROMOTION_CHECK_FAILED",
+          "POLICY_PROMOTION_CONFIRMATION",
+          "POLICY_PROMOTION_CANCELLED",
           "ANSWER_REVIEW_SOURCE_UNAVAILABLE",
           "ANSWER_REVIEW_SOURCE_CHANGED",
           "ANSWER_REVIEW_INTENT_CANCELLED",
