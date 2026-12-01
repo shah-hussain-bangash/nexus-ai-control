@@ -67,3 +67,71 @@ test("route failure recovery is separate from spend policy, actor and environmen
     liveIntentScope("model-uncertainty-policy", "org", "owner", "development"),
   );
 });
+
+test("manual pause is explicit and retains the limit used after resuming", () => {
+  const request = modelUncertaintyRequest(
+    2,
+    models,
+    { "model-route": "3" },
+    note,
+    { "model-route": true },
+  );
+  assert.deepEqual(request.rules[0], {
+    model_id: "model-route",
+    expected_model_version: 3,
+    unknown_limit: 3,
+    paused: true,
+  });
+  assert.throws(() =>
+    modelUncertaintyRequest(2, models, {}, note, { "model-route": true }),
+  );
+  assert.throws(() =>
+    modelUncertaintyRequest(2, models, { foreign: "1" }, note, {
+      foreign: true,
+    }),
+  );
+  assert.deepEqual(
+    modelUncertaintyRequest(2, models, { "model-route": "3" }, note, {
+      "model-route": false,
+    }),
+    modelUncertaintyRequest(2, models, { "model-route": "3" }, note),
+  );
+});
+
+test("optional pending limits are bounded and omitted for legacy requests", () => {
+  const request = modelUncertaintyRequest(
+    2,
+    models,
+    { "model-route": "3" },
+    note,
+    {},
+    { "model-route": "2" },
+  );
+  assert.equal(request.rules[0].pending_limit, 2);
+  for (const value of ["0", "101", "true", "1.5", "01", " 1 "]) {
+    assert.throws(() =>
+      modelUncertaintyRequest(
+        2,
+        models,
+        { "model-route": "3" },
+        note,
+        {},
+        { "model-route": value },
+      ),
+    );
+  }
+  assert.throws(() =>
+    modelUncertaintyRequest(2, models, {}, note, {}, { "model-route": "1" }),
+  );
+  assert.deepEqual(
+    modelUncertaintyRequest(
+      2,
+      models,
+      { "model-route": "3" },
+      note,
+      {},
+      { "model-route": "" },
+    ),
+    modelUncertaintyRequest(2, models, { "model-route": "3" }, note),
+  );
+});

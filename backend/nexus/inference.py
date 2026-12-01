@@ -24,6 +24,9 @@ from .security import fail
 from .service import audit
 from .workbench import asset_for, retrieve, check_guardrail, validate_config
 from .inference_evidence import retrieve_evidence, sources_current, visible_call
+from .provider_failure import ProviderFailure, classify as classify_failure, sanitize as safe_failure
+from .completion_contract import hosted as validate_completion
+from .provider_json import decode as decode_provider_json, validate_media
 
 
 MAX_INPUT_GUARDRAILS = 100
@@ -102,7 +105,8 @@ def provider_response(app, url, headers, payload, timeout, max_bytes):
         with client.stream('POST', url, headers=headers, json=payload) as response:
             if time.monotonic() >= deadline: raise ValueError('provider_deadline')
             if response.status_code != 200:
-                raise ValueError('provider_non_success')
+                raise ProviderFailure(response.status_code)
+            validate_media(response.headers)
             parts = []; length = 0
             for part in response.iter_bytes():
                 if time.monotonic() >= deadline: raise ValueError('provider_deadline')
@@ -110,27 +114,8 @@ def provider_response(app, url, headers, payload, timeout, max_bytes):
                 if length > max_bytes:
                     raise ValueError('provider_response_limit')
                 parts.append(part)
-            data = json.loads(b''.join(parts))
-    # Provider JSON is untrusted. Check containers before attribute access so
-    # malformed successful responses take the normal uncertain-outcome path.
-    if not isinstance(data, dict):
-        raise ValueError('provider_response_invalid')
-    usage = data.get('usage'); choices = data.get('choices')
-    if not isinstance(usage, dict):
-        raise ValueError('provider_usage_invalid')
-    if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
-        raise ValueError('provider_output_invalid')
-    choice = choices[0]; message = choice.get('message')
-    if not isinstance(message, dict):
-        raise ValueError('provider_output_invalid')
-    ins = usage['prompt_tokens']; outs = usage['completion_tokens']
-    if type(ins) is not int or type(outs) is not int or not 0 <= ins <= 100000000 or not 0 <= outs <= 100000000:
-        raise ValueError('provider_usage_invalid')
-    answer = message.get('content')
-    if message.get('tool_calls') or not isinstance(answer, str) or len(answer) > 100000:
-        raise ValueError('provider_output_invalid')
-    request_id = data.get('id', '')
-    result = {'answer': answer, 'input_tokens': ins, 'output_tokens': outs, 'provider_request_id': str(request_id)[:200], 'finish_reason': str(choice.get('finish_reason', ''))[:60]}
+            data = decode_provider_json(b''.join(parts))
+    result = validate_completion(data, payload.get('max_completion_tokens'))
     # Body reads alone do not cover JSON decoding, validation or stream cleanup.
     # A late result is uncertain: provider usage may already have occurred.
     if time.monotonic() >= deadline: raise ValueError('provider_deadline')
@@ -141,6 +126,8 @@ def settle(db, row, ins, outs, status, result):
     runtime_environment(db,row.org_id,row.env)
     for control in ('spend_control','uncertainty_control'):
         if row.result.get(control):result={**result,control:row.result[control]}
+    if status == 'reconciled' and row.result.get('failure'):
+        result = {**result, 'failure': safe_failure(row.result['failure'])}
     charged = cost(ins, outs, {'input': row.input_rate, 'output': row.output_rate})
     changed = db.execute(update(InferenceCall).where(InferenceCall.id == row.id, InferenceCall.org_id == row.org_id, InferenceCall.env == row.env, InferenceCall.status.in_(('pending', 'unknown'))).values(status=status, charged=charged, input_tokens=ins, output_tokens=outs, result=result))
     if changed.rowcount != 1:
@@ -161,11 +148,11 @@ def register_inference(app, factory, settings, human):
             return {'budget_scope':'workspace','admission_scope':'workspace','environment':environment,'enabled': bool(settings.live_inference or settings.ollama_enabled), 'hosted_provider_enabled': bool(settings.live_inference), 'local_ollama_enabled': bool(settings.ollama_enabled), 'period': period(), 'currency': 'USD', 'limit_micro_usd': micro(settings.monthly_budget_usd), 'held_micro_usd': budget.held if budget else 0, 'spent_micro_usd': budget.spent if budget else 0, 'completed_calls': completed, 'calls': [visible_call(db,c,user) for c in calls], 'max_output_tokens': settings.inference_max_output, 'requests_per_minute': settings.inference_requests_per_minute, 'max_inflight': settings.inference_max_inflight, 'boundary': 'Hosted inference uses operator token rates. Local Ollama records zero provider-token cost, excluding hardware and electricity. No business tools. Cloud readiness is not certified.'}
 
     @app.get('/v1/inference-calls')
-    def history(request:Request,q:str=Query('',max_length=120),status:Literal['all','pending','completed','unknown','reconciled']='all',limit:int=Query(10,ge=1,le=25),cursor:str=Query('',max_length=2048)):
+    def history(request:Request,q:str=Query('',max_length=120),status:Literal['all','pending','completed','unknown','reconciled']='all',limit:int=Query(10,ge=1,le=25),cursor:str=Query('',max_length=2048),outcome:Literal['all','answer','truncated','refused','filtered','unclassified']='all'):
         from .inference_history import page
         with factory() as db:
             user=human(request,db)
-            return page(db,settings,user.org_id,q,status,limit,cursor,user=user)
+            return page(db,settings,user.org_id,q,status,limit,cursor,user=user,outcome=outcome)
 
     @app.post('/v1/inference/recover')
     def recover(body:RecoverInput,request:Request):
@@ -307,14 +294,15 @@ def register_inference(app, factory, settings, human):
                 settle(db, row, result['input_tokens'], result['output_tokens'], 'completed', result)
                 row.duration_ms = round((time.perf_counter()-started)*1000, 3)
                 audit(db, row.org_id, author, 'inference.completed', detail={'call_id': call_id, 'charged_micro_usd': row.charged},env=row.env)
-        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as error:
+            failure = classify_failure(error)
             with factory.begin() as db:
                 row = db.scalar(select(InferenceCall).where(InferenceCall.id==call_id,InferenceCall.org_id==org,InferenceCall.env==environment).with_for_update())
                 if not row:fail(409,'CALL_CONTEXT_CHANGED','The stored call context changed; its reservation needs operator review.')
                 if row.status!='pending':fail(409,'CALL_ALREADY_SETTLED','This call was already settled; refresh its evidence.')
                 row.status = 'unknown'; row.duration_ms = round((time.perf_counter()-started)*1000, 3)
-                row.result = {**{control:row.result[control] for control in ('spend_control','uncertainty_control') if row.result.get(control)},'message': 'Provider outcome is uncertain. Reservation retained. Do not create a duplicate request; an owner must reconcile provider usage.', 'citations': []}
-                audit(db, row.org_id, author, 'inference.unknown', detail={'call_id': call_id},env=row.env)
+                row.result = {**{control:row.result[control] for control in ('spend_control','uncertainty_control') if row.result.get(control)},'message': 'Provider outcome is uncertain. Reservation retained. Do not create a duplicate request; an owner must reconcile provider usage.', 'citations': [], 'failure': failure}
+                audit(db, row.org_id, author, 'inference.unknown', detail={'call_id': call_id, 'failure': failure},env=row.env)
 
         # Commit provider accounting before rechecking delivery access. Revocation
         # cannot undo an outbound call, but must prevent its answer being returned.

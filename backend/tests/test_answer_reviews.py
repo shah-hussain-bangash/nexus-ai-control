@@ -171,3 +171,19 @@ def test_cancelling_an_already_recorded_intent_recovers_without_deleting_review(
     resolved=ctx['client'].post(BASE+'/cancel-intent',headers=h,json={'key':'answer-review-key-0001'})
     assert resolved.json()['id']==recorded['id'] and resolved.json()['status']=='recorded'
     assert len(ctx['client'].get(BASE).json()['items'])==1
+
+
+def test_completion_state_change_invalidates_saved_review(ctx):
+    id = call(ctx)
+    with ctx['db'].begin() as db:
+        row = db.get(InferenceCall,id)
+        row.result = {**row.result, 'response_state':'answer'}
+    h, response = preview(ctx,id)
+    source = response.json()
+    assert save(ctx,h,source).status_code == 201
+    with ctx['db'].begin() as db:
+        row = db.get(InferenceCall,id)
+        row.result = {**row.result, 'response_state':'truncated'}
+    history = ctx['client'].get(BASE).json()['items'][0]
+    assert history['source_available'] and not history['source_current']
+    assert save(ctx,h,source,key='answer-review-key-0002').status_code == 409

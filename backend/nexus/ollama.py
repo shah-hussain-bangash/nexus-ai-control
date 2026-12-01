@@ -1,11 +1,13 @@
 """Opt-in local Ollama adapter. Fixed numeric loopback; never pulls models."""
-import json
 import re
 import time
 
 import httpx
 
 from .security import fail
+from .provider_failure import ProviderFailure
+from .completion_contract import text as completion_text, no_tools
+from .provider_json import decode as decode_provider_json, validate_media
 
 
 BASE_URL = 'http://127.0.0.1:11434'
@@ -45,14 +47,17 @@ def response(app, model, messages, max_tokens, temperature, timeout, max_bytes):
         with client.stream('POST', BASE_URL + path, json=payload,
                            timeout=httpx.Timeout(remaining, connect=min(10, remaining))) as result:
             if result.status_code != 200:
-                raise ValueError('ollama_non_success')
+                raise ProviderFailure(result.status_code, 'local_metadata' if path == '/api/show' else 'completion')
+            validate_media(result.headers,
+                'ollama_metadata_json_invalid' if path == '/api/show' else 'ollama_completion_json_invalid')
             parts = []; length = 0
             for part in result.iter_bytes():
                 length += len(part)
                 if time.monotonic() >= deadline or length > max_bytes:
                     raise ValueError('ollama_response_limit_or_deadline')
                 parts.append(part)
-            value = json.loads(b''.join(parts))
+            value = decode_provider_json(b''.join(parts),
+                'ollama_metadata_json_invalid' if path == '/api/show' else 'ollama_completion_json_invalid')
         if time.monotonic() >= deadline or type(value) is not dict:
             raise ValueError('ollama_invalid_or_late_response')
         return value
@@ -79,7 +84,7 @@ def response(app, model, messages, max_tokens, temperature, timeout, max_bytes):
         data = request(client, '/api/chat', payload)
     message = data.get('message')
     if (data.get('done') is not True or data.get('model') != model or type(message) is not dict or
-            message.get('role') != 'assistant' or message.get('tool_calls')):
+            message.get('role') != 'assistant' or not no_tools(message)):
         raise ValueError('ollama_invalid_output')
     answer = message.get('content')
     ins, outs = data.get('prompt_eval_count'), data.get('eval_count')
@@ -88,7 +93,11 @@ def response(app, model, messages, max_tokens, temperature, timeout, max_bytes):
             type(outs) is not int or not 0 <= outs <= max_tokens):
         raise ValueError('ollama_invalid_output_or_usage')
     reason = data.get('done_reason', '')
-    if type(reason) is not str or len(reason) > 60 or time.monotonic() >= deadline:
+    completion_text(answer,'ollama_invalid_output_or_usage')
+    if type(reason) is not str or reason not in ('','stop','length'):
+        raise ValueError('ollama_invalid_output')
+    if time.monotonic() >= deadline:
         raise ValueError('ollama_invalid_or_late_completion')
     return {'answer': answer, 'input_tokens': ins, 'output_tokens': outs,
-            'provider_request_id': '', 'finish_reason': reason}
+            'provider_request_id': '', 'finish_reason': reason,
+            'response_state':'truncated' if reason=='length' else 'answer'}

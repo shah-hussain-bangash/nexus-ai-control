@@ -52,6 +52,8 @@ def inspect(db, settings, user, source):
     saved = visible_call(db, row, user).get('result', {})
     answer = saved.get('answer') if type(saved) is dict else None
     if (row.status != 'completed' or type(answer) is not str or saved.get('withheld') or
+            saved.get('response_state', 'answer') != 'answer' or
+            saved.get('finish_reason') in ('length', 'content_filter') or
             not 2 <= len(answer) <= 32768):
         fail(409, 'PROPOSAL_SOURCE_UNAVAILABLE', 'A visible completed answer of at most 32 KiB is required.')
     try:

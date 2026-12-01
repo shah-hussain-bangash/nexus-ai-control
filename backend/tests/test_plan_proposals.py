@@ -146,3 +146,21 @@ def test_small_purchase_also_stops_for_independent_workflow_review(ctx):
     auth(ctx)
     assert advance(ctx,run['id'])['status'] == 'succeeded'
     assert ctx['connector'].count() == 2
+
+
+@pytest.mark.parametrize('metadata', [
+    {'response_state':'truncated'}, {'response_state':'refused'},
+    {'response_state':'filtered'}, {'finish_reason':'length'},
+    {'finish_reason':'content_filter'},
+])
+def test_non_answer_completion_cannot_become_workflow(ctx, metadata):
+    h, request, _ = source(ctx)
+    receipt = preview(ctx,h,request).json()
+    with ctx['db'].begin() as db:
+        row = db.get(InferenceCall,request['call_id'])
+        row.result = {**row.result, **metadata}
+    assert preview(ctx,h,request).status_code == 409
+    assert queue(ctx,h,request,receipt).status_code == 409
+    with ctx['db']() as db:
+        assert db.scalar(select(func.count()).select_from(DurableRun)) == 0
+    assert ctx['connector'].count() == 0

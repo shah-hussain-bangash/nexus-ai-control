@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { ModelCostGroups } from "./ModelCostGroups";
 import { InferenceAnswerRetention } from "./InferenceAnswerRetention";
 import { GeneratedAnswerReviews } from "./GeneratedAnswerReviews";
+import { ProviderFailureNotice } from "./ProviderFailureNotice";
+import { CompletionOutcomeNotice } from "./CompletionOutcomeNotice";
 import { ModelUncertaintyControls } from "./ModelUncertaintyControls";
 import { ModelSpendingControls } from "./ModelSpendingControls";
 import { BillingStatementReviews } from "./BillingStatementReviews";
@@ -42,6 +44,7 @@ export function RuntimeConsole({ me }: { me: Row }) {
     next_cursor: null,
   });
   const [statusFilter, setStatusFilter] = useState("all");
+  const [outcomeFilter, setOutcomeFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [historyQuery, setHistoryQuery] = useState("");
   const [pageStack, setPageStack] = useState<string[]>([]);
@@ -55,11 +58,17 @@ export function RuntimeConsole({ me }: { me: Row }) {
     cursor = "",
     filter = statusFilter,
     q = historyQuery,
+    outcome = outcomeFilter,
   ) {
     const request = ++historyRequest.current;
     setHistoryBusy(true);
     try {
-      const params = new URLSearchParams({ limit: "10", status: filter, q });
+      const params = new URLSearchParams({
+        limit: "10",
+        status: filter,
+        q,
+        outcome,
+      });
       if (cursor) params.set("cursor", cursor);
       const page = await api("/v1/inference-calls?" + params);
       if (request === historyRequest.current) {
@@ -435,6 +444,14 @@ export function RuntimeConsole({ me }: { me: Row }) {
                   · chunk {c.chunk}
                 </small>
               ))}
+              <ProviderFailureNotice
+                value={result.result.failure}
+                status={result.status}
+              />
+              <CompletionOutcomeNotice
+                result={result.result}
+                status={result.status}
+              />
             </div>
           )}
           <div className="runtime-history-heading">
@@ -490,8 +507,12 @@ export function RuntimeConsole({ me }: { me: Row }) {
                 disabled={historyBusy}
                 onChange={async (e) => {
                   const filter = e.target.value;
-                  if (await loadHistory("", filter, historyQuery)) {
+                  const outcome = ["all", "completed"].includes(filter)
+                    ? outcomeFilter
+                    : "all";
+                  if (await loadHistory("", filter, historyQuery, outcome)) {
                     setStatusFilter(filter);
+                    setOutcomeFilter(outcome);
                     setPageStack([]);
                   }
                 }}
@@ -503,6 +524,30 @@ export function RuntimeConsole({ me }: { me: Row }) {
                 )}
               </select>
             </label>
+            <label>
+              Completion outcome
+              <select
+                value={outcomeFilter}
+                disabled={historyBusy}
+                onChange={async (e) => {
+                  const outcome = e.target.value;
+                  if (await loadHistory("", "all", historyQuery, outcome)) {
+                    setOutcomeFilter(outcome);
+                    setStatusFilter("all");
+                    setPageStack([]);
+                  }
+                }}
+              >
+                <option value="all">All outcomes</option>
+                <option value="answer">Answer reported</option>
+                <option value="truncated">Output limit reported</option>
+                <option value="refused">Structured refusal</option>
+                <option value="filtered">Content filtered</option>
+                <option value="unclassified">
+                  Unclassified completed records
+                </option>
+              </select>
+            </label>
             <button
               type="submit"
               className="btn btn-outline"
@@ -511,6 +556,11 @@ export function RuntimeConsole({ me }: { me: Row }) {
               Search history
             </button>
           </form>
+          <p className="muted">
+            Outcome filters match recorded completed calls only. An answer
+            reported by a provider is not a quality assessment. Older
+            unclassified records are not inferred to be answers.
+          </p>
           <div className="history-pager">
             <span aria-live="polite">
               Page {pageStack.length + 1} · {history.items.length} records{" "}
@@ -561,6 +611,14 @@ export function RuntimeConsole({ me }: { me: Row }) {
                       <p>{c.result.answer}</p>
                     </details>
                   )}
+                  <ProviderFailureNotice
+                    value={c.result.failure}
+                    status={c.status}
+                  />
+                  <CompletionOutcomeNotice
+                    result={c.result}
+                    status={c.status}
+                  />
                   {["unknown", "pending"].includes(c.status) &&
                     me.user.role === "owner" && (
                       <details>
