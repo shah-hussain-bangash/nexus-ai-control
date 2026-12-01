@@ -3,6 +3,7 @@ import { api } from "./api";
 import { sessionContext, type ContextSnapshot } from "./sessionContext";
 import { sendLiveIntent, liveIntentScope } from "./liveIntent";
 import { readRecovery, acknowledgeRecovery } from "./inferenceRecovery";
+import { proposalNeedsFreshReview } from "./proposalReviewLifecycle";
 
 type Row = Record<string, any>;
 export function PlanProposalPanel({
@@ -76,7 +77,13 @@ export function PlanProposalPanel({
         onQueued(run);
       }
     } catch (e) {
-      if (sessionContext.current(snapshot)) setError((e as Error).message);
+      if (sessionContext.current(snapshot)) {
+        if (proposalNeedsFreshReview(e)) {
+          setPreview(null);
+          setConfirmation("");
+        }
+        setError((e as Error).message);
+      }
     } finally {
       setPending(readRecovery(sessionStorage, scope));
       setBusy(false);
@@ -163,6 +170,7 @@ export function PlanProposalPanel({
           onChange={(e) => {
             setCall(e.target.value);
             setPreview(null);
+            setConfirmation("");
           }}
           maxLength={64}
         />
@@ -175,6 +183,7 @@ export function PlanProposalPanel({
           onChange={(e) => {
             setAgent(e.target.value);
             setPreview(null);
+            setConfirmation("");
           }}
         >
           <option value="">Choose an active agent</option>
@@ -208,6 +217,18 @@ export function PlanProposalPanel({
       {visible && (
         <div>
           <h3>Review proposed workflow</h3>
+          <button
+            className="btn btn-outline"
+            disabled={busy || !!pending}
+            onClick={() => {
+              if (busy || pending) return;
+              setPreview(null);
+              setConfirmation("");
+              setError("");
+            }}
+          >
+            Discard preview
+          </button>
           <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
             {JSON.stringify(preview.value.workflow, null, 2)}
           </pre>

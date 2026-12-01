@@ -4,7 +4,7 @@ from fastapi import Request, Header
 from pydantic import Field, ValidationError
 from sqlalchemy import select, update
 from .schemas import Strict, PurchaseArguments, SupplierArguments
-from .db import InferenceCall, Agent, Tool, Grant, Policy, Organization, DurableRun
+from .db import InferenceCall, Agent, Tool, Grant, Policy, Organization, DurableRun, Audit
 from .durable import StepInput, RunInput, create_run, serialize, event
 from .inference_evidence import visible_call
 from .runtime_context import runtime_environment
@@ -118,10 +118,25 @@ def register_plan_proposals(app, factory, settings, human):
                 fail(409, 'PROPOSAL_CONFIRMATION', 'Type QUEUE REVIEWED PROPOSAL after reviewing every step.')
             if body.preview_digest != result['preview_digest']:
                 fail(409, 'PROPOSAL_CHANGED', 'The answer, agent, grants, tools, policy or destination changed. Preview again.')
-            existing = db.scalar(select(DurableRun.id).where(DurableRun.org_id == user.org_id,
+            origin = {'call_id': body.call_id, 'preview_digest': body.preview_digest}
+            existing = db.scalar(select(DurableRun).where(DurableRun.org_id == user.org_id,
                 DurableRun.env == runtime_environment(db, user.org_id), DurableRun.author_id == user.id,
                 DurableRun.idem_key == idempotency_key))
-            run = create_run(db, settings, user, workflow, idempotency_key)
+            binding = origin
+            if existing:
+                if 'proposal_source' in existing.definition:
+                    matched = existing.definition['proposal_source'] == origin
+                else:
+                    # Legacy proposal runs predate immutable provenance. Only
+                    # their one original scoped review event can establish it.
+                    reviews = db.scalars(select(Audit).where(Audit.org_id == user.org_id,
+                        Audit.env == existing.env, Audit.event == 'agent_run.proposal_reviewed',
+                        Audit.detail['run_id'].as_string() == existing.id).limit(2)).all()
+                    matched = len(reviews) == 1 and all(reviews[0].detail.get(k) == v for k, v in origin.items())
+                    binding = None
+                if not matched:
+                    fail(409, 'PROPOSAL_INTENT_CONFLICT', 'This key is not bound to this reviewed proposal. Recover the existing run using its original key; use a new key only for a separate intentional workflow.')
+            run = create_run(db, settings, user, workflow, idempotency_key, proposal_source=binding)
             # No prompt, answer text, arguments or credentials are copied to the audit event.
             if not existing:
                 event(db, run, user.id, 'proposal_reviewed', {'call_id': body.call_id, 'preview_digest': body.preview_digest})
