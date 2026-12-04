@@ -1,5 +1,5 @@
 """Run API/auth/uncertain-effect acceptance inside a disposable constrained image."""
-import argparse,hashlib,json,subprocess
+import argparse,hashlib,json,secrets,subprocess
 from pathlib import Path
 
 PROBE=r'''
@@ -75,16 +75,40 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--image',required=True);parser.add_argument('--output',required=True,type=Path)
     args=parser.parse_args()
     if args.output.exists():parser.error('Choose a new output receipt')
+    args.output.parent.mkdir(parents=True,exist_ok=True)
     actual=subprocess.check_output(['docker','image','inspect',args.image,'--format','{{.Id}}'],text=True).strip()
-    result=subprocess.run(['docker','run','--rm','-i','--network','none','--read-only','--cap-drop','ALL',
-        '--security-opt','no-new-privileges','--tmpfs','/tmp:rw,noexec,nosuid,size=128m','--memory','512m','--cpus','1',
-        '--entrypoint','python',actual,'-'],input=PROBE,capture_output=True,encoding='utf-8',errors='replace',timeout=120)
+    token=secrets.token_hex(16)
+    container='nexus-governed-probe-'+token
+    timed_out=False
+    try:
+        try:
+            result=subprocess.run(['docker','run','--rm','--name',container,'--label','io.nexus.verification='+token,
+                '-i','--network','none','--read-only','--cap-drop','ALL',
+                '--security-opt','no-new-privileges','--tmpfs','/tmp:rw,noexec,nosuid,size=128m','--memory','512m','--cpus','1',
+                '--entrypoint','python',actual,'-'],input=PROBE,capture_output=True,encoding='utf-8',errors='replace',timeout=120)
+        except subprocess.TimeoutExpired:
+            timed_out=True
+    finally:
+        # Killing the Docker client on timeout does not stop its daemon-owned container.
+        # A matching random ownership label is required before removing anything.
+        inspection=subprocess.run(['docker','container','inspect',container,'--format','{{json .Config.Labels}}'],
+            capture_output=True,encoding='utf-8',errors='replace',timeout=10)
+        if inspection.returncode==0:
+            if json.loads(inspection.stdout).get('io.nexus.verification')!=token:
+                raise SystemExit('Probe ownership could not be confirmed; no container was removed')
+            removed=subprocess.run(['docker','container','rm','--force',container],capture_output=True,timeout=15)
+            if removed.returncode:raise SystemExit('Owned probe cleanup failed; no pass receipt written')
+        elif inspection.returncode!=1 or 'No such container' not in inspection.stderr:
+            raise SystemExit('Probe cleanup could not be verified; no pass receipt written')
+    if timed_out:raise SystemExit('Image probe exceeded120 seconds; owned container cleanup completed; no pass receipt written')
     if result.returncode:
-        args.output.with_suffix('.private.log').write_text(result.stdout+result.stderr,encoding='utf-8')
+        log=args.output.with_name(args.output.stem+'.'+token+'.private.log')
+        with log.open('x',encoding='utf-8') as stream:stream.write(result.stdout+result.stderr)
         raise SystemExit('Image acceptance failed; inspect private log, no pass receipt written')
     report=json.loads(result.stdout.strip().splitlines()[-1]);assert report['passed']
     report['image_id']=actual;report['probe_sha256']=hashlib.sha256(PROBE.encode()).hexdigest()
-    args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    report['owned_container_cleanup_verified']=True
+    with args.output.open('x',encoding='utf-8') as stream:stream.write(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'passed':True,'checks':len(report['checks']),'image_id':actual,'python':report['python'],'openssl':report['openssl']}))
 
 if __name__=='__main__':main()
