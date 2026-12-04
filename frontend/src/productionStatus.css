@@ -53,6 +53,12 @@
 .production-status-available strong { color: var(--status-text); }
 .production-status-available .btn { margin-top: 12px; }
 .production-status-working { border-color: #39877b; }
+.production-status-summary { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.production-status-summary > span { padding: 8px 12px; border: 1px solid var(--status-border); border-radius: 8px; color: var(--status-text); }
+.production-status-upgrade { padding: 16px; margin: 16px 0; border: 1px solid var(--status-border); border-left: 3px solid #e9b85d; border-radius: 8px; }
+.production-status-upgrade strong { color: var(--status-text); }
+.production-status-upgrade a { color: var(--status-text); text-decoration: underline; text-underline-offset: 3px; }
+.production-status-upgrade a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .production-status-work strong { color: var(--status-text); }
 .production-status-work li { padding: 12px; border: 1px solid var(--status-border); border-radius: 8px; }
 .production-status-work li::marker { font-weight: 700; color: var(--status-text); }
