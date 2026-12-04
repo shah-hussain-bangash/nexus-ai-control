@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+[![NEXUS checks](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/workflows/ci.yml)
+
 NEXUS is a control plane for AI agents that request access to enterprise tools and data. It evaluates policy, routes sensitive actions to an independent reviewer, and records the outcome after a worker verifies the result.
 
 The current review source uses database schema 12 and supports governed runtime
