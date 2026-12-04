@@ -1,6 +1,7 @@
 """Authenticated Chromium regression test against the built console and a real worker."""
 
 import os
+import re
 import secrets
 import socket
 import subprocess
@@ -22,6 +23,19 @@ from nexus.db import migrate
 
 BACKEND = Path(__file__).resolve().parents[1]
 FRONTEND = BACKEND.parent / "frontend" / "dist"
+
+
+class DisposableWorkspace(tuple):
+    def __repr__(self):
+        return "<disposable browser workspace; credentials redacted>"
+
+
+def capture_evidence(target, filename):
+    directory = os.environ.get("NEXUS_BROWSER_EVIDENCE_DIR")
+    if directory:
+        destination = Path(directory)
+        destination.mkdir(parents=True, exist_ok=True)
+        target.screenshot(path=str(destination / filename))
 
 
 @pytest.fixture
@@ -72,7 +86,7 @@ def workspace(tmp_path):
                         time.sleep(0.1)
                     else:
                         pytest.fail("NEXUS API did not become ready.")
-                yield origin, password, app.state.connector
+                yield DisposableWorkspace((origin, password, app.state.connector))
             finally:
                 server.should_exit = True
                 api.join(timeout=10)
@@ -108,6 +122,7 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace):
             page.on("pageerror", lambda error: exceptions.append(str(error)))
 
         sign_in(owner, origin, "owner@nexus.local", password)
+        capture_evidence(owner.locator(".production-status"), "remaining-work.png")
         owner.get_by_role("button", name="Run governed action").click()
         owner.locator('select[name="agent"]').select_option(label="Procurement Atlas")
         owner.locator('select[name="tool"]').select_option(label="Purchase requests")
@@ -128,7 +143,8 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace):
         assert ledger.count() == 0
 
         sign_in(reviewer, origin, "reviewer@nexus.local", password)
-        reviewer.get_by_role("link", name="Human approvals", exact=True).click()
+        expect(reviewer.locator('a[href="#approvals"] .nav-count')).to_have_text("1")
+        reviewer.get_by_role("link", name=re.compile(r"^Human approvals(?:\s*\d+)?$")).click()
         reviewer.get_by_role("button", name="Review request").click()
         expect(reviewer.get_by_text("Immutable SHA-256 fingerprint")).to_be_visible()
         reviewer.locator('textarea[name="comment"]').fill("Independently reviewed the synthetic purchase.")
@@ -157,4 +173,5 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace):
         assert ledger.count() == 1
         assert ledger.lookup(action["id"])["amount"] == "12500.00"
         assert not exceptions
+        capture_evidence(owner, "verified-action.png")
         browser.close()

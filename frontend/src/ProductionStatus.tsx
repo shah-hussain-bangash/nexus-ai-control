@@ -11,24 +11,28 @@ const available = [
   ["Synthetic recovery exercises", "Inspect readiness and recovery evidence from disposable synthetic tests.", "operations"],
 ];
 
-const remaining = [
-  ["Customer integrations", "Connect an approved real business system and validate purchasing, idempotency, tenant isolation and recovery. Current exercises use synthetic systems."],
-  ["Autonomous agents", "Implement model-driven planning and validate real customer workflows."],
-  ["Document ingestion & OCR", "Assess OCR quality, expand file compatibility and complete deployment acceptance."],
-  ["Advanced retrieval", "Add neural embeddings, vector indexing, scalable retrieval and reranking, then validate broader bilingual relevance."],
-  ["Answer quality", "Evaluate representative English and Arabic accuracy, grounding, citation correctness, unsupported-question refusals and malicious-document handling."],
-  ["Provider resilience", "Validate model-specific failure behavior and add streaming or fallback where required."],
-  ["Cost governance", "Validate hosted-provider invoice reconciliation, account-level spending controls and evidence retention."],
-  ["Identity lifecycle", "Verify MFA, automated user provisioning and offboarding, and workload federation."],
-  ["Workspace lifecycle", "Implement general configuration promotion and accept pilot environment and membership lifecycle operations."],
-  ["Secrets & network security", "Complete managed-secret injection and rotation, reviewed HTTPS and private networking, and deployment-enforced outbound restrictions."],
-  ["Monitoring & alerts", "Connect continuous external metrics, logs and traces, service objectives and notifications, then verify alert delivery."],
-  ["Audit protection", "Add authenticated evidence, immutable off-host storage and enforced retention."],
-  ["Backup operations", "Configure scheduled encrypted backups, protected key custody and retention. Accept deployment recovery and measure recovery-time and recovery-point objectives. Current scope is synthetic recovery only."],
-  ["Deployment & rollback", "Review deployment images, validate staged rollout and rollback, and record deployment-specific recovery evidence."],
-  ["Independent validation", "Complete independent security review, dependency and image scans, penetration testing, load and soak tests, and accessibility and device assessment."],
-  ["Release operations", "Approve operating procedures, support ownership, representative workflow acceptance and named operator sign-off."],
+const remaining: { title: string; description: string; category: "Development" | "Operational setup" | "Acceptance testing"; status?: string }[] = [
+  { title: "Existing-workspace upgrade review", category: "Operational setup", status: "Per workspace", description: "Check an existing workspace's source and schema before applying an update. Preserve accounts and records, test a separate restored copy, and record the upgrade outcome in that workspace's acceptance evidence." },
+  { title: "Customer integrations", category: "Development", description: "Map an approved real business system and validate purchasing, duplicate prevention, tenant isolation and recovery. Current execution uses synthetic systems." },
+  { title: "Autonomous agents", category: "Development", description: "If required for the selected pilot, add autonomous model planning and evaluate generated plans and real customer workflows. Bounded governed workflows already exist." },
+  { title: "Document ingestion & OCR", category: "Development", description: "Extend file-format support where required and assess representative OCR quality. Validate the selected intake scope in its target environment." },
+  { title: "Advanced retrieval & document permissions", category: "Development", description: "Adopt the approved source's optional neural indexing and reranking controls, then assess larger corpora and bilingual relevance. Source permission federation remains open." },
+  { title: "Answer quality", category: "Acceptance testing", description: "Evaluate representative English and Arabic accuracy, grounding, citations, unsupported-question refusals, malicious-document handling and reviewer agreement." },
+  { title: "Provider resilience", category: "Acceptance testing", description: "Accept live model-provider behavior and model-specific failures. Add streaming or fallback only where the selected workflow requires them." },
+  { title: "Cost governance", category: "Development", description: "Complete provider-verified invoice reconciliation, broader provider-account aggregation and retention policies. Recorded usage controls do not verify provider billing." },
+  { title: "Identity lifecycle", category: "Development", description: "Complete automated identity-provider provisioning and offboarding, workload federation and live MFA acceptance." },
+  { title: "Workspace lifecycle", category: "Development", description: "Extend reviewed configuration promotion and validate pilot environment and membership lifecycle operations." },
+  { title: "Secrets & network security", category: "Operational setup", description: "Establish managed-secret custody and rotation, reviewed HTTPS/private networking and enforced outbound restrictions in the selected deployment." },
+  { title: "Monitoring & alerts", category: "Operational setup", description: "Connect external metrics, logs and traces; supervise background services; verify real alert delivery, response ownership and representative service objectives." },
+  { title: "Audit protection", category: "Operational setup", description: "Accept signing-key trust and custody, immutable off-host archives and broader retention rules. Optional signing controls in the approved source still require operational acceptance." },
+  { title: "Backup operations", category: "Operational setup", description: "Scheduled actual-record backups, protected off-host keys, retention and deployment restore/cutover remain open. Measure recovery-time and recovery-point objectives. Current authorized recovery scope remains synthetic tests only." },
+  { title: "Image security findings", category: "Acceptance testing", description: "The approved source's 1 December 2026 image scan recorded zero Critical and 82 High OS-package matches. Review applicability and vendor fixes and record deployment disposition. This is not a scan of this running workspace." },
+  { title: "Deployment & rollback", category: "Operational setup", description: "Validate TLS, staged rollout, compatible rollback and deployment-specific recovery. Cloud deployment remains deferred." },
+  { title: "Independent validation", category: "Acceptance testing", description: "Complete independent security assessment, penetration testing, representative load/soak tests, keyboard/screen-reader checks and device accessibility assessment." },
+  { title: "Release operations", category: "Operational setup", description: "Agree operating procedures, support/on-call responsibilities, data ownership, privacy and retention decisions, representative workflow acceptance and explicit risk approval. No organizational owners or approvals are assumed." },
 ];
+
+const workCategories = ["Development", "Operational setup", "Acceptance testing"] as const;
 
 export function ProductionStatus({ onNavigate }: { onNavigate: (view: string) => void }) {
   return (
@@ -60,11 +64,23 @@ export function ProductionStatus({ onNavigate }: { onNavigate: (view: string) =>
           </li>
         ))}
       </ul>
-      <h3>{remaining.length} capabilities and acceptance gaps</h3>
-      <p>Some capabilities are partially implemented. The items below describe the remaining implementation or acceptance work before production.</p>
+      <h3>Remaining work · {remaining.length} areas</h3>
+      <p>Review snapshot: 4 December 2026. Some capabilities are partially implemented; each item below identifies the next development, setup or acceptance step.</p>
+      <div className="production-status-summary" aria-label="Remaining work by category">
+        {workCategories.map(category => (
+          <span key={category}><strong>{remaining.filter(item => item.category === category).length}</strong> {category}</span>
+        ))}
+      </div>
+      <div className="production-status-upgrade">
+        <strong>Approved integration · Workspace upgrade checkpoint</strong>
+        <p>The linked source passed its integration checks. Verify the source and schema used by your account workspace and record a controlled upgrade before treating that workspace as updated. This is a dated project review.</p>
+        <a href="https://github.com/shah-hussain-bangash/nexus-ai-control/pull/111" target="_blank" rel="noreferrer">December 1 integration</a>
+        {" · "}
+        <a href="https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/46647354480" target="_blank" rel="noreferrer">December 1 integration checks</a>
+      </div>
       <ol className="production-status-work">
-        {remaining.map(([title, description]) => (
-          <li key={title}><strong>{title}</strong><span className="production-status-pending">Work remaining</span><p>{description}</p></li>
+        {remaining.map(({ title, description, category, status }) => (
+          <li key={title}><strong>{title}</strong><span className="production-status-pending">{category} · {status ?? "Open"}</span><p>{description}</p></li>
         ))}
       </ol>
       <div className="production-status-followup">
