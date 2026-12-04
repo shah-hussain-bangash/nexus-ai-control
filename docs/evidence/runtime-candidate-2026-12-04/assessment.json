@@ -280,5 +280,6 @@
     "https://ubuntu.com/security/CVE-2026-95619",
     "https://ubuntu.com/security/CVE-2026-102010",
     "https://packages.ubuntu.com/gcc-16"
-  ]
+  ],
+  "record_scope": "Historical initial assessment before gcc-recovery-follow-up.json. The original default-pool failure is retained; latest explicit-network recovery passed24 fixture/55 runtime checks."
 }
