@@ -1,6 +1,8 @@
 # Ubuntu 26.04 runtime candidate — 4 December 2026
 
-**Decision: HOLD — experimental, not adopted.** The root Dockerfile and application code remain unchanged. This candidate is separate from unmerged PR115 head `c0dd93040204119af3904840230f1e43068b8dd3`. Its application modules use that revision; the additional candidate recipe is identified independently by SHA256 `ce1b6f5c2fe23ce6a8260023cf93676cc57b094f65f05b899e1c843cd54abe31`. No existing-account workspace, credentials, settings, live data or Docker daemon configuration changed.
+**Decision: HOLD — experimental, not adopted.**
+
+A later [Medium/dependency review](../medium-review-2026-12-04/README.md) updates PyJWT in a separate local candidate image, records192 auth passes on each of Windows/Linux, and accounts for all290 original Medium matches. Image identities/results below remain historical to their stated revisions. The root Dockerfile and application code remain unchanged. This candidate is separate from unmerged PR115 head `c0dd93040204119af3904840230f1e43068b8dd3`. Its application modules use that revision; the additional candidate recipe is identified independently by SHA256 `ce1b6f5c2fe23ce6a8260023cf93676cc57b094f65f05b899e1c843cd54abe31`. No existing-account workspace, credentials, settings, live data or Docker daemon configuration changed.
 
 ## GCC and recovery follow-up — 4 December 2026
 
