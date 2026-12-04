@@ -148,11 +148,13 @@ def main():
                     'before_reconciliation':before_reconciliation,'expired_claim_signal':expired_signal,'after':after},
                 'boundary':'Bounded local in-process synthetic workload, not load acceptance, network latency, multi-host scale, exactly-once delivery or real customer acceptance. CPU/RSS cover this process including threads; RSS sampling can miss peaks. Seed/auth setup and fault probes excluded from timed successful workload. Worker shutdown tested separately.'}
             assert samples and not errors
-            args.output.parent.mkdir(parents=True,exist_ok=True)
-            args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-            print(json.dumps({'passed':True,'actions':args.actions,'workers':args.workers,'measurement':report['measurement']}))
         finally:
             stop.set()
             app.state.engine.dispose()
+    # A successful workload receipt also requires successful disposal and cleanup.
+    report['cleanup_passed']=True
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({'passed':True,'cleanup_passed':True,'actions':args.actions,'workers':args.workers,'measurement':report['measurement']}))
 
 if __name__=='__main__':main()
