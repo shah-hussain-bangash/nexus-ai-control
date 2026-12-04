@@ -95,7 +95,18 @@ def main():
             stalled=snapshot()
             def drain(_):
                 consumed=0
-                while run_once(factory,settings,connector):consumed+=1
+                deadline=time.monotonic()+30
+                while True:
+                    if time.monotonic()>deadline:raise RuntimeError('Bounded queue drain deadline exceeded')
+                    if run_once(factory,settings,connector):
+                        consumed+=1
+                        continue
+                    # A lost compare-and-set is not an empty queue. Keep the
+                    # bounded worker alive while another queued action exists.
+                    with factory() as db:
+                        queued=db.scalar(select(Action.id).where(Action.status=='queued').limit(1))
+                    if queued is None:break
+                    time.sleep(.005)
                 return consumed
             dispatch_start=time.perf_counter()
             with ThreadPoolExecutor(max_workers=args.workers) as pool:claims=list(pool.map(drain,range(args.workers)))
