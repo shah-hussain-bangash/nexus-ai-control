@@ -1,0 +1,284 @@
+{
+  "review_date": "2026-12-04",
+  "scope": "Experimental alternative runtime assessment only; no adoption, merge or existing-account upgrade",
+  "application_source_revision": "c0dd93040204119af3904840230f1e43068b8dd3",
+  "candidate_base": {
+    "requested": "ubuntu:26.04",
+    "id": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd",
+    "repo_digests": [
+      "ubuntu@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+    ],
+    "architecture": "amd64",
+    "os": "linux"
+  },
+  "candidate_image_id": "sha256:4078a790600339c209c1720113401099d821996b66e01a51ed8b2b054be48f80",
+  "candidate_dockerfile_sha256": "ce1b6f5c2fe23ce6a8260023cf93676cc57b094f65f05b899e1c843cd54abe31",
+  "build_elapsed_seconds": 1.115,
+  "initial_uncached_build_elapsed_seconds": 77.575,
+  "baseline": {
+    "retained_image_id": "sha256:2c4b56434a99e41a919320f4c80a90c5bc59eea5caa4fcba32ff69b5b23d644d",
+    "counts": {
+      "Medium": 85,
+      "High": 82,
+      "Negligible": 55,
+      "Low": 13,
+      "Unknown": 4
+    },
+    "scope": "Historical retained image, cataloged with pinned Linux Syft and unchanged Grype DB on same review date"
+  },
+  "candidate": {
+    "counts": {
+      "Medium": 290,
+      "Low": 9
+    },
+    "inventory_packages": 148,
+    "target_matches": [],
+    "inventory_tool": {
+      "name": "syft",
+      "version": "1.57.2"
+    },
+    "scanner": {
+      "name": "grype",
+      "version": "0.122.1"
+    },
+    "database": {
+      "schemaVersion": "v6.1.10",
+      "built": "2026-12-04T06:21:49Z",
+      "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-04T00:27:45Z_1796365309.tar.zst?checksum=sha256%3A6e4e69bb66b7b2d14337629042272975189baeb9d1d4dec5668df1a77e57bbb7",
+      "valid": true
+    },
+    "archive_sha256": "f8f25dbfe8085fc261c11f98af55a9dfa312677b802b976b57641781c013596d",
+    "suppression_changes": false,
+    "owned_scanner_container_cleanup": true
+  },
+  "verification": {
+    "governed_image": {
+      "passed": true,
+      "checks": 21,
+      "owned_cleanup": true
+    },
+    "native_checks": [
+      {
+        "name": "numpy_native_linear_algebra",
+        "passed": true
+      },
+      {
+        "name": "pdfium_and_pillow_render",
+        "passed": true
+      },
+      {
+        "name": "cryptography_authenticated_roundtrip",
+        "passed": true
+      }
+    ],
+    "in_process_recovery": {
+      "passed": true,
+      "checks_passed": 39,
+      "steps": [
+        {
+          "id": "source_runtime_is_disposable_and_synthetic",
+          "passed": true
+        },
+        {
+          "id": "source_login_and_marker_saved",
+          "passed": true
+        },
+        {
+          "id": "second_workspace_has_its_own_owner_and_marker",
+          "passed": true
+        },
+        {
+          "id": "source_synthetic_receipt_saved",
+          "passed": true
+        },
+        {
+          "id": "source_has_four_disposable_accounts",
+          "passed": true
+        },
+        {
+          "id": "quiesced_encrypted_fixture_created",
+          "passed": true
+        },
+        {
+          "id": "wrong_key_creates_no_recovery_directory",
+          "passed": true
+        },
+        {
+          "id": "existing_source_directory_rejected",
+          "passed": true
+        },
+        {
+          "id": "authenticated_copy_never_activates_application",
+          "passed": true
+        },
+        {
+          "id": "all_control_records_recovered",
+          "passed": true
+        },
+        {
+          "id": "all_business_records_recovered",
+          "passed": true
+        },
+        {
+          "id": "inspection_plaintext_temporaries_removed",
+          "passed": true
+        },
+        {
+          "id": "recovered_runtime_remains_synthetic",
+          "passed": true
+        },
+        {
+          "id": "recovered_schema_ready_without_migration",
+          "passed": true
+        },
+        {
+          "id": "anonymous_recovered_access_blocked",
+          "passed": true
+        },
+        {
+          "id": "copied_session_preserves_owner_and_staging_context",
+          "passed": true
+        },
+        {
+          "id": "copied_session_can_be_revoked",
+          "passed": true
+        },
+        {
+          "id": "revoked_copied_session_cannot_authenticate",
+          "passed": true
+        },
+        {
+          "id": "recovered_credentials_allow_fresh_login",
+          "passed": true
+        },
+        {
+          "id": "live_inference_disabled",
+          "passed": true
+        },
+        {
+          "id": "recovered_marker_is_readable",
+          "passed": true
+        },
+        {
+          "id": "recovered_write_requires_csrf",
+          "passed": true
+        },
+        {
+          "id": "recovered_local_prompt_preview_works",
+          "passed": true
+        },
+        {
+          "id": "recovered_auditor_can_read",
+          "passed": true
+        },
+        {
+          "id": "recovered_auditor_cannot_write",
+          "passed": true
+        },
+        {
+          "id": "new_records_can_be_written_to_recovered_copy",
+          "passed": true
+        },
+        {
+          "id": "recovered_revision_can_advance",
+          "passed": true
+        },
+        {
+          "id": "stale_recovered_revision_rejected",
+          "passed": true
+        },
+        {
+          "id": "recovered_original_revision_retained",
+          "passed": true
+        },
+        {
+          "id": "second_owner_restores_only_its_workspace_context",
+          "passed": true
+        },
+        {
+          "id": "second_workspace_lists_only_its_recovered_marker",
+          "passed": true
+        },
+        {
+          "id": "cross_workspace_history_is_hidden",
+          "passed": true
+        },
+        {
+          "id": "cross_workspace_edit_is_blocked",
+          "passed": true
+        },
+        {
+          "id": "cross_workspace_run_is_blocked",
+          "passed": true
+        },
+        {
+          "id": "second_owner_can_write_only_its_recovered_workspace",
+          "passed": true
+        },
+        {
+          "id": "primary_workspace_remains_isolated_after_other_owner_writes",
+          "passed": true
+        },
+        {
+          "id": "synthetic_receipt_preserved_without_redispatch",
+          "passed": true
+        },
+        {
+          "id": "source_records_and_sessions_unchanged",
+          "passed": true
+        },
+        {
+          "id": "encrypted_input_unchanged",
+          "passed": true
+        }
+      ],
+      "scope": "Disposable synthetic encrypted SQLite recovery and in-process API exercise only. No active application database was restored or overwritten. No customer system or model provider was contacted. This is not deployment cutover, PostgreSQL recovery, measured RPO/RTO, authenticated drill evidence or production readiness."
+    },
+    "runtime": {
+      "python": "3.14.4",
+      "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+      "sqlite": "3.46.1",
+      "package_versions": "libgcc-s1:amd64\t16-20260322-1ubuntu1\tgcc-16\t16-20260322-1ubuntu1\nlibsqlite3-0:amd64\t3.46.1-9ubuntu0.5\tsqlite3\t3.46.1-9ubuntu0.5\nlibssl3t64:amd64\t3.5.5-1ubuntu3.8\topenssl\t3.5.5-1ubuntu3.8\nlibstdc++6:amd64\t16-20260322-1ubuntu1\tgcc-16\t16-20260322-1ubuntu1\npython3.14\t3.14.4-1ubuntu0.2\tpython3.14\t3.14.4-1ubuntu0.2\n"
+    },
+    "compose_recovery": {
+      "passed": false,
+      "fixture_checks_passed": 24,
+      "runtime_checks_passed": 17,
+      "failure": "container_start",
+      "dependency": "Docker daemon reports all predefined address pools have been fully subnetted",
+      "owned_container_and_network_cleanup": true,
+      "owned_workspace_cleanup": true
+    }
+  },
+  "findings_decision": {
+    "sqlite": "Candidate has3.46.1-9ubuntu0.5, listed fixed by Ubuntu for all three targeted SQLite advisories. Original PR115 image remains unchanged and its findings are not closed.",
+    "gcc": "Candidate libstdc++6/libgcc-s1 are gcc-16 source16-20260322-1ubuntu1. The two reviewed Ubuntu CVE pages omit gcc-16. No match is insufficient for a fixed/not-affected claim. Vendor/source-level patch assessment required, including compiled native consumers.",
+    "medium_findings": "290 raw Medium matches are untriaged; distribution feed coverage differs from Debian, so raw severity reduction is not risk equivalence.",
+    "adoption": "HOLD",
+    "risk_acceptance": false
+  },
+  "skips": [
+    "No complete backend/frontend CI run against this alternative runtime; preceding c0dd930 CI applies to the default image.",
+    "No successful networked Compose recovered-app/restart acceptance because automatic Docker address pools are exhausted.",
+    "No real customer, live provider, sustained-load, institutional identity or production acceptance."
+  ],
+  "failures": [
+    "Initial wrapper used a nonconforming temporary folder prefix; cleanup correctly refused. Prefix corrected without changing safety library, first failure receipt retained and the owned synthetic folder removed after resource-removal verification.",
+    "Corrected wrapper reproduced the Docker network exhaustion; all owned containers/networks and second workspace were removed."
+  ],
+  "preservation": {
+    "default_Dockerfile_unchanged": true,
+    "PR115_unchanged": true,
+    "live_workspace_unchanged": true,
+    "cloud_deployment": false,
+    "NAWA_contract": "pending"
+  },
+  "vendor_sources": [
+    "https://ubuntu.com/security/CVE-2026-119373",
+    "https://ubuntu.com/security/CVE-2026-119374",
+    "https://ubuntu.com/security/CVE-2026-119379",
+    "https://ubuntu.com/security/CVE-2026-95619",
+    "https://ubuntu.com/security/CVE-2026-102010",
+    "https://packages.ubuntu.com/gcc-16"
+  ]
+}
