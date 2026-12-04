@@ -11,8 +11,8 @@ const available = [
   ["Synthetic recovery exercises", "Inspect readiness and recovery evidence from disposable synthetic tests.", "operations"],
 ];
 
-const remaining: { title: string; description: string; category: "Development" | "Operational setup" | "Acceptance testing" }[] = [
-  { title: "Local workspace upgrade", category: "Operational setup", description: "Apply the approved source update to this existing account workspace through a separate controlled upgrade. Preserve accounts and records; the current workspace has not been migrated." },
+const remaining: { title: string; description: string; category: "Development" | "Operational setup" | "Acceptance testing"; status?: string }[] = [
+  { title: "Existing-workspace upgrade review", category: "Operational setup", status: "Per workspace", description: "Check an existing workspace's source and schema before applying an update. Preserve accounts and records, test a separate restored copy, and record the upgrade outcome in that workspace's acceptance evidence." },
   { title: "Customer integrations", category: "Development", description: "Map an approved real business system and validate purchasing, duplicate prevention, tenant isolation and recovery. Current execution uses synthetic systems." },
   { title: "Autonomous agents", category: "Development", description: "If required for the selected pilot, add autonomous model planning and evaluate generated plans and real customer workflows. Bounded governed workflows already exist." },
   { title: "Document ingestion & OCR", category: "Development", description: "Extend file-format support where required and assess representative OCR quality. Validate the selected intake scope in its target environment." },
@@ -65,22 +65,22 @@ export function ProductionStatus({ onNavigate }: { onNavigate: (view: string) =>
         ))}
       </ul>
       <h3>Remaining work · {remaining.length} areas</h3>
-      <p>Review snapshot: 1 December 2026. Some capabilities are partially implemented; each item below identifies the next development, setup or acceptance step.</p>
+      <p>Review snapshot: 4 December 2026. Some capabilities are partially implemented; each item below identifies the next development, setup or acceptance step.</p>
       <div className="production-status-summary" aria-label="Remaining work by category">
         {workCategories.map(category => (
           <span key={category}><strong>{remaining.filter(item => item.category === category).length}</strong> {category}</span>
         ))}
       </div>
       <div className="production-status-upgrade">
-        <strong>Approved source available · Local upgrade pending</strong>
-        <p>The approved update passed its checks, but your existing account workspace still runs its original version. Adding this work list does not upgrade the database or complete these capabilities.</p>
-        <a href="https://github.com/shah-hussain-bangash/nexus-ai-control/pull/111" target="_blank" rel="noreferrer">Review approved update</a>
+        <strong>Approved integration · Workspace upgrade checkpoint</strong>
+        <p>The linked source passed its integration checks. Verify the source and schema used by your account workspace and record a controlled upgrade before treating that workspace as updated. This is a dated project review.</p>
+        <a href="https://github.com/shah-hussain-bangash/nexus-ai-control/pull/111" target="_blank" rel="noreferrer">December 1 integration</a>
         {" · "}
-        <a href="https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/46647354480" target="_blank" rel="noreferrer">View source verification</a>
+        <a href="https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/46647354480" target="_blank" rel="noreferrer">December 1 integration checks</a>
       </div>
       <ol className="production-status-work">
-        {remaining.map(({ title, description, category }) => (
-          <li key={title}><strong>{title}</strong><span className="production-status-pending">{category} · Open</span><p>{description}</p></li>
+        {remaining.map(({ title, description, category, status }) => (
+          <li key={title}><strong>{title}</strong><span className="production-status-pending">{category} · {status ?? "Open"}</span><p>{description}</p></li>
         ))}
       </ol>
       <div className="production-status-followup">
