@@ -3,7 +3,7 @@ import hmac
 from sqlalchemy import select,func
 from fastapi import Request
 from fastapi.responses import PlainTextResponse
-from .db import Action,DurableRun,KnowledgeDocument,Approval,Incident,SchemaVersion,now
+from .db import Action,DurableRun,KnowledgeDocument,Approval,Incident,SchemaVersion,Audit,now
 from .security import fail
 from .business_connector import connector_profile
 from .runtime_context import runtime_environment, bound_runtime_context
@@ -26,8 +26,22 @@ def signals(db,org=None,environment=None):
     if org is not None:
         queued=queued.where(Action.org_id==org,Action.env==environment);approvals=approvals.where(Approval.org_id==org,Approval.env==environment)
     oldest=db.scalar(queued)
+    executing=select(func.min(Action.created)).where(Action.status=='executing')
+    expired=select(func.count()).select_from(Action).where(Action.status=='executing',Action.lease_until<=now())
+    failures=select(func.count()).select_from(Audit).where(Audit.event=='execution.failed',Audit.created>=now()-900)
+    late=select(func.count()).select_from(Audit).where(Audit.event=='execution.late_result_ignored',Audit.created>=now()-900)
+    if org is not None:
+        executing=executing.where(Action.org_id==org,Action.env==environment)
+        expired=expired.where(Action.org_id==org,Action.env==environment)
+        failures=failures.where(Audit.org_id==org,Audit.env==environment)
+        late=late.where(Audit.org_id==org,Audit.env==environment)
+    oldest_executing=db.scalar(executing)
     return {'actions':actions,'agent_runs':runs,'documents':docs,'pending_unexpired_approvals':db.scalar(approvals),
             'oldest_queued_action_age_seconds':round(max(0,now()-oldest),2) if oldest else 0,
+            'oldest_executing_action_age_seconds':round(max(0,now()-oldest_executing),2) if oldest_executing else 0,
+            'expired_executing_claims':db.scalar(expired),
+            'recent_execution_failures':db.scalar(failures),'recent_late_results_ignored':db.scalar(late),
+            'recent_failure_window_seconds':900,
             'sampled_at':now(),'schema_version':db.scalar(select(func.max(SchemaVersion.version)))}
 
 
@@ -54,6 +68,8 @@ def register_runtime_operations(app,factory,settings,human):
             metric='nexus_'+key
             lines.extend([f'# HELP {metric} Current records by fixed status; no tenant or record labels.',f'# TYPE {metric} gauge'])
             for status in states:lines.append(f'{metric}{{status="{status}"}} {values[key].get(status,0)}')
-        for key in ('pending_unexpired_approvals','oldest_queued_action_age_seconds'):
+        for key in ('pending_unexpired_approvals','oldest_queued_action_age_seconds',
+                    'oldest_executing_action_age_seconds','expired_executing_claims',
+                    'recent_execution_failures','recent_late_results_ignored','recent_failure_window_seconds'):
             name='nexus_'+key;lines.extend([f'# TYPE {name} gauge',f'{name} {values[key]}'])
         return PlainTextResponse('\n'.join(lines)+'\n',media_type='text/plain; version=0.0.4',headers={'Cache-Control':'no-store'})

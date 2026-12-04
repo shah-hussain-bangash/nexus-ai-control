@@ -1,0 +1,686 @@
+{
+  "format": "nexus-focused-engineering-v1",
+  "review_date": "2026-12-04",
+  "baseline": "1497dbc58aa9e571400b753679ba149e14e9ec54",
+  "review_branch": "codex/security-execution-evidence-20261204",
+  "runtime_source_revision": "75eec0c572b37c3d831b811baa8db40c4c6054ed",
+  "backend_tree": "e690808eb24467df4d62a506c2b96177a5fc1b15",
+  "schema": 12,
+  "merge_authorized": false,
+  "existing_account_upgraded": false,
+  "existing_account": {
+    "source": "c89707b7812c9d92ee3de93d2c2863921b1955bd",
+    "schema": 11,
+    "last_verified_portal": "http://127.0.0.1:8003",
+    "scope": "Existing workspace untouched by this milestone; portal availability checked separately"
+  },
+  "environment": {
+    "python": "3.14.8",
+    "PyJWT": "2.14.0",
+    "cryptography": "50.0.2",
+    "pytest": "9.2.0"
+  },
+  "tests": {
+    "corrected_baseline_late_completion_reproduction": {
+      "file": "fence-before-corrected.xml",
+      "sha256": "2688edee65db587590eccabd7f08bf679fd006cd3226ba837b19857451d366e2",
+      "counts": {
+        "tests": 6,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0
+      },
+      "elapsed_seconds": 12.704,
+      "skips": []
+    },
+    "baseline_connection_resource_reproduction": {
+      "file": "resources-before.xml",
+      "sha256": "373ea2d42df1908523a884e5901375f65b4fcd14f22e3ef0ba872e516ae57209",
+      "counts": {
+        "tests": 3,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0
+      },
+      "elapsed_seconds": 0.198,
+      "skips": []
+    },
+    "final_local": {
+      "file": "final-local.xml",
+      "sha256": "7f3d7a1ad96b4a11004e6fdc2b810d2121bb9e7621b6e3420810b5e158830d62",
+      "counts": {
+        "tests": 365,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2,
+        "passed": 363
+      },
+      "elapsed_seconds": 158.26,
+      "skips": [
+        {
+          "test": "tests.test_local_runtime::test_local_launcher_runs_api_worker_and_verified_action",
+          "reason": "POSIX process shutdown assertion; Windows wrapper needs native smoke testing"
+        },
+        {
+          "test": "tests.test_isolated_recovery_copy::test_dangling_destination_link_is_not_followed",
+          "reason": "Creating symlinks requires Windows privileges on this host."
+        }
+      ]
+    },
+    "scope": "Local final report exercised the frozen backend tree above. Workflow/docs were being prepared outside backend; exact hosted head verification remains separate."
+  },
+  "images": {
+    "historical": {
+      "imageID": "sha256:3a73b1872108f9ab555d205458d070fd554a029ed98eaeb0423a62d56237fbce",
+      "manifestDigest": "sha256:acda9a8580874800c9c1645c53e0d150f2d2603cd0760d1c87a9b25dc0239503",
+      "repoDigests": [
+        "nexus-pilot-smoke@sha256:8ad92d625e0fc906466f9bcd55a5295dbf806292361b2a31c4436a1859ac6c53"
+      ],
+      "architecture": "amd64",
+      "os": "linux",
+      "sbom_sha256": "80029e9f68a35fbd437c53a730e4dcc4d2d1965487947585a62ed616a26ed7a6"
+    },
+    "local_before": {
+      "imageID": "sha256:89712823446b8f98a988592ad700abc7082596166f2f67a2369239598607fbda",
+      "manifestDigest": "sha256:58de7b90b5464881a448715d414198c41096c146170b857fb4a512838eabb698",
+      "repoDigests": [
+        "nexus-review-baseline-20261204@sha256:c7d6631ff6ca3779e08c120bfc0419b6b5233b1a3a0b731e9a559b1825be7819"
+      ],
+      "architecture": "amd64",
+      "os": "linux",
+      "sbom_sha256": "fc65d44fab48e653f145881647dc0dd9eadbe75fe9444b6057262b48e699d1fe"
+    },
+    "local_after": {
+      "imageID": "sha256:51aebbc461da9812032ba43ca0bf7566b5790bd6b8e05a2030815814fec48184",
+      "manifestDigest": "sha256:700104d7afd02312b9ce959db0380ab0b8f9c1932a5a897536abcc6b90f15a10",
+      "repoDigests": [
+        "nexus-review-hardened-20261204@sha256:2c4b56434a99e41a919320f4c80a90c5bc59eea5caa4fcba32ff69b5b23d644d"
+      ],
+      "architecture": "amd64",
+      "os": "linux",
+      "sbom_sha256": "d71887dc6015f0a109723f1cd6daaf9922b20f306e86228c0a62be92e9429a2c"
+    }
+  },
+  "image_runtime_acceptance": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "nonroot_uid",
+        "passed": true
+      },
+      {
+        "name": "schema12_ready",
+        "passed": true
+      },
+      {
+        "name": "built_portal",
+        "passed": true
+      },
+      {
+        "name": "anonymous_denied",
+        "passed": true
+      },
+      {
+        "name": "password_session_login",
+        "passed": true
+      },
+      {
+        "name": "approval_required",
+        "passed": true
+      },
+      {
+        "name": "self_approval_denied",
+        "passed": true
+      },
+      {
+        "name": "independent_reviewer_login",
+        "passed": true
+      },
+      {
+        "name": "independent_approval",
+        "passed": true
+      },
+      {
+        "name": "approved_dispatch",
+        "passed": true
+      },
+      {
+        "name": "approved_result_verified",
+        "passed": true
+      },
+      {
+        "name": "dispatch_and_result_audited",
+        "passed": true
+      },
+      {
+        "name": "one_synthetic_effect",
+        "passed": true
+      },
+      {
+        "name": "uncertain_submission",
+        "passed": true
+      },
+      {
+        "name": "timeout_after_effect_unknown",
+        "passed": true
+      },
+      {
+        "name": "restart_ready",
+        "passed": true
+      },
+      {
+        "name": "restart_credentials_usable",
+        "passed": true
+      },
+      {
+        "name": "restart_does_not_replay",
+        "passed": true
+      },
+      {
+        "name": "auditor_cannot_reconcile",
+        "passed": true
+      },
+      {
+        "name": "reconciliation_verified",
+        "passed": true
+      },
+      {
+        "name": "reconciliation_no_new_effect",
+        "passed": true
+      }
+    ],
+    "python": "3.12.16",
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026",
+    "sqlite": "3.46.1",
+    "scope": "Constrained image, disposable SQLite and synthetic purchases; in-process normal API, real image runtime libraries; not customer/TLS deployment acceptance.",
+    "image_id": "sha256:2c4b56434a99e41a919320f4c80a90c5bc59eea5caa4fcba32ff69b5b23d644d",
+    "probe_sha256": "c1f1671bcebc227e2075f0b000fb2a2a16f4df7f620d951e4b82182f04cb2219"
+  },
+  "scanner_tools": [
+    {
+      "name": "grype",
+      "version": "0.122.1",
+      "release": "https://github.com/anchore/grype/releases/tag/v0.122.1",
+      "asset_sha256": "24e19d6378782d2da343b80c632e342bcdd3bd1bf44e415a0ff81cf85ce1043a",
+      "executable_sha256": "663d5d39c88013ef043a159f7ccc3bf6a17a1bb1346edfc2272e2b7e241daf27"
+    },
+    {
+      "name": "syft",
+      "version": "1.57.2",
+      "release": "https://github.com/anchore/syft/releases/tag/v1.57.2",
+      "asset_sha256": "0a10e03ffd124c304fd7e7491262dba2e5f68eb12378b106d7525146675b2e3a",
+      "executable_sha256": "5c9d2ba5affae29c3c5ba5796ad28fc72780189fafcb893544325902a298b17e"
+    }
+  ],
+  "patched_image_built_from": "7596f88d36cdcdc11ea579782979a27bd513cc4c",
+  "patched_image_backend_tree": "e690808eb24467df4d62a506c2b96177a5fc1b15",
+  "patched_image_provenance_note": "Built with a short OCI revision label7596f88; exact source is recorded here. Backend and Dockerfile match the runtime source; later workload/verification/doc files are not included in the final image runtime.",
+  "scanner_and_database": {
+    "historical": {
+      "name": "grype",
+      "version": "0.122.1",
+      "db": {
+        "schemaVersion": "v6.1.10",
+        "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-03T00:28:24Z_1796279251.tar.zst?checksum=sha256%3A3030378cd7719f1e50ff2117e9a339e033f9c0a656785843df45ab3d99c65811",
+        "built": "2026-12-03T06:27:31Z",
+        "valid": true
+      },
+      "counts": {
+        "Medium": 87,
+        "High": 82,
+        "Negligible": 55,
+        "Low": 14,
+        "Unknown": 4
+      }
+    },
+    "inventory_rescan": {
+      "name": "grype",
+      "version": "0.122.1",
+      "db": {
+        "schemaVersion": "v6.1.10",
+        "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-04T00:27:45Z_1796365309.tar.zst?checksum=sha256%3A6e4e69bb66b7b2d14337629042272975189baeb9d1d4dec5668df1a77e57bbb7",
+        "built": "2026-12-04T06:21:49Z",
+        "valid": true
+      },
+      "counts": {
+        "Medium": 87,
+        "High": 82,
+        "Negligible": 55,
+        "Low": 14,
+        "Unknown": 4
+      }
+    },
+    "local_before": {
+      "name": "grype",
+      "version": "0.122.1",
+      "db": {
+        "schemaVersion": "v6.1.10",
+        "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-04T00:27:45Z_1796365309.tar.zst?checksum=sha256%3A6e4e69bb66b7b2d14337629042272975189baeb9d1d4dec5668df1a77e57bbb7",
+        "built": "2026-12-04T06:21:49Z",
+        "valid": true
+      },
+      "counts": {
+        "High": 116,
+        "Critical": 3,
+        "Medium": 125,
+        "Negligible": 62,
+        "Low": 27,
+        "Unknown": 4
+      }
+    },
+    "local_after": {
+      "name": "grype",
+      "version": "0.122.1",
+      "db": {
+        "schemaVersion": "v6.1.10",
+        "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-04T00:27:45Z_1796365309.tar.zst?checksum=sha256%3A6e4e69bb66b7b2d14337629042272975189baeb9d1d4dec5668df1a77e57bbb7",
+        "built": "2026-12-04T06:21:49Z",
+        "valid": true
+      },
+      "counts": {
+        "Medium": 92,
+        "High": 89,
+        "Negligible": 62,
+        "Low": 15,
+        "Unknown": 4
+      }
+    }
+  },
+  "vendor_review_digest": "634736f20275ac20156cb2622bfa152a331d3b8ac56ccca4f04577fd5a108441",
+  "workloads": [
+    {
+      "format": "nexus-bounded-workload-v1",
+      "passed": true,
+      "source_revision": "b9a4a1caf597b69f17889b98ee0c0b3ba023738e",
+      "script_sha256": "d82bbeb3d0266051e10ab4ccd24df4d770eeff3f8d34a0b41ea9d0f06983daff",
+      "environment": {
+        "os": "Windows",
+        "python": "3.14.8",
+        "cpu_count": 24
+      },
+      "workload": {
+        "actions": 32,
+        "workers": 1,
+        "payload": "synthetic purchase, below approval threshold",
+        "transport": "in-process TestClient, no HTTP network",
+        "database": "disposable SQLite"
+      },
+      "measurement": {
+        "elapsed_seconds": 1.256,
+        "dispatch_seconds": 0.6,
+        "throughput_actions_per_second": 25.485,
+        "dispatch_actions_per_second": 53.349,
+        "submission_ms": {
+          "p50": 14.168,
+          "p95": 22.908,
+          "p99": 40.704
+        },
+        "end_to_end_ms": {
+          "p50": 686.566,
+          "p95": 747.213,
+          "p99": 753.671
+        },
+        "queue_wait_ms": {
+          "p50": 676.144,
+          "p95": 731.5,
+          "p99": 743.774
+        },
+        "max_sampled_queue_age_seconds": 0.74,
+        "process_cpu_seconds": 0.719,
+        "process_cpu_percent_one_core": 57.24,
+        "sampled_peak_process_rss_bytes": 107454464,
+        "sample_count": 21,
+        "action_errors": 0,
+        "action_error_rate": 0,
+        "sampling_errors": [],
+        "worker_claim_counts": [
+          32
+        ]
+      },
+      "fault_probes": {
+        "expected_failures": 2,
+        "timeout_after_effect_reconciled": true,
+        "duplicate_replayed": false,
+        "effects_before_and_after_reconciliation": [
+          33,
+          33
+        ],
+        "expired_claim_detected": true,
+        "expired_claim_moved_to_unknown_without_replay": true,
+        "before_reconciliation": {
+          "actions": {
+            "failed": 2,
+            "outcome_unknown": 1,
+            "verified": 32
+          },
+          "agent_runs": {},
+          "documents": {},
+          "pending_unexpired_approvals": 0,
+          "oldest_queued_action_age_seconds": 0,
+          "oldest_executing_action_age_seconds": 0,
+          "expired_executing_claims": 0,
+          "recent_execution_failures": 2,
+          "recent_late_results_ignored": 0,
+          "recent_failure_window_seconds": 900,
+          "sampled_at": 1796371755.7383664,
+          "schema_version": 12
+        },
+        "expired_claim_signal": {
+          "actions": {
+            "executing": 1,
+            "failed": 2,
+            "verified": 33
+          },
+          "agent_runs": {},
+          "documents": {},
+          "pending_unexpired_approvals": 0,
+          "oldest_queued_action_age_seconds": 0,
+          "oldest_executing_action_age_seconds": 0.01,
+          "expired_executing_claims": 1,
+          "recent_execution_failures": 2,
+          "recent_late_results_ignored": 0,
+          "recent_failure_window_seconds": 900,
+          "sampled_at": 1796371755.8329077,
+          "schema_version": 12
+        },
+        "after": {
+          "actions": {
+            "failed": 2,
+            "outcome_unknown": 1,
+            "verified": 33
+          },
+          "agent_runs": {},
+          "documents": {},
+          "pending_unexpired_approvals": 0,
+          "oldest_queued_action_age_seconds": 0,
+          "oldest_executing_action_age_seconds": 0,
+          "expired_executing_claims": 0,
+          "recent_execution_failures": 2,
+          "recent_late_results_ignored": 0,
+          "recent_failure_window_seconds": 900,
+          "sampled_at": 1796371755.8392634,
+          "schema_version": 12
+        }
+      },
+      "boundary": "Bounded local in-process synthetic workload, not load acceptance, network latency, multi-host scale, exactly-once delivery or real customer acceptance. CPU/RSS cover this process including threads; RSS sampling can miss peaks. Seed/auth setup and fault probes excluded from timed successful workload. Worker shutdown tested separately.",
+      "cleanup_passed": true
+    },
+    {
+      "format": "nexus-bounded-workload-v1",
+      "passed": true,
+      "source_revision": "b9a4a1caf597b69f17889b98ee0c0b3ba023738e",
+      "script_sha256": "d82bbeb3d0266051e10ab4ccd24df4d770eeff3f8d34a0b41ea9d0f06983daff",
+      "environment": {
+        "os": "Windows",
+        "python": "3.14.8",
+        "cpu_count": 24
+      },
+      "workload": {
+        "actions": 32,
+        "workers": 4,
+        "payload": "synthetic purchase, below approval threshold",
+        "transport": "in-process TestClient, no HTTP network",
+        "database": "disposable SQLite"
+      },
+      "measurement": {
+        "elapsed_seconds": 1.297,
+        "dispatch_seconds": 0.63,
+        "throughput_actions_per_second": 24.668,
+        "dispatch_actions_per_second": 50.79,
+        "submission_ms": {
+          "p50": 24.477,
+          "p95": 156.284,
+          "p99": 448.394
+        },
+        "end_to_end_ms": {
+          "p50": 715.147,
+          "p95": 793.212,
+          "p99": 795.032
+        },
+        "queue_wait_ms": {
+          "p50": 704.704,
+          "p95": 780.736,
+          "p99": 783.71
+        },
+        "max_sampled_queue_age_seconds": 0.77,
+        "process_cpu_seconds": 0.844,
+        "process_cpu_percent_one_core": 65.04,
+        "sampled_peak_process_rss_bytes": 109314048,
+        "sample_count": 21,
+        "action_errors": 0,
+        "action_error_rate": 0,
+        "sampling_errors": [],
+        "worker_claim_counts": [
+          11,
+          6,
+          7,
+          8
+        ]
+      },
+      "fault_probes": {
+        "expected_failures": 2,
+        "timeout_after_effect_reconciled": true,
+        "duplicate_replayed": false,
+        "effects_before_and_after_reconciliation": [
+          33,
+          33
+        ],
+        "expired_claim_detected": true,
+        "expired_claim_moved_to_unknown_without_replay": true,
+        "before_reconciliation": {
+          "actions": {
+            "failed": 2,
+            "outcome_unknown": 1,
+            "verified": 32
+          },
+          "agent_runs": {},
+          "documents": {},
+          "pending_unexpired_approvals": 0,
+          "oldest_queued_action_age_seconds": 0,
+          "oldest_executing_action_age_seconds": 0,
+          "expired_executing_claims": 0,
+          "recent_execution_failures": 2,
+          "recent_late_results_ignored": 0,
+          "recent_failure_window_seconds": 900,
+          "sampled_at": 1796371657.9198337,
+          "schema_version": 12
+        },
+        "expired_claim_signal": {
+          "actions": {
+            "executing": 1,
+            "failed": 2,
+            "verified": 33
+          },
+          "agent_runs": {},
+          "documents": {},
+          "pending_unexpired_approvals": 0,
+          "oldest_queued_action_age_seconds": 0,
+          "oldest_executing_action_age_seconds": 0.01,
+          "expired_executing_claims": 1,
+          "recent_execution_failures": 2,
+          "recent_late_results_ignored": 0,
+          "recent_failure_window_seconds": 900,
+          "sampled_at": 1796371657.976305,
+          "schema_version": 12
+        },
+        "after": {
+          "actions": {
+            "failed": 2,
+            "outcome_unknown": 1,
+            "verified": 33
+          },
+          "agent_runs": {},
+          "documents": {},
+          "pending_unexpired_approvals": 0,
+          "oldest_queued_action_age_seconds": 0,
+          "oldest_executing_action_age_seconds": 0,
+          "expired_executing_claims": 0,
+          "recent_execution_failures": 2,
+          "recent_late_results_ignored": 0,
+          "recent_failure_window_seconds": 900,
+          "sampled_at": 1796371657.9834425,
+          "schema_version": 12
+        }
+      },
+      "boundary": "Bounded local in-process synthetic workload, not load acceptance, network latency, multi-host scale, exactly-once delivery or real customer acceptance. CPU/RSS cover this process including threads; RSS sampling can miss peaks. Seed/auth setup and fault probes excluded from timed successful workload. Worker shutdown tested separately.",
+      "cleanup_passed": true
+    },
+    {
+      "format": "nexus-bounded-workload-v1",
+      "passed": true,
+      "source_revision": "75eec0c572b37c3d831b811baa8db40c4c6054ed",
+      "script_sha256": "d82bbeb3d0266051e10ab4ccd24df4d770eeff3f8d34a0b41ea9d0f06983daff",
+      "environment": {
+        "os": "Windows",
+        "python": "3.14.8",
+        "cpu_count": 24
+      },
+      "workload": {
+        "actions": 64,
+        "workers": 4,
+        "payload": "synthetic purchase, below approval threshold",
+        "transport": "in-process TestClient, no HTTP network",
+        "database": "disposable SQLite"
+      },
+      "measurement": {
+        "elapsed_seconds": 2.161,
+        "dispatch_seconds": 1.14,
+        "throughput_actions_per_second": 29.61,
+        "dispatch_actions_per_second": 56.163,
+        "submission_ms": {
+          "p50": 24.887,
+          "p95": 129.735,
+          "p99": 561.593
+        },
+        "end_to_end_ms": {
+          "p50": 1134.028,
+          "p95": 1230.214,
+          "p99": 1247.834
+        },
+        "queue_wait_ms": {
+          "p50": 1124.469,
+          "p95": 1220.9,
+          "p99": 1236.23
+        },
+        "max_sampled_queue_age_seconds": 1.23,
+        "process_cpu_seconds": 1.656,
+        "process_cpu_percent_one_core": 76.63,
+        "sampled_peak_process_rss_bytes": 109752320,
+        "sample_count": 35,
+        "action_errors": 0,
+        "action_error_rate": 0,
+        "sampling_errors": [],
+        "worker_claim_counts": [
+          42,
+          15,
+          6,
+          1
+        ]
+      },
+      "fault_probes": {
+        "expected_failures": 2,
+        "timeout_after_effect_reconciled": true,
+        "duplicate_replayed": false,
+        "effects_before_and_after_reconciliation": [
+          65,
+          65
+        ],
+        "expired_claim_detected": true,
+        "expired_claim_moved_to_unknown_without_replay": true,
+        "before_reconciliation": {
+          "actions": {
+            "failed": 2,
+            "outcome_unknown": 1,
+            "verified": 64
+          },
+          "agent_runs": {},
+          "documents": {},
+          "pending_unexpired_approvals": 0,
+          "oldest_queued_action_age_seconds": 0,
+          "oldest_executing_action_age_seconds": 0,
+          "expired_executing_claims": 0,
+          "recent_execution_failures": 2,
+          "recent_late_results_ignored": 0,
+          "recent_failure_window_seconds": 900,
+          "sampled_at": 1796372364.4702172,
+          "schema_version": 12
+        },
+        "expired_claim_signal": {
+          "actions": {
+            "executing": 1,
+            "failed": 2,
+            "verified": 65
+          },
+          "agent_runs": {},
+          "documents": {},
+          "pending_unexpired_approvals": 0,
+          "oldest_queued_action_age_seconds": 0,
+          "oldest_executing_action_age_seconds": 0.02,
+          "expired_executing_claims": 1,
+          "recent_execution_failures": 2,
+          "recent_late_results_ignored": 0,
+          "recent_failure_window_seconds": 900,
+          "sampled_at": 1796372364.5342596,
+          "schema_version": 12
+        },
+        "after": {
+          "actions": {
+            "failed": 2,
+            "outcome_unknown": 1,
+            "verified": 65
+          },
+          "agent_runs": {},
+          "documents": {},
+          "pending_unexpired_approvals": 0,
+          "oldest_queued_action_age_seconds": 0,
+          "oldest_executing_action_age_seconds": 0,
+          "expired_executing_claims": 0,
+          "recent_execution_failures": 2,
+          "recent_late_results_ignored": 0,
+          "recent_failure_window_seconds": 900,
+          "sampled_at": 1796372364.5427527,
+          "schema_version": 12
+        }
+      },
+      "boundary": "Bounded local in-process synthetic workload, not load acceptance, network latency, multi-host scale, exactly-once delivery or real customer acceptance. CPU/RSS cover this process including threads; RSS sampling can miss peaks. Seed/auth setup and fault probes excluded from timed successful workload. Worker shutdown tested separately.",
+      "cleanup_passed": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "category": "test_setup",
+      "detail": "Initial late-response test expected201 instead of actual202; corrected before real six-case failure reproduction. Initial XML is not used as application failure evidence."
+    },
+    {
+      "category": "reproduced_application_bug",
+      "detail": "Corrected late-completion interleaving cases failed6/6 before the fence; reconciled proof/state was overwritten."
+    },
+    {
+      "category": "reproduced_resource_bug",
+      "detail": "Three retained-reference connection lifecycle cases failed before deterministic close. Initial32-action timing ran but cleanup failed with WinError32; its prematurely written pass is invalidated."
+    },
+    {
+      "category": "host_resource_limit",
+      "detail": "Windows paging/commit exhaustion interrupted an image invocation and a workload invocation. No other services were stopped or memory settings changed; sequential retries completed."
+    },
+    {
+      "category": "probe_setup",
+      "detail": "Initial image probe used an unseeded approver email; corrected to the existing synthetic reviewer address and all21 checks passed."
+    },
+    {
+      "category": "triage_input_bound",
+      "detail": "Global Debian tracker JSON exceeded the80MiB bound. Replaced with bounded per-advisory pages; no global feed was loaded into published evidence."
+    }
+  ],
+  "commands": [
+    "python -m pytest <the26 named files listed in the testing document> -q -p no:cacheprovider --basetemp <fresh-owned-temp> --junitxml <new-report>",
+    "docker build --tag nexus-review-baseline-20261204 <clean1497dbc checkout>",
+    "docker build --memory 768m --tag nexus-review-hardened-20261204 <review checkout>",
+    "syft docker:<actual-image> -o json=<sbom>; grype sbom:<sbom> -o json --file <scan> (GRYPE_DB_AUTO_UPDATE=false, isolated recorded DB)",
+    "python scripts/measure_governed_workload.py --run --actions 32 --workers 4 --output <new-receipt>",
+    "python scripts/verify_governed_image.py --image <actual-image> --output <new-receipt>"
+  ],
+  "boundary": "Review-only synthetic engineering evidence. No merge, actual-account upgrade, cloud/paid deployment, customer acceptance, sustained capacity, cryptographic attestation or organizational risk acceptance. NAWA contract is a proposal awaiting maintainers agreement."
+}

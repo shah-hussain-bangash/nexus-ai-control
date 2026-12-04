@@ -19,8 +19,12 @@ def run_once(factory, settings, connector):
     with factory.begin() as db:
         expired = db.scalars(select(Action).where(Action.status == 'executing', Action.lease_until < now())).all()
         for row in expired:
-            row.status = 'outcome_unknown'; row.updated = now()
-            audit(db, row.org_id, 'worker', 'execution.lease_expired', row)
+            changed = db.execute(update(Action).where(
+                Action.id == row.id, Action.status == 'executing',
+                Action.attempts == row.attempts, Action.lease_until == row.lease_until,
+                Action.lease_until < now()).values(status='outcome_unknown', updated=now()))
+            if changed.rowcount == 1:
+                audit(db, row.org_id, 'worker', 'execution.lease_expired', row)
     with factory.begin() as db:
         candidate = db.scalar(select(Action).where(Action.status == 'queued').order_by(Action.created).limit(1))
         if not candidate: return False
@@ -56,6 +60,7 @@ def run_once(factory, settings, connector):
             audit(db, candidate.org_id, 'worker', 'execution.blocked', candidate)
             return True
         action_id, envelope, org = candidate.id, candidate.envelope, candidate.org_id
+        attempt, lease_until = candidate.attempts, candidate.lease_until
         audit(db, org, 'worker', 'execution.started', candidate, {'attempt': candidate.attempts})
         # Commit establishes the documented dispatch cutoff. Later revocation cannot undo this external call.
     try:
@@ -69,10 +74,20 @@ def run_once(factory, settings, connector):
         # Unknown connector failures may have side effects. Avoid false failure/automatic replay.
         result, status = {}, 'outcome_unknown'
     with factory.begin() as db:
+        # Completion belongs to this still-current claim, not merely this action ID.
+        # A lease recovery/reconciliation may finish while the connector is returning.
+        changed = db.execute(update(Action).where(
+            Action.id == action_id, Action.status == 'executing',
+            Action.attempts == attempt, Action.lease_until == lease_until,
+            Action.lease_until > now()).values(
+                status=status, updated=now(), external_ref=result.get('external_ref'),
+                verification={'matched': status == 'verified', 'result': result}))
         action = db.get(Action, action_id)
-        action.status = status; action.updated = now(); action.external_ref = result.get('external_ref')
-        action.verification = {'matched': status == 'verified', 'result': result}
-        audit(db, org, 'worker', 'execution.' + status, action, {'external_ref': action.external_ref})
+        if changed.rowcount == 1:
+            audit(db, org, 'worker', 'execution.' + status, action, {'external_ref': action.external_ref})
+        else:
+            audit(db, org, 'worker', 'execution.late_result_ignored', action,
+                  {'attempt': attempt, 'reason': 'DISPATCH_CLAIM_CHANGED_OR_EXPIRED'})
     return True
 
 

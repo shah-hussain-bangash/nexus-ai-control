@@ -14,6 +14,8 @@ remaining acceptance work.
 
 [Running portal](#running-portal) · [Enterprise architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Engineering case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Run locally](#run-locally) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
 
+**4 December engineering review:** [security and dependable-execution case study](docs/case-study/security-execution-2026-12-04.md), [synthetic demonstration](docs/case-study/security-execution-demo.md), [incident runbook](docs/operations/governed-execution-incident-runbook.md) and [versioned image/test/workload evidence](docs/evidence/focused-2026-12-04/receipt.json). Review-branch changes and bounded measurements are separate from an upgrade of an existing-account workspace or production acceptance.
+
 **Phase 1 connector development:** the [synthetic Business v1 reference gateway](docs/PHASE1_BUSINESS_REFERENCE.md)
 provides scoped, persistent operation receipts and a developer example through
 `npm run dev:business-reference`. It does not connect or accept a customer system.
