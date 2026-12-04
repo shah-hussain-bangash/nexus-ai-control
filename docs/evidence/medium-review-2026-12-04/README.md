@@ -1,6 +1,8 @@
 # Medium findings and dependency review — 4 December 2026
 
-**Local review only; candidate adoption remains HOLD.** Dependency implementation revision `7d33b9bca886142e830fec5dbf55988421380aa6`; corrected verification revision `c4e5891882906d39c8933a45ad5936405afc5c30`. Candidate image `sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569`; recipe SHA256 `f5f80a2a2ea44295c2c9d9f3f2b07ebf5147f342f2e860fa514168988fbef7f5`. These local commits are not published or merged. Public PR115 remains unmerged atc0dd930. Existing-account data/settings/credentials and the default installation were not changed.
+**Local review only; candidate adoption remains HOLD.**
+
+A later [runtime build-tool boundary review](../minimal-runtime-2026-12-04/README.md) removes installation components in a new local image, reruns192 actual-image auth cases and recovery, and reports237 Medium matches. The results below remain historical to their own image/revisions. Dependency implementation revision `7d33b9bca886142e830fec5dbf55988421380aa6`; corrected verification revision `c4e5891882906d39c8933a45ad5936405afc5c30`. Candidate image `sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569`; recipe SHA256 `f5f80a2a2ea44295c2c9d9f3f2b07ebf5147f342f2e860fa514168988fbef7f5`. These local commits are not published or merged. Public PR115 remains unmerged atc0dd930. Existing-account data/settings/credentials and the default installation were not changed.
 
 ## Implemented dependency fix
 
