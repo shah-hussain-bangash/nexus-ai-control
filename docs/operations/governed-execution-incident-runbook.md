@@ -1,0 +1,40 @@
+# Governed execution incident runbook
+
+Scope: local synthetic pilot. Follow the access and recovery authority applicable to the affected workspace. This document does not appoint an incident commander, authorize a production restore or accept image risk. Never use a synthetic receipt as permission to change actual-account data.
+
+## Detect and distinguish
+
+Use the authenticated `/v1/runtime-operations` response for the selected workspace/environment. If separately configured, `/metrics` requires the server-side `X-Nexus-Metrics-Token` header; never place it in a URL. Global metrics deliberately omit workspace/record labels and require separate custody.
+
+| Observation | Interpretation and first action |
+| --- | --- |
+| Growing `oldest_queued_action_age_seconds` with queued work | Consumption is absent or slower than arrival. Compare consecutive samples and authorized worker process/logs. API readiness does not establish worker health. |
+| `expired_executing_claims` greater than zero | A dispatch claim is past its 60-second lease. The next worker poll moves it to unknown without replay; investigate the connector ledger before any retry. |
+| `oldest_executing_action_age_seconds` grows | Measure total residence age, not exact connector service time. Check lease expiry, process status and bounded upstream timeouts. |
+| `recent_execution_failures` rises | Counts `execution.failed` audit events in the last 900 seconds, not cumulative lifetime failures. Examine safe reason/state fields and correlated action traces. |
+| Unknown action count or `recent_late_results_ignored` rises | An effect may already exist, or a stale worker returned after its claim changed. Preserve audit/connector evidence and reconcile the original operation ID. |
+| Local launcher's worker-exit message and API shutdown | The owned child worker exited. Native lifecycle tests exercise this supervisor boundary. This is not distributed heartbeat monitoring or verified alert delivery. |
+
+These are observations, not paging thresholds or accepted SLOs. No production threshold/owner is inferred. Clock changes, short sampling windows and an unavailable database can affect signals. There is no independent worker heartbeat in this milestone; an external supervisor/process check remains necessary to distinguish no demand from a dead worker.
+
+## Investigate and preserve
+
+1. Record UTC time, source/tree/image identity, schema, safe runtime signals and process state. Restrict all evidence to its workspace/environment. Keep raw logs, private configuration and records out of public issues.
+2. Preserve the original action ID, request key, immutable payload/policy/destination binding, independent approval and correlated audit sequence. Do not edit database rows to manufacture success or to reset a claim.
+3. Check `execution.started`, `execution.lease_expired`, `execution.late_result_ignored`, result and reconciliation events. A late response is recorded without replacing recovered/reconciled state. The lease is not a remote transaction abort.
+4. Query the authorized connector's original operation lookup using the reviewed binding and organization. Missing, mismatched or unavailable lookup remains unknown; absence is not permission to repeat a possibly committed purchase.
+5. If a process failed, preserve its safe error output before restarting only the owned local process. Do not stop unrelated host services to free a port or memory. A ready API alone is insufficient evidence of resumed dispatch.
+
+## Recover conservatively
+
+- For queued/awaiting-review workflow cancellation, use version-bound workflow controls. Confirm no connector effect and inspect cancellation audit. Cancellation after dispatch cannot reverse an external operation; cancelling/unknown work requires investigation and reconciliation.
+- For an uncertain effect, use `/v1/actions/{id}/reconcile` with an authorized operator session and CSRF token. A matching authoritative result may verify the original action. This endpoint does not resubmit it. Preserve mismatches and repeat lookup only when justified.
+- Revoked grants, requester/environment access, altered payload, expired approval or stale policy block dispatch. Restore authorization only through reviewed normal controls; do not bypass it for incident convenience.
+- Restart from durable rows using the same compatible source/schema and reviewed connector. Confirm no extra connector ledger entry after restart/reconciliation. There is no general exactly-once guarantee across an arbitrary remote system.
+- Restoration of actual records requires separate authorization, protected backup/key custody, an isolated destination and matched-version rollback planning. Current accepted recovery scope remains synthetic. Never overwrite an active database as an incident shortcut.
+
+## Close with evidence
+
+Record expected/observed outcomes, authoritative effect count, audit continuity, source/image/schema, timestamps, failures/skips and residual uncertainty. Link the incident-specific receipt and follow-up change. Leave unverified customer impact, actual backup custody, alert delivery and organizational risk acceptance explicitly open.
+
+Reproducible development evidence: `scripts/measure_governed_workload.py`, `scripts/verify_governed_image.py`, `backend/tests/test_execution_completion_fence.py`, `test_execution_operational_evidence.py`, `test_durable.py`, `test_local_runtime.py` and `test_windows_local_shutdown.py`. See the [dated case study](../case-study/security-execution-2026-12-04.md).
