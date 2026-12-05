@@ -134,6 +134,34 @@ jobs:
           name: pilot-image-evidence
           path: ${{ runner.temp }}/nexus-pilot-image-evidence/
           if-no-files-found: error
+  candidate-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record candidate verification source
+        run: git show -s --format="commit=%H tree=%T" HEAD
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - id: syft
+        uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with: {syft-version: 'v1.57.2'}
+      - id: grype
+        uses: anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with: {grype-version: 'v0.122.1'}
+      - name: Build and exercise the experimental minimal candidate
+        run: python scripts/verify_candidate_image.py --output-dir "$NEXUS_CANDIDATE_EVIDENCE" --syft "$NEXUS_SYFT" --grype "$NEXUS_GRYPE"
+        env:
+          NEXUS_CANDIDATE_EVIDENCE: ${{ runner.temp }}/nexus-candidate-image-evidence
+          NEXUS_SYFT: ${{ steps.syft.outputs.cmd }}
+          NEXUS_GRYPE: ${{ steps.grype.outputs.cmd }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-image-evidence
+          path: |
+            ${{ runner.temp }}/nexus-candidate-image-evidence/*.json
+          if-no-files-found: error
   opa:
     runs-on: ubuntu-latest
     steps:
