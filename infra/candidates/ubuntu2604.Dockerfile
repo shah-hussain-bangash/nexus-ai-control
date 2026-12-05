@@ -10,6 +10,9 @@ FROM ubuntu@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends ca-certificates python3 libstdc++6 libsqlite3-0 \
     && rm -rf /var/lib/apt/lists/*
+# NEXUS starts Uvicorn directly; this base-image daemon is not part of its runtime.
+# Remove the executable from the final filesystem, without claiming its Go code is patched.
+RUN rm -f /usr/bin/pebble && test ! -e /usr/bin/pebble
 RUN useradd --create-home --uid 10001 nexus
 
 FROM runtime-base AS dependencies

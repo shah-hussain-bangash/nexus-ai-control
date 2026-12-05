@@ -47,6 +47,7 @@ check('direct_application_pins_match',versions==expected)
 check('nonroot_uid',os.getuid()==10001)
 check('no_packaged_bootstrap_wheels',not list(Path('/usr/share/python-wheels').glob('*.whl')))
 check('node_test_tool_absent',shutil.which('node') is None)
+check('unused_pebble_daemon_absent',not Path('/usr/bin/pebble').exists() and shutil.which('pebble') is None)
 with tempfile.TemporaryDirectory(prefix='candidate-native-recovery-') as folder:
  root=Path(folder)
  check('numpy_native_linear_algebra',math.isclose(float(np.linalg.norm(np.eye(2))),math.sqrt(2)))

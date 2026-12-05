@@ -17,3 +17,10 @@ Evidence includes image/config/inventory identities, actual Python/OpenSSL/SQLit
 The scan follows the existing Critical failure policy. It retains High/Medium and lower findings without suppression or organizational risk acceptance; passing CI is not adoption. The job starts with an explicit empty tool configuration and clears tool-specific environment overrides. Compare scans only with their actual image, tool, database and catalog platform identities. Mutable package repositories mean a pinned recipe is not a reproducible-image claim.
 
 This gate does not execute the entire backend suite in the minimal image, the external loopback/Compose recovery rehearsal, customer or live-provider acceptance, institutional identity/MFA, sustained load, production recovery, signing-custody verification or cloud deployment. Historical combined source-test batches remain separate. The experimental candidate stays on HOLD until its remaining applicability/remediation and native/PBDS build-provenance questions have supported dispositions. No merge or existing-account upgrade is authorized by this check.
+
+
+## Unused base-image daemon boundary
+
+The experimental Ubuntu runtime removes `/usr/bin/pebble` before its dependency/final stages. NEXUS starts Python/Uvicorn directly and does not configure this daemon. A prior isolated inventory found the file unowned by dpkg, with no installed package dependency mentioning Pebble. The candidate verifier checks both its absolute path and executable lookup are absent, then exercises native libraries, governed APIs and encrypted recovery. The default Dockerfile and existing local workspace are unchanged.
+
+This reduces the final executable filesystem; it does not patch Go, rewrite the parent image's lower layers, prove all unused files safe to remove, or close findings on other images. Scan with the same scanner/database and retain the full before/after identities. Candidate adoption remains HOLD until the remaining vulnerability and native-provenance decisions are resolved.
