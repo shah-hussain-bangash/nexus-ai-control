@@ -1,0 +1,1130 @@
+{
+  "review_date": "2026-12-04",
+  "source_revision": "0267958c6cb7b72d328af66d79188cc196f3c1da",
+  "recipe_sha256": "7dc15c3cc7f481358b0549fadf23d8ad3e69255d834fe6fde7fddd087b6807f2",
+  "image": "sha256:e533a0a6a7989379fddd6dde699761944661c426273cf029a832154b3ee3615c",
+  "prior_source": "b59b417434c20a3be21efb3605687dfd89818f8d",
+  "prior_image": "sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569",
+  "platform": "Linux amd64, local Docker Desktop",
+  "build_elapsed_seconds": 102.943,
+  "builder_installer_pin": {
+    "version": "26.3",
+    "metadata_url": "https://pypi.org/pypi/pip/26.3/json",
+    "wheel": "pip-26.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl",
+    "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "scope": "Official PyPI metadata hash pin; builder only. No publisher signature verification claimed."
+  },
+  "implementation": "Only experimental candidate Dockerfile and builder tool hash pin changed. Runtime application source and requirements unchanged. Venv creation/installers remain in dependencies stages; cleaned venv copied to final runtime without shipping their OS packages.",
+  "runtime_boundary": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "pip_module_absent",
+        "passed": true
+      },
+      {
+        "name": "pip_distribution_absent",
+        "passed": true
+      },
+      {
+        "name": "setuptools_module_absent",
+        "passed": true
+      },
+      {
+        "name": "setuptools_distribution_absent",
+        "passed": true
+      },
+      {
+        "name": "pip_executables_absent",
+        "passed": true
+      },
+      {
+        "name": "python3-venv_not_installed",
+        "passed": true
+      },
+      {
+        "name": "python3.14-venv_not_installed",
+        "passed": true
+      },
+      {
+        "name": "python3-pip-whl_not_installed",
+        "passed": true
+      },
+      {
+        "name": "python3-setuptools-whl_not_installed",
+        "passed": true
+      },
+      {
+        "name": "venv_interpreter_active",
+        "passed": true
+      },
+      {
+        "name": "direct_application_pins_match",
+        "passed": true
+      },
+      {
+        "name": "nonroot_uid_retained",
+        "passed": true
+      },
+      {
+        "name": "no_packaged_bootstrap_wheels",
+        "passed": true
+      }
+    ],
+    "application_versions": {
+      "fastapi": "0.141.1",
+      "uvicorn": "0.52.1",
+      "pydantic": "2.13.4",
+      "SQLAlchemy": "2.0.57",
+      "httpx": "0.28.1",
+      "PyJWT": "2.15.0",
+      "psycopg": "3.3.9",
+      "pypdfium2": "5.13.0",
+      "Pillow": "13.0.0",
+      "numpy": "2.3.5"
+    },
+    "os_installation_packages": {
+      "python3-venv": {
+        "installed": false
+      },
+      "python3.14-venv": {
+        "installed": false
+      },
+      "python3-pip-whl": {
+        "installed": false
+      },
+      "python3-setuptools-whl": {
+        "installed": false
+      }
+    },
+    "scope": "Final runtime filesystem and installed package observations only; build stages have separate tools and are not scanner-accepted by this receipt.",
+    "image": "sha256:e533a0a6a7989379fddd6dde699761944661c426273cf029a832154b3ee3615c",
+    "owned_cleanup_verified": true
+  },
+  "auth": {
+    "passed": true,
+    "counts": {
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 192
+    },
+    "files": [
+      "/review/tests/test_pyjwt_security_regressions.py",
+      "/review/tests/test_control_plane.py",
+      "/review/tests/test_oidc_security.py",
+      "/review/tests/test_session_context.py",
+      "/review/tests/test_runtime_context.py",
+      "/review/tests/test_environment_membership.py",
+      "/review/tests/test_core_environment_context.py",
+      "/review/tests/test_completion_history.py",
+      "/review/tests/test_inference_environment_context.py"
+    ],
+    "python": "3.14.4",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+    "sqlite": "3.46.1",
+    "pyjwt": "2.15.0",
+    "pytest": "9.2.0",
+    "elapsed_seconds": 50.828,
+    "failed_tests": [],
+    "actual_runtime_image": "sha256:e533a0a6a7989379fddd6dde699761944661c426273cf029a832154b3ee3615c",
+    "candidate_image": "sha256:e533a0a6a7989379fddd6dde699761944661c426273cf029a832154b3ee3615c",
+    "verification_revision": "0267958c6cb7b72d328af66d79188cc196f3c1da",
+    "image_application_revision": "0267958c6cb7b72d328af66d79188cc196f3c1da",
+    "owned_cleanup_verified": true,
+    "scope": "Actual minimal runtime image with two read-only mounts for pure Python test tools and test sources. Candidate application modules/PyJWT imported from the image; no runtime packages installed. Targeted suite, not full CI/customer acceptance."
+  },
+  "test_tools": {
+    "packages": [
+      {
+        "name": "pytest",
+        "version": "9.2.0",
+        "url": "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl",
+        "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0",
+        "url": "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl",
+        "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6",
+        "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+        "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1",
+        "url": "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl",
+        "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0",
+        "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+        "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+      }
+    ],
+    "native_runtime_packages_overridden": false,
+    "scope": "Pure Python test tools mounted read-only; not part of the runtime image."
+  },
+  "actual_image_api": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "nonroot_uid",
+        "passed": true
+      },
+      {
+        "name": "schema12_ready",
+        "passed": true
+      },
+      {
+        "name": "built_portal",
+        "passed": true
+      },
+      {
+        "name": "anonymous_denied",
+        "passed": true
+      },
+      {
+        "name": "password_session_login",
+        "passed": true
+      },
+      {
+        "name": "approval_required",
+        "passed": true
+      },
+      {
+        "name": "self_approval_denied",
+        "passed": true
+      },
+      {
+        "name": "independent_reviewer_login",
+        "passed": true
+      },
+      {
+        "name": "independent_approval",
+        "passed": true
+      },
+      {
+        "name": "approved_dispatch",
+        "passed": true
+      },
+      {
+        "name": "approved_result_verified",
+        "passed": true
+      },
+      {
+        "name": "dispatch_and_result_audited",
+        "passed": true
+      },
+      {
+        "name": "one_synthetic_effect",
+        "passed": true
+      },
+      {
+        "name": "uncertain_submission",
+        "passed": true
+      },
+      {
+        "name": "timeout_after_effect_unknown",
+        "passed": true
+      },
+      {
+        "name": "restart_ready",
+        "passed": true
+      },
+      {
+        "name": "restart_credentials_usable",
+        "passed": true
+      },
+      {
+        "name": "restart_does_not_replay",
+        "passed": true
+      },
+      {
+        "name": "auditor_cannot_reconcile",
+        "passed": true
+      },
+      {
+        "name": "reconciliation_verified",
+        "passed": true
+      },
+      {
+        "name": "reconciliation_no_new_effect",
+        "passed": true
+      }
+    ],
+    "owned_cleanup": true
+  },
+  "native_compatibility": {
+    "checks": [
+      {
+        "name": "numpy_native_linear_algebra",
+        "passed": true
+      },
+      {
+        "name": "pdfium_and_pillow_render",
+        "passed": true
+      },
+      {
+        "name": "cryptography_authenticated_roundtrip",
+        "passed": true
+      }
+    ],
+    "pyjwt": "2.15.0",
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+    "owned_cleanup": true
+  },
+  "in_process_recovery": {
+    "passed": true,
+    "steps": [
+      {
+        "id": "source_runtime_is_disposable_and_synthetic",
+        "passed": true
+      },
+      {
+        "id": "source_login_and_marker_saved",
+        "passed": true
+      },
+      {
+        "id": "second_workspace_has_its_own_owner_and_marker",
+        "passed": true
+      },
+      {
+        "id": "source_synthetic_receipt_saved",
+        "passed": true
+      },
+      {
+        "id": "source_has_four_disposable_accounts",
+        "passed": true
+      },
+      {
+        "id": "quiesced_encrypted_fixture_created",
+        "passed": true
+      },
+      {
+        "id": "wrong_key_creates_no_recovery_directory",
+        "passed": true
+      },
+      {
+        "id": "existing_source_directory_rejected",
+        "passed": true
+      },
+      {
+        "id": "authenticated_copy_never_activates_application",
+        "passed": true
+      },
+      {
+        "id": "all_control_records_recovered",
+        "passed": true
+      },
+      {
+        "id": "all_business_records_recovered",
+        "passed": true
+      },
+      {
+        "id": "inspection_plaintext_temporaries_removed",
+        "passed": true
+      },
+      {
+        "id": "recovered_runtime_remains_synthetic",
+        "passed": true
+      },
+      {
+        "id": "recovered_schema_ready_without_migration",
+        "passed": true
+      },
+      {
+        "id": "anonymous_recovered_access_blocked",
+        "passed": true
+      },
+      {
+        "id": "copied_session_preserves_owner_and_staging_context",
+        "passed": true
+      },
+      {
+        "id": "copied_session_can_be_revoked",
+        "passed": true
+      },
+      {
+        "id": "revoked_copied_session_cannot_authenticate",
+        "passed": true
+      },
+      {
+        "id": "recovered_credentials_allow_fresh_login",
+        "passed": true
+      },
+      {
+        "id": "live_inference_disabled",
+        "passed": true
+      },
+      {
+        "id": "recovered_marker_is_readable",
+        "passed": true
+      },
+      {
+        "id": "recovered_write_requires_csrf",
+        "passed": true
+      },
+      {
+        "id": "recovered_local_prompt_preview_works",
+        "passed": true
+      },
+      {
+        "id": "recovered_auditor_can_read",
+        "passed": true
+      },
+      {
+        "id": "recovered_auditor_cannot_write",
+        "passed": true
+      },
+      {
+        "id": "new_records_can_be_written_to_recovered_copy",
+        "passed": true
+      },
+      {
+        "id": "recovered_revision_can_advance",
+        "passed": true
+      },
+      {
+        "id": "stale_recovered_revision_rejected",
+        "passed": true
+      },
+      {
+        "id": "recovered_original_revision_retained",
+        "passed": true
+      },
+      {
+        "id": "second_owner_restores_only_its_workspace_context",
+        "passed": true
+      },
+      {
+        "id": "second_workspace_lists_only_its_recovered_marker",
+        "passed": true
+      },
+      {
+        "id": "cross_workspace_history_is_hidden",
+        "passed": true
+      },
+      {
+        "id": "cross_workspace_edit_is_blocked",
+        "passed": true
+      },
+      {
+        "id": "cross_workspace_run_is_blocked",
+        "passed": true
+      },
+      {
+        "id": "second_owner_can_write_only_its_recovered_workspace",
+        "passed": true
+      },
+      {
+        "id": "primary_workspace_remains_isolated_after_other_owner_writes",
+        "passed": true
+      },
+      {
+        "id": "synthetic_receipt_preserved_without_redispatch",
+        "passed": true
+      },
+      {
+        "id": "source_records_and_sessions_unchanged",
+        "passed": true
+      },
+      {
+        "id": "encrypted_input_unchanged",
+        "passed": true
+      }
+    ],
+    "scope": "Disposable synthetic encrypted SQLite recovery and in-process API exercise only. No active application database was restored or overwritten. No customer system or model provider was contacted. This is not deployment cutover, PostgreSQL recovery, measured RPO/RTO, authenticated drill evidence or production readiness."
+  },
+  "networked_recovery": {
+    "passed": true,
+    "schema": 12,
+    "fixture_checks": 24,
+    "runtime_checks": 55,
+    "runtime_steps": [
+      {
+        "id": "docker_context_is_local_socket",
+        "passed": true
+      },
+      {
+        "id": "docker_engine_is_linux",
+        "passed": true
+      },
+      {
+        "id": "local_image_matches_recorded_reference",
+        "passed": true
+      },
+      {
+        "id": "image_revision_label_matches",
+        "passed": true
+      },
+      {
+        "id": "only_api_gateway_and_no_build",
+        "passed": true
+      },
+      {
+        "id": "nonroot_user_matches_owned_fixture",
+        "passed": true
+      },
+      {
+        "id": "candidate_images_and_no_pull",
+        "passed": true
+      },
+      {
+        "id": "single_owned_fixture_mount",
+        "passed": true
+      },
+      {
+        "id": "single_loopback_port",
+        "passed": true
+      },
+      {
+        "id": "api_unpublished_and_internal_only",
+        "passed": true
+      },
+      {
+        "id": "gateway_no_database_or_secret_mount",
+        "passed": true
+      },
+      {
+        "id": "synthetic_reference_inference_disabled",
+        "passed": true
+      },
+      {
+        "id": "explicit_empty_proxy_environment",
+        "passed": true
+      },
+      {
+        "id": "internal_owned_network",
+        "passed": true
+      },
+      {
+        "id": "gateway_access_network_only",
+        "passed": true
+      },
+      {
+        "id": "new_project_has_no_containers",
+        "passed": true
+      },
+      {
+        "id": "test_port_available_before_start",
+        "passed": true
+      },
+      {
+        "id": "two_owned_containers_created",
+        "passed": true
+      },
+      {
+        "id": "owned_api_and_gateway_roles",
+        "passed": true
+      },
+      {
+        "id": "running_container_ownership_and_revision",
+        "passed": true
+      },
+      {
+        "id": "requested_image_reference_preserved",
+        "passed": true
+      },
+      {
+        "id": "gateway_uses_same_image_reference",
+        "passed": true
+      },
+      {
+        "id": "container_nonprivileged_read_only_root",
+        "passed": true
+      },
+      {
+        "id": "actual_container_user_matches_fixture_owner",
+        "passed": true
+      },
+      {
+        "id": "actual_docker_network_is_internal",
+        "passed": true
+      },
+      {
+        "id": "actual_app_has_only_internal_attachment",
+        "passed": true
+      },
+      {
+        "id": "actual_gateway_has_two_expected_networks",
+        "passed": true
+      },
+      {
+        "id": "actual_gateway_access_network_not_internal",
+        "passed": true
+      },
+      {
+        "id": "ready_200",
+        "passed": true
+      },
+      {
+        "id": "current_schema_ready",
+        "passed": true
+      },
+      {
+        "id": "actual_publish_is_loopback_only",
+        "passed": true
+      },
+      {
+        "id": "anonymous_401",
+        "passed": true
+      },
+      {
+        "id": "owner_login_200",
+        "passed": true
+      },
+      {
+        "id": "owner_identity_200",
+        "passed": true
+      },
+      {
+        "id": "owner_staging_identity",
+        "passed": true
+      },
+      {
+        "id": "known_listing_200",
+        "passed": true
+      },
+      {
+        "id": "exact_known_marker_configuration",
+        "passed": true
+      },
+      {
+        "id": "csrf_missing_403",
+        "passed": true
+      },
+      {
+        "id": "auditor_login_200",
+        "passed": true
+      },
+      {
+        "id": "auditor_role_confirmed",
+        "passed": true
+      },
+      {
+        "id": "auditor_read_200",
+        "passed": true
+      },
+      {
+        "id": "auditor_reads_same_recovered_records",
+        "passed": true
+      },
+      {
+        "id": "auditor_valid_context_write_403",
+        "passed": true
+      },
+      {
+        "id": "owner_relogin_200",
+        "passed": true
+      },
+      {
+        "id": "owner_write_201",
+        "passed": true
+      },
+      {
+        "id": "new_record_created",
+        "passed": true
+      },
+      {
+        "id": "restart_ready_200",
+        "passed": true
+      },
+      {
+        "id": "container_process_restarted",
+        "passed": true
+      },
+      {
+        "id": "restart_anonymous_401",
+        "passed": true
+      },
+      {
+        "id": "restart_owner_login_200",
+        "passed": true
+      },
+      {
+        "id": "restart_listing_200",
+        "passed": true
+      },
+      {
+        "id": "exact_records_persisted_after_restart",
+        "passed": true
+      },
+      {
+        "id": "restart_auditor_login_200",
+        "passed": true
+      },
+      {
+        "id": "restart_auditor_role_confirmed",
+        "passed": true
+      },
+      {
+        "id": "restart_auditor_valid_context_write_403",
+        "passed": true
+      }
+    ],
+    "http_statuses": {
+      "ready_200": 200,
+      "anonymous_401": 401,
+      "owner_login_200": 200,
+      "owner_identity_200": 200,
+      "known_listing_200": 200,
+      "csrf_missing_403": 403,
+      "auditor_login_200": 200,
+      "auditor_read_200": 200,
+      "auditor_valid_context_write_403": 403,
+      "owner_relogin_200": 200,
+      "owner_write_201": 201,
+      "restart_ready_200": 200,
+      "restart_anonymous_401": 401,
+      "restart_owner_login_200": 200,
+      "restart_listing_200": 200,
+      "restart_auditor_login_200": 200,
+      "restart_auditor_valid_context_write_403": 403
+    },
+    "elapsed_seconds": 22.109,
+    "source_and_archive_unchanged": true,
+    "owned_resources_removed": true,
+    "owned_workspace_removed": true,
+    "temporary_port_closed": true,
+    "scope": "User-run local Docker SQLite fixture and API/restart exercise only. Local reference policy and synthetic connector; not pilot identity/TLS/OPA, PostgreSQL, production cutover, off-host key custody, measured production RPO/RTO or independent authenticated acceptance."
+  },
+  "scan": {
+    "syft": "1.57.2",
+    "grype": "0.122.1",
+    "database": {
+      "built": "2026-12-04T06:21:49Z",
+      "schemaVersion": "v6.1.10",
+      "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-04T00:27:45Z_1796365309.tar.zst?checksum=sha256%3A6e4e69bb66b7b2d14337629042272975189baeb9d1d4dec5668df1a77e57bbb7",
+      "valid": true
+    },
+    "counts": {
+      "Medium": 237,
+      "Low": 6
+    },
+    "catalog_entries": 143,
+    "archive_sha256": "2ac2f5aeff24ee84b9287ff6553c9b27e9effac75f3b7422662e053a5ccec98d",
+    "owned_scanner_cleanup": true,
+    "custom_suppressions_added": false
+  },
+  "image_size": {
+    "before": {
+      "id": "sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569",
+      "size_bytes": 524779260,
+      "rootfs_layers": 10,
+      "user": "nexus",
+      "entrypoint": null,
+      "command": [
+        "python",
+        "-m",
+        "uvicorn",
+        "nexus.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000"
+      ]
+    },
+    "after": {
+      "id": "sha256:e533a0a6a7989379fddd6dde699761944661c426273cf029a832154b3ee3615c",
+      "size_bytes": 502097720,
+      "rootfs_layers": 10,
+      "user": "nexus",
+      "entrypoint": null,
+      "command": [
+        "python",
+        "-m",
+        "uvicorn",
+        "nexus.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000"
+      ]
+    },
+    "reduction_bytes": 22681540,
+    "scope": "Docker reported image size; not pull traffic, resident memory, unique disk allocation or performance measurement."
+  },
+  "delta": {
+    "before_image": "sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569",
+    "after_image": "sha256:e533a0a6a7989379fddd6dde699761944661c426273cf029a832154b3ee3615c",
+    "removed_match_rows": [
+      {
+        "key": "CVE-2026-21441|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-115557|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2025-12781|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-17084|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-11940|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2025-66418|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2025-66471|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-44432|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-19445|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-7210|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-87910|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-15310|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-133949|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-19553|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "GHSA-4xh5-x5gv-qwph|pip|25.1.1|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-59890|python3-setuptools-whl|78.1.1-0.1build1|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-15806|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-19672|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-119170|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-11972|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-97689|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-45409|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-44431|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-103995|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-16052|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-127054|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-12345|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-6879|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "GHSA-wf93-45jw-7689|pip|25.1.1|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-8643|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "GHSA-qwm4-qh6w-59xr|pip|25.1.1|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-13346|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-97688|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-19552|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-124249|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-1703|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Low",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-116566|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-114583|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-97687|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "GHSA-6vgw-5pg2-w6jp|pip|25.1.1|Low",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-115559|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-82049|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-25645|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Low",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-136440|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-115791|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-118447|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-118448|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-118444|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-3219|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "GHSA-jp4c-xjxw-mgf9|pip|25.1.1|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-6357|python3-pip-whl|25.1.1+dfsg-1ubuntu2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "GHSA-58qw-9mgm-455v|pip|25.1.1|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-0864|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      },
+      {
+        "key": "CVE-2026-18503|python3.14-venv|3.14.4-1ubuntu0.2|Medium",
+        "before": 1,
+        "after": 0
+      }
+    ],
+    "added_match_rows": [],
+    "removed_matches_by_package": {
+      "python3-pip-whl": {
+        "Medium": 16,
+        "Low": 2
+      },
+      "python3.14-venv": {
+        "Medium": 29
+      },
+      "pip": {
+        "Medium": 5,
+        "Low": 1
+      },
+      "python3-setuptools-whl": {
+        "Medium": 1
+      }
+    },
+    "removed_inventory_entries": [
+      "pip|python|25.1.1",
+      "python3-pip-whl|deb|25.1.1+dfsg-1ubuntu2",
+      "python3-setuptools-whl|deb|78.1.1-0.1build1",
+      "python3-venv|deb|3.14.3-0ubuntu2",
+      "python3.14-venv|deb|3.14.4-1ubuntu0.2"
+    ],
+    "added_inventory_entries": [],
+    "all_noninstaller_python_distributions_unchanged": true,
+    "all_40_recorded_native_binary_hashes_unchanged": true,
+    "multiplicities_verified": true,
+    "scope": "Removed runtime components, not blanket vulnerability patching. Twenty-nine Python3.14-venv rows repeat advisories still matched on remaining Python packages; builder-stage risks remain separate."
+  },
+  "remaining": {
+    "current_raw_medium": 237,
+    "vendor_fixed_scanner_disagreements": 6,
+    "open_medium_matches": 231,
+    "current_unique_vendor_cves": 78,
+    "inherited_vendor_pages": 60,
+    "vendor_cves_without_verified_page": 18,
+    "PBDS_native_consumer_build_provenance": "Unverified; all40 recorded native binaries byte-identical, no native-library remediation claimed.",
+    "certificate_denylist": "Previously flagged runtime Python/vendor-status signal remains open; raw scanner severity is not a complete risk assessment."
+  },
+  "verification_script_sha256": {
+    "build_candidate.py": "f54a7a4f6da201ad89c9106201d0239f18fa9a13127725c865bb5b5b00fade98",
+    "scan_candidate.py": "b7205ff4672c036dbf806d50a10145cb75a1162ce70c591bd1f9621a242b258a",
+    "owned_container.py": "193faf8c5f789cb043015c2decd6dca5ce62e40b6ea0ba6d57bb6c5bbf62a3e1",
+    "verify_runtime_boundary.py": "6d8e3030ba1144c0fea05e8d586f940852ff8e8125ae4aeb83df74f31bc98b90",
+    "verify_linux_auth.py": "ffd3d57304e611211be9ccedc2e060ae35bebf056540e7ac4f7a739c8c203f4d",
+    "verify_native_candidate.py": "72e5996c432470c494f53de2cb23e9630b402165b0c78ec95e16501784436145",
+    "verify_candidate_recovery_explicit_networks.py": "e193fc56ed7bc0593fd48bb7925b85f7c3bfd6782e5b8f2de178e63dda0cd93a",
+    "select_recovery_networks.py": "09bd78f741b017afb1867aeaa9ccc3efeec5ddbf0f720cf7f40bcec8074d9d9c"
+  },
+  "failures_and_scope_notes": [
+    "Initial recipe-generation helper treated a build variable as JavaScript interpolation; corrected before source write or image build. Only the subsequently committed recipe was built.",
+    "All executed image checks passed. Existing Starlette TestClient/httpx deprecation remains a warning.",
+    "Application Python distributions other than the removed installer and all40 recorded native binary hashes are unchanged.",
+    "Removal of29 Python3.14-venv advisory rows does not fix the same advisories still matched on other installed Python packages."
+  ],
+  "skips": [
+    "No new full backend/frontend supported-version matrix or hosted CI; targeted actual-runtime authentication suite is not full release acceptance.",
+    "Default Debian/Python3.12 image and existing-account workspace were not rebuilt or upgraded.",
+    "Vendor statuses were inherited for exact unchanged package/advisory/version tuples;18 current CVEs still lack verified vendor pages.",
+    "Builder-stage OS/bootstrap wheels and mutable/transitive dependency resolution are not accepted by this final-runtime scan. No all-stage or authenticated/hermetic supply-chain claim.",
+    "No real customer/live-provider/institutional identity/sustained-load/production acceptance."
+  ],
+  "decision": {
+    "adoption": "HOLD",
+    "published": false,
+    "merged": false,
+    "existing_workspace_upgrade": false,
+    "cloud_deployment": false,
+    "paid_services": false,
+    "risk_acceptance": false,
+    "NAWA_agreement": "pending"
+  },
+  "companions": {
+    "testing_and_security_addenda": "Prepared locally; public repositories unchanged",
+    "local_drafts": [
+      {
+        "draft": "ai-cloud-mlops",
+        "nexus_sha256": "6425825289b04fd00b2871a441688844a13e01b98cfccf4b4a505e273211f28c",
+        "other_project_files_preserved": 1,
+        "index_unchanged": true,
+        "published": false
+      },
+      {
+        "draft": "ai-system-design",
+        "nexus_sha256": "d0ce2f0e607c61509164267899ebe8731d466b0f3fac73375e6f03e1f694bbb2",
+        "other_project_files_preserved": 1,
+        "index_unchanged": true,
+        "published": false
+      }
+    ]
+  }
+}

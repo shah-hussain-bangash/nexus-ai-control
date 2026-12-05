@@ -1,0 +1,807 @@
+{
+  "review_date": "2026-12-04",
+  "application_dependency_revision": "7d33b9bca886142e830fec5dbf55988421380aa6",
+  "verification_revision": "c4e5891882906d39c8933a45ad5936405afc5c30",
+  "candidate_image": "sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569",
+  "candidate_dockerfile_sha256": "f5f80a2a2ea44295c2c9d9f3f2b07ebf5147f342f2e860fa514168988fbef7f5",
+  "source_scope": "PyJWT2.14.0 to2.15.0 plus dependency regressions and candidate source-revision argument. Runtime app modules unchanged; existing-account installation and PR115 unchanged.",
+  "before_tests": {
+    "installed_pyjwt": "2.14.0",
+    "pytest_exit": 1,
+    "counts": {
+      "tests": 4,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    "expected": "Three dependency regressions reproduce on2.14.0; no affected-path exploitability claim for NEXUS itself."
+  },
+  "windows_auth": {
+    "pyjwt": "2.15.0",
+    "pytest_exit": 0,
+    "counts": {
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 192
+    },
+    "files": [
+      "tests/test_pyjwt_security_regressions.py",
+      "tests/test_control_plane.py",
+      "tests/test_oidc_security.py",
+      "tests/test_session_context.py",
+      "tests/test_runtime_context.py",
+      "tests/test_environment_membership.py",
+      "tests/test_core_environment_context.py",
+      "tests/test_completion_history.py",
+      "tests/test_inference_environment_context.py"
+    ],
+    "dependency_artifact": {
+      "url": "https://files.pythonhosted.org/packages/e8/55/40e45bf052ee8ee12a4dfd785519660f8effa7b065442b91646ec6828619/pyjwt-2.15.0-py3-none-any.whl",
+      "archive_info": {
+        "hashes": {
+          "sha256": "7a3742debf6b879e912dbb9819ceec1594be812452b78c5f2e2dfc56564954f8"
+        },
+        "hash": "sha256=7a3742debf6b879e912dbb9819ceec1594be812452b78c5f2e2dfc56564954f8"
+      }
+    },
+    "source_revision": "c4e5891882906d39c8933a45ad5936405afc5c30",
+    "image_application_revision": "7d33b9bca886142e830fec5dbf55988421380aa6",
+    "environment": "Existing isolated Windows Python3.14 verification interpreter; PyJWT2.15 installed in a separate target directory. Not alternative Linux image/full CI acceptance.",
+    "python": "3.14.8",
+    "elapsed_seconds": 73.197
+  },
+  "linux_auth": {
+    "passed": true,
+    "counts": {
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 192
+    },
+    "files": [
+      "tests/test_pyjwt_security_regressions.py",
+      "tests/test_control_plane.py",
+      "tests/test_oidc_security.py",
+      "tests/test_session_context.py",
+      "tests/test_runtime_context.py",
+      "tests/test_environment_membership.py",
+      "tests/test_core_environment_context.py",
+      "tests/test_completion_history.py",
+      "tests/test_inference_environment_context.py"
+    ],
+    "python": "3.14.4",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+    "sqlite": "3.46.1",
+    "pyjwt": "2.15.0",
+    "pytest": "9.2.0",
+    "elapsed_seconds": 46.434,
+    "failed_tests": [],
+    "test_image": "sha256:351d28d22d78355cf63ab09db8526523842ed7b1167607e5b892f5a839c2d4de",
+    "candidate_image": "sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569",
+    "verification_revision": "c4e5891882906d39c8933a45ad5936405afc5c30",
+    "image_application_revision": "7d33b9bca886142e830fec5dbf55988421380aa6",
+    "owned_cleanup_verified": true,
+    "scope": "Derived test-only layer over exact candidate. Targeted nine-file suite, not full CI or customer acceptance."
+  },
+  "test_image_binding": {
+    "passed": true,
+    "candidate_image": "sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569",
+    "test_image": "sha256:351d28d22d78355cf63ab09db8526523842ed7b1167607e5b892f5a839c2d4de",
+    "base_rootfs_prefix_matches": true,
+    "verification_source": "c4e5891882906d39c8933a45ad5936405afc5c30",
+    "scope": "Derived test-only layer with pytest/tests; runtime image remains unchanged."
+  },
+  "actual_candidate_api": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "nonroot_uid",
+        "passed": true
+      },
+      {
+        "name": "schema12_ready",
+        "passed": true
+      },
+      {
+        "name": "built_portal",
+        "passed": true
+      },
+      {
+        "name": "anonymous_denied",
+        "passed": true
+      },
+      {
+        "name": "password_session_login",
+        "passed": true
+      },
+      {
+        "name": "approval_required",
+        "passed": true
+      },
+      {
+        "name": "self_approval_denied",
+        "passed": true
+      },
+      {
+        "name": "independent_reviewer_login",
+        "passed": true
+      },
+      {
+        "name": "independent_approval",
+        "passed": true
+      },
+      {
+        "name": "approved_dispatch",
+        "passed": true
+      },
+      {
+        "name": "approved_result_verified",
+        "passed": true
+      },
+      {
+        "name": "dispatch_and_result_audited",
+        "passed": true
+      },
+      {
+        "name": "one_synthetic_effect",
+        "passed": true
+      },
+      {
+        "name": "uncertain_submission",
+        "passed": true
+      },
+      {
+        "name": "timeout_after_effect_unknown",
+        "passed": true
+      },
+      {
+        "name": "restart_ready",
+        "passed": true
+      },
+      {
+        "name": "restart_credentials_usable",
+        "passed": true
+      },
+      {
+        "name": "restart_does_not_replay",
+        "passed": true
+      },
+      {
+        "name": "auditor_cannot_reconcile",
+        "passed": true
+      },
+      {
+        "name": "reconciliation_verified",
+        "passed": true
+      },
+      {
+        "name": "reconciliation_no_new_effect",
+        "passed": true
+      }
+    ],
+    "owned_cleanup": true
+  },
+  "actual_candidate_native": {
+    "pyjwt": "2.15.0",
+    "checks": [
+      {
+        "name": "numpy_native_linear_algebra",
+        "passed": true
+      },
+      {
+        "name": "pdfium_and_pillow_render",
+        "passed": true
+      },
+      {
+        "name": "cryptography_authenticated_roundtrip",
+        "passed": true
+      },
+      {
+        "name": "existing_synthetic_recovery_drill",
+        "passed": true
+      }
+    ],
+    "owned_cleanup": true
+  },
+  "in_process_recovery": {
+    "passed": true,
+    "steps": [
+      {
+        "id": "source_runtime_is_disposable_and_synthetic",
+        "passed": true
+      },
+      {
+        "id": "source_login_and_marker_saved",
+        "passed": true
+      },
+      {
+        "id": "second_workspace_has_its_own_owner_and_marker",
+        "passed": true
+      },
+      {
+        "id": "source_synthetic_receipt_saved",
+        "passed": true
+      },
+      {
+        "id": "source_has_four_disposable_accounts",
+        "passed": true
+      },
+      {
+        "id": "quiesced_encrypted_fixture_created",
+        "passed": true
+      },
+      {
+        "id": "wrong_key_creates_no_recovery_directory",
+        "passed": true
+      },
+      {
+        "id": "existing_source_directory_rejected",
+        "passed": true
+      },
+      {
+        "id": "authenticated_copy_never_activates_application",
+        "passed": true
+      },
+      {
+        "id": "all_control_records_recovered",
+        "passed": true
+      },
+      {
+        "id": "all_business_records_recovered",
+        "passed": true
+      },
+      {
+        "id": "inspection_plaintext_temporaries_removed",
+        "passed": true
+      },
+      {
+        "id": "recovered_runtime_remains_synthetic",
+        "passed": true
+      },
+      {
+        "id": "recovered_schema_ready_without_migration",
+        "passed": true
+      },
+      {
+        "id": "anonymous_recovered_access_blocked",
+        "passed": true
+      },
+      {
+        "id": "copied_session_preserves_owner_and_staging_context",
+        "passed": true
+      },
+      {
+        "id": "copied_session_can_be_revoked",
+        "passed": true
+      },
+      {
+        "id": "revoked_copied_session_cannot_authenticate",
+        "passed": true
+      },
+      {
+        "id": "recovered_credentials_allow_fresh_login",
+        "passed": true
+      },
+      {
+        "id": "live_inference_disabled",
+        "passed": true
+      },
+      {
+        "id": "recovered_marker_is_readable",
+        "passed": true
+      },
+      {
+        "id": "recovered_write_requires_csrf",
+        "passed": true
+      },
+      {
+        "id": "recovered_local_prompt_preview_works",
+        "passed": true
+      },
+      {
+        "id": "recovered_auditor_can_read",
+        "passed": true
+      },
+      {
+        "id": "recovered_auditor_cannot_write",
+        "passed": true
+      },
+      {
+        "id": "new_records_can_be_written_to_recovered_copy",
+        "passed": true
+      },
+      {
+        "id": "recovered_revision_can_advance",
+        "passed": true
+      },
+      {
+        "id": "stale_recovered_revision_rejected",
+        "passed": true
+      },
+      {
+        "id": "recovered_original_revision_retained",
+        "passed": true
+      },
+      {
+        "id": "second_owner_restores_only_its_workspace_context",
+        "passed": true
+      },
+      {
+        "id": "second_workspace_lists_only_its_recovered_marker",
+        "passed": true
+      },
+      {
+        "id": "cross_workspace_history_is_hidden",
+        "passed": true
+      },
+      {
+        "id": "cross_workspace_edit_is_blocked",
+        "passed": true
+      },
+      {
+        "id": "cross_workspace_run_is_blocked",
+        "passed": true
+      },
+      {
+        "id": "second_owner_can_write_only_its_recovered_workspace",
+        "passed": true
+      },
+      {
+        "id": "primary_workspace_remains_isolated_after_other_owner_writes",
+        "passed": true
+      },
+      {
+        "id": "synthetic_receipt_preserved_without_redispatch",
+        "passed": true
+      },
+      {
+        "id": "source_records_and_sessions_unchanged",
+        "passed": true
+      },
+      {
+        "id": "encrypted_input_unchanged",
+        "passed": true
+      }
+    ],
+    "scope": "Disposable synthetic encrypted SQLite recovery and in-process API exercise only. No active application database was restored or overwritten. No customer system or model provider was contacted. This is not deployment cutover, PostgreSQL recovery, measured RPO/RTO, authenticated drill evidence or production readiness."
+  },
+  "networked_recovery": {
+    "passed": true,
+    "fixture_checks": 24,
+    "runtime_checks": 55,
+    "schema": 12,
+    "source_and_archive_unchanged": true,
+    "owned_resources_removed": true,
+    "owned_workspace_removed": true,
+    "temporary_port_closed": true,
+    "scope": "User-run local Docker SQLite fixture and API/restart exercise only. Local reference policy and synthetic connector; not pilot identity/TLS/OPA, PostgreSQL, production cutover, off-host key custody, measured production RPO/RTO or independent authenticated acceptance.",
+    "elapsed_seconds": 24.534,
+    "runtime_elapsed_seconds": 22.62,
+    "fixture_elapsed_seconds": 1.064551,
+    "encrypted_archive_sha256": "4f5838f3606d6a018d99763cc11cd03801f8ced2a1b9761be05fd4888ab7b5f9"
+  },
+  "scan": {
+    "tool": {
+      "syft": "1.57.2",
+      "grype": "0.122.1"
+    },
+    "database": {
+      "schemaVersion": "v6.1.10",
+      "built": "2026-12-04T06:21:49Z",
+      "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-04T00:27:45Z_1796365309.tar.zst?checksum=sha256%3A6e4e69bb66b7b2d14337629042272975189baeb9d1d4dec5668df1a77e57bbb7",
+      "valid": true
+    },
+    "counts": {
+      "Medium": 288,
+      "Low": 9
+    },
+    "packages": 148,
+    "archive_sha256": "b631cd227b9e736780c297941efcfadbf465c9c8199c93a2ef1d936ac82cc78a",
+    "owned_scan_cleanup": true,
+    "delta": {
+      "before_image": "sha256:4078a790600339c209c1720113401099d821996b66e01a51ed8b2b054be48f80",
+      "after_image": "sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569",
+      "before_medium": 290,
+      "after_medium": 288,
+      "removed": [
+        "GHSA-42vr-xj54-vc7v|pyjwt|2.14.0|Medium",
+        "GHSA-x33g-cr3x-6449|pyjwt|2.14.0|Medium"
+      ],
+      "added": [],
+      "all_other_medium_package_advisory_version_rows_unchanged": true,
+      "multiset_comparison": [
+        {
+          "key": "GHSA-42vr-xj54-vc7v|pyjwt|2.14.0|Medium",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "key": "GHSA-x33g-cr3x-6449|pyjwt|2.14.0|Medium",
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "multiplicities_verified": true
+    },
+    "custom_suppressions_added": false
+  },
+  "medium_summary": {
+    "original": 290,
+    "current_raw": 288,
+    "fixed_dependency_matches": 2,
+    "vendor_fixed_installed_scanner_disagreements": 6,
+    "remaining_open": 282,
+    "vendor_pages_fetched": 67,
+    "vendor_pages_failed_or_timed_out": 28
+  },
+  "native_provenance": {
+    "packages": [
+      {
+        "name": "numpy",
+        "version": "2.3.5",
+        "wheel_tags": [
+          "cp314-cp314-manylinux_2_27_x86_64",
+          "cp314-cp314-manylinux_2_28_x86_64"
+        ],
+        "direct_url_metadata_present": false,
+        "binary_files": [
+          {
+            "relative_path": "numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+            "size": 2833617,
+            "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+            "size": 250985,
+            "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "size": 25034001,
+            "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/_core/_multiarray_tests.cpython-314-x86_64-linux-gnu.so",
+            "size": 141784,
+            "sha256": "3feea367b8255d95f15f7fba53b744dcc460dd97a898ca698dc9bffe94fa7db4",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+            "size": 10800697,
+            "sha256": "61052ef771d926665ca135b1840662516f058d5c98843aa429ef2abdd7f46a04",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/_core/_operand_flag_tests.cpython-314-x86_64-linux-gnu.so",
+            "size": 16800,
+            "sha256": "559782780e07a8c30b803bf13c970639def8dd4a142dd73ce606a10c4ebeb285",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/_core/_rational_tests.cpython-314-x86_64-linux-gnu.so",
+            "size": 59592,
+            "sha256": "4954272da8a4eca78ee8dd28ed0cc6d8f0f99a2e9ccb1194a038c01a5f2ff31a",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/_core/_simd.cpython-314-x86_64-linux-gnu.so",
+            "size": 2882368,
+            "sha256": "1d7c394a8123928d832361e18cfaf2a515cdbbfbf107a921c495102e49c286b9",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/_core/_struct_ufunc_tests.cpython-314-x86_64-linux-gnu.so",
+            "size": 16928,
+            "sha256": "35444b4cc677b34b99099db3859581930cf6f90a75d4471685aa4a500702166b",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/_core/_umath_tests.cpython-314-x86_64-linux-gnu.so",
+            "size": 50304,
+            "sha256": "f79260e2f5d3461deb0be77d9a8b5e5d519e854d27dd6a31c3714755c3e5d46d",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/fft/_pocketfft_umath.cpython-314-x86_64-linux-gnu.so",
+            "size": 539072,
+            "sha256": "91b9d342ade664c164039a20700fb062299e55ed7359185534580fe9c88daedb",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/linalg/_umath_linalg.cpython-314-x86_64-linux-gnu.so",
+            "size": 231833,
+            "sha256": "ce9f59d6d4adf07b7ad262400d87484af53a3c3bafbfcca10c25327cbc75f5e9",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/linalg/lapack_lite.cpython-314-x86_64-linux-gnu.so",
+            "size": 29985,
+            "sha256": "12c8585b6342c78d06cfbafd58e6f7f2dbea4cef2fa4da6822b193464287aa20",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/random/_bounded_integers.cpython-314-x86_64-linux-gnu.so",
+            "size": 311864,
+            "sha256": "bbcdcd9e4d0f6ee9f1e838a188e60db65ff0c7b59850a52e263f8f4329c3a0c8",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/random/_common.cpython-314-x86_64-linux-gnu.so",
+            "size": 241304,
+            "sha256": "15f6b44633cb382139e5471bffa67d8bc32401ed7bacd3d7c56de01d3f2691ab",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/random/_generator.cpython-314-x86_64-linux-gnu.so",
+            "size": 813416,
+            "sha256": "e0be61876f9a32008477174de2fef9e559bb14d4a76f9639fd11c45edee1c23f",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/random/_mt19937.cpython-314-x86_64-linux-gnu.so",
+            "size": 130336,
+            "sha256": "53d2ea7472112313cf3e12542eeeaeffa859f1ba010ae302341052e7571f594c",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/random/_pcg64.cpython-314-x86_64-linux-gnu.so",
+            "size": 141312,
+            "sha256": "f1a2cbe33d6cf51cc266436801ce006e63656877f8cba7bf710178a9611a4a34",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/random/_philox.cpython-314-x86_64-linux-gnu.so",
+            "size": 117920,
+            "sha256": "425ab97eeb9c98b7872288bf269d7969634661a7fc74263e171e71d959003a3a",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/random/_sfc64.cpython-314-x86_64-linux-gnu.so",
+            "size": 87408,
+            "sha256": "a932a1a983901972ebd15a16e5939959279768823dc32dee40b249294df2daa8",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/random/bit_generator.cpython-314-x86_64-linux-gnu.so",
+            "size": 222000,
+            "sha256": "cd3a8d37c8213c57c1db81429cd12d34558789667d89188836b4d16ce8b5b497",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "numpy/random/mtrand.cpython-314-x86_64-linux-gnu.so",
+            "size": 623680,
+            "sha256": "0aced4f75a7d2209d0813f927bc160c2584650540493cd0b58b529dd4b19d7b1",
+            "matches_installed_record": true
+          }
+        ]
+      },
+      {
+        "name": "pypdfium2",
+        "version": "5.13.0",
+        "wheel_tags": [
+          "py3-none-manylinux_2_17_x86_64",
+          "py3-none-manylinux2014_x86_64"
+        ],
+        "direct_url_metadata_present": false,
+        "binary_files": [
+          {
+            "relative_path": "pypdfium2_raw/libpdfium.so",
+            "size": 7669256,
+            "sha256": "224f8ece41f7e35891f11c10073b7b7062d7a18e9ef870586162a85c46130f7d",
+            "matches_installed_record": true
+          }
+        ]
+      },
+      {
+        "name": "cryptography",
+        "version": "51.0.1",
+        "wheel_tags": [
+          "cp311-abi3-manylinux_2_34_x86_64"
+        ],
+        "direct_url_metadata_present": false,
+        "binary_files": [
+          {
+            "relative_path": "cryptography/hazmat/bindings/_rust.abi3.so",
+            "size": 14884664,
+            "sha256": "a4293d463889c7d16c69908e36d32a3ee2c983cfe76eb24ff207bdf9a1a3d424",
+            "matches_installed_record": true
+          }
+        ]
+      },
+      {
+        "name": "psycopg-binary",
+        "version": "3.3.9",
+        "wheel_tags": [
+          "cp314-cp314-manylinux_2_17_x86_64",
+          "cp314-cp314-manylinux2014_x86_64"
+        ],
+        "direct_url_metadata_present": false,
+        "binary_files": [
+          {
+            "relative_path": "psycopg_binary.libs/libcom_err-2abe824b.so.2.1",
+            "size": 17497,
+            "sha256": "5426dcb54dd01c9eedda05e2179f0e47114e8b48a534ffe9e94916e79471b257",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libcom_err-55c5739a.so.3.0",
+            "size": 25257,
+            "sha256": "c4455194ec84307401ae1dc0049e53703d383c1f1094e613e4a54b19f90094e3",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libcrypt-bc2db45e.so.1",
+            "size": 221657,
+            "sha256": "e2a6f6ff300e287a60dfc0c6fdb76ee01e333068df7c60b4e87453d942ccda65",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libcrypto-3a0647ea.so.3",
+            "size": 5863273,
+            "sha256": "e1a48391f48cb5f8392140b43ef9f2fa52f58321f8eadd8a83dc20f7fe398b9e",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libgssapi_krb5-923083ce.so.2.2",
+            "size": 329425,
+            "sha256": "7355c441d02abe41d34959c6f51caa5fac17014799935673ad3cb987b03226e4",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libk5crypto-459efceb.so.3.1",
+            "size": 178817,
+            "sha256": "f4901987c99506969fb156c455d3774fad5aad7bff950fd572dfab8a59a901a6",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libkeyutils-dfe70bd6.so.1.5",
+            "size": 17913,
+            "sha256": "c29e41b03cf4b2dffbfb4960946e2b42f82c0ca5d53d231d3f0fc597ba274488",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libkrb5-f18b4d11.so.3.3",
+            "size": 821993,
+            "sha256": "066e6f8c94967fa3f91f0c723834bde429a18a387e8ec791d34ac56c05bf975b",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libkrb5support-93fbab13.so.0.1",
+            "size": 55905,
+            "sha256": "3404c3db9216ffbbe10f13e5b65b122e1ac6744082c639891f69f0ef28711a2f",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/liblber-7b3e3cc5.so.2.0.200",
+            "size": 56881,
+            "sha256": "42e1b323980f325b3fc45b888d026a8fd8cb669997b54885f863f50e48f8f6ef",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libldap-fb847fea.so.2.0.200",
+            "size": 402281,
+            "sha256": "841d1b8a667ab165835b08203fb10cf18904e161d5c3a8b1e4b2c623b04ad505",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libpq-e9b5c9ac.so.5.18",
+            "size": 420153,
+            "sha256": "ee8ad7e6497816c693acc1a9691528e3600db2dc0f5f97634653ec5c025ac565",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libsasl2-84219a89.so.3.0.0",
+            "size": 142953,
+            "sha256": "a01821d4716316892f28751616ad586f679ec66bc18a775205e1a0fab579f00b",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary.libs/libssl-6a9b88ec.so.3",
+            "size": 1048985,
+            "sha256": "5b9d9f1923a0ffd4fd2666819846d61c5bad31f1bf3a16c65bf1fccf5aa37d17",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary/_psycopg.cpython-314-x86_64-linux-gnu.so",
+            "size": 825057,
+            "sha256": "46d47fe3e1a509caca98f8ff4e1d3f45f92b3872f5b4c9352fd6d0c06614cd00",
+            "matches_installed_record": true
+          },
+          {
+            "relative_path": "psycopg_binary/pq.cpython-314-x86_64-linux-gnu.so",
+            "size": 354009,
+            "sha256": "0ff188f70e7050e21e6eb4e4f1932473994c6314efb96f8a21645f9d0d80ed40",
+            "matches_installed_record": true
+          }
+        ]
+      }
+    ],
+    "numpy_reported_compilers": {
+      "c": {
+        "name": "gcc",
+        "version": "14.2.1",
+        "linker": "ld.bfd"
+      },
+      "cython": {
+        "name": "cython",
+        "version": "3.2.1",
+        "linker": "cython"
+      },
+      "c++": {
+        "name": "gcc",
+        "version": "14.2.1",
+        "linker": "ld.bfd"
+      }
+    },
+    "pdfium_reported_version": "153.0.7999.0",
+    "pypdfium_reported_version": "5.13.0",
+    "scope": "Installed binary hashes and package-record consistency; metadata is self-reported and RECORD is unsigned. This is not authenticated build provenance, exact compiler-header/flag evidence, transitive source analysis or PBDS affectedness acceptance.",
+    "image": "sha256:c4e5706b676cee8027f5a96d7cb1e0c4bf5300bb37cff997e292db9a5542a569",
+    "owned_cleanup_verified": true
+  },
+  "source_inspection": {
+    "locations": [
+      "backend/nexus/oidc.py",
+      "backend/nexus/security.py",
+      "backend/nexus/operations.py",
+      "backend/nexus/inference_history.py"
+    ],
+    "observations": "Inspected JWT consumers use explicit RS256/HS256 verification. No direct DPoP/OKP importer or verify_signature=False/PyJWKClient.get_signing_key_from_jwt call found in nexus modules. Dependency regressions are not proof of an exposed NEXUS exploit."
+  },
+  "failures_and_corrections": [
+    "Initial SBOM vendor-reader used Windows default text decoding; explicit UTF-8 fixed it and vendor review completed.",
+    "Initial nested-payload assertion incorrectly required every interpreter to reject bounded JSON. Corrected to follow actual parser behavior and separately test controlled RecursionError conversion. Initial failed report retained; corrected baseline4 cases:3 fail/1 pass; fixed suite192 pass.",
+    "Initial derived-test Dockerfile treated a local image ID as a remote repository. Corrected to a verified local tag, with exact RootFS-prefix binding. Initial build log retained."
+  ],
+  "skips": [
+    "No full candidate backend/frontend matrix or hosted CI was run. Targeted suites are not full release acceptance.",
+    "28 vendor pages timed out or returned gateway errors; those rows remain unverified/open.",
+    "Native wheel RECORD hashes are unsigned/self-consistent only; compiler-header/flag provenance and PBDS applicability remain unverified.",
+    "No real institutional identity/customer connector/live-provider/sustained-load/production acceptance.",
+    "Default Debian/Python3.12 image was not rebuilt or newly regression-tested with the2.15.0 pin; this review validates isolated Windows3.14.8 and candidate Linux3.14.4 only."
+  ],
+  "decision": {
+    "adoption": "HOLD",
+    "application_merge": false,
+    "existing_workspace_upgrade": false,
+    "paid_services": false,
+    "cloud_deployment": false,
+    "organizational_risk_acceptance": false,
+    "NAWA_agreement": "pending"
+  },
+  "next_priority": [
+    "Assess removing installation-only tooling from the runtime image while retaining reproducible builds/tests.",
+    "Resolve missing vendor status and prioritize runtime Python/OpenSSL concerns, including the certificate-denylist advisory.",
+    "Obtain native wheel source/build applicability for PBDS, then run full candidate regression/CI before adoption."
+  ],
+  "requirements_sha256": "ced780744847ec56362e773789ba26d25af1c66371e026b2581f9d343d769723",
+  "runtime_module_tree": "dfc343104c028a367012ecf51afb756dfd218e6e",
+  "companions": {
+    "public_testing_or_security_writes": false,
+    "testing_addendum_prepared_locally": true,
+    "security_addendum_prepared_locally": true,
+    "local_drafts": [
+      {
+        "draft": "ai-cloud-mlops",
+        "nexus_sha256": "9c5b529d168bead0e287cfc8bde0505673719b3778fff7227bbd90fdabd65b96",
+        "other_project_files_preserved": 1,
+        "index_unchanged": true,
+        "published": false
+      },
+      {
+        "draft": "ai-system-design",
+        "nexus_sha256": "242065c609511de9ed005c57a7167c110ae912dece7febb51675779fc61fcaee",
+        "other_project_files_preserved": 1,
+        "index_unchanged": true,
+        "published": false
+      }
+    ]
+  }
+}
