@@ -19,7 +19,7 @@ from test_keycloak_integration import make_certificates
 
 
 @pytest.fixture
-def sandbox(tmp_path, monkeypatch):
+def sandbox(ctx, tmp_path, monkeypatch, request):
     ca, certificate, private_key = make_certificates(tmp_path)
     tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     tls.load_cert_chain(certificate, private_key)
@@ -80,7 +80,10 @@ def sandbox(tmp_path, monkeypatch):
                 else:
                     self.reply(200, {**self.response_scope(intent), "result": existing})
                 return
-            ledger.invoke(intent, {"action": "purchase:create", "arguments": arguments})
+            result = ledger.invoke(intent, {"action": "purchase:create", "arguments": arguments})
+            if request.param == "acknowledge":
+                self.reply(200, {**self.response_scope(intent), "result": result})
+                return
             # Close the real TLS connection before sending any HTTP response.
             # The isolated business ledger has already committed the effect.
             self.close_connection = True
@@ -116,22 +119,53 @@ def sandbox(tmp_path, monkeypatch):
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
         try:
-            yield ca, tenant, requests, ledger
+            settings = ctx["settings"]
+            settings.business_connector = "http"
+            settings.business_base_url = "https://localhost/api/v1"
+            settings.business_host = "localhost"
+            settings.business_tenant = tenant
+            settings.business_ca_bundle = str(ca)
+            connector = HTTPBusiness(settings)
+            ctx["app"].state.connector = connector
+            yield connector, requests, ledger
         finally:
             server.shutdown()
             worker.join(timeout=5)
 
 
-def test_governed_purchase_recovers_lost_https_response_without_duplicate(ctx, sandbox):
-    ca, tenant, requests, ledger = sandbox
+@pytest.mark.parametrize("sandbox", ["acknowledge"], indirect=True)
+def test_governed_purchase_verifies_acknowledged_https_response_once(ctx, sandbox):
+    connector, requests, ledger = sandbox
     settings = ctx["settings"]
-    settings.business_connector = "http"
-    settings.business_base_url = "https://localhost/api/v1"
-    settings.business_host = "localhost"
-    settings.business_tenant = tenant
-    settings.business_ca_bundle = str(ca)
-    connector = HTTPBusiness(settings)
-    ctx["app"].state.connector = connector
+    key = "sandbox-acknowledged-0001"
+    response = submit(ctx, key=key)
+    assert response.status_code == 202
+    action = response.json()
+    assert action["status"] == "awaiting_approval"
+    assert not run_once(ctx["db"], settings, connector)
+    assert requests == []
+    assert approve(ctx).status_code == 200
+
+    assert run_once(ctx["db"], settings, connector)
+    result = ledger.lookup(action["id"])
+    assert result is not None
+    with ctx["db"]() as db:
+        saved = db.get(Action, action["id"])
+        assert saved.status == "verified"
+        assert saved.verification == {"matched": True, "result": result}
+
+    replay = submit(ctx, key=key)
+    assert replay.status_code == 202
+    assert replay.json()["id"] == action["id"]
+    assert not run_once(ctx["db"], settings, connector)
+    assert requests == [("POST", "/api/v1/purchase-requests")]
+    assert ledger.count() == 1
+
+
+@pytest.mark.parametrize("sandbox", ["drop-after-commit"], indirect=True)
+def test_governed_purchase_recovers_lost_https_response_without_duplicate(ctx, sandbox):
+    connector, requests, ledger = sandbox
+    settings = ctx["settings"]
 
     denied = submit(ctx, amount="25000.01", key="sandbox-denied-0001")
     assert denied.status_code == 202

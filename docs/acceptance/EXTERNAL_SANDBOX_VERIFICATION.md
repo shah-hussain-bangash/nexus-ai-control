@@ -1,6 +1,21 @@
 # External sandbox verification
 
-**Status** Open. A disposable local HTTPS rehearsal has passed. It exercised denial, independent approval, one committed synthetic purchase, and reconciliation after a lost response. This plan repeats the flow against an approved external sandbox using the [NEXUS Business v1 contract](../../contracts/nexus-business-v1.openapi.json). [Existing loopback acceptance test](../BUSINESS_CONNECTOR_0_12_0.md#loopback-https-acceptance-test) · [Test source](../../backend/tests/test_business_sandbox.py)
+**Status** External sandbox acceptance is open. The local rehearsal uses the NEXUS HTTP adapter over TLS with a disposable purchase ledger. The plan below repeats the relevant checks against an approved external sandbox using the [NEXUS Business v1 contract](../../contracts/nexus-business-v1.openapi.json).
+
+## Local HTTPS rehearsal
+
+| Case | Pass condition |
+| --- | --- |
+| Acknowledged purchase | Dispatch waits for independent approval. The worker verifies the result against the purchase ledger. Replaying the same intent returns the same operation and leaves one purchase record. |
+| Response lost after commit | The action reaches `outcome_unknown`. Reconciliation verifies the existing effect with a lookup and leaves one purchase record. |
+
+From `backend/`, use the repository's development dependencies and run:
+
+```bash
+python -m pytest tests/test_business_sandbox.py -v --junitxml=local-https-results.xml
+```
+
+The run uses synthetic purchases and loopback traffic. Include the tested source revision when sharing the JUnit report. [Test source](../../backend/tests/test_business_sandbox.py)
 
 ## Setup
 
