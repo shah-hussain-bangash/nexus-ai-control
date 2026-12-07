@@ -61,7 +61,7 @@ import {
 } from "lucide-react";
 import { api, setCsrf } from "./api";
 import { evidenceTone, matchesAction } from "./actionPresentation";
-import { ActionHistory } from "./ActionHistory";
+import { ActionHistory, ApprovalHistory } from "./ActionHistory";
 import { sessionContext } from "./sessionContext";
 import { EnvironmentSwitcher } from "./EnvironmentSwitcher";
 import { recoveryPanelKey } from "./recoveryContext";
@@ -489,7 +489,6 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     agents: [],
     tools: [],
     policies: [],
-    approvals: [],
     actions: [],
     audit: [],
     evaluations: [],
@@ -545,7 +544,6 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
         "agents",
         "tools",
         "policies",
-        "approvals",
         "actions",
         "audit-events",
         "evaluations",
@@ -559,13 +557,12 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
         agents: results[1],
         tools: results[2],
         policies: results[3],
-        approvals: results[4],
-        actions: results[5],
-        audit: results[6],
-        evaluations: results[7],
-        incidents: results[8],
-        settings: results[9],
-        operations: results[10],
+        actions: results[4],
+        audit: results[5],
+        evaluations: results[6],
+        incidents: results[7],
+        settings: results[8],
+        operations: results[9],
       });
       setError("");
     } catch (e) {
@@ -726,7 +723,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     );
   if (!me) return <Login onSignedIn={session} />;
   const o = data.overview,
-    pending = data.approvals.filter((a: Row) => a.status === "pending").length,
+    pending = Number(data.overview.pending || 0),
     policy = data.policies.find((p: Row) => p.active);
   const title = nav.find((n) => n[0] === page)?.[1] || "Overview";
   const descriptions: Row = {
@@ -806,15 +803,6 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
         Run governed action
       </button>
     );
-  const approvalMatches = data.approvals.filter(
-    (a: Row) =>
-      (filter === "all" || a.status === filter) &&
-      matchesAction(
-        a,
-        query,
-        data.agents.find((v: Row) => v.id === a.action.agent_id)?.name,
-      ),
-  );
   const actionMatches = (rows: Row[]) =>
     page === "executions"
       ? rows
@@ -1505,101 +1493,59 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
             </>
           )}
           {page === "approvals" && (
-            <>
-              <div className="history-search search">
-                <Search size={17} />
-                <input
-                  type="search"
-                  aria-label="Search approvals"
-                  placeholder="Search reference, supplier, agent or purpose…"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-              </div>
-              <div className="toolbar">
-                <div className="segmented">
-                  {["all", "pending", "approved", "rejected", "expired"].map(
-                    (x) => (
-                      <button
-                        className={filter === x ? "selected" : ""}
-                        aria-pressed={filter === x}
-                        key={x}
-                        onClick={() => setFilter(x)}
-                      >
-                        {friendly(x)}
-                      </button>
-                    ),
-                  )}
-                </div>
-                <span className="muted">
-                  {approvalMatches.length} of {data.approvals.length} loaded ·{" "}
-                  {pending} awaiting review
-                </span>
-              </div>
-              <div className="approval-list">
-                {approvalMatches.map((a: Row) => (
-                  <div className="panel approval-card" key={a.id}>
-                    <span className="approval-art">
-                      <FileCheck2 size={25} />
-                    </span>
-                    <div className="approval-summary">
-                      <span className="eyebrow">
-                        APR-{short(a.id)} · POLICY V{a.policy_version}
+            <ApprovalHistory
+              key={recoveryPanelKey(me)}
+              revision={actionHistoryRevision}
+              renderRows={(rows) => (
+                <div className="approval-list">
+                  {rows.map((a: Row) => (
+                    <div className="panel approval-card" key={a.id}>
+                      <span className="approval-art">
+                        <FileCheck2 size={25} />
                       </span>
-                      <h2>
-                        Purchase request{" "}
-                        <span>
-                          USD{" "}
-                          {Number(
-                            a.action.envelope.arguments.amount,
-                          ).toLocaleString()}
+                      <div className="approval-summary">
+                        <span className="eyebrow">
+                          APR-{short(a.id)} · POLICY V{a.policy_version}
                         </span>
-                      </h2>
-                      <p>
-                        {
-                          data.agents.find(
-                            (v: Row) => v.id === a.action.agent_id,
-                          )?.name
-                        }{" "}
-                        · {a.action.envelope.arguments.supplier_id}
-                      </p>
-                      <div>
-                        <Badge value={a.status} />
-                        <span className="muted">
-                          {a.status === "pending"
-                            ? "Expires " + date(a.expires)
-                            : "Reviewed request"}
-                        </span>
+                        <h2>
+                          Purchase request{" "}
+                          <span>
+                            USD{" "}
+                            {Number(
+                              a.action.envelope.arguments.amount,
+                            ).toLocaleString()}
+                          </span>
+                        </h2>
+                        <p>
+                          {a.action.agent_name ||
+                            data.agents.find(
+                              (v: Row) => v.id === a.action.agent_id,
+                            )?.name}{" "}
+                          · {a.action.envelope.arguments.supplier_id}
+                        </p>
+                        <div>
+                          <Badge value={a.status} />
+                          <span className="muted">
+                            {a.status === "pending"
+                              ? "Expires " + date(a.expires)
+                              : a.status === "expired"
+                                ? "Review window closed"
+                                : "Decision recorded"}
+                          </span>
+                        </div>
                       </div>
+                      <button
+                        className="btn btn-outline"
+                        onClick={() => setModal({ type: "approval", row: a })}
+                      >
+                        Review request
+                        <ArrowRight size={15} />
+                      </button>
                     </div>
-                    <button
-                      className="btn btn-outline"
-                      onClick={() => setModal({ type: "approval", row: a })}
-                    >
-                      Review request
-                      <ArrowRight size={15} />
-                    </button>
-                  </div>
-                ))}
-              </div>
-              {!approvalMatches.length && (
-                <section className="panel">
-                  <Empty
-                    icon={CheckCheck}
-                    title={
-                      data.approvals.length
-                        ? "No approvals match these filters"
-                        : "No review requests yet"
-                    }
-                    body={
-                      data.approvals.length
-                        ? "Clear the search or choose another review status. Other requests may still need attention."
-                        : "Requests that require independent review will appear here."
-                    }
-                  />
-                </section>
+                  ))}
+                </div>
               )}
-            </>
+            />
           )}
           {page === "executions" && (
             <ActionHistory

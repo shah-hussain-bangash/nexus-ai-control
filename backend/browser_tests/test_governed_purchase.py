@@ -169,9 +169,11 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
         reviewer.get_by_role("link", name=re.compile(r"^Human approvals(?:\s*\d+)?$")).click()
         search = reviewer.get_by_role("searchbox", name="Search approvals")
         search.fill("not-a-matching-supplier")
+        reviewer.get_by_role("button", name="Search history", exact=True).click()
         expect(reviewer.get_by_text("No approvals match these filters")).to_be_visible()
         expect(reviewer.get_by_text("All clear in this queue")).to_have_count(0)
         search.fill("SUP-DEMO-104 12500")
+        reviewer.get_by_role("button", name="Search history", exact=True).click()
         expect(reviewer.get_by_role("button", name="Review request")).to_be_visible()
         capture_evidence(reviewer, f"approvals-{simulation}.png")
         if simulation == "normal":

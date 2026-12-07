@@ -156,7 +156,6 @@ def create_app(settings=None):
             u = human(request, db)
             agents = db.scalars(select(Agent).where(Agent.org_id == u.org_id)).all()
             actions = db.scalars(select(Action).where(Action.org_id == u.org_id)).all()
-            approvals = db.scalars(select(Approval).where(Approval.org_id == u.org_id)).all()
             counts = Counter(a.status for a in actions)
             daily = []
             for day in range(6, -1, -1):
@@ -164,7 +163,8 @@ def create_app(settings=None):
                 subset = [a for a in actions if start <= a.created < start + 86400]
                 daily.append({'day': time.strftime('%a', time.gmtime(start)), 'allowed': sum(a.decision == 'allow' for a in subset),
                               'denied': sum(a.decision == 'deny' for a in subset), 'approval': sum(a.decision == 'require_approval' for a in subset)})
-            pending = sum(a.status == 'pending' and a.expires > now() for a in approvals)
+            pending = db.scalar(select(func.count()).select_from(Approval).where(
+                Approval.org_id == u.org_id, Approval.status == 'pending', Approval.expires > now()))
             return {'agents': len(agents), 'active_agents': sum(a.status == 'active' for a in agents),
                     'actions': len(actions), 'denied': counts['denied'], 'pending': pending,
                     'verified': counts['verified'], 'unknown': counts['outcome_unknown'],
@@ -272,6 +272,8 @@ def create_app(settings=None):
 
     from .action_history import register as register_action_history
     register_action_history(app, settings, factory, human)
+    from .approval_history import register as register_approval_history, expire_visible
+    register_approval_history(app, settings, factory, human)
 
     @app.get('/v1/actions')
     def actions(request: Request, limit: int = 100):
@@ -292,11 +294,9 @@ def create_app(settings=None):
             rows = db.scalars(select(Approval).where(Approval.org_id == u.org_id).order_by(Approval.created.desc())).all()
             result = []
             for a in rows:
-                if a.status == 'pending' and a.expires <= now():
-                    a.status = 'expired'; a.version += 1
-                    action = scoped(db, Action, a.action_id, u.org_id); action.status = 'expired'
-                    audit(db, u.org_id, 'system', 'approval.expired', action)
-                result.append({**public(a), 'action': public(scoped(db, Action, a.action_id, u.org_id)), 'self_review': a.requester_id == u.id})
+                action = scoped(db, Action, a.action_id, u.org_id)
+                expire_visible(db, a, action, now())
+                result.append({**public(a), 'action': public(action), 'self_review': a.requester_id == u.id})
             return result
 
     @app.post('/v1/approvals/{id}/decision')

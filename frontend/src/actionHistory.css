@@ -21,6 +21,9 @@
   padding-inline: 22px;
   overflow-wrap: anywhere;
 }
+:root[data-appearance="light"] .content .approval-summary h2 span {
+  color: #254c6c;
+}
 @media (max-width: 640px) {
   .history-query {
     flex-basis: auto;

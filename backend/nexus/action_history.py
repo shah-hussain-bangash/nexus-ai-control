@@ -15,7 +15,7 @@ from .security import fail
 
 
 ActionStatus = Literal['all', 'awaiting_approval', 'queued', 'executing', 'denied',
-                       'rejected', 'expired', 'failed', 'blocked', 'outcome_unknown', 'verified']
+                       'rejected', 'changes_requested', 'expired', 'failed', 'blocked', 'outcome_unknown', 'verified']
 
 
 def page(db, settings, user, q='', status='all', limit=25, cursor=''):

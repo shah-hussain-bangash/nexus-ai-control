@@ -11,6 +11,7 @@ const outcomes = [
   ["executing", "Executing"],
   ["denied", "Denied by policy"],
   ["rejected", "Rejected"],
+  ["changes_requested", "Changes requested"],
   ["expired", "Expired"],
   ["failed", "Failed"],
   ["blocked", "Blocked at dispatch"],
@@ -18,13 +19,31 @@ const outcomes = [
   ["verified", "Verified"],
 ];
 
-export function ActionHistory({
-  renderRows,
-  revision,
-}: {
+const reviewStatuses = [
+  ["all", "All review statuses"],
+  ["pending", "Pending"],
+  ["approved", "Approved"],
+  ["rejected", "Rejected"],
+  ["changes_requested", "Changes requested"],
+  ["expired", "Expired"],
+];
+type HistoryProps = {
   renderRows: (rows: Row[]) => React.ReactNode;
   revision: number;
-}) {
+};
+export function ActionHistory(props: HistoryProps) {
+  return <RequestHistory {...props} kind="action" />;
+}
+export function ApprovalHistory(props: HistoryProps) {
+  return <RequestHistory {...props} kind="approval" />;
+}
+
+function RequestHistory({
+  renderRows,
+  revision,
+  kind,
+}: HistoryProps & { kind: "action" | "approval" }) {
+  const approvals = kind === "approval";
   const [draft, setDraft] = useState("");
   const [criteria, setCriteria] = useState({ q: "", status: "all" });
   const [cursor, setCursor] = useState("");
@@ -43,13 +62,18 @@ export function ActionHistory({
     setPrevious([]);
   }, [revision]);
   useEffect(() => {
+    if (!approvals) return;
+    const interval = setInterval(() => setReload((value) => value + 1), 10000);
+    return () => clearInterval(interval);
+  }, [approvals]);
+  useEffect(() => {
     let active = true;
     setBusy(true);
     setError("");
     setPage(null);
     const params = new URLSearchParams({ ...criteria, limit: "25" });
     if (cursor) params.set("cursor", cursor);
-    api<Page>("/v1/action-history?" + params)
+    api<Page>(`/v1/${kind}-history?` + params)
       .then((value) => {
         if (active) setPage(value);
       })
@@ -62,22 +86,24 @@ export function ActionHistory({
     return () => {
       active = false;
     };
-  }, [criteria, cursor, revision, reload]);
+  }, [criteria, cursor, revision, reload, kind]);
   return (
     <section
       className="panel action-history"
-      aria-labelledby="action-history-heading"
+      aria-labelledby={`${kind}-history-heading`}
     >
       <div className="panel-heading">
         <div>
-          <h2 id="action-history-heading">Action ledger</h2>
+          <h2 id={`${kind}-history-heading`}>
+            {approvals ? "Review requests" : "Action ledger"}
+          </h2>
           <p>Search all recorded requests in this workspace and environment.</p>
         </div>
         <button
           className="btn btn-outline"
           onClick={latest}
           disabled={busy}
-          aria-label="Refresh action history"
+          aria-label={`Refresh ${kind} history`}
         >
           <RefreshCw size={16} /> Latest requests
         </button>
@@ -92,7 +118,8 @@ export function ActionHistory({
         }}
       >
         <label className="history-query">
-          <Search size={16} aria-hidden="true" /> Search actions
+          <Search size={16} aria-hidden="true" />{" "}
+          {approvals ? "Search approvals" : "Search actions"}
           <input
             type="search"
             dir="auto"
@@ -102,9 +129,11 @@ export function ActionHistory({
             placeholder="Reference, supplier, agent or purpose…"
           />
         </label>
-        <label htmlFor="action-outcome">Outcome</label>
+        <label htmlFor={`${kind}-outcome`}>
+          {approvals ? "Review status" : "Outcome"}
+        </label>
         <select
-          id="action-outcome"
+          id={`${kind}-outcome`}
           value={criteria.status}
           onChange={(e) => {
             setCursor("");
@@ -112,7 +141,7 @@ export function ActionHistory({
             setCriteria((value) => ({ ...value, status: e.target.value }));
           }}
         >
-          {outcomes.map(([value, label]) => (
+          {(approvals ? reviewStatuses : outcomes).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
             </option>
@@ -156,14 +185,21 @@ export function ActionHistory({
             renderRows(page.items)
           ) : (
             <div className="history-hint">
-              <h3>No actions match these filters</h3>
+              <h3>
+                {approvals
+                  ? "No approvals match these filters"
+                  : "No actions match these filters"}
+              </h3>
               <p>
                 Clear the search or choose another outcome. Other requests may
                 still need attention.
               </p>
             </div>
           )}
-          <nav className="history-outcomes" aria-label="Action history pages">
+          <nav
+            className="history-outcomes"
+            aria-label={`${approvals ? "Approval" : "Action"} history pages`}
+          >
             <button
               className="btn btn-outline"
               disabled={!previous.length}
