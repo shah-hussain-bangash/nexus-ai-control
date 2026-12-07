@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Unknown-outcome attention shortcut](UNKNOWN_OUTCOME_SHORTCUT.md): latest local UI milestone; automatic initial outcome filter, reload/back/forward and ordinary ledger entry evidence.
+
 - [Full-history unknown attention counts](OVERVIEW_ATTENTION.md): latest local UI milestone; full-scope server count, missing-versus-zero handling and older-than100 browser evidence.
 
 - [SQL overview aggregation](OVERVIEW_AGGREGATION.md): latest local backend milestone, preserved overview contract, bounded ORM loads and same-fixture evidence.
