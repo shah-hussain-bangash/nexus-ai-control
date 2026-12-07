@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Full-history unknown attention counts](OVERVIEW_ATTENTION.md): latest local UI milestone; full-scope server count, missing-versus-zero handling and older-than100 browser evidence.
+
 - [SQL overview aggregation](OVERVIEW_AGGREGATION.md): latest local backend milestone, preserved overview contract, bounded ORM loads and same-fixture evidence.
 
 - [Explicit request-reference lookup](HISTORY_REFERENCE_LOOKUP.md): latest local application milestone; additive indexed ID filters, short-reference collision handling, source-bound tests and disposable measurements.
