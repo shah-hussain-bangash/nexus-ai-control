@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Pending-review attention shortcuts](PENDING_REVIEW_SHORTCUT.md): latest local UI milestone; three pending entry points, repeat navigation, recorded-decision access and browser evidence.
+
 - [Unknown-outcome attention shortcut](UNKNOWN_OUTCOME_SHORTCUT.md): latest local UI milestone; automatic initial outcome filter, reload/back/forward and ordinary ledger entry evidence.
 
 - [Full-history unknown attention counts](OVERVIEW_ATTENTION.md): latest local UI milestone; full-scope server count, missing-versus-zero handling and older-than100 browser evidence.

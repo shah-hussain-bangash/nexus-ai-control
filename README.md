@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+**Pending-review navigation follow-up, 7 December 2026:** [Review shortcuts](docs/PENDING_REVIEW_SHORTCUT.md) open Pending directly from the hero, attention card and bell; sidebar history stays complete. Source `5bf016f`:213 frontend checks/build and seven browser scenarios passed. Backend unchanged; local only, PostgreSQL/hosted CI pending.
+
 **Unknown-outcome navigation follow-up, 7 December 2026:** [Attention shortcut](docs/UNKNOWN_OUTCOME_SHORTCUT.md) opens the full-history ledger with Outcome unknown selected. Source `4adb5ac`:211 frontend checks/build and seven browser scenarios passed. Backend unchanged; local only, PostgreSQL/hosted CI pending.
 
 **Overview attention follow-up, 7 December 2026:** [Full-history unknown counts](docs/OVERVIEW_ATTENTION.md) include unresolved requests beyond the legacy100-record list and distinguish unavailable counts from zero. Source `5d901c3`:208 frontend checks/build and seven browser scenarios passed. Backend unchanged; local only, PostgreSQL/hosted CI pending.
