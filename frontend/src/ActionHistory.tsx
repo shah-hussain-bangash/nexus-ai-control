@@ -48,10 +48,17 @@ function RequestHistory({
   const [criteria, setCriteria] = useState({ q: "", status: "all" });
   const [cursor, setCursor] = useState("");
   const [previous, setPrevious] = useState<string[]>([]);
-  const [page, setPage] = useState<Page | null>(null);
+  const [savedPage, setSavedPage] = useState<{
+    value: Page;
+    path: string;
+  } | null>(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
   const [reload, setReload] = useState(0);
+  const params = new URLSearchParams({ ...criteria, limit: "25" });
+  if (cursor) params.set("cursor", cursor);
+  const path = `/v1/${kind}-history?` + params;
+  const page = !error && savedPage?.path === path ? savedPage.value : null;
   function latest() {
     setCursor("");
     setPrevious([]);
@@ -70,12 +77,9 @@ function RequestHistory({
     let active = true;
     setBusy(true);
     setError("");
-    setPage(null);
-    const params = new URLSearchParams({ ...criteria, limit: "25" });
-    if (cursor) params.set("cursor", cursor);
-    api<Page>(`/v1/${kind}-history?` + params)
+    api<Page>(path)
       .then((value) => {
-        if (active) setPage(value);
+        if (active) setSavedPage({ value, path });
       })
       .catch((e: Error) => {
         if (active) setError(e.message);
@@ -86,11 +90,12 @@ function RequestHistory({
     return () => {
       active = false;
     };
-  }, [criteria, cursor, revision, reload, kind]);
+  }, [criteria, cursor, revision, reload, kind, path]);
   return (
     <section
       className="panel action-history"
       aria-labelledby={`${kind}-history-heading`}
+      aria-busy={busy}
     >
       <div className="panel-heading">
         <div>
@@ -155,7 +160,7 @@ function RequestHistory({
         Select Search history to apply text. Refresh to include new or changed
         requests.
       </p>
-      {busy && (
+      {busy && !page && (
         <p role="status" className="history-hint">
           Loading request history…
         </p>
@@ -168,7 +173,7 @@ function RequestHistory({
           </button>
         </div>
       )}
-      {!busy && page && (
+      {page && (
         <>
           <p className="history-hint" role="status">
             Page {previous.length + 1} · {page.items.length}{" "}

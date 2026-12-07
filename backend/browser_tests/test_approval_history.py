@@ -66,6 +66,12 @@ def test_paged_approval_search_keeps_independent_review_and_no_full_list_downloa
             return (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05);
         }""")
         assert amount_contrast >= 4.5, f'Purchase amount contrast is {amount_contrast:.3f}; review amounts must be readable.'
+        review_button = card.get_by_role('button', name='Review request', exact=True)
+        review_button.focus()
+        with page.expect_response(lambda response: '/v1/approval-history?' in response.url, timeout=15000):
+            pass  # Observe the next automatic refresh of this same page.
+        page.wait_for_timeout(100)
+        expect(review_button).to_be_focused()
         card.get_by_role('button', name='Review request', exact=True).click()
         expect(page.get_by_role('button', name='Approve action', exact=True)).to_be_enabled()
         page.locator('textarea[name="comment"]').fill('Independently reviewed the exact older synthetic request.')
@@ -97,6 +103,7 @@ def test_paged_approval_search_keeps_independent_review_and_no_full_list_downloa
         assert not legacy_lists and not errors
         record_testsuite_property('approval_history.synthetic_requests', 60)
         record_testsuite_property('approval_history.amount_contrast', round(amount_contrast, 3))
+        record_testsuite_property('approval_history.focus_survives_automatic_refresh', True)
         record_testsuite_property('approval_history.legacy_full_list_downloads', len(legacy_lists))
         record_testsuite_property('approval_history.downstream_effects_with_stopped_worker', ledger.count())
         browser.close()
