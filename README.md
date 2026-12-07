@@ -8,6 +8,8 @@ AI agents can propose purchases or retrieve enterprise documents. The engineerin
 
 [Walkthrough and connector contract](docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Current evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) · [Architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
 
+**Local follow-up, 7 December 2026:** [workspace clarity and acceptance record](docs/WORKSPACE_CLARITY_2026_12_07.md) covers the work-focused overview, approval search, outcome filters and distinct evidence states. Its local application source and results are separate from the unmerged PR118 baseline and hosted CI.
+
 ## Engineering contribution demonstrated
 
 - Separate requesting, reviewing and operating authority; enforce organization/environment and document ACLs at the API.

@@ -1,5 +1,7 @@
 # NEXUS AI Control enterprise architecture
 
+[7 December local UI follow-up](WORKSPACE_CLARITY_2026_12_07.md) preserves the runtime and schema boundaries below. UI search filters loaded records (actions default100); it does not add a full-history query API. Evidence rendering reads persisted event types/status; it cannot convert an uncertain connector effect into verification.
+
 **Current review baseline:** 0.16.2 candidate, schema 12, based on `4e42cadb8219655db92ef929a462491f11832a0f` (unmerged PR116). The older existing-account installation at c89707b/schema11 is separate. See the [bounded purchase workflow](FLAGSHIP_PURCHASE_WORKFLOW.md) for current evidence and failure boundaries, the [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) for design rationale and the [generated roadmap](PRODUCTION_ROADMAP.md) for workstream status.
 
 ## Runtime and trust boundaries

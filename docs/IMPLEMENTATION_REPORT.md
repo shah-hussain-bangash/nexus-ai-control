@@ -1,5 +1,7 @@
 # NEXUS AI Control implementation — 0.16.0
 
+Historical release report. For the latest local source, UI evidence and implementation/acceptance matrix, use [the dated workspace record](WORKSPACE_CLARITY_2026_12_07.md). Counts and schema statements below describe0.16.0 only.
+
 This release adds two connected runtime capability sets while preserving the existing 18-area/216-function UI baseline and previous working services.
 
 - Knowledge & RAG now runs local corpus-fitted LSA/BM25 search with source revision fencing, current ACL filtering, score controls, citations, bounded subprocess execution and recoverable saved receipts. This is not neural embedding/vector-database or generated-answer delivery.

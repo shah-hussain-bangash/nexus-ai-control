@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [7 December workspace clarity and acceptance](WORKSPACE_CLARITY_2026_12_07.md): latest local application revision, before/after UI, reproducible synthetic workflow, observed results and remaining dependencies. Historical numbered reports below keep their original revision scopes.
+
 - [One bounded governed purchase workflow](FLAGSHIP_PURCHASE_WORKFLOW.md): contract, ACL retrieval, independent review, failure/reconciliation, browser worker restart and external acceptance gates. [Dated evidence](evidence/flagship-purchase-2026-12-07/README.md).
 
 - [Enterprise architecture](ENTERPRISE_ARCHITECTURE.md) maps trust boundaries, runtime code, tests and pilot acceptance evidence.

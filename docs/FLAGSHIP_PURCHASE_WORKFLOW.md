@@ -1,5 +1,7 @@
 # Governed purchase: one bounded portfolio workflow
 
+[Local UI follow-up and three browser outcomes, 7 December2026](WORKSPACE_CLARITY_2026_12_07.md) adds search, outcome filtering, an unknown→reconciled browser journey and failure-state evidence. The original milestone measurements below remain scoped to their original source.
+
 Reviewed7December2026. Baseline4e42cad (schema12), stacked above unmerged PR115/116. Exact tested source, scripts, outcomes and CI are pinned in the [dated evidence](evidence/flagship-purchase-2026-12-07/README.md). No existing-account upgrade, external acceptance or production release.
 
 ## Business outcome and limits
