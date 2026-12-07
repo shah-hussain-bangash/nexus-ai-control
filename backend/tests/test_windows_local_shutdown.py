@@ -13,6 +13,7 @@ import httpx
 import pytest
 from conftest import identifiers
 from test_local_runtime import build_stub
+from windows_process_scope import scoped_descendants
 
 pytestmark = pytest.mark.skipif(os.name != 'nt', reason='Native Windows console acceptance')
 
@@ -31,6 +32,7 @@ def kernel():
     k.CloseHandle.argtypes=[w.HANDLE]
     k.OpenProcess.argtypes=[w.DWORD,w.BOOL,w.DWORD];k.OpenProcess.restype=w.HANDLE
     k.GetProcessId.argtypes=[w.HANDLE];k.GetProcessId.restype=w.DWORD
+    k.GetProcessTimes.argtypes=[w.HANDLE,*([c.POINTER(w.FILETIME)]*4)]
     k.QueryFullProcessImageNameW.argtypes=[w.HANDLE,w.DWORD,w.LPWSTR,c.POINTER(w.DWORD)]
     k.GetExitCodeProcess.argtypes=[w.HANDLE,c.POINTER(w.DWORD)]
     k.TerminateProcess.argtypes=[w.HANDLE,w.UINT]
@@ -39,6 +41,12 @@ def kernel():
     k.SetConsoleCtrlHandler.argtypes=[c.c_void_p,w.BOOL]
     k.GenerateConsoleCtrlEvent.argtypes=[w.DWORD,w.DWORD]
     return k
+
+
+def creation_time(k,handle):
+    created,exited,cpu_kernel,cpu_user=(w.FILETIME() for _ in range(4))
+    assert k.GetProcessTimes(handle,c.byref(created),c.byref(exited),c.byref(cpu_kernel),c.byref(cpu_user))
+    return (created.dwHighDateTime<<32)|created.dwLowDateTime
 
 
 def descendants(k,root):
@@ -51,11 +59,31 @@ def descendants(k,root):
             parents[entry.pid]=entry.parent
             more=k.Process32NextW(snapshot,c.byref(entry))
     finally:k.CloseHandle(snapshot)
-    owned={root}
-    while True:
-        extra={pid for pid,parent in parents.items() if parent in owned}
-        if extra<=owned:return owned
-        owned|=extra
+    def created_at(pid):
+        handle=k.OpenProcess(0x1000,False,pid)
+        if not handle:return None
+        try:return creation_time(k,handle)
+        finally:k.CloseHandle(handle)
+    return scoped_descendants(root,parents,created_at)
+
+
+def hold_owned(k,scope):
+    handles=[]
+    try:
+        for pid,created in scope.items():
+            handle=k.OpenProcess(0x1001,False,pid)
+            if not handle:continue
+            try:
+                # Revalidate after obtaining the held cleanup handle: a PID can
+                # disappear/recycle between the snapshot and this open.
+                if creation_time(k,handle)==created:
+                    handles.append(handle);handle=None
+            finally:
+                if handle:k.CloseHandle(handle)
+        return handles
+    except BaseException:
+        for handle in handles:k.CloseHandle(handle)
+        raise
 
 
 def alive(k,handle):
@@ -66,8 +94,9 @@ def alive(k,handle):
 
 def process_identity(k,handle):
     name=c.create_unicode_buffer(32768);size=w.DWORD(len(name))
-    assert k.QueryFullProcessImageNameW(handle,0,name,c.byref(size))
-    return {'pid':k.GetProcessId(handle),'image':Path(name.value).name}
+    found=k.QueryFullProcessImageNameW(handle,0,name,c.byref(size))
+    return {'pid':k.GetProcessId(handle),'image':Path(name.value).name if found else 'unavailable',
+            'created':creation_time(k,handle)}
 
 
 def send_owned_ctrl_c(root,owned,tmp_path):
@@ -153,10 +182,9 @@ def test_windows_ctrl_c_stops_api_and_worker_after_verified_action(ctx,tmp_path,
                     assert time.monotonic()<deadline,'Owned worker verification deadline'
                     time.sleep(.1)
             owned=descendants(k,proc.pid)
-            for pid in owned:
-                handle=k.OpenProcess(0x1001,False,pid)
-                if handle:handles.append(handle)  # Held handles prevent PID-reuse cleanup races.
-            send_owned_ctrl_c(proc.pid,owned,tmp_path)
+            handles=hold_owned(k,owned)
+            record_testsuite_property('windows_console.owned.'+str(inherited_ignore),json.dumps([process_identity(k,h) for h in handles]))
+            send_owned_ctrl_c(proc.pid,{k.GetProcessId(h) for h in handles},tmp_path)
             proc.wait(timeout=15)
             deadline=time.monotonic()+5
             while any(alive(k,h) for h in handles) and time.monotonic()<deadline:time.sleep(.1)
@@ -169,9 +197,7 @@ def test_windows_ctrl_c_stops_api_and_worker_after_verified_action(ctx,tmp_path,
             # Only new descendants of this still-owned launcher; never match by
             # name, kill a port owner or inspect operator configuration.
             if proc is not None and proc.poll() is None and not handles:
-                for pid in descendants(k,proc.pid):
-                    handle=k.OpenProcess(0x1001,False,pid)
-                    if handle:handles.append(handle)
+                handles=hold_owned(k,descendants(k,proc.pid))
             for handle in reversed(handles):
                 try:
                     if alive(k,handle):assert k.TerminateProcess(handle,1)
