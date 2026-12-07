@@ -15,11 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 RECIPE = 'infra/candidates/ubuntu2604.Dockerfile'
 NATIVE_COLLECTOR = (ROOT / 'scripts/native_artifacts.py').read_text(encoding='utf-8')
 PROBE = NATIVE_COLLECTOR + r'''
-import hashlib,importlib.util,importlib.metadata as md,json,math,os,platform,re,shutil,sqlite3,ssl,subprocess,sys,tempfile
+import hashlib,importlib.util,importlib.metadata as md,io,json,math,os,platform,re,shutil,sqlite3,ssl,subprocess,sys,tempfile,zipfile
 from pathlib import Path
 import numpy as np,pypdfium2 as pdfium
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from nexus.recovery_drill import run_drill
+from nexus.extract_worker import docx_file,ExtractError
 checks=[]
 def check(name,value):
  checks.append({'name':name,'passed':bool(value)})
@@ -53,6 +54,17 @@ native_artifacts=collect_native_artifacts()
 check('native_artifact_manifest_complete',len(native_artifacts['packages'])==4)
 with tempfile.TemporaryDirectory(prefix='candidate-native-recovery-') as folder:
  root=Path(folder)
+ body='<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>synthetic-docx-safe</w:t></w:r></w:p></w:body></w:document>'
+ docx=root/'synthetic.docx'
+ with zipfile.ZipFile(docx,'w') as archive:archive.writestr('word/document.xml',body.encode('utf-8'))
+ check('docx_supported_utf8_extracts',docx_file(docx,root,{'mode':'auto'})[0]=='synthetic-docx-safe')
+ for encoding,declaration in [('utf-16-le','UTF-16LE'),('utf-16-be','UTF-16BE')]:
+  xml='<?xml version="1.0" encoding="'+declaration+'"?><!DOCTYPE w:document [<!ATTLIST w:t sample CDATA "synthetic">]>'+body
+  with zipfile.ZipFile(docx,'w') as archive:archive.writestr('word/document.xml',xml.encode(encoding))
+  rejected=False
+  try:docx_file(docx,root,{'mode':'auto'})
+  except ExtractError as error:rejected=str(error)=='DOCX_XML_REJECTED'
+  check('docx_encoded_dtd_rejected_'+encoding,rejected)
  check('numpy_native_linear_algebra',math.isclose(float(np.linalg.norm(np.eye(2))),math.sqrt(2)))
  document=pdfium.PdfDocument.new();page=document.new_page(120,80);file=root/'synthetic.pdf'
  document.save(file);page.close();document.close()
