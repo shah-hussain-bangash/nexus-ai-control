@@ -1,3 +1,4 @@
+import { WorkspaceFooter } from "./WorkspaceFooter";
 import { consoleRoute, PENDING_REVIEWS_ROUTE } from "./consoleRoute";
 import { SecretInputStatus } from "./SecretInputStatus";
 import { AuditRetention } from "./AuditRetention";
@@ -1911,19 +1912,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               </div>
             </>
           )}
-          <footer className="content-footer">
-            <span>
-              <ShieldCheck size={14} />
-              NEXUS AI Control · Governed actions. Verifiable outcomes.
-            </span>
-            <span>
-              Updated{" "}
-              {o.updated
-                ? new Date(o.updated * 1000).toLocaleTimeString()
-                : "—"}{" "}
-              · Engineering workspace v0.16.0
-            </span>
-          </footer>
+          <WorkspaceFooter overviewUpdated={o.updated} />
         </main>
       </div>
       {quickOpen && (
