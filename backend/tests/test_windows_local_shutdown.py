@@ -30,6 +30,8 @@ def kernel():
     k.Process32NextW.argtypes=[w.HANDLE,c.POINTER(Entry)]
     k.CloseHandle.argtypes=[w.HANDLE]
     k.OpenProcess.argtypes=[w.DWORD,w.BOOL,w.DWORD];k.OpenProcess.restype=w.HANDLE
+    k.GetProcessId.argtypes=[w.HANDLE];k.GetProcessId.restype=w.DWORD
+    k.QueryFullProcessImageNameW.argtypes=[w.HANDLE,w.DWORD,w.LPWSTR,c.POINTER(w.DWORD)]
     k.GetExitCodeProcess.argtypes=[w.HANDLE,c.POINTER(w.DWORD)]
     k.TerminateProcess.argtypes=[w.HANDLE,w.UINT]
     k.AttachConsole.argtypes=[w.DWORD]
@@ -62,6 +64,12 @@ def alive(k,handle):
     return code.value==259
 
 
+def process_identity(k,handle):
+    name=c.create_unicode_buffer(32768);size=w.DWORD(len(name))
+    assert k.QueryFullProcessImageNameW(handle,0,name,c.byref(size))
+    return {'pid':k.GetProcessId(handle),'image':Path(name.value).name}
+
+
 def send_owned_ctrl_c(root,owned,tmp_path):
     # Attach/detach changes standard console handles. Keep it out of pytest's
     # process so subsequent tests retain their original runner handles.
@@ -91,7 +99,7 @@ finally:k.FreeConsole()
 
 
 @pytest.mark.parametrize('inherited_ignore',[False,True])
-def test_windows_ctrl_c_stops_api_and_worker_after_verified_action(ctx,tmp_path,inherited_ignore):
+def test_windows_ctrl_c_stops_api_and_worker_after_verified_action(ctx,tmp_path,inherited_ignore,record_testsuite_property):
     assert ctx['settings'].database_url.startswith('sqlite')
     frontend=build_stub(ctx)
     backend=Path(__file__).resolve().parents[1]
@@ -152,7 +160,9 @@ def test_windows_ctrl_c_stops_api_and_worker_after_verified_action(ctx,tmp_path,
             proc.wait(timeout=15)
             deadline=time.monotonic()+5
             while any(alive(k,h) for h in handles) and time.monotonic()<deadline:time.sleep(.1)
-            assert not any(alive(k,h) for h in handles),'Owned process survived Ctrl+C'
+            survivors=[process_identity(k,h) for h in handles if alive(k,h)]
+            record_testsuite_property('windows_console.survivors.'+str(inherited_ignore),json.dumps(survivors))
+            assert not survivors,f'Owned process survived Ctrl+C: {survivors}'
             with socket.socket() as probe:
                 assert probe.connect_ex(('127.0.0.1',port))!=0
         finally:
