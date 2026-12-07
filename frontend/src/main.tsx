@@ -61,6 +61,7 @@ import {
 } from "lucide-react";
 import { api, setCsrf } from "./api";
 import { evidenceTone, matchesAction } from "./actionPresentation";
+import { ActionHistory } from "./ActionHistory";
 import { sessionContext } from "./sessionContext";
 import { EnvironmentSwitcher } from "./EnvironmentSwitcher";
 import { recoveryPanelKey } from "./recoveryContext";
@@ -514,6 +515,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     [auditError, setAuditError] = useState("");
   const auditRequest = useRef(0);
   const [auditRevision, setAuditRevision] = useState(0);
+  const [actionHistoryRevision, setActionHistoryRevision] = useState(0);
   function openRun() {
     setRunToolId("");
     setModal({ type: "run" });
@@ -693,6 +695,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
       if (close) setModal(null);
       setToast(typeof message === "function" ? message(result) : message);
       await refresh();
+      setActionHistoryRevision((value) => value + 1);
       return result;
     } catch (e) {
       setError((e as Error).message);
@@ -813,15 +816,15 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
       ),
   );
   const actionMatches = (rows: Row[]) =>
-    rows.filter(
-      (a: Row) =>
-        (page !== "executions" || filter === "all" || a.status === filter) &&
-        matchesAction(
-          a,
-          query,
-          data.agents.find((v: Row) => v.id === a.agent_id)?.name,
-        ),
-    );
+    page === "executions"
+      ? rows
+      : rows.filter((a: Row) =>
+          matchesAction(
+            a,
+            query,
+            data.agents.find((v: Row) => v.id === a.agent_id)?.name,
+          ),
+        );
   const tableActions = (rows: Row[]) =>
     rows.length ? (
       actionMatches(rows).length ? (
@@ -868,7 +871,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                     </div>
                   </td>
                   <td>
-                    {data.agents.find((v: Row) => v.id === a.agent_id)?.name ||
+                    {a.agent_name ||
+                      data.agents.find((v: Row) => v.id === a.agent_id)?.name ||
                       short(a.agent_id)}
                   </td>
                   <td>
@@ -1103,6 +1107,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 onClick={() => {
                   refresh();
                   setAuditRevision((v) => v + 1);
+                  setActionHistoryRevision((v) => v + 1);
                 }}
                 aria-label="Refresh workspace"
               >
@@ -1597,48 +1602,11 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
             </>
           )}
           {page === "executions" && (
-            <section className="panel">
-              <div className="panel-heading">
-                <div>
-                  <h2>Action ledger</h2>
-                  <p>Queued, denied, reviewed and executed intents</p>
-                </div>
-                <div className="search compact">
-                  <Search size={16} />
-                  <input
-                    aria-label="Search actions"
-                    placeholder="Search actions…"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                </div>
-              </div>
-              <div className="history-outcomes">
-                <label htmlFor="action-outcome">Outcome</label>
-                <select
-                  id="action-outcome"
-                  value={filter}
-                  onChange={(e) => setFilter(e.target.value)}
-                >
-                  <option value="all">All outcomes</option>
-                  <option value="awaiting_approval">Awaiting approval</option>
-                  <option value="queued">Queued</option>
-                  <option value="executing">Executing</option>
-                  <option value="denied">Denied by policy</option>
-                  <option value="rejected">Rejected</option>
-                  <option value="expired">Expired</option>
-                  <option value="failed">Failed</option>
-                  <option value="blocked">Blocked at dispatch</option>
-                  <option value="outcome_unknown">Outcome unknown</option>
-                  <option value="verified">Verified</option>
-                </select>
-                <span role="status">
-                  {actionMatches(data.actions).length} of {data.actions.length}{" "}
-                  loaded
-                </span>
-              </div>
-              {tableActions(data.actions)}
-            </section>
+            <ActionHistory
+              key={recoveryPanelKey(me)}
+              renderRows={tableActions}
+              revision={actionHistoryRevision}
+            />
           )}
           {page === "audit" && (
             <section className="panel">

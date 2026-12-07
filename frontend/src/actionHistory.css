@@ -6,6 +6,26 @@
   min-width: 0;
   width: 100%;
 }
+.history-query {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 320px;
+}
+.history-query input {
+  width: 100%;
+  min-width: 0;
+}
+.history-hint {
+  padding-inline: 22px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .history-query {
+    flex-basis: auto;
+  }
+}
 .overview-catalogue {
   margin-block: 20px;
   padding: 18px;

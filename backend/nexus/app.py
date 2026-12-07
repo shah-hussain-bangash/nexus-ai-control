@@ -270,6 +270,9 @@ def create_app(settings=None):
             return {'id': action.id, 'status': action.status, 'reason': action.reason,
                     'external_ref': action.external_ref, 'trace_id': action.trace_id, 'updated': action.updated}
 
+    from .action_history import register as register_action_history
+    register_action_history(app, settings, factory, human)
+
     @app.get('/v1/actions')
     def actions(request: Request, limit: int = 100):
         with factory() as db:
