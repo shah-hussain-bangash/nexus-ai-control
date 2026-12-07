@@ -1,5 +1,7 @@
 # Consolidated local verification and review handoff
 
+[Later integrated retest](INTEGRATED_RETEST_2026_12_07.md) on 9cecca6 passed the current full local suite, including both native Ctrl+C cases. It does not explain or erase the earlier failure recorded below.
+
 [Direct worker follow-up](DIRECT_WORKER_SUPERVISION.md) removes the Windows worker redirector while preserving venv context. Local identity/native checks pass; the original full-run failure remains unconfirmed and is not replaced.
 
 [Native ownership follow-up](NATIVE_PROCESS_OWNERSHIP.md) adds process-creation identity guards and bounded native checks. It does not replace the full-run failure or establish its cause; application runtime is unchanged.
