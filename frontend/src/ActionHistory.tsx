@@ -35,6 +35,7 @@ const reviewStatuses = [
 type HistoryProps = {
   renderRows: (rows: Row[]) => React.ReactNode;
   revision: number;
+  initialStatus?: string;
 };
 export function ActionHistory(props: HistoryProps) {
   return <RequestHistory {...props} kind="action" />;
@@ -47,13 +48,14 @@ function RequestHistory({
   renderRows,
   revision,
   kind,
+  initialStatus = "all",
 }: HistoryProps & { kind: "action" | "approval" }) {
   const approvals = kind === "approval";
   const [draft, setDraft] = useState("");
   const [draftReference, setDraftReference] = useState("");
   const [criteria, setCriteria] = useState({
     q: "",
-    status: "all",
+    status: kind === "action" && initialStatus === "outcome_unknown" ? initialStatus : "all",
     reference: "",
   });
   const [cursor, setCursor] = useState("");

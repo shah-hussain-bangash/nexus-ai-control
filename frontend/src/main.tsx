@@ -1,3 +1,4 @@
+import { consoleRoute } from "./consoleRoute";
 import { SecretInputStatus } from "./SecretInputStatus";
 import { AuditRetention } from "./AuditRetention";
 import { SignedAuditEvidence } from "./SignedAuditEvidence";
@@ -484,7 +485,11 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
   }, [largeText]);
   const [me, setMe] = useState<Row | null>(null),
     [loading, setLoading] = useState(true),
-    [page, setPage] = useState(location.hash.slice(1) || "overview");
+    [page, setPage] = useState(consoleRoute(location.hash).page);
+  const [ledgerEntry, setLedgerEntry] = useState(() => ({
+    status: consoleRoute(location.hash).actionStatus,
+    revision: 0,
+  }));
   const [data, setData] = useState<Row>({
     agents: [],
     tools: [],
@@ -595,7 +600,9 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
         const next = new URL(target);
         if (location.href !== target)
           window.history.pushState(null, "", target);
-        setPage(next.hash.slice(1) || "overview");
+        const route = consoleRoute(next.hash);
+        setPage(route.page);
+        setLedgerEntry((entry) => ({ status: route.actionStatus, revision: entry.revision + 1 }));
         setQuery("");
         setFilter("all");
         setMobile(false);
@@ -1549,7 +1556,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
           )}
           {page === "executions" && (
             <ActionHistory
-              key={recoveryPanelKey(me)}
+              key={`${recoveryPanelKey(me)}:${ledgerEntry.revision}`}
+              initialStatus={ledgerEntry.status}
               renderRows={tableActions}
               revision={actionHistoryRevision}
             />

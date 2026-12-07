@@ -1,3 +1,4 @@
+import { UNKNOWN_OUTCOMES_ROUTE } from "./consoleRoute";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Activity,
@@ -866,9 +867,9 @@ export function FlagshipHub({
                 </button>
                 <button
                   className="nx-link"
-                  onClick={() => onNavigate("executions")}
+                  onClick={() => onNavigate(UNKNOWN_OUTCOMES_ROUTE)}
                 >
-                  Inspect outcomes <ArrowUpRight size={14} />
+                  Inspect unknown outcomes <ArrowUpRight size={14} />
                 </button>
               </div>
             </div>
@@ -1086,7 +1087,7 @@ export function FlagshipHub({
                   LockKeyhole,
                 ],
                 [
-                  "executions",
+                  UNKNOWN_OUTCOMES_ROUTE,
                   unknownLabel,
                   "Reconcile uncertainty before recreating a business effect.",
                   RefreshCw,
