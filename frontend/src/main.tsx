@@ -60,6 +60,7 @@ import {
   Zap,
 } from "lucide-react";
 import { api, setCsrf } from "./api";
+import { evidenceTone, matchesAction } from "./actionPresentation";
 import { sessionContext } from "./sessionContext";
 import { EnvironmentSwitcher } from "./EnvironmentSwitcher";
 import { recoveryPanelKey } from "./recoveryContext";
@@ -68,7 +69,11 @@ import { RuntimeConsole } from "./RuntimeConsole";
 import { ProductionBoard } from "./ProductionBoard";
 import { ImplementationStudio } from "./ImplementationStudio";
 
-import { submitIntent, submissionMessage, IntentKeyRegistry } from "./runIntent";
+import {
+  submitIntent,
+  submissionMessage,
+  IntentKeyRegistry,
+} from "./runIntent";
 import "./styles.css";
 import "./neon.css";
 import "./flagship.css";
@@ -79,9 +84,12 @@ const RuntimeOperations = React.lazy(() =>
   import("./RuntimeOperations").then((m) => ({ default: m.RuntimeOperations })),
 );
 const ProductExperience = React.lazy(() =>
-  import("./ProductExperienceView").then((m) => ({ default: m.ProductExperience })),
+  import("./ProductExperienceView").then((m) => ({
+    default: m.ProductExperience,
+  })),
 );
 import "./studio.css";
+import "./actionHistory.css";
 try {
   document.documentElement.dataset.appearance =
     localStorage.getItem("nexus.appearance") || "light";
@@ -95,7 +103,9 @@ const MemberAdmin = lazy(() =>
   import("./EnterpriseRuntime").then((m) => ({ default: m.MemberAdmin })),
 );
 const EnvironmentSetup = lazy(() =>
-  import("./EnvironmentSetupPanel").then((m) => ({ default: m.EnvironmentSetup })),
+  import("./EnvironmentSetupPanel").then((m) => ({
+    default: m.EnvironmentSetup,
+  })),
 );
 type Row = Record<string, any>;
 const nav = [
@@ -517,7 +527,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
       setMe(r);
       setCsrf(r.csrf);
     } catch (e) {
-      if ((e as {code?:string}).code === "STALE_CONTEXT_RESPONSE") return;
+      if ((e as { code?: string }).code === "STALE_CONTEXT_RESPONSE") return;
       sessionContext.clear();
       setCsrf("");
       setMe(null);
@@ -562,10 +572,15 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
   }
   useEffect(() => {
     session();
-    const discover = () => { if (document.visibilityState === "visible") session(); };
+    const discover = () => {
+      if (document.visibilityState === "visible") session();
+    };
     window.addEventListener("focus", discover);
     document.addEventListener("visibilitychange", discover);
-    return () => { window.removeEventListener("focus",discover); document.removeEventListener("visibilitychange",discover); };
+    return () => {
+      window.removeEventListener("focus", discover);
+      document.removeEventListener("visibilitychange", discover);
+    };
   }, []);
   useEffect(() => {
     if (me) {
@@ -788,69 +803,96 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
         Run governed action
       </button>
     );
+  const approvalMatches = data.approvals.filter(
+    (a: Row) =>
+      (filter === "all" || a.status === filter) &&
+      matchesAction(
+        a,
+        query,
+        data.agents.find((v: Row) => v.id === a.action.agent_id)?.name,
+      ),
+  );
+  const actionMatches = (rows: Row[]) =>
+    rows.filter(
+      (a: Row) =>
+        (page !== "executions" || filter === "all" || a.status === filter) &&
+        matchesAction(
+          a,
+          query,
+          data.agents.find((v: Row) => v.id === a.agent_id)?.name,
+        ),
+    );
   const tableActions = (rows: Row[]) =>
     rows.length ? (
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Action / reference</th>
-              <th>Agent</th>
-              <th>Policy decision</th>
-              <th>Outcome</th>
-              <th>Created</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {matching(rows).map((a: Row) => (
-              <tr
-                key={a.id}
-                onClick={() => detail(a)}
-                tabIndex={0}
-                onKeyDown={(e) => e.key === "Enter" && detail(a)}
-              >
-                <td>
-                  <div className="table-title">
-                    <span
-                      className={
-                        "small-icon " +
-                        (a.envelope.action === "supplier:read"
-                          ? "teal"
-                          : "blue")
-                      }
-                    >
-                      <GitBranch size={16} />
-                    </span>
-                    <div>
-                      <strong>
-                        {a.envelope.action === "supplier:read"
-                          ? "Supplier lookup"
-                          : "Purchase request"}
-                      </strong>
-                      <small>ACT-{short(a.id)}</small>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  {data.agents.find((v: Row) => v.id === a.agent_id)?.name ||
-                    short(a.agent_id)}
-                </td>
-                <td>
-                  <Badge value={a.decision} />
-                </td>
-                <td>
-                  <Badge value={a.status} />
-                </td>
-                <td className="muted">{date(a.created)}</td>
-                <td>
-                  <ChevronRight size={16} />
-                </td>
+      actionMatches(rows).length ? (
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Action / reference</th>
+                <th>Agent</th>
+                <th>Policy decision</th>
+                <th>Outcome</th>
+                <th>Created</th>
+                <th />
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {actionMatches(rows).map((a: Row) => (
+                <tr
+                  key={a.id}
+                  onClick={() => detail(a)}
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === "Enter" && detail(a)}
+                >
+                  <td>
+                    <div className="table-title">
+                      <span
+                        className={
+                          "small-icon " +
+                          (a.envelope.action === "supplier:read"
+                            ? "teal"
+                            : "blue")
+                        }
+                      >
+                        <GitBranch size={16} />
+                      </span>
+                      <div>
+                        <strong>
+                          {a.envelope.action === "supplier:read"
+                            ? "Supplier lookup"
+                            : "Purchase request"}
+                        </strong>
+                        <small>ACT-{short(a.id)}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    {data.agents.find((v: Row) => v.id === a.agent_id)?.name ||
+                      short(a.agent_id)}
+                  </td>
+                  <td>
+                    <Badge value={a.decision} />
+                  </td>
+                  <td>
+                    <Badge value={a.status} />
+                  </td>
+                  <td className="muted">{date(a.created)}</td>
+                  <td>
+                    <ChevronRight size={16} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <Empty
+          icon={Search}
+          title="No actions match these filters"
+          body="Clear the search or choose another outcome to inspect loaded requests."
+        />
+      )
     ) : (
       <Empty
         icon={Activity}
@@ -1089,9 +1131,16 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
             </div>
           )}
           {page === "agentRuns" && (
-            <DurableExecution key={recoveryPanelKey(me)} me={me} data={data} onNavigate={go} />
+            <DurableExecution
+              key={recoveryPanelKey(me)}
+              me={me}
+              data={data}
+              onNavigate={go}
+            />
           )}
-          {page === "documents" && <DocumentLibrary key={recoveryPanelKey(me)} me={me} />}
+          {page === "documents" && (
+            <DocumentLibrary key={recoveryPanelKey(me)} me={me} />
+          )}
           {page === "product" && (
             <React.Suspense
               fallback={<p role="status">Loading product UI walkthrough…</p>}
@@ -1452,12 +1501,23 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
           )}
           {page === "approvals" && (
             <>
+              <div className="history-search search">
+                <Search size={17} />
+                <input
+                  type="search"
+                  aria-label="Search approvals"
+                  placeholder="Search reference, supplier, agent or purpose…"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+              </div>
               <div className="toolbar">
                 <div className="segmented">
                   {["all", "pending", "approved", "rejected", "expired"].map(
                     (x) => (
                       <button
                         className={filter === x ? "selected" : ""}
+                        aria-pressed={filter === x}
                         key={x}
                         onClick={() => setFilter(x)}
                       >
@@ -1467,65 +1527,70 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   )}
                 </div>
                 <span className="muted">
-                  {pending} awaiting independent review
+                  {approvalMatches.length} of {data.approvals.length} loaded ·{" "}
+                  {pending} awaiting review
                 </span>
               </div>
               <div className="approval-list">
-                {data.approvals
-                  .filter((a: Row) => filter === "all" || a.status === filter)
-                  .map((a: Row) => (
-                    <div className="panel approval-card" key={a.id}>
-                      <span className="approval-art">
-                        <FileCheck2 size={25} />
+                {approvalMatches.map((a: Row) => (
+                  <div className="panel approval-card" key={a.id}>
+                    <span className="approval-art">
+                      <FileCheck2 size={25} />
+                    </span>
+                    <div className="approval-summary">
+                      <span className="eyebrow">
+                        APR-{short(a.id)} · POLICY V{a.policy_version}
                       </span>
-                      <div className="approval-summary">
-                        <span className="eyebrow">
-                          APR-{short(a.id)} · POLICY V{a.policy_version}
+                      <h2>
+                        Purchase request{" "}
+                        <span>
+                          USD{" "}
+                          {Number(
+                            a.action.envelope.arguments.amount,
+                          ).toLocaleString()}
                         </span>
-                        <h2>
-                          Purchase request{" "}
-                          <span>
-                            USD{" "}
-                            {Number(
-                              a.action.envelope.arguments.amount,
-                            ).toLocaleString()}
-                          </span>
-                        </h2>
-                        <p>
-                          {
-                            data.agents.find(
-                              (v: Row) => v.id === a.action.agent_id,
-                            )?.name
-                          }{" "}
-                          · {a.action.envelope.arguments.supplier_id}
-                        </p>
-                        <div>
-                          <Badge value={a.status} />
-                          <span className="muted">
-                            {a.status === "pending"
-                              ? "Expires " + date(a.expires)
-                              : "Reviewed request"}
-                          </span>
-                        </div>
+                      </h2>
+                      <p>
+                        {
+                          data.agents.find(
+                            (v: Row) => v.id === a.action.agent_id,
+                          )?.name
+                        }{" "}
+                        · {a.action.envelope.arguments.supplier_id}
+                      </p>
+                      <div>
+                        <Badge value={a.status} />
+                        <span className="muted">
+                          {a.status === "pending"
+                            ? "Expires " + date(a.expires)
+                            : "Reviewed request"}
+                        </span>
                       </div>
-                      <button
-                        className="btn btn-outline"
-                        onClick={() => setModal({ type: "approval", row: a })}
-                      >
-                        Review request
-                        <ArrowRight size={15} />
-                      </button>
                     </div>
-                  ))}
+                    <button
+                      className="btn btn-outline"
+                      onClick={() => setModal({ type: "approval", row: a })}
+                    >
+                      Review request
+                      <ArrowRight size={15} />
+                    </button>
+                  </div>
+                ))}
               </div>
-              {!data.approvals.filter(
-                (a: Row) => filter === "all" || a.status === filter,
-              ).length && (
+              {!approvalMatches.length && (
                 <section className="panel">
                   <Empty
                     icon={CheckCheck}
-                    title="All clear in this queue"
-                    body="Requests that require independent review will appear here."
+                    title={
+                      data.approvals.length
+                        ? "No approvals match these filters"
+                        : "No review requests yet"
+                    }
+                    body={
+                      data.approvals.length
+                        ? "Clear the search or choose another review status. Other requests may still need attention."
+                        : "Requests that require independent review will appear here."
+                    }
                   />
                 </section>
               )}
@@ -1547,6 +1612,30 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                     onChange={(e) => setQuery(e.target.value)}
                   />
                 </div>
+              </div>
+              <div className="history-outcomes">
+                <label htmlFor="action-outcome">Outcome</label>
+                <select
+                  id="action-outcome"
+                  value={filter}
+                  onChange={(e) => setFilter(e.target.value)}
+                >
+                  <option value="all">All outcomes</option>
+                  <option value="awaiting_approval">Awaiting approval</option>
+                  <option value="queued">Queued</option>
+                  <option value="executing">Executing</option>
+                  <option value="denied">Denied by policy</option>
+                  <option value="rejected">Rejected</option>
+                  <option value="expired">Expired</option>
+                  <option value="failed">Failed</option>
+                  <option value="blocked">Blocked at dispatch</option>
+                  <option value="outcome_unknown">Outcome unknown</option>
+                  <option value="verified">Verified</option>
+                </select>
+                <span role="status">
+                  {actionMatches(data.actions).length} of {data.actions.length}{" "}
+                  loaded
+                </span>
               </div>
               {tableActions(data.actions)}
             </section>
@@ -1768,7 +1857,9 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               </StatusMessage>
             </>
           )}
-          {["models", "usage"].includes(page) && <RuntimeConsole key={recoveryPanelKey(me)} me={me} />}
+          {["models", "usage"].includes(page) && (
+            <RuntimeConsole key={recoveryPanelKey(me)} me={me} />
+          )}
           {page === "operations" && operationsTab === "signals" && (
             <div
               role="tabpanel"
@@ -1833,7 +1924,10 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 fallback={<p role="status">Loading account controls…</p>}
               >
                 <MemberAdmin key={recoveryPanelKey(me)} me={me} />
-                <EnvironmentSetup key={`${me.user.org_id}:${me.user.id}`} me={{ user: me.user }} />
+                <EnvironmentSetup
+                  key={`${me.user.org_id}:${me.user.id}`}
+                  me={{ user: me.user }}
+                />
               </Suspense>
               <SecretInputStatus key={recoveryPanelKey(me)} me={me} />
               <div className="settings-grid">
@@ -2104,8 +2198,10 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 const fingerprint = JSON.stringify(body);
                 perform(
                   () =>
-                    submitIntent(intentKeys.forContext(recoveryPanelKey(me)), fingerprint, (key) =>
-                      api("/v1/console/actions", "POST", body, key),
+                    submitIntent(
+                      intentKeys.forContext(recoveryPanelKey(me)),
+                      fingerprint,
+                      (key) => api("/v1/console/actions", "POST", body, key),
                     ),
                   submissionMessage,
                 ).then((result) => {
@@ -2470,9 +2566,23 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               <h3 className="section-title">The evidence timeline</h3>
               <div className="timeline">
                 {modal.row.events.map((ev: Row) => (
-                  <div className="timeline-event" key={ev.id}>
-                    <span>
-                      <Check size={13} />
+                  <div
+                    className={
+                      "timeline-event evidence-" +
+                      evidenceTone(ev.event, ev.detail)
+                    }
+                    key={ev.id}
+                  >
+                    <span aria-hidden="true">
+                      {evidenceTone(ev.event, ev.detail) === "verified" ? (
+                        <Check size={13} />
+                      ) : evidenceTone(ev.event, ev.detail) === "blocked" ? (
+                        <X size={13} />
+                      ) : evidenceTone(ev.event, ev.detail) === "uncertain" ? (
+                        <TriangleAlert size={13} />
+                      ) : (
+                        <Clock3 size={13} />
+                      )}
                     </span>
                     <div>
                       <strong>{friendly(ev.event.replaceAll(".", " "))}</strong>
@@ -2493,7 +2603,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   <div>
                     <strong>Outcome is unknown. Do not blindly retry.</strong>
                     <p>
-                      Look up the authoritative mock business result using this
+                      Look up the authoritative business result using this
                       action's stable reference.
                     </p>
                   </div>
@@ -2539,7 +2649,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 <div>
                   <Badge value={modal.row.status} />
                   <p>
-                    {modal.row.framework} · v{modal.row.version} · {me.environment}
+                    {modal.row.framework} · v{modal.row.version} ·{" "}
+                    {me.environment}
                   </p>
                 </div>
               </div>
@@ -2771,8 +2882,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
 }
 function ContextRoot() {
   const intentKeys = useRef(new IntentKeyRegistry());
-  const [epoch,setEpoch] = useState(() => sessionContext.capture().epoch);
-  useEffect(() => sessionContext.subscribe(setEpoch),[]);
+  const [epoch, setEpoch] = useState(() => sessionContext.capture().epoch);
+  useEffect(() => sessionContext.subscribe(setEpoch), []);
   return <App key={epoch} intentKeys={intentKeys.current} />;
 }
 createRoot(document.getElementById("root")!).render(

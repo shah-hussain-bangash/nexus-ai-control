@@ -120,7 +120,8 @@ def sign_in(page, origin, email, password):
     expect(page.get_by_role("link", name="AI command center", exact=True)).to_be_visible()
 
 
-def test_independently_approved_purchase_reaches_verified_execution(workspace, record_testsuite_property):
+@pytest.mark.parametrize("simulation, outcome", [("normal", "Verified"), ("timeout_after_commit", "Outcome Unknown"), ("fail_before_commit", "Failed")])
+def test_independently_approved_purchase_reaches_verified_execution(workspace, record_testsuite_property, simulation, outcome):
     origin, password, ledger, stop_worker, restart_worker = workspace
     # Hold dispatch while review is recorded; resume with a new OS process.
     stop_worker()
@@ -135,12 +136,20 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
             page.on("pageerror", lambda error: exceptions.append(str(error)))
 
         sign_in(owner, origin, "owner@nexus.local", password)
+        expect(owner.get_by_role("button", name="Open review queue")).to_be_visible()
+        expect(owner.locator(".production-status")).not_to_be_visible()
+        capture_evidence(owner, f"overview-{simulation}.png")
+        owner.get_by_text("Project capabilities and remaining release gates", exact=True).click()
         capture_evidence(owner.locator(".production-status"), "remaining-work.png")
+        owner.get_by_text("Project capabilities and remaining release gates", exact=True).click()
         owner.get_by_role("button", name="Run governed action").click()
         owner.locator('select[name="agent"]').select_option(label="Procurement Atlas")
         owner.locator('select[name="tool"]').select_option(label="Purchase requests")
         owner.locator('input[name="amount"]').fill("12500.00")
         owner.locator('input[name="purpose"]').fill("Synthetic purchase for the browser regression")
+        if simulation != "normal":
+            owner.locator("details.simulation summary").click()
+            owner.locator('select[name="simulation"]').select_option(simulation)
         with owner.expect_response(
             lambda response: response.url == f"{origin}/v1/console/actions"
             and response.request.method == "POST"
@@ -158,6 +167,20 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
         sign_in(reviewer, origin, "reviewer@nexus.local", password)
         expect(reviewer.locator('a[href="#approvals"] .nav-count')).to_have_text("1")
         reviewer.get_by_role("link", name=re.compile(r"^Human approvals(?:\s*\d+)?$")).click()
+        search = reviewer.get_by_role("searchbox", name="Search approvals")
+        search.fill("not-a-matching-supplier")
+        expect(reviewer.get_by_text("No approvals match these filters")).to_be_visible()
+        expect(reviewer.get_by_text("All clear in this queue")).to_have_count(0)
+        search.fill("SUP-DEMO-104 12500")
+        expect(reviewer.get_by_role("button", name="Review request")).to_be_visible()
+        capture_evidence(reviewer, f"approvals-{simulation}.png")
+        if simulation == "normal":
+            reviewer.set_viewport_size({"width": 390, "height": 844})
+            expect(reviewer.locator(".sidebar")).not_to_be_in_viewport()
+            capture_evidence(reviewer, "approvals-mobile.png")
+            overflow = reviewer.evaluate("[...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth + 1).map(el => ({tag:el.tagName,cls:el.className,width:el.getBoundingClientRect().width,right:el.getBoundingClientRect().right})).slice(0,12)")
+            assert reviewer.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Review queue must reflow without page overflow: {reviewer.evaluate('({width:innerWidth, scroll:document.documentElement.scrollWidth, body:document.body.scrollWidth})')} {overflow}"
+            reviewer.set_viewport_size({"width": 1440, "height": 1000})
         reviewer.get_by_role("button", name="Review request").click()
         expect(reviewer.get_by_text("Immutable SHA-256 fingerprint")).to_be_visible()
         reviewer.locator('textarea[name="comment"]').fill("Independently reviewed the synthetic purchase.")
@@ -189,21 +212,45 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
         row = owner.get_by_role("row").filter(has_text=reference)
         deadline = time.monotonic() + 20
         while time.monotonic() < deadline:
-            if row.count() and "Verified" in row.inner_text():
+            if row.count() and outcome in row.inner_text():
                 break
             refresh = owner.get_by_role("button", name="Refresh workspace")
             expect(refresh).to_be_enabled()
             refresh.click()
             owner.wait_for_timeout(250)
-        expect(row).to_contain_text("Verified", timeout=1000)
-        row.click()
+        expect(row).to_contain_text(outcome, timeout=1000)
+        owner.get_by_label("Outcome", exact=True).select_option("awaiting_approval")
+        expect(owner.get_by_text("No actions match these filters")).to_be_visible()
+        owner.get_by_label("Outcome", exact=True).select_option("all")
+        owner.get_by_role("textbox", name="Search actions").fill(reference)
+        expect(row).to_be_visible()
+        capture_evidence(owner, f"ledger-{simulation}.png")
+        row.focus()
+        row.press("Enter")
         expect(owner.get_by_text("Action evidence", exact=True)).to_be_visible()
-        expect(owner.get_by_text("Execution Verified", exact=True)).to_be_visible()
+        if simulation == "timeout_after_commit":
+            expect(owner.locator(".timeline-event.evidence-uncertain")).to_have_count(1)
+            expect(owner.locator(".timeline-event.evidence-verified")).to_have_count(0)
+            capture_evidence(owner, "unknown-action.png")
+            assert ledger.count() == 1
+            owner.get_by_role("button", name="Reconcile", exact=True).click()
+            expect(owner.get_by_text("Action evidence", exact=True)).to_have_count(0)
+            row.click()
+            expect(owner.get_by_text("Execution Reconciled", exact=True)).to_be_visible()
+        if simulation == "fail_before_commit":
+            expect(owner.locator(".timeline-event.evidence-blocked")).to_have_count(1)
+            expect(owner.locator(".timeline-event.evidence-verified")).to_have_count(0)
+            capture_evidence(owner, "failed-action.png")
+            assert ledger.count() == 0
+            assert not exceptions
+            browser.close()
+            return
+        expect(owner.locator(".timeline-event.evidence-verified")).to_have_count(1)
         assert ledger.count() == 1
         assert ledger.lookup(action["id"])["amount"] == "12500.00"
         assert not exceptions
         record_testsuite_property('flagship.browser_effect_count',ledger.count())
         record_testsuite_property('flagship.worker_replaced','different OS PID; stopped before submission, restarted after approval')
         record_testsuite_property('flagship.approval_text_contrast_ratios',','.join(str(round(value,3)) for value in contrast))
-        capture_evidence(owner, "verified-action.png")
+        capture_evidence(owner, f"verified-action-{simulation}.png")
         browser.close()
