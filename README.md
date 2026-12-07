@@ -8,7 +8,9 @@ AI agents can propose purchases or retrieve enterprise documents. The engineerin
 
 [Walkthrough and connector contract](docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Current evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) · [Architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
 
-**Latest local review, 7 December2026:** [approval history](docs/APPROVAL_HISTORY.md) and [action history](docs/ACTION_HISTORY.md) now use bounded server pages, alongside the [work-focused overview and distinct evidence states](docs/WORKSPACE_CLARITY_2026_12_07.md). Latest local source:200 selected backend tests,208 frontend tests/build and five browser scenarios passed. Exact source/scopes, screenshots and remaining PostgreSQL/hosted CI/security acceptance are in the dated records; no merge or deployment is implied.
+**Runtime UI review, 7 December2026:** [approval history](docs/APPROVAL_HISTORY.md) and [action history](docs/ACTION_HISTORY.md) now use bounded server pages, alongside the [work-focused overview and distinct evidence states](docs/WORKSPACE_CLARITY_2026_12_07.md). Runtime source7117bf6:200 selected backend tests,208 frontend tests/build and five browser scenarios passed. Exact source/scopes, screenshots and remaining PostgreSQL/hosted CI/security acceptance are in the dated records; no merge or deployment is implied.
+
+[Query measurements and PostgreSQL handoff](docs/HISTORY_QUERY_EVALUATION.md) add10,000/25,000-row synthetic SQLite evidence and a disposable index experiment. Application indexes remain unchanged; PostgreSQL verification is unavailable under current Docker access. The new tool/history selection passed53 checks.
 
 ## Engineering contribution demonstrated
 

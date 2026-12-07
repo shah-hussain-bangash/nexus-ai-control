@@ -1,5 +1,7 @@
 # Bounded approval history and deadline-aware review
 
+Follow-up: [history query measurements](HISTORY_QUERY_EVALUATION.md) record synthetic SQLite plans/timings and temporary indexes on unchanged runtime code. PostgreSQL remains unverified because local Docker access was denied. No application index migration was added; this report's functional/UI measurements retain their original source scope.
+
 Local milestone, 7 December2026. Final application source `7117bf659c7fecefbe6b5f5b5894c3c081f00692`, tree `3fe78c8bf066bcc5e33353774d8ae151abdc21f8`, extends local review `7536e9e` through implementation `f22f416` and a focused refresh correction. No push, new PR, merge, deployment or primary-workspace upgrade. Earlier [action history](ACTION_HISTORY.md) and [workspace UI](WORKSPACE_CLARITY_2026_12_07.md) measurements retain their original source scopes.
 
 ## What changed

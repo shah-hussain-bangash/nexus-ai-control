@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [History query measurements and PostgreSQL handoff](HISTORY_QUERY_EVALUATION.md): current local verification tool, measured fixture/query-plan boundaries, temporary index findings and explicit PostgreSQL access dependency. Application runtime unchanged.
+
 - [Bounded approval history and deadline-aware review](APPROVAL_HISTORY.md): latest local milestone, lazy expiry/decision boundaries, measured amount-text correction, browser evidence and acceptance dependencies.
 
 - [Full action-history search and pagination](ACTION_HISTORY.md): latest local milestone, endpoint contract, older-than100 reproduction, browser evidence and acceptance boundaries.
