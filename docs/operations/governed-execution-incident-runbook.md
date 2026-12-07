@@ -2,6 +2,12 @@
 
 Scope: local synthetic pilot. Follow the access and recovery authority applicable to the affected workspace. This document does not appoint an incident commander, authorize a production restore or accept image risk. Never use a synthetic receipt as permission to change actual-account data.
 
+## Bounded purchase rehearsal — 7 December 2026
+
+Use the [current purchase walkthrough](../FLAGSHIP_PURCHASE_WORKFLOW.md) and [dated evidence](../evidence/flagship-purchase-2026-12-07/README.md). A USD12,500 request uses independent exact-request approval. The reference-gateway API test simulates a lost response after commit, reopens durable components and reconciles without another write. The separate browser test replaces the OS worker process between approval and dispatch; the separate loopback HTTPS test closes a real connection after commit. These are different tests, not one external system acceptance run. Never restart the existing-account workspace to reproduce them; all fixtures own their API, worker and databases.
+
+Expected incident signals: `outcome_unknown`, one `execution.started`, one unknown event, then one authorized reconciliation event and a matching original receipt. Confirm the reference downstream count remains one and attempts remain one. A connection failure with no receipt stays unknown rather than fabricating success. The safe retry bound for these HTTP writes is zero automatic retries. Preserve the original operation, destination and audit before any human follow-up.
+
 ## Detect and distinguish
 
 Use the authenticated `/v1/runtime-operations` response for the selected workspace/environment. If separately configured, `/metrics` requires the server-side `X-Nexus-Metrics-Token` header; never place it in a URL. Global metrics deliberately omit workspace/record labels and require separate custody.

@@ -72,6 +72,15 @@ def workspace(tmp_path):
         server = uvicorn.Server(uvicorn.Config(app, log_level="warning", timeout_graceful_shutdown=5))
         api = Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         with subprocess.Popen([sys.executable, "-m", "nexus.worker"], cwd=tmp_path, env=env) as worker:
+            workers = [worker]
+            def stop_worker():
+                current = workers[-1]
+                current.terminate()
+                current.wait(timeout=5)
+            def restart_worker():
+                assert workers[-1].poll() is not None
+                workers.append(subprocess.Popen([sys.executable, "-m", "nexus.worker"], cwd=tmp_path, env=env))
+                assert workers[-1].pid != workers[0].pid and workers[-1].poll() is None
             api.start()
             try:
                 with httpx.Client(trust_env=False, timeout=1) as client:
@@ -86,17 +95,19 @@ def workspace(tmp_path):
                         time.sleep(0.1)
                     else:
                         pytest.fail("NEXUS API did not become ready.")
-                yield DisposableWorkspace((origin, password, app.state.connector))
+                yield DisposableWorkspace((origin, password, app.state.connector, stop_worker, restart_worker))
             finally:
                 server.should_exit = True
                 api.join(timeout=10)
-                if worker.poll() is None:
-                    worker.terminate()
+                for owned in workers:
+                    if owned.poll() is not None:
+                        continue
+                    owned.terminate()
                     try:
-                        worker.wait(timeout=5)
+                        owned.wait(timeout=5)
                     except subprocess.TimeoutExpired:
-                        worker.kill()
-                        worker.wait(timeout=5)
+                        owned.kill()
+                        owned.wait(timeout=5)
                 app.state.engine.dispose()
                 assert not api.is_alive(), "The test API did not stop."
 
@@ -109,8 +120,10 @@ def sign_in(page, origin, email, password):
     expect(page.get_by_role("link", name="AI command center", exact=True)).to_be_visible()
 
 
-def test_independently_approved_purchase_reaches_verified_execution(workspace):
-    origin, password, ledger = workspace
+def test_independently_approved_purchase_reaches_verified_execution(workspace, record_testsuite_property):
+    origin, password, ledger, stop_worker, restart_worker = workspace
+    # Hold dispatch while review is recorded; resume with a new OS process.
+    stop_worker()
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             executable_path=os.environ.get("NEXUS_TEST_CHROMIUM") or None,
@@ -148,12 +161,28 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace):
         reviewer.get_by_role("button", name="Review request").click()
         expect(reviewer.get_by_text("Immutable SHA-256 fingerprint")).to_be_visible()
         reviewer.locator('textarea[name="comment"]').fill("Independently reviewed the synthetic purchase.")
+        contrast = reviewer.locator('.review-controls').evaluate("""el => {
+          const luminance = color => {
+            const rgb = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map(v => v / 255);
+            const linear = rgb.map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+            return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+          };
+          const bg = luminance(getComputedStyle(el).backgroundColor);
+          return ['h3', 'p'].map(tag => {
+            const fg = luminance(getComputedStyle(el.querySelector(tag)).color);
+            return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+          });
+        }""")
+        assert min(contrast) >= 4.5, 'Approval heading/explanation must remain readable.'
+        capture_evidence(reviewer, "independent-review.png")
         with reviewer.expect_response(
             lambda response: response.url.endswith("/decision")
             and response.request.method == "POST"
         ) as decided:
             reviewer.get_by_role("button", name="Approve action").click()
         assert decided.value.status == 200
+        assert ledger.count() == 0
+        restart_worker()
 
         owner.get_by_role("link", name="Execution ledger", exact=True).click()
         reference = "ACT-" + action["id"][:8].upper()
@@ -173,5 +202,8 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace):
         assert ledger.count() == 1
         assert ledger.lookup(action["id"])["amount"] == "12500.00"
         assert not exceptions
+        record_testsuite_property('flagship.browser_effect_count',ledger.count())
+        record_testsuite_property('flagship.worker_replaced','different OS PID; stopped before submission, restarted after approval')
+        record_testsuite_property('flagship.approval_text_contrast_ratios',','.join(str(round(value,3)) for value in contrast))
         capture_evidence(owner, "verified-action.png")
         browser.close()

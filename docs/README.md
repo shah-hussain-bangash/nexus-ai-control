@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [One bounded governed purchase workflow](FLAGSHIP_PURCHASE_WORKFLOW.md): contract, ACL retrieval, independent review, failure/reconciliation, browser worker restart and external acceptance gates. [Dated evidence](evidence/flagship-purchase-2026-12-07/README.md).
+
 - [Enterprise architecture](ENTERPRISE_ARCHITECTURE.md) maps trust boundaries, runtime code, tests and pilot acceptance evidence.
 
 - `PHASE_1_RUNTIME_ACCESS.md`: current staging access enforcement, worker fences, limitations and code-only update from 0.16.1.
