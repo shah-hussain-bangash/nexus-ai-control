@@ -1,0 +1,238 @@
+{
+  "receipts_checked": 10,
+  "source_blobs_checked": 53,
+  "artifact_blobs_checked": 108,
+  "all_hashes_match": true,
+  "scope": "Historical source blobs checked against each original commit; saved artifacts checked against current staged/review bytes. Original receipts are unchanged.",
+  "results": [
+    {
+      "receipt": "docs/evidence/action-history-2026-12-07/receipt.json",
+      "source_blobs": {
+        "backend/browser_tests/test_action_history.py": "13261abcc4316cc7c97604341072d0914690fc523214806a05e1accc542ab041",
+        "backend/browser_tests/test_governed_purchase.py": "74d210b42bc83982a271ae83472e65911476dda8e0e58d394df9c3ad2ce132db",
+        "backend/nexus/action_history.py": "e1f29622fdb4ec5d48e532cfc5ba634875f5d98b3bd07a3a81324cd8dff9c959",
+        "backend/nexus/app.py": "530b1c99405ec858b9b14b3ba6071d687d56a822489f489c5f7a8862f3248ec8",
+        "backend/tests/test_action_history.py": "87e24805c0291fdf56ffbabe7b5feafb83f0c74f869bc50ae1b31e835f841450",
+        "frontend/src/ActionHistory.tsx": "0ce5d387c6d19c183b894f435ce76a3e945e28a74b413b20631eebb2a047bca6",
+        "frontend/src/actionHistory.css": "ba79037bb3d8981c4544107d4b4386a969e7ba2aa2ce03f51261dc6caf2eb1f7",
+        "frontend/src/main.tsx": "66bce0cc292d5b4b0b123f3c3693f757ef6fc8a45a7438b77b5295f0ac91418e"
+      },
+      "artifact_blobs": {
+        "docs/evidence/action-history-2026-12-07/older-search.png": "dbdfd7c1d76b3b19998565b86415ce87e8bf42529116e7f44d7202ad434016f6",
+        "docs/evidence/action-history-2026-12-07/page-five.png": "0d9634fa5faa2a5ce485cd1c9d072f10bcebf420b135939576f206270cbb56f8",
+        "docs/evidence/action-history-2026-12-07/mobile.png": "3f561e2e44dcd25210dc6e8f357a2729fb8aed495c044c4ea14d5c84be7d5425",
+        "docs/evidence/action-history-2026-12-07/recovery.png": "e7d59d1e1a0673cc3d5468399ac61e1d2ac8986b475b2e1fca5382e700368236",
+        "docs/evidence/action-history-2026-12-07/history-backend-01.xml": "1f1c7fbea03aac0809294d06cb856ffed416540d1c30f2a1d5fe67a2b30762d7",
+        "docs/evidence/action-history-2026-12-07/history-backend-02.xml": "67c95bbd3e37417caebeed4b655830e62f46ed1fa00635354eac1de57028360f",
+        "docs/evidence/action-history-2026-12-07/history-regression.xml": "9dc8804ec0056cfc64bbad3a9035e9cc150f703aac3866fab873036d86672740",
+        "docs/evidence/action-history-2026-12-07/history-browser-01.xml": "92048e65171c4afb7ad80009d8ca6ea8bc0d8202b384b8330f132ec7f347f8b0",
+        "docs/evidence/action-history-2026-12-07/history-browser-final.xml": "fe0c708aef298c4dda2ba34fb4766c2e267ae969e421c66cbd088ea563bc462d",
+        "docs/evidence/action-history-2026-12-07/history-frontend-final.log": "3820d4f5e77d665c70cc9a973201a552c0ef929ed0f359d65f0f0984965fe811",
+        "docs/evidence/action-history-2026-12-07/history-build-final.log": "6cc309c3d010d51e12f9e7a46c1d7af656751a0f6181659eb8c09ad1b5436743"
+      }
+    },
+    {
+      "receipt": "docs/evidence/approval-history-2026-12-07/receipt.json",
+      "source_blobs": {
+        "backend/browser_tests/test_approval_history.py": "4350f8af6c18e500ccef03ed827000ff56a0a92ca987dc4d2f078c7cff95d7c8",
+        "backend/browser_tests/test_governed_purchase.py": "e5ec03499d3707879f5854a90cea4cfdf279493d65149c03e5f6881416c16ef4",
+        "backend/nexus/action_history.py": "d624551b56f66a6d9e737b95b188af78d94ffbdd894f2a590a53256c04210946",
+        "backend/nexus/app.py": "b04635094891bf240d6546a6642632555fff72ac986976ff47696d02b42a0b16",
+        "backend/nexus/approval_history.py": "ba28d5bc83953666cdb8e64beb8e13af558f3344e6e0c390b82ea67072d01a06",
+        "backend/tests/test_approval_history.py": "cdedcf9795383543efe6d54b68aca3d9812b587f675530577887736037665568",
+        "frontend/src/ActionHistory.tsx": "6972925aef20b94cea452c9e006ea168ff041946e51b3b897b44dfe6a6a8e86b",
+        "frontend/src/actionHistory.css": "6cf3771ef380ad8c8891ebec3ca4f382c2e4f56056d539e01a2172612ee8598f",
+        "frontend/src/main.tsx": "f2461f5ecaa45497f916c182ac0a3e2ab706c23b0b8f9f42916f4181ce76ba7c"
+      },
+      "artifact_blobs": {
+        "docs/evidence/approval-history-2026-12-07/older-search.png": "b35bd45a588f9b6d851588c17ab7c727b0eab6d91103be6a991edfd586ca7c03",
+        "docs/evidence/approval-history-2026-12-07/page-three.png": "c4ccee80060b09e92270b2507a4810973b9c5022119327816935a08f45c084b0",
+        "docs/evidence/approval-history-2026-12-07/recorded-decision.png": "dc5675dc3b71d7701ec6eb1d6dfae64dae7915551a3020c0f77fff27d1fa87aa",
+        "docs/evidence/approval-history-2026-12-07/mobile.png": "ac2f062ff1969a545e14f620536c0560d1d4b42c3dc36fc01e54e674de07ff07",
+        "docs/evidence/approval-history-2026-12-07/recovery.png": "33d4c5fa232064da5292cd84f41d26aaa0fa37b7e6b6ded5ea2dc156cdf1fb57",
+        "docs/evidence/approval-history-2026-12-07/approval-backend-01.xml": "e4b120eae146b74cc2294ca7675f817815737cdd60fd277361c6341606b25a98",
+        "docs/evidence/approval-history-2026-12-07/approval-backend-02.xml": "a367b28932c32ec114700c6b039a9bc420a1b031ccc4cd03a3df6b2142c3ee7a",
+        "docs/evidence/approval-history-2026-12-07/approval-regression.xml": "7ec942039d4350c4b17c5bde941e325a9d302eb1177df0f19d1ecbbc5294106f",
+        "docs/evidence/approval-history-2026-12-07/approval-browser-01.xml": "0008a932c6c4c9149cda824c43aa22d0db38db3305eb07b21afcd42693431c71",
+        "docs/evidence/approval-history-2026-12-07/approval-contrast-before.xml": "66d130b67b330e662acad4808d0214773f59b1ad01ea3028a4093a3d679f1e06",
+        "docs/evidence/approval-history-2026-12-07/approval-browser-final.xml": "8a89040b556c3ad9ecccd34bf6ea1b0879c12ed54974aa54538db92f0e567810",
+        "docs/evidence/approval-history-2026-12-07/approval-focus-before.xml": "6ff2a9c616d72f970a103df3b8ad1e6772cf3f5c26748fae26079954ab21915c",
+        "docs/evidence/approval-history-2026-12-07/approval-browser-focus-final.xml": "82ba6ae42fe214c165b0b42f2c045b95d50aaec004abdb1fd8342ac8d7266c85",
+        "docs/evidence/approval-history-2026-12-07/approval-frontend-focus-final.log": "0681cea640bc7aabcc9a7382f24115df06e191093972764d18ebc79f07edfc8f",
+        "docs/evidence/approval-history-2026-12-07/approval-build-focus-final.log": "613976ac92439533d10c033f712b4b32aabab5cc69db22a035d38c02e34a8cb4"
+      }
+    },
+    {
+      "receipt": "docs/evidence/focused-2026-12-04/receipt.json",
+      "source_blobs": {},
+      "artifact_blobs": {}
+    },
+    {
+      "receipt": "docs/evidence/history-query-2026-12-07/receipt.json",
+      "source_blobs": {
+        "backend/tests/test_history_query_measurement.py": "aef05c43af65c0e45bbfccf85386260864f1cf36c4c32b06c616e87f42f19f3f",
+        "scripts/measure_history_queries.py": "b894bb937624e764256d326f66aa6e19971c7dd2e9264e8a4e55ffb24adaffb8"
+      },
+      "artifact_blobs": {
+        "docs/evidence/history-query-2026-12-07/query-measurement-tests-01.xml": "fe191037fdecc4491e5be7165363c4291bf29ab975027b7254b33e156035c63f",
+        "docs/evidence/history-query-2026-12-07/query-measurement-tests-final.xml": "e7b69cfd1c8a2d898d025b772a8ba75f1302e96593960d57d3521fc632bd34b5",
+        "docs/evidence/history-query-2026-12-07/measurements.json": "672ffea1b5f7dce05d2fff83bb5fe3c7580f8fc9afc228eddbb18e2440355fb2"
+      }
+    },
+    {
+      "receipt": "docs/evidence/overview-aggregates-2026-12-07/receipt.json",
+      "source_blobs": {
+        "backend/nexus/app.py": "6499a42029ec4417b1d3de6e86b5e803451272c60b31cea7eaae7c95d2f1ec32",
+        "backend/nexus/overview.py": "0f0da000582956d73660f0f2cf7c15098e4506073772174d54b1798f81041181",
+        "backend/tests/test_overview_aggregates.py": "e34ca364c6460fb877247c53f6a15f6f93bb5e7f1f5c185997ac4de409148e25"
+      },
+      "artifact_blobs": {
+        "docs/evidence/overview-aggregates-2026-12-07/overview-normal.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+        "docs/evidence/overview-aggregates-2026-12-07/overview-fail_before_commit.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+        "docs/evidence/overview-aggregates-2026-12-07/overview-timeout_after_commit.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+        "docs/evidence/overview-aggregates-2026-12-07/overview-tests-01.xml": "8301f7e22200e44f6ccb1f37ab7bd3ecd89ea50f9d7147332ee955eaaef4d2b5",
+        "docs/evidence/overview-aggregates-2026-12-07/overview-regression-final.xml": "5cc353d9cc09b7b1803b7abf4df6be14eca9151394e6bbe44647fefcc74f2e52",
+        "docs/evidence/overview-aggregates-2026-12-07/overview-browser-final.xml": "4ae40325756d49e28b849c7af8d9238b1dd70768167c232298ba65b371c74b64",
+        "docs/evidence/overview-aggregates-2026-12-07/measurements.json": "9e5afbba626b2cad9baded9f201ec18e71cb0e77828219a79b7d38c422610241",
+        "docs/evidence/overview-aggregates-2026-12-07/measure_overview.py": "47f24e3ab696e87c32c275ef45b054d5e75f51c9b1b43725dc5eb5277fb617ba"
+      }
+    },
+    {
+      "receipt": "docs/evidence/overview-attention-2026-12-07/receipt.json",
+      "source_blobs": {
+        "backend/browser_tests/test_overview_attention.py": "7bc6f5c9248b2fe2db830de7715e5c729e26d2686eee2c4ea6d164365e136b78",
+        "frontend/src/FlagshipHub.tsx": "21a6400537328532f95d98187d3d155323dee6b7049321f68d3f9942d7f17e2a"
+      },
+      "artifact_blobs": {
+        "docs/evidence/overview-attention-2026-12-07/attention-frontend-final.log": "a5faffa392de1f66f5729d0225e9887fe83a3e3f45c73ccbe1018abe6eaebf17",
+        "docs/evidence/overview-attention-2026-12-07/attention-build-final.log": "f3e84a8f9aec6c2b92a67aba5545dabd11e51da34bf76acf4d077d6b633c1d17",
+        "docs/evidence/overview-attention-2026-12-07/attention-full-history.png": "204dc3154cc32182dd359cec7bbfe85a318d05fcc4ecdfcfb630d9ea0f884804",
+        "docs/evidence/overview-attention-2026-12-07/attention-mobile.png": "c143cb0329f62a0dc8b75e6d868487c6b8c3d653e8f377511cff3a352d9f1223",
+        "docs/evidence/overview-attention-2026-12-07/attention-older-unknown-ledger.png": "8fd65fa27ee7aa7eab68d0aaf438b692a3f37b6890a93493bb6a5274f6dff53a",
+        "docs/evidence/overview-attention-2026-12-07/attention-unavailable.png": "2fde806b6c8f7a899ca37181ed97d1226e3fec5d058d8064de01e575f93a4a97"
+      }
+    },
+    {
+      "receipt": "docs/evidence/pending-review-shortcut-2026-12-07/receipt.json",
+      "source_blobs": {
+        "backend/browser_tests/test_approval_history.py": "37644ecc3b876c3322b2d37d9ea9c4677feafae0e44b4aa8f1ed4e04ef50f0a3",
+        "frontend/src/ActionHistory.tsx": "895ee0c341b78620ea62345e9233f46f2d44b0b232bf331d9b1966e90853dbcb",
+        "frontend/src/FlagshipHub.tsx": "edc1088862d3b558c299bd4b8c64b48ae156b87f89ce1c9d804db61ca9bb33cc",
+        "frontend/src/consoleRoute.ts": "21144ec7cfa74cf753d2fcfa2dcd9d1d8339e435b0fd4fac034dca857ea549cd",
+        "frontend/src/main.tsx": "0cab2e914cfab3833180113d72f2873c26458aee3bb1590a3387258b7f6ea82c",
+        "frontend/tests/consoleRoute.test.ts": "385813fd8635f90ead56b6f2749a5dab5426476a2082ade8becf0fc714c0b497"
+      },
+      "artifact_blobs": {
+        "docs/evidence/pending-review-shortcut-2026-12-07/pending-shortcut-frontend-final.log": "04fad8a8f79a144cbbff37f8b54e14889a65170cc25e84ef5597f2992205b188",
+        "docs/evidence/pending-review-shortcut-2026-12-07/pending-shortcut-build-final.log": "53e489c69631e1cd87f187b6e8a553605ea19a00ed6d0bc2582221a6cb9497f9",
+        "docs/evidence/pending-review-shortcut-2026-12-07/pending-shortcut-frontend-01.log": "3261d66c6a0a4c536ed3aef15e833ffc145f61565b24bf8399ae4588d71ca666",
+        "docs/evidence/pending-review-shortcut-2026-12-07/pending-review-shortcut.png": "b545b9e4721f5ff40906feb6ddb1998e4055a9e975bfe055d5bbca0bb5684921",
+        "docs/evidence/pending-review-shortcut-2026-12-07/approval-recorded-decision.png": "13bf09150db8df3a2a4d0d109b088c288f17e2bb5ea3af8e4431cb3fc18df95c"
+      }
+    },
+    {
+      "receipt": "docs/evidence/reference-lookup-2026-12-07/receipt.json",
+      "source_blobs": {
+        "backend/browser_tests/test_governed_purchase.py": "836b5daf897966eda0c3b8157d9c25e51a7ff31b203d6b85c28c133bde6c1d36",
+        "backend/browser_tests/test_history_reference.py": "11a1a94d77d6e55c373e263de516b4a1d5c203ad73f0c05009c1ad493dfaeda1",
+        "backend/nexus/action_history.py": "e683dfd84ffd4c48a58290ece24270fda9317fb9e83c01d0980f54f267472dcb",
+        "backend/nexus/approval_history.py": "428aa1b5139488cc152d38f107ff5d4395e688a38d0f6a1891af6e64500a918b",
+        "backend/nexus/history_reference.py": "e1e66f823671eb6116c72b65115ded0c93045ddd488607e77416fae786258ba5",
+        "backend/tests/test_history_query_measurement.py": "b56782faa348ed27cb41af23ed1ab61423de51b6ed0e0ad155c698a4dd4f197d",
+        "backend/tests/test_history_reference.py": "6c2cb1c86f3852849bb9736fa476d41ea173a629200728507819ade6128d1677",
+        "frontend/src/ActionHistory.tsx": "e1ac6c2093a66dc0ae4100f3f84fce8c28936d43b67c17c388ec183d2ee0e294",
+        "frontend/src/actionHistory.css": "9f759a7686504cca29b8bdcc8bc588f9fbd68aaccb23ebd1da1f5ec0e37482e1",
+        "frontend/src/main.tsx": "8cd999478d5a2a691c55e7024414fcff68a734f7cd8ba6cd8cb3e8001b505421",
+        "scripts/measure_history_queries.py": "7f4f18e7a6d80a6d4946f2473f3a726ad117944ce4bf2bba004e6ffe337bec77"
+      },
+      "artifact_blobs": {
+        "docs/evidence/reference-lookup-2026-12-07/reference-build-confirmation.log": "064c5fbd441ef774aa3c91aef5e0b9d01b825afa8d92971794e709b70b5aee6b",
+        "docs/evidence/reference-lookup-2026-12-07/reference-frontend-confirmation.log": "ba58c87e28388bdf6fcc47539a871e40a1b273a192a3de40cc72dd83581230a0",
+        "docs/evidence/reference-lookup-2026-12-07/approval-history-mobile.png": "43998fba53cf35659da7639e583afd7896f82cffdc24415a3069909cf49e6a7d",
+        "docs/evidence/reference-lookup-2026-12-07/approval-history-recovery.png": "7a02abe83f2f10a57812510eac393bd72ec478dde4092c8a1738b545e430cc26",
+        "docs/evidence/reference-lookup-2026-12-07/approval-older-search.png": "77ff016a3793d9dd068d92ab1975a82dc1b0f8ca7285a478a829302ae3c478bb",
+        "docs/evidence/reference-lookup-2026-12-07/approval-page-three.png": "ac8058d1451f6a4f79d173704b13f1a0e6e7d03b8d3a0c91b879562a708d75c9",
+        "docs/evidence/reference-lookup-2026-12-07/approval-recorded-decision.png": "aa6f992b02930b329766cf5d33885a2a0d48f78b2bcbfed5417edc339e65ca23",
+        "docs/evidence/reference-lookup-2026-12-07/approvals-fail_before_commit.png": "4c776ad3a1420ffcbc3c4369a39662079d7254505e72ecc4a96ebc392df11d3f",
+        "docs/evidence/reference-lookup-2026-12-07/approvals-mobile.png": "eecc11de4e0d19375de56b3e5401aaadf255b42731b4baf1f672c2f7fd072ff2",
+        "docs/evidence/reference-lookup-2026-12-07/approvals-normal.png": "a1be7b561b0536d38be8b44dcf588dcb6f6f6bb4bfded2b329d906ca0abc3d80",
+        "docs/evidence/reference-lookup-2026-12-07/approvals-timeout_after_commit.png": "5e963adb565b34d084dc0f8e316a713ec315b395e3dcf15b14b629f54b3654f9",
+        "docs/evidence/reference-lookup-2026-12-07/failed-action.png": "3feaae9870fb0887cc70e530bf941c2f379bdaeb9cd223efce5a5e6a7991092e",
+        "docs/evidence/reference-lookup-2026-12-07/history-mobile.png": "0bac03a5323f48e388a23b7f1674e94f8d9d0a408ec49f82f8c0b0c75c3beefe",
+        "docs/evidence/reference-lookup-2026-12-07/history-older-search.png": "8330c28f8449dd6c09c638f665b7fb37e24e7396fa37551436d867a189308b1d",
+        "docs/evidence/reference-lookup-2026-12-07/history-page-five.png": "ca1b396b6cf2135488135a68415b2678339ac6394e8af4b44ee5ac688733abbb",
+        "docs/evidence/reference-lookup-2026-12-07/history-recovery.png": "e79db953e51879232178e90ce52adee3723f2208e7a498900c2717f050ed2e37",
+        "docs/evidence/reference-lookup-2026-12-07/independent-review.png": "e3428a2daedb0f1598b410d8112599da2d704809b6c6e33afa6e392ad73355b9",
+        "docs/evidence/reference-lookup-2026-12-07/ledger-fail_before_commit.png": "59db87c1fe1ddbd6f23ebdd4f260ac68260ec91f7c0af496195052fd8e8ba9b7",
+        "docs/evidence/reference-lookup-2026-12-07/ledger-normal.png": "750dcc027a986334fc0d3b2aa01349dd74477f94ad13488d6dce416452e20acf",
+        "docs/evidence/reference-lookup-2026-12-07/ledger-timeout_after_commit.png": "e8312480dd0988af9a430105e614ba6b6d29a99ceda87527c17a4af88caa50a9",
+        "docs/evidence/reference-lookup-2026-12-07/overview-fail_before_commit.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+        "docs/evidence/reference-lookup-2026-12-07/overview-normal.png": "362621596f6b7384093ec599f5c12bbb9aac185247e0205fe0064a7f6f94b5d0",
+        "docs/evidence/reference-lookup-2026-12-07/overview-timeout_after_commit.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+        "docs/evidence/reference-lookup-2026-12-07/reference-action-collisions.png": "394808ef8a059eae284ce15403cccc575fcbadd966ba3d211a80082dce07820d",
+        "docs/evidence/reference-lookup-2026-12-07/reference-exact-action.png": "da8441384312e7bd401e3d1941898ca6758bcc769d738d7302633633260b0b9a",
+        "docs/evidence/reference-lookup-2026-12-07/reference-full-action.png": "588a3d8b8785fb5c0be3837f730541dc59b008901e946b51c7433bd289d25b35",
+        "docs/evidence/reference-lookup-2026-12-07/reference-full-review.png": "42cb5fb0a8250c771bc56399368ef5ed36ab469d3e07d4165b24401d25ce16f5",
+        "docs/evidence/reference-lookup-2026-12-07/reference-mobile.png": "596278b8df1b01cca5d945aba2cb97076b6ba1b03745a78f54d0b3bd5e444926",
+        "docs/evidence/reference-lookup-2026-12-07/reference-server-confirmation.png": "324150c93ff0c3335fed04b7bb28efc73fa2a9de2794242bd7c83f2dd3c696bd",
+        "docs/evidence/reference-lookup-2026-12-07/remaining-work.png": "60b8d178ee1b11c0e82970d5c2182450ef27804c15380980ffe17b416ef651aa",
+        "docs/evidence/reference-lookup-2026-12-07/unknown-action.png": "c5697862241d8dd4f7d1cde2a2e2bb0d827b16b29b719355db373d9d7991c6f3",
+        "docs/evidence/reference-lookup-2026-12-07/verified-action-normal.png": "02e459fa4178c30f8bdb36ac3dc19a9f799acf379cdceb0570ae6e7e3b37f9ec",
+        "docs/evidence/reference-lookup-2026-12-07/verified-action-timeout_after_commit.png": "a0f3e420a6cf01a200f52a3f82cb696c8aaf437d692cadfbb04e6bc9db813ec2",
+        "docs/evidence/reference-lookup-2026-12-07/reference-regression-final.xml": "0590fd6a5651aef5aacd7e0db1385cdf5706c65ca23b0f3529d69010574f35e2",
+        "docs/evidence/reference-lookup-2026-12-07/reference-browser-final.xml": "786822d26f89868f086b6dbd7dd529de51ad667df9f78e533c60086e831401d1",
+        "docs/evidence/reference-lookup-2026-12-07/measurements.json": "f890bd8c96439c90b467fdc9292f31c056b419f29ed02991352aadf4299f3203"
+      }
+    },
+    {
+      "receipt": "docs/evidence/unknown-shortcut-2026-12-07/receipt.json",
+      "source_blobs": {
+        "backend/browser_tests/test_overview_attention.py": "bb13946143a6a2a9c3a340b2df1c659a322b1d8001923e4c309bbdbc12cfff6d",
+        "frontend/src/ActionHistory.tsx": "f245833b2e9d5dd7ee48f794ea98cfd7738b7f76f87301113cb3a7d06bf44698",
+        "frontend/src/FlagshipHub.tsx": "e356cba9c5c27eff56b11b2705b0c50a0a7e270a153a2160900e5f337b949d89",
+        "frontend/src/consoleRoute.ts": "7d8dff5fe4cbf07869524748ed09d16f1df4a0fed426cbf2125828dd4c36a387",
+        "frontend/src/main.tsx": "062e2e060fc42246721b7521e3f1541ebe93876346daaf39c740b240a534c121",
+        "frontend/tests/consoleRoute.test.ts": "e647836c736df7e97f39edbeb331a2d994fe840714e9b0e9e570bdb5d8b2e236"
+      },
+      "artifact_blobs": {
+        "docs/evidence/unknown-shortcut-2026-12-07/shortcut-frontend-final.log": "44cdf54fae4f94895d111ce461a808ae85b17ccbc26ad94bf3725ae9f4bbe8f4",
+        "docs/evidence/unknown-shortcut-2026-12-07/shortcut-build-final.log": "58187b6522654cba566e5224d8a787622aeedfd991498ce4a611806d6551f1ff",
+        "docs/evidence/unknown-shortcut-2026-12-07/attention-full-history.png": "2a450f3d8dce5c8018df7c4e8046b34d5b41b6f307d75bdd091f68a5638aebac",
+        "docs/evidence/unknown-shortcut-2026-12-07/attention-mobile.png": "ce796bf043777cf4445fe963b16d5aab3c1acaa23d6e0b31673254bd375dc866",
+        "docs/evidence/unknown-shortcut-2026-12-07/attention-older-unknown-ledger.png": "e70c3b998d000bc2a62565a4ef5ce7c8339a36b3f9120ad73ba11235e8f7320a",
+        "docs/evidence/unknown-shortcut-2026-12-07/attention-unavailable.png": "f03b8217473ae5f3d51ff9ece80b1454b7ca24c436d07f6e02307f8984ceb48e"
+      }
+    },
+    {
+      "receipt": "docs/evidence/workspace-clarity-2026-12-07/receipt.json",
+      "source_blobs": {
+        "backend/browser_tests/test_governed_purchase.py": "bb95094652807dca4c36a891e27c16266493c02fa9de02e14154626c868da83b",
+        "frontend/src/FlagshipHub.tsx": "fef8d23797c67d221c5065af8778e887a01f8c5126ae32c633ac26dfcb36ff0c",
+        "frontend/src/actionHistory.css": "9a54873d96a2524d97a9482ee923965b38fd18a329ca537e3005653da54ea557",
+        "frontend/src/actionPresentation.ts": "5d4f6582bb3d84fdbe248fe543c777e676fb5a2c8a8bd696b6d10912e96fb334",
+        "frontend/src/main.tsx": "a29213e7d1ef904a941155cc7a067607d5716e4f216b1d4ce18c329ee36d218b",
+        "frontend/tests/actionPresentation.test.ts": "bec4b8c7251074519dad4826067dd4b96024c9c164d7296738ea7eee4fa2b6d1"
+      },
+      "artifact_blobs": {
+        "docs/evidence/workspace-clarity-2026-12-07/overview-before.png": "cd0d241d6956eb00473061979df617e550ffa199410135123414f01a93676546",
+        "docs/evidence/workspace-clarity-2026-12-07/timeline-before.png": "b258051b8e1d812f27a2d5f58404833f7d8a921cb8ba3410333b374fbf6f430e",
+        "docs/evidence/workspace-clarity-2026-12-07/overview-after.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+        "docs/evidence/workspace-clarity-2026-12-07/timeline-after.png": "6f2d5f45ae58b797b35416abaf89633f31b5154c8e1f352d6aaee9857531505b",
+        "docs/evidence/workspace-clarity-2026-12-07/approvals-mobile.png": "b50bcf6bc6428f78a45b4cc8f5a7cdfd94d73c9d34c49ac3eeaa59c2ea2568a8",
+        "docs/evidence/workspace-clarity-2026-12-07/unknown-action.png": "41254a76d054fc24fa7316701640ecc1294a696476a9e6323ee96ee8f0c351b5",
+        "docs/evidence/workspace-clarity-2026-12-07/failed-action.png": "68224f8f1b130e4f85bf8e107e8797c864bdaba386a3c2b0516e6b291518f73e",
+        "docs/evidence/workspace-clarity-2026-12-07/reconciled-action.png": "879f81875fee5f33271cc405df373df8c01f6e97a27b5a0fca0e4b8e68aee5d4",
+        "docs/evidence/workspace-clarity-2026-12-07/approvals-search.png": "d38d46396d4809f8cc5e05f44f55847554c24fa95a3f171d6b78482a6d0acfce",
+        "docs/evidence/workspace-clarity-2026-12-07/ledger-filter.png": "8165f31835374d9bc8905e1d91997cc9aa355d3ac1a864c2ae654544ecb154d6",
+        "docs/evidence/workspace-clarity-2026-12-07/baseline-browser.xml": "52c9e86e2f7d5a9a449c514ad833c2cbdb50a3bb37085591bd3b56d69d201b21",
+        "docs/evidence/workspace-clarity-2026-12-07/baseline-overview.xml": "b700d9381768b9d3110dd418534670b1ad7167d8d02945e117e833a3ead4d90a",
+        "docs/evidence/workspace-clarity-2026-12-07/after-browser-01.xml": "ae5b0be1cfa45e697d701a9d5d7f2e5233ee8843cf23bc508d88928164699503",
+        "docs/evidence/workspace-clarity-2026-12-07/browser-final-01.xml": "38267c68306ef907126ea8ca5af59fc8efeba35a08e75f848964bd1ed8d09f7e",
+        "docs/evidence/workspace-clarity-2026-12-07/mobile-check.xml": "e6b526b039e6739a64b60047c73bcd78e8415bb415b6a248a36ec0785fac7668",
+        "docs/evidence/workspace-clarity-2026-12-07/browser-final-02.xml": "b739fd6848281073ffa1763a449bcb4d45f497ecbf4736f2318ec9a185911b8b",
+        "docs/evidence/workspace-clarity-2026-12-07/backend-final.xml": "628d139a7fdde954e014273788b0658798797edf9e2f71ba88ad211df41ae1e9",
+        "docs/evidence/workspace-clarity-2026-12-07/frontend-final-tests.log": "a0aad6a5b1712503d469fd922d63ed0cbd75d4b703d70e83c7ecaf110bad0d32"
+      }
+    }
+  ]
+}

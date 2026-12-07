@@ -1,0 +1,27 @@
+
+> nexus-control-console@0.16.2 build
+> tsc -b && vite build --configLoader runner
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1700 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.66 kB │ gzip:   0.40 kB
+dist/assets/IntakeQueue-CnUFZ-2P.css              1.12 kB │ gzip:   0.55 kB
+dist/assets/EnvironmentSetupPanel-DSI36roY.css    1.48 kB │ gzip:   0.54 kB
+dist/assets/ProductExperienceView-B148EnM5.css   15.98 kB │ gzip:   3.55 kB
+dist/assets/index-CaHiRBk8.css                  184.18 kB │ gzip:  38.53 kB
+dist/assets/IntakeQueue-BIj2AoGX.js              16.94 kB │ gzip:   6.15 kB
+dist/assets/RetrievalQuality-CLNDcpmh.js         20.74 kB │ gzip:   6.25 kB
+dist/assets/EnvironmentSetupPanel-BLxMbo2B.js    43.90 kB │ gzip:  12.77 kB
+dist/assets/RuntimeOperations-vknMmjKk.js        47.94 kB │ gzip:  13.13 kB
+dist/assets/ProductExperienceView-BnGnAJNN.js    49.41 kB │ gzip:  14.43 kB
+dist/assets/EnterpriseRuntime-CEeXzljm.js        53.26 kB │ gzip:  14.40 kB
+dist/assets/index-0gPZy29f.js                   597.85 kB │ gzip: 171.82 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.82s

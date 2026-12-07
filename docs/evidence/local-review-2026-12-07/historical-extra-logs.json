@@ -1,0 +1,37 @@
+[
+  {
+    "receipt": "docs\\evidence\\action-history-2026-12-07\\receipt.json",
+    "field": "frontend.log_sha256",
+    "source": "work\\history-frontend-final.log",
+    "destination": "docs/evidence/action-history-2026-12-07/history-frontend-final.log",
+    "sha256": "3820d4f5e77d665c70cc9a973201a552c0ef929ed0f359d65f0f0984965fe811"
+  },
+  {
+    "receipt": "docs\\evidence\\action-history-2026-12-07\\receipt.json",
+    "field": "frontend.build_log_sha256",
+    "source": "work\\history-build-final.log",
+    "destination": "docs/evidence/action-history-2026-12-07/history-build-final.log",
+    "sha256": "6cc309c3d010d51e12f9e7a46c1d7af656751a0f6181659eb8c09ad1b5436743"
+  },
+  {
+    "receipt": "docs\\evidence\\approval-history-2026-12-07\\receipt.json",
+    "field": "frontend.log_sha256",
+    "source": "work\\approval-frontend-focus-final.log",
+    "destination": "docs/evidence/approval-history-2026-12-07/approval-frontend-focus-final.log",
+    "sha256": "0681cea640bc7aabcc9a7382f24115df06e191093972764d18ebc79f07edfc8f"
+  },
+  {
+    "receipt": "docs\\evidence\\approval-history-2026-12-07\\receipt.json",
+    "field": "frontend.build_log_sha256",
+    "source": "work\\approval-build-focus-final.log",
+    "destination": "docs/evidence/approval-history-2026-12-07/approval-build-focus-final.log",
+    "sha256": "613976ac92439533d10c033f712b4b32aabab5cc69db22a035d38c02e34a8cb4"
+  },
+  {
+    "receipt": "docs\\evidence\\workspace-clarity-2026-12-07\\receipt.json",
+    "field": "frontend_tests.log_sha256",
+    "source": "work\\frontend-final-tests.log",
+    "destination": "docs/evidence/workspace-clarity-2026-12-07/frontend-final-tests.log",
+    "sha256": "a0aad6a5b1712503d469fd922d63ed0cbd75d4b703d70e83c7ecaf110bad0d32"
+  }
+]

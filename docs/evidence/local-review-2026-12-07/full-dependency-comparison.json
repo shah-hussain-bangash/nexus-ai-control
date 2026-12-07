@@ -1,0 +1,52 @@
+{
+  "fastapi": {
+    "expected": "0.141.1",
+    "installed": "0.141.1",
+    "matches": true
+  },
+  "uvicorn": {
+    "expected": "0.52.1",
+    "installed": "0.52.1",
+    "matches": true
+  },
+  "pydantic": {
+    "expected": "2.13.4",
+    "installed": "2.13.4",
+    "matches": true
+  },
+  "SQLAlchemy": {
+    "expected": "2.0.57",
+    "installed": "2.0.57",
+    "matches": true
+  },
+  "httpx": {
+    "expected": "0.28.1",
+    "installed": "0.28.1",
+    "matches": true
+  },
+  "PyJWT": {
+    "expected": "2.15.0",
+    "installed": "2.15.0",
+    "matches": true
+  },
+  "psycopg": {
+    "expected": "3.3.9",
+    "installed": "3.3.9",
+    "matches": true
+  },
+  "pypdfium2": {
+    "expected": "5.13.0",
+    "installed": "5.13.0",
+    "matches": true
+  },
+  "Pillow": {
+    "expected": "13.0.0",
+    "installed": "13.0.0",
+    "matches": true
+  },
+  "numpy": {
+    "expected": "2.3.5",
+    "installed": "2.3.5",
+    "matches": true
+  }
+}

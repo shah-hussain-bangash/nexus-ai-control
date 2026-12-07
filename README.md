@@ -1,15 +1,5 @@
 # NEXUS AI Control
 
-**Pending-review navigation follow-up, 7 December 2026:** [Review shortcuts](docs/PENDING_REVIEW_SHORTCUT.md) open Pending directly from the hero, attention card and bell; sidebar history stays complete. Source `5bf016f`:213 frontend checks/build and seven browser scenarios passed. Backend unchanged; local only, PostgreSQL/hosted CI pending.
-
-**Unknown-outcome navigation follow-up, 7 December 2026:** [Attention shortcut](docs/UNKNOWN_OUTCOME_SHORTCUT.md) opens the full-history ledger with Outcome unknown selected. Source `4adb5ac`:211 frontend checks/build and seven browser scenarios passed. Backend unchanged; local only, PostgreSQL/hosted CI pending.
-
-**Overview attention follow-up, 7 December 2026:** [Full-history unknown counts](docs/OVERVIEW_ATTENTION.md) include unresolved requests beyond the legacy100-record list and distinguish unavailable counts from zero. Source `5d901c3`:208 frontend checks/build and seven browser scenarios passed. Backend unchanged; local only, PostgreSQL/hosted CI pending.
-
-**Overview follow-up, 7 December 2026:** [SQL overview aggregation](docs/OVERVIEW_AGGREGATION.md) replaces full-history Python loading with fixed-size aggregates and six recent records. Application source `97f2faa`:244 selected backend checks and six browser scenarios passed; same-fixture SQLite comparison/source-bound evidence included. Frontend unchanged; PostgreSQL and hosted CI remain pending. Local only.
-
-**Reference lookup follow-up, 7 December 2026:** [Explicit request-reference lookup](docs/HISTORY_REFERENCE_LOOKUP.md) adds full/short ACT/APR filters while preserving broad text search, collision handling and server confirmation. Application source `f050b75`:233 selected backend checks,208 frontend checks/build and six browser scenarios passed. Updated disposable SQLite measurements and source-bound evidence are included; PostgreSQL and exact-tree hosted CI remain pending. Local only.
-
 **A governed execution control plane: turn a proposed business action into an independently reviewed, permission-checked operation with recoverable evidence.**
 
 AI agents can propose purchases or retrieve enterprise documents. The engineering problem is controlling what they may read and change, proving who approved the exact request, and handling a timeout when the business effect may already exist. NEXUS implements that boundary with a React/TypeScript console, FastAPI, durable SQL state, policy evaluation and a separately operated worker.
@@ -18,9 +8,9 @@ AI agents can propose purchases or retrieve enterprise documents. The engineerin
 
 [Walkthrough and connector contract](docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Current evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) · [Architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
 
-**Runtime UI review, 7 December2026:** [approval history](docs/APPROVAL_HISTORY.md) and [action history](docs/ACTION_HISTORY.md) now use bounded server pages, alongside the [work-focused overview and distinct evidence states](docs/WORKSPACE_CLARITY_2026_12_07.md). Runtime source7117bf6:200 selected backend tests,208 frontend tests/build and five browser scenarios passed. Exact source/scopes, screenshots and remaining PostgreSQL/hosted CI/security acceptance are in the dated records; no merge or deployment is implied.
+**Local review — 7 December 2026:** [Consolidated verification and integration handoff](docs/LOCAL_REVIEW_HANDOFF.md) records the tested source, outcomes, review base and remaining acceptance gates. The console includes bounded action/approval history, explicit full/short request-reference lookup, SQL overview aggregates and attention links to pending reviews or unknown outcomes. Observed: **2,699 backend passes, 31 skips and one unresolved Windows shutdown failure**; 213 frontend checks/build and seven browser scenarios passed. Results remain local; no merge or deployment is implied.
 
-[Query measurements and PostgreSQL handoff](docs/HISTORY_QUERY_EVALUATION.md) add10,000/25,000-row synthetic SQLite evidence and a disposable index experiment. Application indexes remain unchanged; PostgreSQL verification is unavailable under current Docker access. The new tool/history selection passed53 checks.
+[Action history](docs/ACTION_HISTORY.md) · [Approval history](docs/APPROVAL_HISTORY.md) · [Reference lookup](docs/HISTORY_REFERENCE_LOOKUP.md) · [Overview measurements](docs/OVERVIEW_AGGREGATION.md) · [Unknown attention](docs/OVERVIEW_ATTENTION.md) · [Unknown shortcut](docs/UNKNOWN_OUTCOME_SHORTCUT.md) · [Pending review shortcut](docs/PENDING_REVIEW_SHORTCUT.md)
 
 ## Engineering contribution demonstrated
 

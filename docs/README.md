@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Consolidated local regression and review handoff](LOCAL_REVIEW_HANDOFF.md): full-run failure/skips, same-source frontend/browser checks, native diagnostics and portable review evidence.
+
 - [Pending-review attention shortcuts](PENDING_REVIEW_SHORTCUT.md): latest local UI milestone; three pending entry points, repeat navigation, recorded-decision access and browser evidence.
 
 - [Unknown-outcome attention shortcut](UNKNOWN_OUTCOME_SHORTCUT.md): latest local UI milestone; automatic initial outcome filter, reload/back/forward and ordinary ledger entry evidence.

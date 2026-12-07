@@ -1,0 +1,3 @@
+# Preserve immutable byte-hashed evidence across checkout platforms.
+# These remain readable local files, carried as exact binary patch payloads.
+docs/evidence/** -text -diff

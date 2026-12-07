@@ -1,0 +1,140 @@
+{
+  "log_repairs": [
+    {
+      "file": "docs/evidence/overview-attention-2026-12-07/attention-frontend-final.log",
+      "previous_git_sha256": "f09c272b16a1f81f918915f403cb2edd3cb191ff22d1d7d1c6e2156b40f6ead7",
+      "restored_raw_sha256": "a5faffa392de1f66f5729d0225e9887fe83a3e3f45c73ccbe1018abe6eaebf17",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/overview-attention-2026-12-07/attention-build-final.log",
+      "previous_git_sha256": "92daad1baa3469ef594798d2e53df83ae1dc6c4784b551ab90d774e57cc26dd3",
+      "restored_raw_sha256": "f3e84a8f9aec6c2b92a67aba5545dabd11e51da34bf76acf4d077d6b633c1d17",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/pending-review-shortcut-2026-12-07/pending-shortcut-frontend-final.log",
+      "previous_git_sha256": "53a6283dae0f2743274b54921be7309e325d0189df0f8eeded31e3658d2e4c37",
+      "restored_raw_sha256": "04fad8a8f79a144cbbff37f8b54e14889a65170cc25e84ef5597f2992205b188",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/pending-review-shortcut-2026-12-07/pending-shortcut-build-final.log",
+      "previous_git_sha256": "c091c04521d9c95f9f9c34c13735c041e9e20ed253e5084175b08855a3723244",
+      "restored_raw_sha256": "53e489c69631e1cd87f187b6e8a553605ea19a00ed6d0bc2582221a6cb9497f9",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/pending-review-shortcut-2026-12-07/pending-shortcut-frontend-01.log",
+      "previous_git_sha256": "ad32e1ccf6d13297f1a233bdc965684bc586e5fe5a43f62991d27860388740a5",
+      "restored_raw_sha256": "3261d66c6a0a4c536ed3aef15e833ffc145f61565b24bf8399ae4588d71ca666",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/reference-lookup-2026-12-07/reference-build-confirmation.log",
+      "previous_git_sha256": "edd6d7405d84a85b80d180c75ed3f00d375ab573907eb67d8e7913137e9879e3",
+      "restored_raw_sha256": "064c5fbd441ef774aa3c91aef5e0b9d01b825afa8d92971794e709b70b5aee6b",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/reference-lookup-2026-12-07/reference-frontend-confirmation.log",
+      "previous_git_sha256": "344e4f5e555d8f35a0f0a0afde1f807712125460cf8a0fc4725a2955c8601d03",
+      "restored_raw_sha256": "ba58c87e28388bdf6fcc47539a871e40a1b273a192a3de40cc72dd83581230a0",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/unknown-shortcut-2026-12-07/shortcut-frontend-final.log",
+      "previous_git_sha256": "6edcd5d42b3bbab2812abb64cbd48f2477efa9a74f95e6fbdfd36471559c2a55",
+      "restored_raw_sha256": "44cdf54fae4f94895d111ce461a808ae85b17ccbc26ad94bf3725ae9f4bbe8f4",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/unknown-shortcut-2026-12-07/shortcut-build-final.log",
+      "previous_git_sha256": "a815a404404e05cc7cc51a560610f01283ccd1d75488c1985bb0da49772edd4e",
+      "restored_raw_sha256": "58187b6522654cba566e5224d8a787622aeedfd991498ce4a611806d6551f1ff",
+      "change": "Only original recorded line-ending bytes restored"
+    }
+  ],
+  "measurement_repairs": [
+    {
+      "file": "docs/evidence/history-query-2026-12-07/measurements.json",
+      "previous_git_sha256": "4e4dd1d9983db981bc9e456209202b2381f0d427363416e8a9442bcf103340b9",
+      "restored_raw_sha256": "672ffea1b5f7dce05d2fff83bb5fe3c7580f8fc9afc228eddbb18e2440355fb2",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/overview-aggregates-2026-12-07/measurements.json",
+      "previous_git_sha256": "b23c9abc706051be2d8851498f925bdc265cb749b19e32adca4cfedcbe9eda92",
+      "restored_raw_sha256": "9e5afbba626b2cad9baded9f201ec18e71cb0e77828219a79b7d38c422610241",
+      "change": "Only original recorded line-ending bytes restored"
+    },
+    {
+      "file": "docs/evidence/reference-lookup-2026-12-07/measurements.json",
+      "previous_git_sha256": "2e550db185062b0b0ed2ba070257d8963c41c9377b0f2eebfe147f307e77659e",
+      "restored_raw_sha256": "f890bd8c96439c90b467fdc9292f31c056b419f29ed02991352aadf4299f3203",
+      "change": "Only original recorded line-ending bytes restored"
+    }
+  ],
+  "historical_reports_included": [
+    "docs/evidence/action-history-2026-12-07/history-backend-01.xml",
+    "docs/evidence/action-history-2026-12-07/history-backend-02.xml",
+    "docs/evidence/action-history-2026-12-07/history-regression.xml",
+    "docs/evidence/action-history-2026-12-07/history-browser-01.xml",
+    "docs/evidence/action-history-2026-12-07/history-browser-final.xml",
+    "docs/evidence/approval-history-2026-12-07/approval-backend-01.xml",
+    "docs/evidence/approval-history-2026-12-07/approval-backend-02.xml",
+    "docs/evidence/approval-history-2026-12-07/approval-regression.xml",
+    "docs/evidence/approval-history-2026-12-07/approval-browser-01.xml",
+    "docs/evidence/approval-history-2026-12-07/approval-contrast-before.xml",
+    "docs/evidence/approval-history-2026-12-07/approval-browser-final.xml",
+    "docs/evidence/approval-history-2026-12-07/approval-focus-before.xml",
+    "docs/evidence/approval-history-2026-12-07/approval-browser-focus-final.xml",
+    "docs/evidence/history-query-2026-12-07/query-measurement-tests-01.xml",
+    "docs/evidence/history-query-2026-12-07/query-measurement-tests-final.xml",
+    "docs/evidence/workspace-clarity-2026-12-07/baseline-browser.xml",
+    "docs/evidence/workspace-clarity-2026-12-07/baseline-overview.xml",
+    "docs/evidence/workspace-clarity-2026-12-07/after-browser-01.xml",
+    "docs/evidence/workspace-clarity-2026-12-07/browser-final-01.xml",
+    "docs/evidence/workspace-clarity-2026-12-07/mobile-check.xml",
+    "docs/evidence/workspace-clarity-2026-12-07/browser-final-02.xml",
+    "docs/evidence/workspace-clarity-2026-12-07/backend-final.xml"
+  ],
+  "extra_logs_included": [
+    {
+      "receipt": "docs\\evidence\\action-history-2026-12-07\\receipt.json",
+      "field": "frontend.log_sha256",
+      "source": "work\\history-frontend-final.log",
+      "destination": "docs/evidence/action-history-2026-12-07/history-frontend-final.log",
+      "sha256": "3820d4f5e77d665c70cc9a973201a552c0ef929ed0f359d65f0f0984965fe811"
+    },
+    {
+      "receipt": "docs\\evidence\\action-history-2026-12-07\\receipt.json",
+      "field": "frontend.build_log_sha256",
+      "source": "work\\history-build-final.log",
+      "destination": "docs/evidence/action-history-2026-12-07/history-build-final.log",
+      "sha256": "6cc309c3d010d51e12f9e7a46c1d7af656751a0f6181659eb8c09ad1b5436743"
+    },
+    {
+      "receipt": "docs\\evidence\\approval-history-2026-12-07\\receipt.json",
+      "field": "frontend.log_sha256",
+      "source": "work\\approval-frontend-focus-final.log",
+      "destination": "docs/evidence/approval-history-2026-12-07/approval-frontend-focus-final.log",
+      "sha256": "0681cea640bc7aabcc9a7382f24115df06e191093972764d18ebc79f07edfc8f"
+    },
+    {
+      "receipt": "docs\\evidence\\approval-history-2026-12-07\\receipt.json",
+      "field": "frontend.build_log_sha256",
+      "source": "work\\approval-build-focus-final.log",
+      "destination": "docs/evidence/approval-history-2026-12-07/approval-build-focus-final.log",
+      "sha256": "613976ac92439533d10c033f712b4b32aabab5cc69db22a035d38c02e34a8cb4"
+    },
+    {
+      "receipt": "docs\\evidence\\workspace-clarity-2026-12-07\\receipt.json",
+      "field": "frontend_tests.log_sha256",
+      "source": "work\\frontend-final-tests.log",
+      "destination": "docs/evidence/workspace-clarity-2026-12-07/frontend-final-tests.log",
+      "sha256": "a0aad6a5b1712503d469fd922d63ed0cbd75d4b703d70e83c7ecaf110bad0d32"
+    }
+  ],
+  "receipt_content_changed": false
+}
