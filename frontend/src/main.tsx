@@ -1,3 +1,5 @@
+import { readWorkspace, resourceLabel, type WorkspaceResource } from "./workspaceRefresh";
+import { RunListRequests as WorkspaceRefreshRequests } from "./runListRequests";
 import { WorkspaceFooter } from "./WorkspaceFooter";
 import { consoleRoute, PENDING_REVIEWS_ROUTE } from "./consoleRoute";
 import { SecretInputStatus } from "./SecretInputStatus";
@@ -504,6 +506,10 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     settings: {},
     operations: {},
   });
+  const workspaceRequests = useRef(new WorkspaceRefreshRequests());
+  const [loadedResources, setLoadedResources] = useState<WorkspaceResource[]>([]);
+  const [refreshFailures, setRefreshFailures] = useState<WorkspaceResource[]>([]);
+  const [workspaceRefreshing, setWorkspaceRefreshing] = useState(true);
   const [query, setQuery] = useState(""),
     [error, setError] = useState(""),
     [toast, setToast] = useState(""),
@@ -543,39 +549,23 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
       setLoading(false);
     }
   }
-  async function refresh() {
+  async function refresh(force = true) {
     if (!me) return;
+    const ticket = workspaceRequests.current.start(force);
+    if (ticket === null) return;
+    const context = sessionContext.capture();
+    setWorkspaceRefreshing(true);
     try {
-      const paths = [
-        "overview",
-        "agents",
-        "tools",
-        "policies",
-        "actions",
-        "audit-events",
-        "evaluations",
-        "incidents",
-        "settings",
-        "operations",
-      ];
-      const results = await Promise.all(paths.map((p) => api("/v1/" + p)));
-      setData({
-        overview: results[0],
-        agents: results[1],
-        tools: results[2],
-        policies: results[3],
-        actions: results[4],
-        audit: results[5],
-        evaluations: results[6],
-        incidents: results[7],
-        settings: results[8],
-        operations: results[9],
-      });
-      setError("");
-    } catch (e) {
-      setError((e as Error).message);
+      const result = await readWorkspace((path) => api(path));
+      if (!workspaceRequests.current.accepts(ticket) || !sessionContext.current(context)) return;
+      setData((previous) => ({ ...previous, ...result.values }));
+      setLoadedResources((previous) => [...new Set([...previous, ...Object.keys(result.values) as WorkspaceResource[]])]);
+      setRefreshFailures(result.failed);
+    } finally {
+      if (workspaceRequests.current.finish(ticket) && sessionContext.current(context)) setWorkspaceRefreshing(false);
     }
   }
+
   useEffect(() => {
     session();
     const discover = () => {
@@ -591,8 +581,11 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
   useEffect(() => {
     if (me) {
       refresh();
-      const id = setInterval(refresh, 10000);
-      return () => clearInterval(id);
+      const id = setInterval(() => refresh(false), 10000);
+      return () => {
+        clearInterval(id);
+        workspaceRequests.current.invalidate();
+      };
     }
   }, [me]);
   function applyNavigation(target: string) {
@@ -702,6 +695,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     setBusy(true);
     try {
       const result = await fn();
+      setError("");
       if (close) setModal(null);
       setToast(typeof message === "function" ? message(result) : message);
       await refresh();
@@ -738,6 +732,12 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
   const o = data.overview,
     pending = Number(data.overview.pending || 0),
     policy = data.policies.find((p: Row) => p.active);
+  const dependencies: Record<string, WorkspaceResource[]> = {
+    overview: ["overview"], agents: ["agents"], tools: ["tools"],
+    policies: ["policies"], evaluations: ["evaluations"], incidents: ["incidents"],
+    observability: ["actions"],
+  };
+  const blockedResources = (dependencies[page] || []).filter(key => !loadedResources.includes(key));
   const title = nav.find((n) => n[0] === page)?.[1] || "Overview";
   const descriptions: Row = {
     product:
@@ -810,7 +810,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
       <button
         className="btn btn-primary"
         onClick={openRun}
-        disabled={!can("operate")}
+        disabled={!can("operate") || !loadedResources.includes("agents") || !loadedResources.includes("tools")}
       >
         <Play size={15} />
         Run governed action
@@ -976,7 +976,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
             <div>
               <strong>Governance is active</strong>
               <small>
-                {data.settings.policy_engine === "opa"
+                {!loadedResources.includes("settings") ? "Policy engine unavailable" : data.settings.policy_engine === "opa"
                   ? "OPA enforcement"
                   : "Reference policy engine"}
               </small>
@@ -1124,7 +1124,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 ((page === "agents" && can("manage")) ||
                   (page === "policies" && can("policy")) ||
                   !["agents", "policies"].includes(page)) &&
-                primary}
+                blockedResources.length === 0 && primary}
             </div>
           </div>
           {error && (
@@ -1136,6 +1136,18 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               </button>
             </div>
           )}
+          {refreshFailures.length > 0 && (
+            <div className="error global-error" role="alert">
+              <TriangleAlert size={17} />
+              <span>Workspace refresh incomplete: {refreshFailures.map(resourceLabel).join(", ")}. Previously loaded data is kept where available. Refresh workspace to retry.</span>
+            </div>
+          )}
+          {blockedResources.length > 0 ? (
+            <section className="panel" role="status" style={{ padding: 24 }}>
+              <h2>{workspaceRefreshing ? "Loading workspace data…" : "Workspace data unavailable"}</h2>
+              <p>{blockedResources.map(resourceLabel).join(", ")} has not loaded. Other views remain available.</p>
+            </section>
+          ) : (<>
           {page === "agentRuns" && (
             <DurableExecution
               key={recoveryPanelKey(me)}
@@ -1833,8 +1845,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 <div>
                   <h2>Expired-record maintenance</h2>
                   <p>
-                    {data.operations.expired_sessions ?? 0} expired sessions ·{" "}
-                    {data.operations.expired_exports ?? 0} expired exports in
+                    {loadedResources.includes("operations") ? (data.operations.expired_sessions ?? 0) : "Unavailable"} expired sessions ·{" "}
+                    {loadedResources.includes("operations") ? (data.operations.expired_exports ?? 0) : "Unavailable"} expired exports in
                     this workspace.
                   </p>
                   <p>
@@ -1912,7 +1924,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               </div>
             </>
           )}
-          <WorkspaceFooter overviewUpdated={o.updated} />
+          </>)}
+          <WorkspaceFooter overviewUpdated={o.updated} overviewRefreshFailed={refreshFailures.includes("overview")} />
         </main>
       </div>
       {quickOpen && (
