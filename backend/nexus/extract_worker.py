@@ -77,7 +77,9 @@ def docx_file(path,root,config):
         if item.file_size>1048576 or item.file_size>100*max(1,item.compress_size):raise ExtractError('DOCX_CONTAINER_LIMIT')
         raw=archive.read(item)
         xml=raw.decode('utf-8')
-        if '<!DOCTYPE' in xml.upper() or '<!ENTITY' in xml.upper():raise ExtractError('DOCX_XML_REJECTED')
+        # Enforce the supported UTF-8 boundary before Expat can auto-detect
+        # NUL-containing text as UTF-16 and bypass the declaration checks.
+        if '\x00' in xml or '<!DOCTYPE' in xml.upper() or '<!ENTITY' in xml.upper():raise ExtractError('DOCX_XML_REJECTED')
         root_xml=ET.fromstring(xml);parts=[]
         for paragraph in root_xml.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p'):
             parts.append(''.join(node.text or '' for node in paragraph.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t')))
