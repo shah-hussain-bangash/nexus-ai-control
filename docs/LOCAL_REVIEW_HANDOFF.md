@@ -1,5 +1,7 @@
 # Consolidated local verification and review handoff
 
+[Native ownership follow-up](NATIVE_PROCESS_OWNERSHIP.md) adds process-creation identity guards and bounded native checks. It does not replace the full-run failure or establish its cause; application runtime is unchanged.
+
 7 December 2026, Asia/Dubai. Full checked-out source `05553abbcf11994e62364fb16ffdb2497534e5d5`, tree `6ec7972623a334a22cb9aeadd770202128afb918`. **The full backend run is not a pass: native Windows shutdown remains unresolved.** Raw results, source manifest, environment and artifact hashes are in the [receipt](evidence/local-review-2026-12-07/receipt.json). No merge, hosted CI, security or deployment acceptance is implied.
 
 ## Recorded results

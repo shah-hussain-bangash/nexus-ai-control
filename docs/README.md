@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Native process ownership investigation](NATIVE_PROCESS_OWNERSHIP.md): test/CI hardening against PID reuse, bounded native repetitions and the unresolved shutdown acceptance gap.
+
 - [Consolidated local regression and review handoff](LOCAL_REVIEW_HANDOFF.md): full-run failure/skips, same-source frontend/browser checks, native diagnostics and portable review evidence.
 
 - [Pending-review attention shortcuts](PENDING_REVIEW_SHORTCUT.md): latest local UI milestone; three pending entry points, repeat navigation, recorded-decision access and browser evidence.
