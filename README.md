@@ -10,6 +10,8 @@ AI agents can propose purchases or retrieve enterprise documents. The engineerin
 
 **Local follow-up, 7 December 2026:** [workspace clarity and acceptance record](docs/WORKSPACE_CLARITY_2026_12_07.md) covers the work-focused overview, approval search, outcome filters and distinct evidence states. Its local application source and results are separate from the unmerged PR118 baseline and hosted CI.
 
+**Next local milestone:** the [execution ledger now searches and pages all saved actions](docs/ACTION_HISTORY.md), including requests beyond the former latest100 cutoff. The165 backend/208 frontend/four browser results are scoped to the new local application source; PostgreSQL and hosted CI remain pending.
+
 ## Engineering contribution demonstrated
 
 - Separate requesting, reviewing and operating authority; enforce organization/environment and document ACLs at the API.

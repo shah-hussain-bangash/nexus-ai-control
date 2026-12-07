@@ -1,5 +1,7 @@
 # Workspace clarity and purchase evidence — 7 December 2026
 
+Follow-up: [full action-history search and pagination](ACTION_HISTORY.md) closes this report's latest100 search gap for the ledger. The measurements and screenshots below retain their original28954c1 source scope.
+
 Local review milestone; no publication, merge, deployment or existing-account upgrade. Application source commit `28954c123b204a94393d68bd825a3298d56d738d`, tree `8e1dde323f95e8efa4dc505f3f43474c0214edd8`, extends draft PR118 at `624c4108751a5996d9b862e213bf625ebe1294a1`. Evidence below records precommit runs against the same application/test bytes; the receipt compares normalized Git content and raw checkout hashes. A later documentation commit does not constitute another application test run.
 
 ## Baseline and priority decisions
