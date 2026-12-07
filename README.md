@@ -8,7 +8,7 @@ AI agents can propose purchases or retrieve enterprise documents. The engineerin
 
 [Walkthrough and connector contract](docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Current evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) · [Architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
 
-**Local verification — 7 December 2026:** [Integrated retest](docs/INTEGRATED_RETEST_2026_12_07.md) on `9cecca6`: **2,715 backend passes/31 skips**, 213 frontend checks/build and seven browser scenarios passed. Both native Ctrl+C cases and real venv worker identity passed within the full run. The [earlier failure](docs/LOCAL_REVIEW_HANDOFF.md) is retained and its cause remains unconfirmed. Hosted CI, PostgreSQL and broader acceptance stay open; no merge or deployment is implied.
+**Local review — 7 December 2026:** [Console metadata follow-up](docs/CONSOLE_FOOTER_METADATA.md) at `a72d74c` passed 213 frontend checks/build and eight browser scenarios, with a focused recovery recheck. Backend runtime is unchanged from the [integrated retest](docs/INTEGRATED_RETEST_2026_12_07.md): 2,715 passes/31 skips at 9cecca6, including both native modes and real venv identity. The earlier failure cause remains unconfirmed. Hosted CI, PostgreSQL and broader acceptance stay open; no merge or deployment is implied.
 
 [Action history](docs/ACTION_HISTORY.md) · [Approval history](docs/APPROVAL_HISTORY.md) · [Reference lookup](docs/HISTORY_REFERENCE_LOOKUP.md) · [Overview measurements](docs/OVERVIEW_AGGREGATION.md) · [Unknown attention](docs/OVERVIEW_ATTENTION.md) · [Unknown shortcut](docs/UNKNOWN_OUTCOME_SHORTCUT.md) · [Pending review shortcut](docs/PENDING_REVIEW_SHORTCUT.md)
 

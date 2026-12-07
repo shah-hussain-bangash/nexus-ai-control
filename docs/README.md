@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Console footer metadata](CONSOLE_FOOTER_METADATA.md): package-derived console version, overview-only date/time scope, unavailable state and mobile/browser evidence.
+
 - [Integrated retest on the direct-worker revision](INTEGRATED_RETEST_2026_12_07.md): latest full local backend/frontend/browser results, explicit skips, native case outcomes and historical failure boundaries.
 
 - [Direct Windows venv worker supervision](DIRECT_WORKER_SUPERVISION.md): launcher process identity, venv preservation, strict native checks and remaining acceptance boundaries.
