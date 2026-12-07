@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Bounded approval history and deadline-aware review](APPROVAL_HISTORY.md): latest local milestone, lazy expiry/decision boundaries, measured amount-text correction, browser evidence and acceptance dependencies.
+
 - [Full action-history search and pagination](ACTION_HISTORY.md): latest local milestone, endpoint contract, older-than100 reproduction, browser evidence and acceptance boundaries.
 
 - [7 December workspace clarity and acceptance](WORKSPACE_CLARITY_2026_12_07.md): latest local application revision, before/after UI, reproducible synthetic workflow, observed results and remaining dependencies. Historical numbered reports below keep their original revision scopes.

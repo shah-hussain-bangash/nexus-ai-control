@@ -8,9 +8,7 @@ AI agents can propose purchases or retrieve enterprise documents. The engineerin
 
 [Walkthrough and connector contract](docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Current evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) · [Architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
 
-**Local follow-up, 7 December 2026:** [workspace clarity and acceptance record](docs/WORKSPACE_CLARITY_2026_12_07.md) covers the work-focused overview, approval search, outcome filters and distinct evidence states. Its local application source and results are separate from the unmerged PR118 baseline and hosted CI.
-
-**Next local milestone:** the [execution ledger now searches and pages all saved actions](docs/ACTION_HISTORY.md), including requests beyond the former latest100 cutoff. The165 backend/208 frontend/four browser results are scoped to the new local application source; PostgreSQL and hosted CI remain pending.
+**Latest local review, 7 December2026:** [approval history](docs/APPROVAL_HISTORY.md) and [action history](docs/ACTION_HISTORY.md) now use bounded server pages, alongside the [work-focused overview and distinct evidence states](docs/WORKSPACE_CLARITY_2026_12_07.md). Latest local source:200 selected backend tests,208 frontend tests/build and five browser scenarios passed. Exact source/scopes, screenshots and remaining PostgreSQL/hosted CI/security acceptance are in the dated records; no merge or deployment is implied.
 
 ## Engineering contribution demonstrated
 

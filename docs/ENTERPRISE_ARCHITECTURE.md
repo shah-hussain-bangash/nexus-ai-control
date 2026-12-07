@@ -2,6 +2,8 @@
 
 [7 December local UI follow-up](WORKSPACE_CLARITY_2026_12_07.md) preserves the runtime and schema boundaries below. The subsequent [action-history milestone](ACTION_HISTORY.md) adds a scoped, read-only server query and keyset pages for the ledger; the overview retains the legacy recent100-action view. Evidence rendering reads persisted event types/status; it cannot convert an uncertain connector effect into verification.
 
+The [approval-history follow-up](APPROVAL_HISTORY.md) adds bounded review pages and shares the existing expiry transition with the legacy list. Deadline-aware filters do not require a prior visit; returned overdue pending reviews are conditionally expired with a version increment and audit event in the page transaction. This GET is not strictly read-only. The console no longer downloads the legacy full approval list, and pending counts use a SQL aggregate. No new table, worker service or connector behavior is introduced.
+
 **Current review baseline:** 0.16.2 candidate, schema 12, based on `4e42cadb8219655db92ef929a462491f11832a0f` (unmerged PR116). The older existing-account installation at c89707b/schema11 is separate. See the [bounded purchase workflow](FLAGSHIP_PURCHASE_WORKFLOW.md) for current evidence and failure boundaries, the [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) for design rationale and the [generated roadmap](PRODUCTION_ROADMAP.md) for workstream status.
 
 ## Runtime and trust boundaries

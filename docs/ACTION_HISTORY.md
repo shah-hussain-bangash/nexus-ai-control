@@ -1,5 +1,7 @@
 # Search and page through action history
 
+Current follow-up: [bounded approval history](APPROVAL_HISTORY.md) closes the separate approval-page gap and adds `changes_requested` to the action-history outcome filter. The200-backend/five-browser verification belongs to that follow-up; the original measurements below remain scoped to `e2f27db`.
+
 Local milestone, 7 December2026. Application source `e2f27dbc9c14f2ce36d57b0cf76f24fba7780290`, tree `17b63cfa8779ce40028980347456eb0f4c5f5a51`, extends local review `6724531`. No push, PR update, merge, deployment, primary schema upgrade or independent security acceptance. The prior [workspace clarity report](WORKSPACE_CLARITY_2026_12_07.md) retains its original test/source scope.
 
 ## Problem and resulting behavior

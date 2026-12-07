@@ -1,6 +1,6 @@
 # Production acceptance reference
 
-[Latest local implementation and acceptance matrix, 7 December2026](WORKSPACE_CLARITY_2026_12_07.md). Local functional passes do not close independent security or deployment gates. Historical requirements below remain historical.
+[Latest local history/review acceptance status, 7 December2026](APPROVAL_HISTORY.md) and [earlier broader workspace matrix](WORKSPACE_CLARITY_2026_12_07.md). Local functional passes do not close independent security or deployment gates. Historical requirements below remain historical.
 
 The sections below retain historical 0.5/0.6 acceptance requirements. For current
 source delivery states, use `PRODUCTION_ROADMAP.md` and `PRODUCTION_GAPS_0_16_0.md`.
