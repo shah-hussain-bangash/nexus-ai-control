@@ -33,12 +33,14 @@ def test_index_experiment_preserves_results_state_cleanup_and_ignores_operator_i
         baseline = fixture['strategies']['baseline']; indexed = fixture['strategies']['temporary_indexes']
         assert all('benchmark_' not in row[1] for table in baseline['indexes'].values() for row in table)
         assert any('benchmark_' in row[1] for table in indexed['indexes'].values() for row in table)
-        assert len(baseline['cases']) == 14
+        assert len(baseline['cases']) == 21
         for name, case in baseline['cases'].items():
             assert len(case['samples_ms']) == 3 and case['plans']
             assert case['semantic_page_sha256'] == indexed['cases'][name]['semantic_page_sha256']
         assert baseline['cases']['action_hidden_scope']['rows_returned'] == 0
         assert baseline['cases']['approval_older_reference']['rows_returned'] == 1
+        assert baseline['cases']['action_reference_exact']['rows_returned'] == 1
+        assert baseline['cases']['approval_reference_via_action']['rows_returned'] == 1
     assert primary.read_bytes() == b'Primary canary: do not open or migrate.'
     assert not list((tmp_path / 'scratch').iterdir())
 

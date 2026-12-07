@@ -136,8 +136,13 @@ def measure_cases(app, client, original, samples, warmups):
                 raise RuntimeError('Synthetic initial page did not match fixture')
             cases = [('recent', {}, 25), ('pending', {'status': 'awaiting_approval' if kind == 'action' else 'pending'}, 25),
                      ('older_reference', {'q': ('ACT-' if kind == 'action' else 'APR-') + original[kind]}, 1),
+                     ('reference_exact', {'reference': ('ACT-' if kind == 'action' else 'APR-') + original[kind]}, 1),
+                     ('reference_short', {'reference': ('ACT-' if kind == 'action' else 'APR-') + original[kind][:8].upper()}, 1),
+                     ('reference_absent', {'reference': '00000000-0000-0000-0000-000000000000'}, 0),
                      ('arabic', {'q': 'شراء تجريبي'}, 1), ('absent', {'q': 'never-present-synthetic-marker'}, 0),
                      ('hidden_scope', {'q': 'ScopeHidden'}, 0), ('next_page', {'cursor': first.json()['next_cursor']}, 25)]
+            if kind == 'approval':
+                cases.append(('reference_via_action', {'reference': 'ACT-' + original['action']}, 1))
             for name, query, count in cases:
                 durations = []; expected = None; captured.clear(); response_bytes = []
                 for index in range(warmups + samples):
@@ -149,9 +154,11 @@ def measure_cases(app, client, original, samples, warmups):
                     if response.status_code != 200:
                         raise RuntimeError('History request failed')
                     data = response.json()
+                    if query.get('reference') and data.get('reference_applied') is not True:
+                        raise RuntimeError('Server did not confirm explicit reference filtering')
                     if len(data['items']) != count or any(row['org_id'] != 'northstar' or row['env'] != 'staging' for row in data['items']):
                         raise RuntimeError('History result count/scope differed')
-                    if name in ('older_reference', 'arabic') and data['items'][0]['id'] != original[kind]:
+                    if name in ('older_reference', 'arabic', 'reference_exact', 'reference_short', 'reference_via_action') and data['items'][0]['id'] != original[kind]:
                         raise RuntimeError('Older identity was not preserved')
                     digest = hashlib.sha256(json.dumps(semantic_page(data), sort_keys=True).encode()).hexdigest()
                     if expected is not None and digest != expected:
@@ -245,7 +252,7 @@ def main(argv=None):
     report = {'format': 'nexus-history-query-experiment-v1', 'passed': False, 'source_revision_at_run': revision,
               'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'runtime_files_sha256': {name: hashlib.sha256((ROOT / 'backend/nexus' / name).read_bytes()).hexdigest() for name in
-                  ('app.py', 'db.py', 'action_history.py', 'approval_history.py', 'runtime_context.py', 'security.py')},
+                  ('app.py', 'db.py', 'action_history.py', 'approval_history.py', 'history_reference.py', 'runtime_context.py', 'security.py')},
               'environment': {'os': platform.system(), 'python': platform.python_version(), 'sqlite': sqlite3.sqlite_version, 'cpu_count': os.cpu_count()},
               'configuration': {'target_sizes': args.rows, 'samples': args.samples, 'warmups': args.warmups,
                   'fixture': 'One API-created seed proposal adjusted for the corpus, plus bulk synthetic storage records. No worker; all approval deadlines in the future.',

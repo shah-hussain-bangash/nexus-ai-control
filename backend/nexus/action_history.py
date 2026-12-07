@@ -12,22 +12,26 @@ from sqlalchemy import and_, func, literal, or_, select
 from .db import Action, Agent, public
 from .runtime_context import runtime_environment
 from .security import fail
+from .history_reference import parse_reference
 
 
 ActionStatus = Literal['all', 'awaiting_approval', 'queued', 'executing', 'denied',
                        'rejected', 'changes_requested', 'expired', 'failed', 'blocked', 'outcome_unknown', 'verified']
 
 
-def page(db, settings, user, q='', status='all', limit=25, cursor=''):
+def page(db, settings, user, q='', status='all', limit=25, cursor='', reference=''):
     environment = runtime_environment(db, user.org_id)
     q = ' '.join(q.split()).lower()
     terms = q.split()
     if len(terms) > 12:
         fail(422, 'INVALID_SEARCH', 'Use at most 12 search words.')
     key = hmac.new(settings.secret.encode(), b'nexus-action-history-v1', hashlib.sha256).digest()
+    lookup = parse_reference(reference, 'action')
     scope = {'org': user.org_id, 'env': environment, 'user': user.id,
-             'q': q, 'status': status, 'limit': limit}
+             'q': q, 'status': status, 'limit': limit, 'reference': lookup.binding if lookup else ''}
     conditions = [Action.org_id == user.org_id, Action.env == environment]
+    if lookup:
+        conditions.append(lookup.condition(Action.id))
     if status != 'all':
         conditions.append(Action.status == status)
     args = Action.envelope['arguments']
@@ -43,8 +47,8 @@ def page(db, settings, user, q='', status='all', limit=25, cursor=''):
     if cursor:
         try:
             claims = jwt.decode(cursor, key, algorithms=['HS256'], audience='nexus-action-history',
-                options={'require': ['exp', 'aud', *scope.keys(), 'created', 'id']})
-            if any(claims[name] != value for name, value in scope.items()):
+                options={'require': ['exp', 'aud', *[name for name in scope if name != 'reference'], 'created', 'id']})
+            if any(claims.get(name, '') != value for name, value in scope.items()):
                 raise ValueError('Cursor context differs')
             created, row_id = claims['created'], claims['id']
             if type(created) not in (int, float) or not math.isfinite(created):
@@ -67,14 +71,14 @@ def page(db, settings, user, q='', status='all', limit=25, cursor=''):
     names = dict(db.execute(select(Agent.id, Agent.name).where(Agent.org_id == user.org_id,
         Agent.env == environment, Agent.id.in_(agent_ids))).all()) if agent_ids else {}
     return {'items': [{**public(row), 'agent_name': names.get(row.agent_id)} for row in rows],
-            'has_more': more, 'next_cursor': next_cursor, 'limit': limit}
+            'has_more': more, 'next_cursor': next_cursor, 'limit': limit, 'reference_applied': lookup is not None}
 
 
 def register(app, settings, factory, human):
     @app.get('/v1/action-history')
     def action_history(request: Request, q: str = Query('', max_length=120),
                        status: ActionStatus = 'all', limit: int = Query(25, ge=1, le=100),
-                       cursor: str = Query('', max_length=2048)):
+                       cursor: str = Query('', max_length=2048), reference: str = Query('', max_length=104)):
         with factory() as db:
             user = human(request, db)
-            return page(db, settings, user, q, status, limit, cursor)
+            return page(db, settings, user, q, status, limit, cursor, reference)

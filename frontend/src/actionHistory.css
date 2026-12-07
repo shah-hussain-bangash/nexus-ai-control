@@ -21,6 +21,32 @@
   padding-inline: 22px;
   overflow-wrap: anywhere;
 }
+.history-reference {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.history-reference > summary {
+  cursor: pointer;
+  padding-block: 8px;
+}
+.history-reference label {
+  display: grid;
+  gap: 8px;
+  max-width: 620px;
+}
+.history-reference input {
+  width: 100%;
+  min-width: 0;
+}
+.history-reference p {
+  max-width: 700px;
+}
+:root[data-appearance="light"]
+  .dialog
+  .full-references
+  :is(summary, label > span) {
+  color: #254c6c;
+}
 :root[data-appearance="light"] .content .approval-summary h2 span {
   color: #254c6c;
 }

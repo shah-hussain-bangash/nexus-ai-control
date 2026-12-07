@@ -13,6 +13,7 @@ from .db import Action, Agent, Approval, now, public
 from .runtime_context import runtime_environment
 from .security import fail
 from .service import audit
+from .history_reference import parse_reference
 
 
 ApprovalStatus = Literal['all', 'pending', 'approved', 'rejected', 'expired', 'changes_requested']
@@ -36,18 +37,21 @@ def expire_visible(db, approval, action, cutoff):
     db.refresh(action)
 
 
-def page(db, settings, user, q='', status='all', limit=25, cursor=''):
+def page(db, settings, user, q='', status='all', limit=25, cursor='', reference=''):
     environment = runtime_environment(db, user.org_id)
     cutoff = now()
     q = ' '.join(q.split()).lower()
     if len(q.split()) > 12:
         fail(422, 'INVALID_SEARCH', 'Use at most 12 search words.')
     key = hmac.new(settings.secret.encode(), b'nexus-approval-history-v1', hashlib.sha256).digest()
+    lookup = parse_reference(reference, 'approval')
     scope = {'org': user.org_id, 'env': environment, 'user': user.id,
-             'q': q, 'status': status, 'limit': limit}
+             'q': q, 'status': status, 'limit': limit, 'reference': lookup.binding if lookup else ''}
     effective = case((and_(Approval.status == 'pending', Approval.expires <= cutoff), 'expired'), else_=Approval.status)
     conditions = [Approval.org_id == user.org_id, Approval.env == environment,
                   Action.org_id == user.org_id, Action.env == environment]
+    if lookup:
+        conditions.append(lookup.condition(Action.id if lookup.kind == 'action' else Approval.id))
     if status != 'all':
         conditions.append(effective == status)
     args = Action.envelope['arguments']
@@ -62,8 +66,8 @@ def page(db, settings, user, q='', status='all', limit=25, cursor=''):
     if cursor:
         try:
             claims = jwt.decode(cursor, key, algorithms=['HS256'], audience='nexus-approval-history',
-                options={'require': ['exp', 'aud', *scope.keys(), 'created', 'id']})
-            if any(claims[name] != value for name, value in scope.items()):
+                options={'require': ['exp', 'aud', *[name for name in scope if name != 'reference'], 'created', 'id']})
+            if any(claims.get(name, '') != value for name, value in scope.items()):
                 raise ValueError('Cursor context differs')
             created, row_id = claims['created'], claims['id']
             if type(created) not in (int, float) or not math.isfinite(created):
@@ -89,14 +93,14 @@ def page(db, settings, user, q='', status='all', limit=25, cursor=''):
             'id': last.id, 'exp': int(time.time()) + 900}, key, algorithm='HS256')
     return {'items': [{**public(approval), 'action': {**public(action), 'agent_name': names.get(action.agent_id)},
                       'self_review': approval.requester_id == user.id} for approval, action in rows],
-            'has_more': more, 'next_cursor': next_cursor, 'limit': limit}
+            'has_more': more, 'next_cursor': next_cursor, 'limit': limit, 'reference_applied': lookup is not None}
 
 
 def register(app, settings, factory, human):
     @app.get('/v1/approval-history')
     def approval_history(request: Request, q: str = Query('', max_length=120),
                          status: ApprovalStatus = 'all', limit: int = Query(25, ge=1, le=100),
-                         cursor: str = Query('', max_length=2048)):
+                         cursor: str = Query('', max_length=2048), reference: str = Query('', max_length=104)):
         with factory.begin() as db:
             user = human(request, db)
-            return page(db, settings, user, q, status, limit, cursor)
+            return page(db, settings, user, q, status, limit, cursor, reference)

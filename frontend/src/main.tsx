@@ -2352,6 +2352,25 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                     Immutable SHA-256 fingerprint
                   </label>
                   <code className="hash">{modal.row.payload_hash}</code>
+                  <details className="full-references">
+                    <summary>Full request references</summary>
+                    <Field label="Full approval reference">
+                      <input
+                        readOnly
+                        dir="ltr"
+                        value={"APR-" + modal.row.id}
+                        onFocus={(event) => event.currentTarget.select()}
+                      />
+                    </Field>
+                    <Field label="Full action reference">
+                      <input
+                        readOnly
+                        dir="ltr"
+                        value={"ACT-" + modal.row.action.id}
+                        onFocus={(event) => event.currentTarget.select()}
+                      />
+                    </Field>
+                  </details>
                   <details>
                     <summary>Inspect canonical action</summary>
                     <pre>
@@ -2446,6 +2465,17 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
           )}
           {modal.type === "execution" && (
             <>
+              <details className="full-references">
+                <summary>Full request references</summary>
+                <Field label="Full action reference">
+                  <input
+                    readOnly
+                    dir="ltr"
+                    value={"ACT-" + modal.row.id}
+                    onFocus={(event) => event.currentTarget.select()}
+                  />
+                </Field>
+              </details>
               <div className="execution-summary">
                 <span className="small-icon blue">
                   <GitBranch size={23} />

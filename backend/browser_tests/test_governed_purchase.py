@@ -95,7 +95,9 @@ def workspace(tmp_path):
                         time.sleep(0.1)
                     else:
                         pytest.fail("NEXUS API did not become ready.")
-                yield DisposableWorkspace((origin, password, app.state.connector, stop_worker, restart_worker))
+                disposable = DisposableWorkspace((origin, password, app.state.connector, stop_worker, restart_worker))
+                disposable.factory = app.state.factory  # Synthetic browser fixtures only.
+                yield disposable
             finally:
                 server.should_exit = True
                 api.join(timeout=10)

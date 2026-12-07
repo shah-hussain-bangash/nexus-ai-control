@@ -3,7 +3,12 @@ import { RefreshCw, Search } from "lucide-react";
 import { api } from "./api";
 
 type Row = Record<string, any>;
-type Page = { items: Row[]; has_more: boolean; next_cursor: string | null };
+type Page = {
+  items: Row[];
+  has_more: boolean;
+  next_cursor: string | null;
+  reference_applied?: boolean;
+};
 const outcomes = [
   ["all", "All outcomes"],
   ["awaiting_approval", "Awaiting approval"],
@@ -45,7 +50,12 @@ function RequestHistory({
 }: HistoryProps & { kind: "action" | "approval" }) {
   const approvals = kind === "approval";
   const [draft, setDraft] = useState("");
-  const [criteria, setCriteria] = useState({ q: "", status: "all" });
+  const [draftReference, setDraftReference] = useState("");
+  const [criteria, setCriteria] = useState({
+    q: "",
+    status: "all",
+    reference: "",
+  });
   const [cursor, setCursor] = useState("");
   const [previous, setPrevious] = useState<string[]>([]);
   const [savedPage, setSavedPage] = useState<{
@@ -79,6 +89,10 @@ function RequestHistory({
     setError("");
     api<Page>(path)
       .then((value) => {
+        if (criteria.reference && value?.reference_applied !== true)
+          throw new Error(
+            "Reference lookup is unavailable. Refresh this application or clear the reference filter.",
+          );
         if (active) setSavedPage({ value, path });
       })
       .catch((e: Error) => {
@@ -119,7 +133,11 @@ function RequestHistory({
           e.preventDefault();
           setCursor("");
           setPrevious([]);
-          setCriteria((value) => ({ ...value, q: draft.trim() }));
+          setCriteria((value) => ({
+            ...value,
+            q: draft.trim(),
+            reference: draftReference.trim(),
+          }));
         }}
       >
         <label className="history-query">
@@ -155,6 +173,28 @@ function RequestHistory({
         <button className="btn btn-outline" type="submit">
           Search history
         </button>
+        <details className="history-reference">
+          <summary>Find by request reference</summary>
+          <label>
+            Request reference
+            <input
+              type="text"
+              dir="ltr"
+              maxLength={104}
+              value={draftReference}
+              onChange={(event) => setDraftReference(event.target.value)}
+              placeholder={
+                approvals
+                  ? "APR-1234ABCD, ACT-1234ABCD or full review ID"
+                  : "ACT-1234ABCD or full action ID"
+              }
+            />
+          </label>
+          <p>
+            Use a full ID or the short reference shown on a record. Text and
+            status filters still apply. Select Search history to apply.
+          </p>
+        </details>
       </form>
       <p className="history-hint">
         Select Search history to apply text. Refresh to include new or changed
@@ -185,7 +225,19 @@ function RequestHistory({
                 · Search: <bdi>{criteria.q}</bdi>
               </>
             )}
+            {criteria.reference && (
+              <>
+                {" "}
+                · Reference: <bdi dir="ltr">{criteria.reference}</bdi>
+              </>
+            )}
           </p>
+          {criteria.reference && (page.items.length > 1 || page.has_more) && (
+            <p className="history-hint" role="status">
+              More than one request matches this reference. Open a record to
+              check its full reference.
+            </p>
+          )}
           {page.items.length ? (
             renderRows(page.items)
           ) : (
@@ -196,7 +248,7 @@ function RequestHistory({
                   : "No actions match these filters"}
               </h3>
               <p>
-                Clear the search or choose another outcome. Other requests may
+                Adjust the text, reference or status filters. Other requests may
                 still need attention.
               </p>
             </div>
