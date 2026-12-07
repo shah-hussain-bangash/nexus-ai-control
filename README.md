@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+**Overview follow-up, 7 December 2026:** [SQL overview aggregation](docs/OVERVIEW_AGGREGATION.md) replaces full-history Python loading with fixed-size aggregates and six recent records. Application source `97f2faa`:244 selected backend checks and six browser scenarios passed; same-fixture SQLite comparison/source-bound evidence included. Frontend unchanged; PostgreSQL and hosted CI remain pending. Local only.
+
 **Reference lookup follow-up, 7 December 2026:** [Explicit request-reference lookup](docs/HISTORY_REFERENCE_LOOKUP.md) adds full/short ACT/APR filters while preserving broad text search, collision handling and server confirmation. Application source `f050b75`:233 selected backend checks,208 frontend checks/build and six browser scenarios passed. Updated disposable SQLite measurements and source-bound evidence are included; PostgreSQL and exact-tree hosted CI remain pending. Local only.
 
 **A governed execution control plane: turn a proposed business action into an independently reviewed, permission-checked operation with recoverable evidence.**

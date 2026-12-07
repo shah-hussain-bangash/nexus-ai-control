@@ -1,5 +1,7 @@
 # NEXUS AI Control enterprise architecture
 
+[Overview aggregation follow-up](OVERVIEW_AGGREGATION.md) moves all-history totals and seven UTC chart buckets into SQL, with only six recent action records materialized. Authenticated scope remains explicit and context-bound. It adds no schema/index, expiry writer or worker; aggregate scans and PostgreSQL/load acceptance remain open.
+
 [Explicit reference lookup follow-up](HISTORY_REFERENCE_LOOKUP.md) adds request-ID equality/prefix predicates separately from broad text search, using existing ID indexes with no runtime schema/index migration. Scope and cursor binding still apply; the client requires server confirmation and exposes full references for collisions. New measurements and evidence have their own source scope; historical results below are preserved. PostgreSQL/hosted CI and deployment acceptance remain pending.
 
 [7 December local UI follow-up](WORKSPACE_CLARITY_2026_12_07.md) preserves the runtime and schema boundaries below. The subsequent [action-history milestone](ACTION_HISTORY.md) adds a scoped, read-only server query and keyset pages for the ledger; the overview retains the legacy recent100-action view. Evidence rendering reads persisted event types/status; it cannot convert an uncertain connector effect into verification.

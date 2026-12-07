@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [SQL overview aggregation](OVERVIEW_AGGREGATION.md): latest local backend milestone, preserved overview contract, bounded ORM loads and same-fixture evidence.
+
 - [Explicit request-reference lookup](HISTORY_REFERENCE_LOOKUP.md): latest local application milestone; additive indexed ID filters, short-reference collision handling, source-bound tests and disposable measurements.
 
 - [History query measurements and PostgreSQL handoff](HISTORY_QUERY_EVALUATION.md): current local verification tool, measured fixture/query-plan boundaries, temporary index findings and explicit PostgreSQL access dependency. Application runtime unchanged.
