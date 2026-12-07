@@ -555,6 +555,13 @@ export function FlagshipHub({
   onNavigate: (p: string) => void;
   onRun: () => void;
 }) {
+  const unknownCount = legacy.overview.unknown;
+  const unknownLabel =
+    typeof unknownCount === "number" &&
+    Number.isSafeInteger(unknownCount) &&
+    unknownCount >= 0
+      ? `${unknownCount} unknown outcomes`
+      : "Unknown outcome count unavailable";
   const [state, setState] = useState<R>({
       assets: [],
       runs: [],
@@ -847,12 +854,7 @@ export function FlagshipHub({
                 {legacy.overview.pending || 0} requests awaiting independent
                 review.
                 <br />
-                {
-                  (legacy.actions || []).filter(
-                    (a: R) => a.status === "outcome_unknown",
-                  ).length
-                }{" "}
-                unknown outcomes in the latest loaded actions.
+                {unknownLabel} across this workspace and environment.
               </p>
               <div className="nx-hero-actions">
                 <button
@@ -1085,7 +1087,7 @@ export function FlagshipHub({
                 ],
                 [
                   "executions",
-                  `${(legacy.actions || []).filter((a: R) => a.status === "outcome_unknown").length} unknown outcomes`,
+                  unknownLabel,
                   "Reconcile uncertainty before recreating a business effect.",
                   RefreshCw,
                 ],
