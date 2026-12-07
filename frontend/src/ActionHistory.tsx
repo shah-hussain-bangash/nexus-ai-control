@@ -55,7 +55,8 @@ function RequestHistory({
   const [draftReference, setDraftReference] = useState("");
   const [criteria, setCriteria] = useState({
     q: "",
-    status: kind === "action" && initialStatus === "outcome_unknown" ? initialStatus : "all",
+    status: (kind === "action" && initialStatus === "outcome_unknown") ||
+      (kind === "approval" && initialStatus === "pending") ? initialStatus : "all",
     reference: "",
   });
   const [cursor, setCursor] = useState("");

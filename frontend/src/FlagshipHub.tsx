@@ -1,4 +1,4 @@
-import { UNKNOWN_OUTCOMES_ROUTE } from "./consoleRoute";
+import { UNKNOWN_OUTCOMES_ROUTE, PENDING_REVIEWS_ROUTE } from "./consoleRoute";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Activity,
@@ -860,7 +860,7 @@ export function FlagshipHub({
               <div className="nx-hero-actions">
                 <button
                   className="btn btn-primary"
-                  onClick={() => onNavigate("approvals")}
+                  onClick={() => onNavigate(PENDING_REVIEWS_ROUTE)}
                 >
                   <LockKeyhole size={16} /> Open review queue{" "}
                   <ArrowRight size={16} />
@@ -1081,7 +1081,7 @@ export function FlagshipHub({
               </div>
               {[
                 [
-                  "approvals",
+                  PENDING_REVIEWS_ROUTE,
                   `${legacy.overview.pending || 0} approvals pending`,
                   "Review an exact payload before the displayed expiry.",
                   LockKeyhole,

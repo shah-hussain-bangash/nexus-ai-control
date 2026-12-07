@@ -1,4 +1,4 @@
-import { consoleRoute } from "./consoleRoute";
+import { consoleRoute, PENDING_REVIEWS_ROUTE } from "./consoleRoute";
 import { SecretInputStatus } from "./SecretInputStatus";
 import { AuditRetention } from "./AuditRetention";
 import { SignedAuditEvidence } from "./SignedAuditEvidence";
@@ -488,6 +488,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     [page, setPage] = useState(consoleRoute(location.hash).page);
   const [ledgerEntry, setLedgerEntry] = useState(() => ({
     status: consoleRoute(location.hash).actionStatus,
+    reviewStatus: consoleRoute(location.hash).approvalStatus,
     revision: 0,
   }));
   const [data, setData] = useState<Row>({
@@ -593,21 +594,21 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
       return () => clearInterval(id);
     }
   }, [me]);
+  function applyNavigation(target: string) {
+    const next = new URL(target);
+    if (location.href !== target) window.history.pushState(null, "", target);
+    const route = consoleRoute(next.hash);
+    setPage(route.page);
+    setLedgerEntry((entry) => ({ status: route.actionStatus, reviewStatus: route.approvalStatus, revision: entry.revision + 1 }));
+    setQuery("");
+    setFilter("all");
+    setMobile(false);
+    window.scrollTo(0, 0);
+  }
   useEffect(() => {
     const fn = (event: HashChangeEvent) => {
       const target = event.newURL;
-      const apply = () => {
-        const next = new URL(target);
-        if (location.href !== target)
-          window.history.pushState(null, "", target);
-        const route = consoleRoute(next.hash);
-        setPage(route.page);
-        setLedgerEntry((entry) => ({ status: route.actionStatus, revision: entry.revision + 1 }));
-        setQuery("");
-        setFilter("all");
-        setMobile(false);
-        window.scrollTo(0, 0);
-      };
+      const apply = () => applyNavigation(target);
       if (requestNavigationGuard(apply)) {
         window.history.replaceState(null, "", event.oldURL);
         return;
@@ -686,7 +687,11 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     }
   }
   const go = (p: string) => {
-    location.hash = p;
+    if (location.hash === "#" + p) {
+      const target = location.href;
+      const apply = () => applyNavigation(target);
+      if (!requestNavigationGuard(apply)) apply();
+    } else location.hash = p;
   };
   async function perform(
     fn: () => Promise<any>,
@@ -1065,7 +1070,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
             <button
               className="icon-btn notification"
               aria-label={`${pending} pending approvals`}
-              onClick={() => go("approvals")}
+              onClick={() => go(PENDING_REVIEWS_ROUTE)}
             >
               <Bell size={19} />
               {pending > 0 && <i />}
@@ -1501,7 +1506,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
           )}
           {page === "approvals" && (
             <ApprovalHistory
-              key={recoveryPanelKey(me)}
+              key={`${recoveryPanelKey(me)}:${ledgerEntry.revision}`}
+              initialStatus={ledgerEntry.reviewStatus}
               revision={actionHistoryRevision}
               renderRows={(rows) => (
                 <div className="approval-list">
