@@ -1,5 +1,7 @@
 # NEXUS AI Control enterprise architecture
 
+[Explicit reference lookup follow-up](HISTORY_REFERENCE_LOOKUP.md) adds request-ID equality/prefix predicates separately from broad text search, using existing ID indexes with no runtime schema/index migration. Scope and cursor binding still apply; the client requires server confirmation and exposes full references for collisions. New measurements and evidence have their own source scope; historical results below are preserved. PostgreSQL/hosted CI and deployment acceptance remain pending.
+
 [7 December local UI follow-up](WORKSPACE_CLARITY_2026_12_07.md) preserves the runtime and schema boundaries below. The subsequent [action-history milestone](ACTION_HISTORY.md) adds a scoped, read-only server query and keyset pages for the ledger; the overview retains the legacy recent100-action view. Evidence rendering reads persisted event types/status; it cannot convert an uncertain connector effect into verification.
 
 The [approval-history follow-up](APPROVAL_HISTORY.md) adds bounded review pages and shares the existing expiry transition with the legacy list. Deadline-aware filters do not require a prior visit; returned overdue pending reviews are conditionally expired with a version increment and audit event in the page transaction. This GET is not strictly read-only. The console no longer downloads the legacy full approval list, and pending counts use a SQL aggregate. No new table, worker service or connector behavior is introduced.

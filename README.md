@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+**Reference lookup follow-up, 7 December 2026:** [Explicit request-reference lookup](docs/HISTORY_REFERENCE_LOOKUP.md) adds full/short ACT/APR filters while preserving broad text search, collision handling and server confirmation. Application source `f050b75`:233 selected backend checks,208 frontend checks/build and six browser scenarios passed. Updated disposable SQLite measurements and source-bound evidence are included; PostgreSQL and exact-tree hosted CI remain pending. Local only.
+
 **A governed execution control plane: turn a proposed business action into an independently reviewed, permission-checked operation with recoverable evidence.**
 
 AI agents can propose purchases or retrieve enterprise documents. The engineering problem is controlling what they may read and change, proving who approved the exact request, and handling a timeout when the business effect may already exist. NEXUS implements that boundary with a React/TypeScript console, FastAPI, durable SQL state, policy evaluation and a separately operated worker.

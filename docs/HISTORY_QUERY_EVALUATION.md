@@ -1,5 +1,7 @@
 # History query measurements and PostgreSQL handoff
 
+[Explicit reference lookup follow-up](HISTORY_REFERENCE_LOOKUP.md) adds request-ID equality/prefix predicates separately from broad text search, using existing ID indexes with no runtime schema/index migration. Scope and cursor binding still apply; the client requires server confirmation and exposes full references for collisions. New measurements and evidence have their own source scope; historical results below are preserved. PostgreSQL/hosted CI and deployment acceptance remain pending.
+
 Local investigation, 7 December2026. Benchmark/tool source `56dcacd52bee57f1924531e4d7f81626b06eb704`, tree `6a70d1f27b6427cec4b5dc64f670c2db0c133f1d`, extends `b1326e8`. Application runtime files are unchanged from the preceding [approval-history milestone](APPROVAL_HISTORY.md). Measurements ran before the tool commit with `b1326e8` as HEAD; the script hash and runtime-file hashes bind the tested bytes to the committed tool and unchanged application. No application index migration, primary database change, source publication or deployment.
 
 ## PostgreSQL verification — unavailable
