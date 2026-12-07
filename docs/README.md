@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Workspace refresh isolation](WORKSPACE_REFRESH_ISOLATION.md): partial failures, cached/unavailable data, latest-response guard and source-bound browser evidence.
+
 - [Console footer metadata](CONSOLE_FOOTER_METADATA.md): package-derived console version, overview-only date/time scope, unavailable state and mobile/browser evidence.
 
 - [Integrated retest on the direct-worker revision](INTEGRATED_RETEST_2026_12_07.md): latest full local backend/frontend/browser results, explicit skips, native case outcomes and historical failure boundaries.

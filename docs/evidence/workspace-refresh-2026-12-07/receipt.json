@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "973e377cbad50be061186be70f52c8fbeae1000c",
+  "application_tree": "fcab9c23c541b3c3377f3b5a19f6a6ccb21cdd47",
+  "parent": "c0ddbfa4c8e38daf3e538bc9f1305eb0c1d64e67",
+  "source_scope": "Final working source/test bytes were tested before the source commit, with parent c0ddbfa as HEAD. These five files are canonically equal to the committed blobs; no claim that the new commit was checked out during those runs.",
+  "source_files": {
+    "backend/browser_tests/test_workspace_refresh.py": {
+      "checkout_sha256": "f801335268e40700ee4843dcdfdf0ba609b519b50e064666b0ea6250137a9918",
+      "git_sha256": "f801335268e40700ee4843dcdfdf0ba609b519b50e064666b0ea6250137a9918",
+      "normalized_equal": true
+    },
+    "frontend/src/WorkspaceFooter.tsx": {
+      "checkout_sha256": "51d146596ffdd6618fc47e8a2d316676cbac29229019b35c7ef75114aaa401ad",
+      "git_sha256": "48715f8b370a51474f83eecca7224ddaeef9bf413f2a54d2fd0f1f37731e6b40",
+      "normalized_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "4d16cd128ef21dbbd78fa29b13089a79489e86df995a6b830313c20ccb3b0a27",
+      "git_sha256": "f93209dc96957951594cf85cb50ab1290b68393da7d8dc7488eac6ee57a5219e",
+      "normalized_equal": true
+    },
+    "frontend/src/workspaceRefresh.ts": {
+      "checkout_sha256": "389ec78b9df8679f0942cb9e28512bd171fe1c230b01bbdd7cb14777042a4685",
+      "git_sha256": "389ec78b9df8679f0942cb9e28512bd171fe1c230b01bbdd7cb14777042a4685",
+      "normalized_equal": true
+    },
+    "frontend/tests/workspaceRefresh.test.ts": {
+      "checkout_sha256": "313c0a9821b8ee6ff480029f2375a3b5c6e329780f196d1f21a8425c544e1ee6",
+      "git_sha256": "313c0a9821b8ee6ff480029f2375a3b5c6e329780f196d1f21a8425c544e1ee6",
+      "normalized_equal": true
+    }
+  },
+  "files": {
+    "partial-refresh-browser-01.xml": "700d5a28a77b056fbdbfc62e7ee05b8083c0bf9a65da51a9034f741d584dd39e",
+    "partial-refresh-browser-01.log": "3a7595f1ed0b8ce91ff11c8a9ea43bcec9d3221574c06e918523636cb091325a",
+    "partial-refresh-frontend-final.log": "7d2a449010686290ed9de416aa64a086da9d42ca6b02200ec5d2359a289ef532",
+    "partial-refresh-build-final.log": "574dd6ad59e73a43cc0a56b006bb764a2e07044ad79dbc699387a813f1b04ace",
+    "refresh-cached-agent.png": "07b5f148d45f66f44cb51f08e6df2899cde3ab7524f0566b1c72597d56a773e8",
+    "refresh-independent-ledger.png": "0c90d5f9bf776845bddc26497af50f48ae613e6155b146c4fad736047bd7f75f",
+    "refresh-newer-snapshot-wins.png": "9a8c5fa0d1f10eb3c1ff85e402b05ac3b04ea9d6ca7a6f51ac3165dfab7887c5",
+    "refresh-overview-stale.png": "287271de77712d569d3e81daca8686b9e2f61ebc024dfa791a2094800525c240"
+  },
+  "frontend": {
+    "passed": 216,
+    "failed": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browser_scope": "Ten disposable real-API browser scenarios, including controlled 503 reads, healthy and cached data, never-loaded unavailable state, independent paged ledger, disabled run without agent data, recovery, stale overview label, held old response delivered after a newer snapshot, no page errors and zero downstream effects in the two new cases. Existing purchase cases deliberately exercise their documented synthetic effects.",
+  "limits": [
+    "Batch waits for all requests to settle; no timeout, cancellation or hung-read guarantee",
+    "Validation checks collection/object roots and selected critical summary fields, not full schemas",
+    "Cached data may be stale; writes retain existing server validation",
+    "No backend runtime change or full backend rerun; earlier 2715 passes/31 skips at9cecca6 remain historical",
+    "Original intermittent native failure cause unconfirmed; representative acceptance open",
+    "Hosted CI/platforms, PostgreSQL, independent security/native provenance, external sandbox/deployment/load acceptance remain open",
+    "Earlier unnamed platform-restricted checks remain pending/unverified; no bypass or broader access"
+  ],
+  "publication": "Local only; no push/PR/merge/deployment/cloud writes, primary workspace/schema/credentials changes; testing companion stays archived"
+}
