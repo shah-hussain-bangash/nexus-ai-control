@@ -13,7 +13,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = 'infra/candidates/ubuntu2604.Dockerfile'
-PROBE = r'''
+NATIVE_COLLECTOR = (ROOT / 'scripts/native_artifacts.py').read_text(encoding='utf-8')
+PROBE = NATIVE_COLLECTOR + r'''
 import hashlib,importlib.util,importlib.metadata as md,json,math,os,platform,re,shutil,sqlite3,ssl,subprocess,sys,tempfile
 from pathlib import Path
 import numpy as np,pypdfium2 as pdfium
@@ -48,6 +49,8 @@ check('nonroot_uid',os.getuid()==10001)
 check('no_packaged_bootstrap_wheels',not list(Path('/usr/share/python-wheels').glob('*.whl')))
 check('node_test_tool_absent',shutil.which('node') is None)
 check('unused_pebble_daemon_absent',not Path('/usr/bin/pebble').exists() and shutil.which('pebble') is None)
+native_artifacts=collect_native_artifacts()
+check('native_artifact_manifest_complete',len(native_artifacts['packages'])==4)
 with tempfile.TemporaryDirectory(prefix='candidate-native-recovery-') as folder:
  root=Path(folder)
  check('numpy_native_linear_algebra',math.isclose(float(np.linalg.norm(np.eye(2))),math.sqrt(2)))
@@ -61,7 +64,7 @@ with tempfile.TemporaryDirectory(prefix='candidate-native-recovery-') as folder:
  recovery=run_drill(root/'recovery')
  check('existing_encrypted_recovery_drill',recovery['passed'])
 print(json.dumps({'passed':True,'checks':checks,'application_versions':versions,'python':platform.python_version(),
- 'openssl':ssl.OPENSSL_VERSION,'sqlite':sqlite3.sqlite_version,'recovery':recovery,
+ 'openssl':ssl.OPENSSL_VERSION,'sqlite':sqlite3.sqlite_version,'recovery':recovery,'native_artifacts':native_artifacts,
  'scope':'Actual minimal candidate image modules/libraries, synthetic native operations and encrypted SQLite recovery/API only. No customer records, external provider or production acceptance.'}))
 '''
 
@@ -109,7 +112,8 @@ def main():
     stages = {}
     receipt = {'candidate': 'ubuntu2604-assessment', 'adoption': 'HOLD',
                'scope': 'Experimental image verification; no merge, adoption, deployment or risk acceptance.',
-               'verifier_sha256': digest(Path(__file__))}
+               'verifier_sha256': digest(Path(__file__)),
+               'native_collector_sha256': digest(ROOT / 'scripts/native_artifacts.py')}
 
     def log(name, result):
         (output / (name + '.private.log')).write_text(result.stdout + result.stderr, encoding='utf-8')
