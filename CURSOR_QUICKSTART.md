@@ -1,6 +1,8 @@
 # Run NEXUS AI Control in Cursor on Windows
 
-The current source uses schema 11. Before upgrading an older installation, stop all
+The current review source uses schema 12. Use a separate fresh checkout for the
+[bounded purchase demonstration](docs/FLAGSHIP_PURCHASE_WORKFLOW.md). Do not run
+setup over an existing-account workspace to reproduce it. Before upgrading an older installation, stop all
 API/workers, make and inspect a private backup, then follow the environment and session
 upgrade notes in `docs/PHASE_1_ENVIRONMENT_FOUNDATION.md` and
 `docs/PHASE_1_SESSION_CONTEXT.md`. Fresh setup uses the current schema automatically.

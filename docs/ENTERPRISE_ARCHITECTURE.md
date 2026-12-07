@@ -1,6 +1,6 @@
 # NEXUS AI Control enterprise architecture
 
-**Baseline** [0.16.2 candidate, schema 11](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/c89707b7812c9d92ee3de93d2c2863921b1955bd). See the [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) for the design rationale and the [generated roadmap](PRODUCTION_ROADMAP.md) for workstream status.
+**Current review baseline:** 0.16.2 candidate, schema 12, based on `4e42cadb8219655db92ef929a462491f11832a0f` (unmerged PR116). The older existing-account installation at c89707b/schema11 is separate. See the [bounded purchase workflow](FLAGSHIP_PURCHASE_WORKFLOW.md) for current evidence and failure boundaries, the [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) for design rationale and the [generated roadmap](PRODUCTION_ROADMAP.md) for workstream status.
 
 ## Runtime and trust boundaries
 
@@ -36,6 +36,8 @@ sequenceDiagram
 ```
 
 If policy denies the request, it never reaches dispatch. If the external effect is ambiguous, the [control plane](../backend/nexus/app.py) preserves the uncertainty for reconciliation. An idempotency key protects repeats of the same intent. End-to-end duplicate prevention also depends on the destination respecting its contract.
+
+The bounded demonstration retrieves a synthetic procurement policy through the document ACL before submission. The requesting person manually enters the purchase; no autonomous model planning or automatic claim that the retrieved text is bound to the action is implied. The Business v1 adapter uses a synthetic reference service for component-reopen/uncertain-outcome tests, and a separate real loopback TLS endpoint tests connection loss after commit. Browser evidence uses the built-in synthetic ledger and a restarted OS worker process. These three evidence scopes are distinct; none is external customer acceptance.
 
 ## Software engineering evidence
 

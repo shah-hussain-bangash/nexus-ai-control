@@ -1914,6 +1914,16 @@ pre {
 .review-controls > p {
   font-size: var(--read-small, 12px);
 }
+.dialog .review-controls {
+  background: #0c294b;
+  border-color: #375e80;
+}
+:root[data-appearance] .dialog .review-controls > h3 {
+  color: #eef7ff;
+}
+:root[data-appearance] .dialog .review-controls > p {
+  color: #d3e5f7;
+}
 .review-controls .error {
   font-size: var(--read-small, 12px);
 }

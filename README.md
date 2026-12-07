@@ -1,191 +1,95 @@
 # NEXUS AI Control
 
-[![NEXUS checks](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/workflows/ci.yml)
+**A governed execution control plane: turn a proposed business action into an independently reviewed, permission-checked operation with recoverable evidence.**
 
-NEXUS is a control plane for AI agents that request access to enterprise tools and data. It evaluates policy, routes sensitive actions to an independent reviewer, and records the outcome after a worker verifies the result.
+AI agents can propose purchases or retrieve enterprise documents. The engineering problem is controlling what they may read and change, proving who approved the exact request, and handling a timeout when the business effect may already exist. NEXUS implements that boundary with a React/TypeScript console, FastAPI, durable SQL state, policy evaluation and a separately operated worker.
 
-The current review source uses database schema 12 and supports governed runtime
-environment switching. Preserve your private configuration and database when
-updating; older installations may require a backed-up schema upgrade. See the
-[current production roadmap](docs/PRODUCTION_ROADMAP.md) for delivered scope and
-remaining acceptance work.
+**Flagship workflow:** a synthetic USD 12,500 purchase for `SUP-DEMO-104`. An authenticated requester retrieves authorized procurement evidence, submits the purchase, an independent reviewer approves its fingerprint/policy/expiry, and the worker revalidates before dispatch. A lost response remains unknown until the original operation is reconciled. The tested recovery scenario produces one downstream synthetic purchase, without an automatic second write. This is not a general exactly-once guarantee.
 
-**Release** 0.16.2 candidate · database schema 12 · local development and synthetic verification. Deployment acceptance is open.
+[Walkthrough and connector contract](docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Current evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) · [Architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
 
-[Running portal](#running-portal) · [Enterprise architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Engineering case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Run locally](#run-locally) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
+## Engineering contribution demonstrated
 
-**4 December engineering review:** [security and dependable-execution case study](docs/case-study/security-execution-2026-12-04.md), [synthetic demonstration](docs/case-study/security-execution-demo.md), [incident runbook](docs/operations/governed-execution-incident-runbook.md) and [versioned image/test/workload evidence](docs/evidence/focused-2026-12-04/receipt.json). Review-branch changes and bounded measurements are separate from an upgrade of an existing-account workspace or production acceptance.
+- Separate requesting, reviewing and operating authority; enforce organization/environment and document ACLs at the API.
+- Bind approval to canonical arguments, policy version and expiry; recheck grants, requester, destination and approval at dispatch.
+- Persist intent identity, worker claims, attempts, receipts and correlated audit events; preserve uncertainty instead of silently retrying a possible purchase.
+- Validate a versioned Business v1 contract, including downstream deduplication and authoritative operation lookup.
+- Test business effects and audit history alongside API responses, browser behavior, real loopback TLS failure and recovery.
+- Retain reproducible source/image/tool evidence, explicit skips and unresolved security findings. Functional CI is not security acceptance.
 
-**Phase 1 connector development:** the [synthetic Business v1 reference gateway](docs/PHASE1_BUSINESS_REFERENCE.md)
-provides scoped, persistent operation receipts and a developer example through
-`npm run dev:business-reference`. It does not connect or accept a customer system.
+These are inspectable repository artifacts, not claims of customer adoption, employment delivery, savings or institutional certification. The selected journey is manually initiated; a model does not autonomously decide or approve this purchase. Retrieved policy text is supporting evidence, not automatically included in the action's approval hash.
 
-**Local pilot on this PC:** follow [local pilot acceptance](docs/LOCAL_PILOT_ACCEPTANCE.md).
-Use `npm run pilot:check` for read-only checks and `npm run test:answers:local`
-for the small synthetic English/Arabic Ollama exercise. Automated passes do not
-grant customer or production acceptance.
+## Request path and architecture
 
-## Running portal
-
-Captured on 26 November 2026 from the authenticated React console, FastAPI API and execution worker at [the source revision under review](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/c89707b7812c9d92ee3de93d2c2863921b1955bd). The run used a disposable local database, demo accounts and the synthetic connector.
-
-### Workspace sign-in
-
-![NEXUS AI Control workspace sign-in screen showing empty email and password fields](docs/case-study/assets/nexus-sign-in.webp)
-
-The local workspace sign-in page is the entry point to the authenticated console.
-
-### AI command center
-
-![NEXUS AI Control command center showing the local staging workspace and production acceptance status](docs/case-study/assets/nexus-command-center.webp)
-
-The console shows the selected runtime environment and separates live governance records from deployment acceptance.
-
-### Independent approval
-
-![NEXUS approval dialog showing a synthetic purchase payload, its fingerprint and the reviewer decision form](docs/case-study/assets/nexus-independent-approval.webp)
-
-Policy held the synthetic USD 12,500 request for independent review. A second account inspected the exact request and approved it. The decision is bound to the payload hash, policy version and expiry.
-
-### Verified execution
-
-![NEXUS execution ledger showing a verified result for the reviewed synthetic purchase request](docs/case-study/assets/nexus-verified-execution.webp)
-
-The worker processed the approved request through the synthetic connector and the ledger showed the same request as **Verified**.
-
-## What the platform implements
-
-| Capability | Engineering detail |
-| --- | --- |
-| Governed tool execution | Explicit grants, typed tool input, reference or OPA policy decisions, revision-bound approval and dispatch revalidation |
-| Durable execution and recovery | Queued actions, persisted workflow steps, bounded worker claims, idempotency and reconciliation of uncertain effects |
-| Document AI and RAG | Reviewed intake, bounded extraction, English/Arabic search and authorization-filtered hybrid retrieval with versioned source evidence |
-| Model gateway and cost controls | Opt-in routes, request and concurrency limits, cost reservations and usage accounting |
-| Identity and operations | Scoped workspace/environment membership, audit events, readiness signals and encrypted backup exercises |
-
-The [architecture guide](docs/ENTERPRISE_ARCHITECTURE.md) maps the request path to source code, tests and the evidence needed for a team pilot. The [case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) explains design decisions and their trade-offs.
-
-## Run locally
-
-On Windows with Python and Node.js installed, follow the [Cursor quickstart](CURSOR_QUICKSTART.md) from the repository root.
-
-```cmd
-npm run setup
-npm start
+```mermaid
+flowchart LR
+  U[Authenticated requester] --> R[ACL-filtered policy retrieval]
+  U --> A[Typed action and intent key]
+  A --> P[Grant and policy decision]
+  P --> H[Independent exact-request approval]
+  H --> D[(Durable SQL action and audit)]
+  D --> W[Worker claim and dispatch revalidation]
+  W --> B[Business v1 adapter]
+  B --> G[Synthetic reference or approved sandbox]
+  G --> V[Match receipt to original request]
+  V --> D
+  B --> X[Uncertain outcome: no automatic write replay]
+  X --> L[Authoritative operation lookup]
+  L --> V
 ```
 
-Use the loopback URL and the development password printed by the launcher setup. For an existing install, back up private configuration and the database before upgrading. Check the [schema upgrade notes](docs/PHASE_1_ENVIRONMENT_FOUNDATION.md) first.
+The default local installation uses SQLite, reference policy and the built-in synthetic connector. PostgreSQL/OPA and a fixed HTTPS business adapter are implemented, but require their own configuration and acceptance. [Source/trust-boundary map](docs/ENTERPRISE_ARCHITECTURE.md). A reference gateway is a local contract implementation, **not an external customer integration**.
 
-## Verification and release scope
+## Run in a fresh local workspace
 
-| Evidence | Observed result |
-| --- | --- |
-| Authenticated browser walkthrough | Submission required independent approval. The second account approved and the worker verified the result. No browser exceptions were observed. |
-| [Automated Chromium release check](docs/FLAGSHIP_DEMO_GUIDE.md#automated-browser-release-check) | Verifies separate requester and reviewer sessions, recorded worker execution and exactly one synthetic purchase. |
-| [HTTPS connector sandbox](docs/BUSINESS_CONNECTOR_0_12_0.md#loopback-https-acceptance-test) | A synthetic purchase committed once, the connection closed before delivery of the response, and reconciliation verified the original result. |
-| Local frontend | 100 tests passed and the Vite production build succeeded. Vite reported an advisory for the main bundle exceeding 500 kB minified. |
-| [GitHub Actions for the captured revision](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/45760501365) | Backend, PostgreSQL, Windows launcher, frontend and OPA jobs succeeded. |
+Use a **new checkout/directory**. Do not run setup over an existing-account workspace for this demonstration. Review changes are stacked above unmerged PR115/116; follow the exact review revision and CI link in the evidence record rather than assuming `main` contains them. Current review schema is12; an older schema11 installation is separate.
 
-The [staging verification guide](infra/pilot/README.md#staging-verification) includes the read-only HTTPS preflight and the evidence needed for MFA, secret rotation, alerts and recovery.
+On Windows, install Python3.12+ and Node22/24, open the new repository folder in Cursor, then:
 
-The [local pilot runbook](docs/LOCAL_PILOT_ACCEPTANCE.md) has the repeatable checks and acceptance criteria. The [generated production roadmap](docs/PRODUCTION_ROADMAP.md) tracks 1 implemented workstream awaiting acceptance and 17 partial workstreams. The 18-area, 216-function catalog represents design previews. Customer workflow validation, independent bilingual answer evaluation, deployment security and measured recovery remain release gates.
+```powershell
+npm.cmd run setup
+npm.cmd start
+```
 
-### Remaining release verification
+Use the loopback URL and generated local app password printed by setup. Requester/owner, reviewer and auditor demo accounts are separate; keep passwords private. Setup creates private `backend/.env` and local data. Keep the launcher terminal open; Ctrl+C stops its API/worker. [Cursor setup, ports and lifecycle](CURSOR_QUICKSTART.md). No paid key is required for the synthetic workflow. Do not enable live inference or HTTP customer mode merely to run the demo.
 
-- [Pilot image vulnerability triage](docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md)
-- [Staging acceptance record](docs/acceptance/STAGING_ACCEPTANCE_RECORD.md)
-- [External sandbox verification](docs/acceptance/EXTERNAL_SANDBOX_VERIFICATION.md)
+## Demonstrate one business outcome
 
-<details>
-<summary>Implementation guides and verification references</summary>
+1. In the disposable console, submit **Run governed action → Procurement Atlas → Purchase requests**, supplier `SUP-DEMO-104`, USD `12500.00`, and a clearly synthetic purpose. The policy requires independent review.
+2. Verify that the requester cannot approve. In a separate browser session, sign in as `reviewer@nexus.local`, inspect the exact payload, fingerprint, policy and expiry, then approve.
+3. Inspect the execution ledger and audit timeline. Show the matching amount, result, attempt count and synthetic business reference.
+4. Run the automated workflow suite below to demonstrate permission-aware retrieval, altered/expired approval rejection, grant revocation, timeout after commit, reopened-state reconciliation and zero duplicate effects. The browser test separately stops/restarts a real OS worker process. The real loopback HTTPS test separately exercises a connection closed after commit.
 
-- [Implemented source and verification](docs/IMPLEMENTATION_REPORT.md)
-- [Durable run evidence snapshots](docs/DURABLE_RUN_EVIDENCE.md)
-- [Workflow attention filter](docs/DURABLE_RUN_ATTENTION.md)
-- [One-time durable workflow start](docs/DURABLE_SCHEDULED_START.md)
-- [Bounded supplier allowlist condition](docs/DURABLE_SUPPLIER_CONDITION.md)
-- [Offline workflow report verification](docs/OFFLINE_RUN_EVIDENCE.md)
-- [All production gaps and ordered next work](docs/PRODUCTION_GAPS_0_16_0.md)
-- [Every planned function and connected boundary](docs/FUNCTION_IMPLEMENTATION_MAP_0_16_0.csv)
-- [Local hybrid retrieval](docs/HYBRID_RETRIEVAL_0_16_0.md)
-- [Local neural embedding foundation](docs/LOCAL_NEURAL_EMBEDDING_FOUNDATION.md)
-- [Authorized local neural search](docs/AUTHORIZED_LOCAL_NEURAL_SEARCH.md)
-- [Owner-managed model-route spending limits](docs/MODEL_SPENDING_LIMITS.md) — enforced admission ceilings and unresolved-reservation accounting.
-- [Owner-entered billing statement comparison](docs/BILLING_STATEMENT_COMPARISON.md) — selected-call discrepancies without ledger changes.
-- [Larger-corpus index collections](docs/INDEX_BUILD_COLLECTIONS.md) — queue up to 256 passages across bounded snapshots.
-- [Optional local model reranking](docs/LOCAL_MODEL_RERANKING.md) — reorder existing passages with a pinned local model.
-- [Checkpointed background index builds](docs/BACKGROUND_INDEX_BUILDS.md) — queue, pause/resume, cancel and publish bounded snapshots.
-- [Bounded multi-index search](docs/MULTI_INDEX_SEARCH.md) — one query embedding across up to eight saved snapshots.
-- [Saved indexed-review comparison](docs/INDEXED_REVIEW_COMPARISON.md) — matching-query metrics without rerunning a model.
-- [Saved indexed-search quality reviews](docs/INDEXED_SEARCH_QUALITY_REVIEWS.md) — reviewer labels and measurements without model execution.
-- [Stored neural index runtime](docs/RUNTIME_NEURAL_INDEXES.md) — build, query and recover scoped snapshots.
-- [Persistent vector storage foundation](docs/PERSISTENT_VECTOR_STORAGE.md) — schema 12; separate migration required before applying this source.
-- [Combined local-pilot integration review](docs/PILOT_INTEGRATION_REVIEW.md)
-- [One result per document](docs/RETRIEVAL_SOURCE_DIVERSITY.md)
-- [Read-only identical indexed-text review](docs/DOCUMENT_COPY_REVIEW.md)
-- [One result per document in keyword search](docs/LEXICAL_SOURCE_DIVERSITY.md)
-- [Saved quality checks for document-diverse search](docs/RETRIEVAL_DIVERSITY_EVALUATION.md)
-- [Hybrid completion and concurrent source changes](docs/HYBRID_COMPLETION_ORDERING.md)
-- [Local ranking response validation](docs/RANKING_RESPONSE_VALIDATION.md)
-- [Disposable synthetic retrieval test](docs/SYNTHETIC_RETRIEVAL_DRILL.md) — `npm run test:retrieval`
-- [Offline English and Arabic answer review](docs/SYNTHETIC_ANSWER_EVALUATION.md) — synthetic fixtures, citation checks and response-bound reviewer labels
-- [Combined synthetic knowledge test](docs/SYNTHETIC_KNOWLEDGE_DRILL.md) — `npm run test:knowledge`
-- [Synthetic file-ingestion test](docs/SYNTHETIC_INGESTION_DRILL.md) — `npm run test:ingestion`
-- [File-worker completion deadlines](docs/INGESTION_COMPLETION_DEADLINES.md)
-- [Extraction response validation](docs/EXTRACTION_RESPONSE_VALIDATION.md)
-- [Members, roles and sessions](docs/IDENTITY_LIFECYCLE_0_16_0.md)
-- [Paused agent-review expiry](docs/PAUSED_REVIEW_EXPIRY.md)
-- [Durable worker claim deadlines](docs/DURABLE_CLAIM_DEADLINES.md)
-- [Synthetic agent-workflow test](docs/SYNTHETIC_AGENT_DRILL.md) — `npm run test:agents`
-- [Synthetic inference-control test](docs/SYNTHETIC_INFERENCE_DRILL.md) — `npm run test:inference`
-- [Local Ollama connection](docs/LOCAL_OLLAMA.md) — opt-in local models without a provider API key
-- [Document-backed model answers](docs/DOCUMENT_INFERENCE.md) — opt-in source excerpts with current access/version checks
-- [Synthetic backup-safeguard test](docs/SYNTHETIC_BACKUP_DRILL.md) — `npm run test:backup`
-- [Offline backup inspection](docs/OFFLINE_BACKUP_INSPECTION.md) — inspect backups without loading application settings
-- [Streaming backup checksums](docs/BACKUP_STREAMING_CHECKSUMS.md) — verify payloads using bounded reads
-- [Maintenance preview](docs/MAINTENANCE_PREVIEW.md) — preview cleanup without initializing or upgrading a database
-- [Request rejection events](docs/REQUEST_REJECTION_EVENTS.md) — correlate oversized-request errors in structured logs
-- [Offline recovery evidence checker](docs/OFFLINE_RECOVERY_EVIDENCE.md) — inspect a provided version-2 evidence pack without running NEXUS
-- [All synthetic drills in one command](docs/SYNTHETIC_SUITE.md) — `npm run test:synthetic`
-- [Synthetic recovered-application test](docs/SYNTHETIC_RECOVERY_DRILL.md) — `npm run test:recovery`
-- [Disposable Docker recovery and restart](docs/DISPOSABLE_DOCKER_RECOVERY.md) — `npm run test:docker-recovery` from a clean checkout
-- [Current UI baseline](docs/UI_BASELINE_0_16_0.json)
-- [Historical machine-readable verification](docs/VERIFICATION.json)
+![Independent review of a synthetic purchase, captured from the disposable browser test](docs/evidence/flagship-purchase-2026-12-07/independent-review.png)
 
-</details>
+![Verified synthetic purchase and audit timeline after a new worker process starts](docs/evidence/flagship-purchase-2026-12-07/verified-action.png)
 
-The agreed design inventory remains 18 areas / 216 function previews. Design records, walkthrough roles/environments and exported review markers do not activate backend integrations. The isolated demo-preview harness blocks runtime writes; frontend and backend contain the authenticated application.
+Screenshots show only synthetic local records. They do not depict the timeout/reconciliation scenario or an external sandbox. [Exact walkthrough, scope distinctions and reproducible commands](docs/FLAGSHIP_PURCHASE_WORKFLOW.md).
 
-**Full enterprise production readiness is not claimed.** The current roadmap has 1 implemented workstream awaiting acceptance and 17 partial workstreams, with deployment acceptance still open. Read the current roadmap before rollout. No real customer, IdP, cloud or provider account was changed by this release.
+## Reproduce the governance and failure checks
 
-Local Operations alert thresholds and manual check receipts: [guide](docs/LOCAL_OPERATIONAL_ALERTS.md).
+After installing `backend/requirements-dev.txt`, from `backend`:
 
-Optional signed audit metadata and offline trusted-key verification: [guide](docs/SIGNED_AUDIT_EVIDENCE.md).
+```powershell
+python -m pytest tests/test_flagship_purchase_workflow.py tests/test_business_reference.py tests/test_business_connector.py tests/test_business_sandbox.py tests/test_execution_completion_fence.py tests/test_execution_operational_evidence.py tests/test_control_plane.py tests/test_documents.py tests/test_document_environment_context.py -q
+```
 
-Owner-managed holds and explicit expired signed-audit payload retention: [guide](docs/AUDIT_PAYLOAD_RETENTION.md).
+Use disposable test databases only; leave `NEXUS_TEST_DATABASE_URL` unset for SQLite. PostgreSQL tests require explicit disposable-schema authorization. Browser reproduction additionally installs `backend/requirements-browser.txt`, builds `frontend`, and uses Playwright Chromium or an explicitly selected trusted Chromium executable. The walkthrough gives commands and evidence output paths.
 
-Optional mounted credential files and redacted source status: [guide](docs/MOUNTED_SECRET_INPUTS.md).
+| Evidence scope | What is implemented/tested | Acceptance boundary |
+| --- | --- | --- |
+| Local synthetic reference | Actual NEXUS API/worker + Business v1 adapter, persisted reference gateway, ACL retrieval, independent review, unknown outcome and authoritative reconciliation | In-process test transport; no external TLS/customer endpoint |
+| Local loopback HTTPS | Actual TLS adapter; untrusted CA rejection; connection lost after one synthetic commit; original-result lookup | Disposable single-tenant test service, not a customer sandbox |
+| Browser and process | Separate browser sessions, real API and OS worker replacement, matching ledger result, one synthetic purchase, readable approval heading/explanation | Built-in synthetic ledger; no model/provider/customer called |
+| Hosted CI | Supported-version backend/frontend, PostgreSQL, browser, policy, image and lifecycle checks | Exact revision/artifacts and skips in [dated evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) |
+| External sandbox / production | [Acceptance plan](docs/acceptance/EXTERNAL_SANDBOX_VERIFICATION.md) | **Pending** approved system, scoped credentials and authoritative downstream evidence |
 
-Reviewed existing-member SSO bindings and pilot prebinding: [guide](docs/REVIEWED_IDENTITY_BINDINGS.md).
+## Release risks and acceptance gates
 
-Bounded CSV intake, review and publication: [guide](docs/CSV_INTAKE.md).
+The baseline `4e42cad` passed11 CI jobs on7December2026. Its hosted experimental candidate still reported189 Medium/6 Low findings; the default image had55 High findings, with exact source/image/database scopes in the [security review](https://github.com/shah-hussain-bangash/ai-security-governance/blob/e01782d6e14e4af3c3a184c5641e76a3156c52de/projects/nexus-ai-control/README.md). Those are historical baseline measurements, not automatically a scan of this change. No suppression, waiver or security acceptance is implied. The current evidence record identifies subsequent CI/scans and differences.
 
-Owner-managed admission pauses for recorded unknown model outcomes: [guide](docs/MODEL_UNCERTAINTY_CONTROLS.md).
+Remaining gates: supported vulnerability fixes and native-build provenance; approved external sandbox/resource mapping; institutional identity/MFA and offboarding; managed secrets/rotation and enforced egress; representative AI-quality, accessibility, sustained-load, alerting and deployment recovery/RPO/RTO acceptance. [Risk triage](docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md) · [Incident runbook](docs/operations/governed-execution-incident-runbook.md).
 
-Operator-defined monthly model cost groups and ledger attribution: [guide](docs/MODEL_COST_GROUPS.md).
+The generated roadmap currently lists1 implemented workstream awaiting acceptance and17 partial workstreams. The18-area/216-function catalogue and `demo-preview` are design previews, not216 working services. The authenticated application, synthetic contract exercises, optional model controls and unimplemented external acceptance are distinct. [Documentation index](docs/README.md) · [Earlier demonstration history](docs/FLAGSHIP_DEMO_GUIDE.md).
 
-Table-only workbook intake: [XLSX stored-value extraction and review](docs/XLSX_INTAKE.md).
-
-Optional periodic checks: [Operational monitor configuration and worker](docs/OPERATIONAL_MONITOR.md).
-
-Stored answers: [Reviewed inference answer retention](docs/INFERENCE_ANSWER_RETENTION.md).
-
-Alert delivery: [Explicit signed HTTPS alert webhook](docs/ALERT_WEBHOOK_DELIVERY.md).
-
-Periodic routing: [Owner-reviewed automatic alert queue and dispatcher](docs/AUTOMATIC_ALERT_ROUTING.md).
-
-Delivery investigations: [Owner-reported uncertain-outcome reviews](docs/NOTIFICATION_OUTCOME_REVIEWS.md).
-
-Recorded performance: [Inference completion and duration objectives](docs/INFERENCE_SERVICE_OBJECTIVES.md).
-
-Runtime lifecycle: [Background-work pause and retirement guards](docs/ENVIRONMENT_BACKGROUND_WORK_GUARDS.md).
+**Local portfolio/pilot evidence, not complete production readiness.** Existing-account data/settings are preserved; no cloud deployment, paid provisioning or customer integration is implied.
