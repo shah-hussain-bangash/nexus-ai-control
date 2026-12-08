@@ -51,6 +51,8 @@ def run_once(factory, settings, connector):
                  policy.version == candidate.policy_version and candidate.envelope.get('destination')==connector_identity(settings) and digest(canonical(candidate.envelope)) == candidate.payload_hash)
         if candidate.decision == 'require_approval':
             valid = valid and approval and approval.status == 'approved' and approval.expires > now() and approval.payload_hash == candidate.payload_hash
+            reviewer = db.get(User, approval.approver_id) if approval and approval.approver_id else None
+            valid = valid and reviewer and reviewer.active and reviewer.org_id == candidate.org_id and reviewer.id != candidate.requester_id and 'approve' in PERMISSIONS.get(reviewer.role, set()) and environment_user_allowed(db, reviewer.id, candidate.org_id, candidate.env, allow_non_staging=settings.mode == 'local')
         if not valid:
             candidate.status = 'blocked'; candidate.reason = 'DISPATCH_AUTHORIZATION_CHANGED'
             audit(db, candidate.org_id, 'worker', 'execution.blocked', candidate)
