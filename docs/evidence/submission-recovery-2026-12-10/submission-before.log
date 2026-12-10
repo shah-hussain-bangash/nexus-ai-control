@@ -1,0 +1,634 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+______ test_unchanged_purchase_retry_recovers_after_response_loss[1440] _______
+browser_tests\test_submission_recovery.py:39: in test_unchanged_purchase_retry_recovers_after_response_loss
+    expect(recovery).to_contain_text('retry this form unchanged')
+E   AssertionError: Locator expected to contain text 'retry this form unchanged'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_contain_text" with timeout 5000ms
+E     - waiting for get_by_role("dialog", name="Run a governed action", exact=True).get_by_role("status")
+E   
+E   Aria snapshot:
+E   - link "Skip to workspace content":
+E     - /url: "#workspace-content"
+E   - complementary:
+E     - img
+E     - text: NEXUS AI CONTROL N
+E     - strong: Northstar Operations
+E     - text: Governance workspace
+E     - img
+E     - text: BUILD & ORCHESTRATE
+E     - navigation:
+E       - link "AI command center":
+E         - /url: "#overview"
+E         - img
+E         - text: AI command center
+E       - link "Product UI walkthrough":
+E         - /url: "#product"
+E         - img
+E         - text: Product UI walkthrough
+E       - link "Platform function map":
+E         - /url: "#scope"
+E         - img
+E         - text: Platform function map
+E       - link "Enterprise design studio":
+E         - /url: "#studio"
+E         - img
+E         - text: Enterprise design studio
+E       - link "Agent registry":
+E         - /url: "#agents"
+E         - img
+E         - text: Agent registry
+E       - link "Agent execution":
+E         - /url: "#agentRuns"
+E         - img
+E         - text: Agent execution
+E       - link "Workflow Studio":
+E         - /url: "#workflows"
+E         - img
+E         - text: Workflow Studio
+E       - link "Prompt registry":
+E         - /url: "#prompts"
+E         - img
+E         - text: Prompt registry
+E       - link "Document library":
+E         - /url: "#documents"
+E         - img
+E         - text: Document library
+E       - link "Knowledge & RAG":
+E         - /url: "#knowledge"
+E         - img
+E         - text: Knowledge & RAG
+E       - link "Model gateway":
+E         - /url: "#models"
+E         - img
+E         - text: Model gateway
+E       - link "Integration catalog":
+E         - /url: "#connectors"
+E         - img
+E         - text: Integration catalog
+E       - text: GOVERN & PROTECT
+E       - link "Tools & grants":
+E         - /url: "#tools"
+E         - img
+E         - text: Tools & grants
+E       - link "Safety workbench":
+E         - /url: "#guardrails"
+E         - img
+E         - text: Safety workbench
+E       - link "Policy engine":
+E         - /url: "#policies"
+E         - img
+E         - text: Policy engine
+E       - link "Human approvals":
+E         - /url: "#approvals"
+E         - img
+E         - text: Human approvals
+E       - text: OPERATE & ASSURE
+E       - link "Execution ledger":
+E         - /url: "#executions"
+E         - img
+E         - text: Execution ledger
+E       - link "Traces & observability":
+E         - /url: "#observability"
+E         - img
+E         - text: Traces & observability
+E       - link "Evaluation lab":
+E         - /url: "#evaluationlab"
+E         - img
+E         - text: Evaluation lab
+E       - link "Policy regression":
+E         - /url: "#evaluations"
+E         - img
+E         - text: Policy regression
+E       - link "AI FinOps":
+E         - /url: "#usage"
+E         - img
+E         - text: AI FinOps
+E       - link "Security center":
+E         - /url: "#incidents"
+E         - img
+E         - text: Security center
+E       - link "Audit explorer":
+E         - /url: "#audit"
+E         - img
+E         - text: Audit explorer
+E       - link "Release readiness":
+E         - /url: "#operations"
+E         - img
+E         - text: Release readiness
+E       - link "Workspace settings":
+E         - /url: "#settings"
+E         - img
+E         - text: Workspace settings
+E     - img
+E     - strong: Policy configuration
+E     - text: Reference policy engine AM
+E     - strong: Alex Morgan
+E     - text: Owner
+E     - button "Sign out":
+E       - img
+E   - banner:
+E     - text: Workspace
+E     - img
+E     - strong: AI command center
+E     - button "Aa Text size"
+E     - button "Search workspace navigation":
+E       - img
+E       - text: Jump to a view \u2318 / Ctrl K
+E     - button "Choose runtime environment": staging � Switch
+E     - button "Switch workspace appearance": Light theme
+E     - text: SYNTHETIC DATA
+E     - button "0 pending approvals":
+E       - img
+E     - text: AM
+E   - main:
+E     - text: YOUR GOVERNANCE WORKSPACE
+E     - heading "AI command center" [level=1]
+E     - paragraph: Your agents, actions and decisions. One connected view.
+E     - button "Refresh workspace":
+E       - img
+E     - button "Run governed action":
+E       - img
+E       - text: Run governed action
+E     - alert:
+E       - img
+E       - text: Failed to fetch
+E       - button "Dismiss error":
+E         - img
+E     - text: CURRENT WORKSPACE ACTIVITY
+E     - heading "Review pending work. Track each outcome." [level=2]:
+E       - text: Review pending work.
+E       - emphasis: Track each outcome.
+E     - paragraph: 0 requests awaiting independent review. 0 unknown outcomes across this workspace and environment.
+E     - button "Open review queue":
+E       - img
+E       - text: Open review queue
+E       - img
+E     - button "Inspect unknown outcomes":
+E       - text: Inspect unknown outcomes
+E       - img
+E     - text: Active agents
+E     - img
+E     - strong: "2"
+E     - text: Registered workload identities Governed actions
+E     - img
+E     - strong: "0"
+E     - text: Actual policy decisions Pending approvals
+E     - img
+E     - strong: "0"
+E     - text: Independent human review Verified outcomes
+E     - img
+E     - strong: "0"
+E     - text: Recorded business outcomes Design assets
+E     - img
+E     - strong: "0"
+E     - text: Versioned workspace records Workbench runs
+E     - img
+E     - strong: "0"
+E     - text: Latest 100 recorded previews
+E     - group: Explore capabilities and design workspaces
+E     - heading "Action activity" [level=2]
+E     - paragraph: Policy decisions over the last 7 days
+E     - text: Runtime records Allowed Approval required Denied Fri Sat Sun Mon Tue Wed Thu Counts come from recorded action decisions.
+E     - button "View ledger":
+E       - text: View ledger
+E       - img
+E     - heading "Attention & assurance" [level=2]
+E     - paragraph: Signals that require a human decision
+E     - img
+E     - button "0 approvals pending Review an exact payload before the displayed expiry.":
+E       - img
+E       - strong: 0 approvals pending
+E       - paragraph: Review an exact payload before the displayed expiry.
+E       - img
+E     - button "0 unknown outcomes Reconcile uncertainty before recreating a business effect.":
+E       - img
+E       - strong: 0 unknown outcomes
+E       - paragraph: Reconcile uncertainty before recreating a business effect.
+E       - img
+E     - button "External connections unverified Design contracts are saved; provider access is not activated.":
+E       - img
+E       - strong: External connections unverified
+E       - paragraph: Design contracts are saved; provider access is not activated.
+E       - img
+E     - button "Production readiness gates Inspect identity, telemetry, recovery and release evidence.":
+E       - img
+E       - strong: Production readiness gates
+E       - paragraph: Inspect identity, telemetry, recovery and release evidence.
+E       - img
+E     - heading "Recent workbench evidence" [level=2]
+E     - paragraph: Measured local runs linked to versioned assets
+E     - button "All traces":
+E       - text: All traces
+E       - img
+E     - img
+E     - heading "No runs recorded yet" [level=3]
+E     - paragraph: Run a saved workflow preview, retrieval query or evaluation to generate real local evidence.
+E     - button "Open Workflow Studio":
+E       - text: Open Workflow Studio
+E       - img
+E     - group: Project capabilities and remaining release gates
+E     - img
+E     - text: NEXUS AI Control � Governed actions. Verifiable outcomes. Overview snapshot
+E     - time: 12/10/2026, 2:26:20 PM
+E     - text: Console v0.16.2
+E   - dialog "Run a governed action":
+E     - text: NEXUS WORKSPACE
+E     - heading "Run a governed action" [level=2]
+E     - button "Close dialog":
+E       - img
+E     - alert:
+E       - img
+E       - text: Failed to fetch
+E     - img
+E     - text: Select a business tool explicitly. Supplier directory performs a read-only lookup. Purchase requests evaluates the amount and purpose against policy. This runner uses the local synthetic connector. Requesting agent
+E     - combobox "Requesting agent":
+E       - option "Procurement Atlas" [selected]
+E       - option "Supplier Scout"
+E     - text: Business tool
+E     - combobox "Business tool":
+E       - option "Choose a business tool" [disabled]
+E       - option "Supplier directory"
+E       - option "Purchase requests" [selected]
+E     - text: Synthetic supplier
+E     - combobox "Synthetic supplier":
+E       - option "SUP-DEMO-104" [selected]
+E       - option "SUP-DEMO-205"
+E     - text: Purchase amount (USD)
+E     - spinbutton "Purchase amount (USD)": "12500.00"
+E     - text: Purchase purpose
+E     - textbox "Purchase purpose": Synthetic retained form after admission response loss
+E     - img
+E     - text: Purchase request selected. Policy may allow it, require independent approval, or deny it.
+E     - group:
+E       - img
+E       - text: Synthetic failure scenario
+E     - button "Submit for policy evaluation":
+E       - img
+E       - text: Submit for policy evaluation
+---------------------------- Captured stderr setup ----------------------------
+{"event":"http.request","request_id":"efcaaf18c9444c3fadcc62ae63f16580","method":"GET","route":"/health/ready","status":200,"duration_ms":3.856}
+---------------------------- Captured stderr call -----------------------------
+{"event":"http.request","request_id":"ce0ef226be2f4f9fa8454f8d0e8c47fc","method":"GET","route":"/{path:path}","status":200,"duration_ms":68.249}
+{"event":"http.request","request_id":"d603ea224ff84f5a838e3c7ef7d94929","method":"GET","route":"unmatched","status":200,"duration_ms":4.211}
+{"event":"http.request","request_id":"eb1770272a6049d7b96ac3bd8bcc9bea","method":"GET","route":"unmatched","status":200,"duration_ms":7.588}
+{"event":"http.request","request_id":"9acfac1f25c147a1aabc6b852c648d2b","method":"GET","route":"/v1/me","status":401,"duration_ms":6.613}
+{"event":"http.request","request_id":"fc603fc7b0da488f90bf255b3a26547b","method":"GET","route":"/auth/config","status":200,"duration_ms":1.402}
+{"event":"http.request","request_id":"cf972157a210401f8780e48a46845a6a","method":"GET","route":"/{path:path}","status":200,"duration_ms":11.606}
+{"event":"http.request","request_id":"cc4a23f2d69e4c1c8544e4b12e4b7b8a","method":"POST","route":"/auth/local/login","status":200,"duration_ms":43.978}
+{"event":"http.request","request_id":"3992c15ac4d0416787d47a9fbaab4401","method":"GET","route":"/v1/me","status":200,"duration_ms":7.89}
+{"event":"http.request","request_id":"62a85da11caa4a8592d0851910dd334d","method":"GET","route":"/v1/me","status":200,"duration_ms":3.775}
+{"event":"http.request","request_id":"8111f8bcc8944fffa2560b260495d3a8","method":"GET","route":"/v1/overview","status":200,"duration_ms":66.209}
+{"event":"http.request","request_id":"80c5ac3849394ea2be46dadefc93b620","method":"GET","route":"/v1/tools","status":200,"duration_ms":72.571}
+{"event":"http.request","request_id":"4e49e37f59904c5aa0050cace045b2bb","method":"GET","route":"/v1/actions","status":200,"duration_ms":80.716}
+{"event":"http.request","request_id":"b509f758184545b1b33fee796eef2734","method":"GET","route":"/v1/agents","status":200,"duration_ms":95.672}
+{"event":"http.request","request_id":"c678be4627f241ec94d7b5989db05b7d","method":"GET","route":"/v1/policies","status":200,"duration_ms":82.883}
+{"event":"http.request","request_id":"f49a6eddaf904d53bcb31a4826a23202","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":81.527}
+{"event":"http.request","request_id":"2bbea0e78e33459394e24bc6e4fb0093","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":59.626}
+{"event":"http.request","request_id":"016c49bf0bba425fa11ca27f812c8975","method":"GET","route":"/v1/incidents","status":200,"duration_ms":40.612}
+{"event":"http.request","request_id":"1adf19cdf3b4475b80a7a2d8767ba97c","method":"GET","route":"/v1/settings","status":200,"duration_ms":40.857}
+{"event":"http.request","request_id":"9e82fc629fe8428182eb0a67cc549e2d","method":"GET","route":"/v1/operations","status":200,"duration_ms":41.238}
+{"event":"http.request","request_id":"f0e879df0947450c96550acd81064f33","method":"GET","route":"/v1/workbench","status":200,"duration_ms":13.152}
+{"event":"http.request","request_id":"91163afc9d1b4e8db84e8132447f81f2","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":38.353}
+------------------------------ Captured log call ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"ce0ef226be2f4f9fa8454f8d0e8c47fc","method":"GET","route":"/{path:path}","status":200,"duration_ms":68.249}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"d603ea224ff84f5a838e3c7ef7d94929","method":"GET","route":"unmatched","status":200,"duration_ms":4.211}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"eb1770272a6049d7b96ac3bd8bcc9bea","method":"GET","route":"unmatched","status":200,"duration_ms":7.588}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"9acfac1f25c147a1aabc6b852c648d2b","method":"GET","route":"/v1/me","status":401,"duration_ms":6.613}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"fc603fc7b0da488f90bf255b3a26547b","method":"GET","route":"/auth/config","status":200,"duration_ms":1.402}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"cf972157a210401f8780e48a46845a6a","method":"GET","route":"/{path:path}","status":200,"duration_ms":11.606}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"cc4a23f2d69e4c1c8544e4b12e4b7b8a","method":"POST","route":"/auth/local/login","status":200,"duration_ms":43.978}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"3992c15ac4d0416787d47a9fbaab4401","method":"GET","route":"/v1/me","status":200,"duration_ms":7.89}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"62a85da11caa4a8592d0851910dd334d","method":"GET","route":"/v1/me","status":200,"duration_ms":3.775}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"8111f8bcc8944fffa2560b260495d3a8","method":"GET","route":"/v1/overview","status":200,"duration_ms":66.209}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"80c5ac3849394ea2be46dadefc93b620","method":"GET","route":"/v1/tools","status":200,"duration_ms":72.571}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4e49e37f59904c5aa0050cace045b2bb","method":"GET","route":"/v1/actions","status":200,"duration_ms":80.716}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"b509f758184545b1b33fee796eef2734","method":"GET","route":"/v1/agents","status":200,"duration_ms":95.672}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"c678be4627f241ec94d7b5989db05b7d","method":"GET","route":"/v1/policies","status":200,"duration_ms":82.883}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"f49a6eddaf904d53bcb31a4826a23202","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":81.527}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"2bbea0e78e33459394e24bc6e4fb0093","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":59.626}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"016c49bf0bba425fa11ca27f812c8975","method":"GET","route":"/v1/incidents","status":200,"duration_ms":40.612}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"1adf19cdf3b4475b80a7a2d8767ba97c","method":"GET","route":"/v1/settings","status":200,"duration_ms":40.857}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"9e82fc629fe8428182eb0a67cc549e2d","method":"GET","route":"/v1/operations","status":200,"duration_ms":41.238}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"f0e879df0947450c96550acd81064f33","method":"GET","route":"/v1/workbench","status":200,"duration_ms":13.152}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"91163afc9d1b4e8db84e8132447f81f2","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":38.353}
+_______ test_unchanged_purchase_retry_recovers_after_response_loss[390] _______
+browser_tests\test_submission_recovery.py:39: in test_unchanged_purchase_retry_recovers_after_response_loss
+    expect(recovery).to_contain_text('retry this form unchanged')
+E   AssertionError: Locator expected to contain text 'retry this form unchanged'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_contain_text" with timeout 5000ms
+E     - waiting for get_by_role("dialog", name="Run a governed action", exact=True).get_by_role("status")
+E   
+E   Aria snapshot:
+E   - link "Skip to workspace content":
+E     - /url: "#workspace-content"
+E   - complementary:
+E     - img
+E     - text: NEXUS AI CONTROL N
+E     - strong: Northstar Operations
+E     - text: Governance workspace
+E     - img
+E     - text: BUILD & ORCHESTRATE
+E     - navigation:
+E       - link "AI command center":
+E         - /url: "#overview"
+E         - img
+E         - text: AI command center
+E       - link "Product UI walkthrough":
+E         - /url: "#product"
+E         - img
+E         - text: Product UI walkthrough
+E       - link "Platform function map":
+E         - /url: "#scope"
+E         - img
+E         - text: Platform function map
+E       - link "Enterprise design studio":
+E         - /url: "#studio"
+E         - img
+E         - text: Enterprise design studio
+E       - link "Agent registry":
+E         - /url: "#agents"
+E         - img
+E         - text: Agent registry
+E       - link "Agent execution":
+E         - /url: "#agentRuns"
+E         - img
+E         - text: Agent execution
+E       - link "Workflow Studio":
+E         - /url: "#workflows"
+E         - img
+E         - text: Workflow Studio
+E       - link "Prompt registry":
+E         - /url: "#prompts"
+E         - img
+E         - text: Prompt registry
+E       - link "Document library":
+E         - /url: "#documents"
+E         - img
+E         - text: Document library
+E       - link "Knowledge & RAG":
+E         - /url: "#knowledge"
+E         - img
+E         - text: Knowledge & RAG
+E       - link "Model gateway":
+E         - /url: "#models"
+E         - img
+E         - text: Model gateway
+E       - link "Integration catalog":
+E         - /url: "#connectors"
+E         - img
+E         - text: Integration catalog
+E       - text: GOVERN & PROTECT
+E       - link "Tools & grants":
+E         - /url: "#tools"
+E         - img
+E         - text: Tools & grants
+E       - link "Safety workbench":
+E         - /url: "#guardrails"
+E         - img
+E         - text: Safety workbench
+E       - link "Policy engine":
+E         - /url: "#policies"
+E         - img
+E         - text: Policy engine
+E       - link "Human approvals":
+E         - /url: "#approvals"
+E         - img
+E         - text: Human approvals
+E       - text: OPERATE & ASSURE
+E       - link "Execution ledger":
+E         - /url: "#executions"
+E         - img
+E         - text: Execution ledger
+E       - link "Traces & observability":
+E         - /url: "#observability"
+E         - img
+E         - text: Traces & observability
+E       - link "Evaluation lab":
+E         - /url: "#evaluationlab"
+E         - img
+E         - text: Evaluation lab
+E       - link "Policy regression":
+E         - /url: "#evaluations"
+E         - img
+E         - text: Policy regression
+E       - link "AI FinOps":
+E         - /url: "#usage"
+E         - img
+E         - text: AI FinOps
+E       - link "Security center":
+E         - /url: "#incidents"
+E         - img
+E         - text: Security center
+E       - link "Audit explorer":
+E         - /url: "#audit"
+E         - img
+E         - text: Audit explorer
+E       - link "Release readiness":
+E         - /url: "#operations"
+E         - img
+E         - text: Release readiness
+E       - link "Workspace settings":
+E         - /url: "#settings"
+E         - img
+E         - text: Workspace settings
+E     - img
+E     - strong: Policy configuration
+E     - text: Reference policy engine AM
+E     - strong: Alex Morgan
+E     - text: Owner
+E     - button "Sign out":
+E       - img
+E   - banner:
+E     - button "Open navigation":
+E       - img
+E     - text: Workspace
+E     - img
+E     - strong: AI command center
+E     - button "Aa"
+E     - button "Search workspace navigation":
+E       - img
+E     - button "Switch workspace appearance": Light theme
+E     - button "0 pending approvals":
+E       - img
+E     - text: AM
+E   - main:
+E     - text: YOUR GOVERNANCE WORKSPACE
+E     - heading "AI command center" [level=1]
+E     - paragraph: Your agents, actions and decisions. One connected view.
+E     - button "Run governed action":
+E       - img
+E       - text: Run governed action
+E     - alert:
+E       - img
+E       - text: Failed to fetch
+E       - button "Dismiss error":
+E         - img
+E     - text: CURRENT WORKSPACE ACTIVITY
+E     - heading "Review pending work. Track each outcome." [level=2]:
+E       - text: Review pending work.
+E       - emphasis: Track each outcome.
+E     - paragraph: 0 requests awaiting independent review. 0 unknown outcomes across this workspace and environment.
+E     - button "Open review queue":
+E       - img
+E       - text: Open review queue
+E       - img
+E     - button "Inspect unknown outcomes":
+E       - text: Inspect unknown outcomes
+E       - img
+E     - text: Active agents
+E     - img
+E     - strong: "2"
+E     - text: Registered workload identities Governed actions
+E     - img
+E     - strong: "0"
+E     - text: Actual policy decisions Pending approvals
+E     - img
+E     - strong: "0"
+E     - text: Independent human review Verified outcomes
+E     - img
+E     - strong: "0"
+E     - text: Recorded business outcomes Design assets
+E     - img
+E     - strong: "0"
+E     - text: Versioned workspace records Workbench runs
+E     - img
+E     - strong: "0"
+E     - text: Latest 100 recorded previews
+E     - group: Explore capabilities and design workspaces
+E     - heading "Action activity" [level=2]
+E     - paragraph: Policy decisions over the last 7 days
+E     - text: Runtime records Allowed Approval required Denied Fri Sat Sun Mon Tue Wed Thu Counts come from recorded action decisions.
+E     - button "View ledger":
+E       - text: View ledger
+E       - img
+E     - heading "Attention & assurance" [level=2]
+E     - paragraph: Signals that require a human decision
+E     - img
+E     - button "0 approvals pending Review an exact payload before the displayed expiry.":
+E       - img
+E       - strong: 0 approvals pending
+E       - paragraph: Review an exact payload before the displayed expiry.
+E       - img
+E     - button "0 unknown outcomes Reconcile uncertainty before recreating a business effect.":
+E       - img
+E       - strong: 0 unknown outcomes
+E       - paragraph: Reconcile uncertainty before recreating a business effect.
+E       - img
+E     - button "External connections unverified Design contracts are saved; provider access is not activated.":
+E       - img
+E       - strong: External connections unverified
+E       - paragraph: Design contracts are saved; provider access is not activated.
+E       - img
+E     - button "Production readiness gates Inspect identity, telemetry, recovery and release evidence.":
+E       - img
+E       - strong: Production readiness gates
+E       - paragraph: Inspect identity, telemetry, recovery and release evidence.
+E       - img
+E     - heading "Recent workbench evidence" [level=2]
+E     - paragraph: Measured local runs linked to versioned assets
+E     - button "All traces":
+E       - text: All traces
+E       - img
+E     - img
+E     - heading "No runs recorded yet" [level=3]
+E     - paragraph: Run a saved workflow preview, retrieval query or evaluation to generate real local evidence.
+E     - button "Open Workflow Studio":
+E       - text: Open Workflow Studio
+E       - img
+E     - group: Project capabilities and remaining release gates
+E     - img
+E     - text: NEXUS AI Control � Governed actions. Verifiable outcomes. Overview snapshot
+E     - time: 12/10/2026, 2:26:29 PM
+E     - text: Console v0.16.2
+E   - dialog "Run a governed action":
+E     - text: NEXUS WORKSPACE
+E     - heading "Run a governed action" [level=2]
+E     - button "Close dialog":
+E       - img
+E     - alert:
+E       - img
+E       - text: Failed to fetch
+E     - img
+E     - text: Select a business tool explicitly. Supplier directory performs a read-only lookup. Purchase requests evaluates the amount and purpose against policy. This runner uses the local synthetic connector. Requesting agent
+E     - combobox "Requesting agent":
+E       - option "Procurement Atlas" [selected]
+E       - option "Supplier Scout"
+E     - text: Business tool
+E     - combobox "Business tool":
+E       - option "Choose a business tool" [disabled]
+E       - option "Supplier directory"
+E       - option "Purchase requests" [selected]
+E     - text: Synthetic supplier
+E     - combobox "Synthetic supplier":
+E       - option "SUP-DEMO-104" [selected]
+E       - option "SUP-DEMO-205"
+E     - text: Purchase amount (USD)
+E     - spinbutton "Purchase amount (USD)": "12500.00"
+E     - text: Purchase purpose
+E     - textbox "Purchase purpose": Synthetic retained form after admission response loss
+E     - img
+E     - text: Purchase request selected. Policy may allow it, require independent approval, or deny it.
+E     - group:
+E       - img
+E       - text: Synthetic failure scenario
+E     - button "Submit for policy evaluation":
+E       - img
+E       - text: Submit for policy evaluation
+---------------------------- Captured stderr setup ----------------------------
+{"event":"http.request","request_id":"04cc34387da541ccb7dc48aa988ebcb9","method":"GET","route":"/health/ready","status":200,"duration_ms":2.768}
+----------------------------- Captured log setup ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"04cc34387da541ccb7dc48aa988ebcb9","method":"GET","route":"/health/ready","status":200,"duration_ms":2.768}
+---------------------------- Captured stderr call -----------------------------
+{"event":"http.request","request_id":"8037087a8cb145f6bfa650b469422ae9","method":"GET","route":"/{path:path}","status":200,"duration_ms":4.329}
+{"event":"http.request","request_id":"01fe284e642944b3bb17018d77d8600b","method":"GET","route":"unmatched","status":200,"duration_ms":7.131}
+{"event":"http.request","request_id":"c5a6ebd26d2d4becbb33efd303e7004e","method":"GET","route":"unmatched","status":200,"duration_ms":11.675}
+{"event":"http.request","request_id":"34bcb3a198f0467d812d9f592cb1462f","method":"GET","route":"/v1/me","status":401,"duration_ms":4.278}
+{"event":"http.request","request_id":"4632deef00544b2c906679bafb6238d1","method":"GET","route":"/auth/config","status":200,"duration_ms":2.842}
+{"event":"http.request","request_id":"eea92b88fabb4e70b6fcb379155f53ae","method":"GET","route":"/{path:path}","status":200,"duration_ms":19.303}
+{"event":"http.request","request_id":"1c03f09c6b6242b1a926b4f63fca3d34","method":"POST","route":"/auth/local/login","status":200,"duration_ms":74.294}
+{"event":"http.request","request_id":"ef7be85c41114282bc4e0d3de3804405","method":"GET","route":"/v1/me","status":200,"duration_ms":10.516}
+{"event":"http.request","request_id":"340ce4517d1c4693951d3120459cb8c0","method":"GET","route":"/v1/me","status":200,"duration_ms":6.75}
+{"event":"http.request","request_id":"9caf9a65eb424aa79e88ee1f7ff3bab3","method":"GET","route":"/v1/agents","status":200,"duration_ms":64.794}
+{"event":"http.request","request_id":"cab64777cc474c3d9f34fdd0a7d29295","method":"GET","route":"/v1/overview","status":200,"duration_ms":65.312}
+{"event":"http.request","request_id":"2ca621efb0674383b55392758ba6bb27","method":"GET","route":"/v1/actions","status":200,"duration_ms":71.018}
+{"event":"http.request","request_id":"2c3d7c29e9a6422aa1a5f16f8b3288f7","method":"GET","route":"/v1/tools","status":200,"duration_ms":74.497}
+{"event":"http.request","request_id":"2651430314e24bbfb18a6800a2114cc0","method":"GET","route":"/v1/policies","status":200,"duration_ms":71.906}
+{"event":"http.request","request_id":"da0c430c7d1941f8a17484de41c412dc","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":70.022}
+{"event":"http.request","request_id":"395e50d25ef147a1bcbb5b6165a96ac4","method":"GET","route":"/v1/incidents","status":200,"duration_ms":24.022}
+{"event":"http.request","request_id":"43585197acd34176b56d6cffad44c6b5","method":"GET","route":"/v1/settings","status":200,"duration_ms":32.891}
+{"event":"http.request","request_id":"7c1de5d6cf7a4bd6af7c5b9a0fdb6643","method":"GET","route":"/v1/operations","status":200,"duration_ms":32.996}
+{"event":"http.request","request_id":"d2fb8bb4e17d457782635781df2cace5","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":36.386}
+{"event":"http.request","request_id":"b3dcb6f13014461b8746af251f8183bd","method":"GET","route":"/v1/workbench","status":200,"duration_ms":11.38}
+{"event":"http.request","request_id":"a914178d89014b149a10e68c67c2ad49","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":26.499}
+------------------------------ Captured log call ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"8037087a8cb145f6bfa650b469422ae9","method":"GET","route":"/{path:path}","status":200,"duration_ms":4.329}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"01fe284e642944b3bb17018d77d8600b","method":"GET","route":"unmatched","status":200,"duration_ms":7.131}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"c5a6ebd26d2d4becbb33efd303e7004e","method":"GET","route":"unmatched","status":200,"duration_ms":11.675}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"34bcb3a198f0467d812d9f592cb1462f","method":"GET","route":"/v1/me","status":401,"duration_ms":4.278}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4632deef00544b2c906679bafb6238d1","method":"GET","route":"/auth/config","status":200,"duration_ms":2.842}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"eea92b88fabb4e70b6fcb379155f53ae","method":"GET","route":"/{path:path}","status":200,"duration_ms":19.303}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"1c03f09c6b6242b1a926b4f63fca3d34","method":"POST","route":"/auth/local/login","status":200,"duration_ms":74.294}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"ef7be85c41114282bc4e0d3de3804405","method":"GET","route":"/v1/me","status":200,"duration_ms":10.516}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"340ce4517d1c4693951d3120459cb8c0","method":"GET","route":"/v1/me","status":200,"duration_ms":6.75}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"9caf9a65eb424aa79e88ee1f7ff3bab3","method":"GET","route":"/v1/agents","status":200,"duration_ms":64.794}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"cab64777cc474c3d9f34fdd0a7d29295","method":"GET","route":"/v1/overview","status":200,"duration_ms":65.312}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"2ca621efb0674383b55392758ba6bb27","method":"GET","route":"/v1/actions","status":200,"duration_ms":71.018}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"2c3d7c29e9a6422aa1a5f16f8b3288f7","method":"GET","route":"/v1/tools","status":200,"duration_ms":74.497}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"2651430314e24bbfb18a6800a2114cc0","method":"GET","route":"/v1/policies","status":200,"duration_ms":71.906}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"da0c430c7d1941f8a17484de41c412dc","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":70.022}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"395e50d25ef147a1bcbb5b6165a96ac4","method":"GET","route":"/v1/incidents","status":200,"duration_ms":24.022}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"43585197acd34176b56d6cffad44c6b5","method":"GET","route":"/v1/settings","status":200,"duration_ms":32.891}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"7c1de5d6cf7a4bd6af7c5b9a0fdb6643","method":"GET","route":"/v1/operations","status":200,"duration_ms":32.996}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"d2fb8bb4e17d457782635781df2cace5","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":36.386}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"b3dcb6f13014461b8746af251f8183bd","method":"GET","route":"/v1/workbench","status":200,"duration_ms":11.38}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"a914178d89014b149a10e68c67c2ad49","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":26.499}
+=========================== short test summary info ===========================
+FAILED browser_tests/test_submission_recovery.py::test_unchanged_purchase_retry_recovers_after_response_loss[1440]
+FAILED browser_tests/test_submission_recovery.py::test_unchanged_purchase_retry_recovers_after_response_loss[390]

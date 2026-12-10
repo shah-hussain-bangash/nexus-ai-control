@@ -1,5 +1,7 @@
 # Current local review package — 10 December 2026
 
+> Superseding local review: [Submission recovery](PROCUREMENT_SUBMISSION_RECOVERY.md) records the later UI source and 19 browser scenarios. This record retains its historical revision and package scope.
+
 Use this handoff for the current local changes. Snapshot `0cfb4a52fe6f22b6094a9f48ae72748d9327d508` (tree `25aab8b234ebd162062b0e3fec7731a63b32bbb9`) was clean before this documentation-only packaging. The package compares the recorded PR118 checkout base `624c4108751a5996d9b862e213bf625ebe1294a1` with the final packaging commit identified in the external package manifest. This base is **not freshly fetched main**; reconcile stacked ancestry and the intended integration tree before opening/merging a proposed change. No remote state was refreshed and no PR was created.
 
 [Receipt](evidence/current-review-2026-12-10/receipt.json) · [Source identity inventory](evidence/current-review-2026-12-10/source-manifest.json) · [Historical evidence audit](evidence/current-review-2026-12-10/historical-evidence-audit.json)

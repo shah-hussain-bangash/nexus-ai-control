@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Procurement submission recovery](PROCUREMENT_SUBMISSION_RECOVERY.md): current UI source, retained inputs, safe unchanged retry, delayed-navigation fix and 19 browser scenarios.
+
 - [Dialog header follow-up](CONSOLE_DIALOG_HEADER.md): opaque sticky headers, theme contrast, keyboard close and 17 browser scenarios; earlier backend evidence keeps its source scope.
 
 - [Integrated procurement candidate — 10 December 2026](PROCUREMENT_RELEASE_CANDIDATE_2026_12_10.md): PR compatibility/disposition, final-source checks, workflow/recovery, usability/operations and release gates.
