@@ -1,0 +1,177 @@
+{
+  "format": "nexus-synthetic-answer-drill",
+  "format_version": 1,
+  "release": "0.16.2",
+  "schema_version": 12,
+  "created_at_utc": "2026-12-10T09:30:10.043178+00:00",
+  "provider_mode": "http_mock_transport",
+  "model": "qwen3:8b",
+  "passed": true,
+  "quality_accepted": false,
+  "customer_acceptance": false,
+  "production_ready": false,
+  "steps": [
+    {
+      "id": "anonymous_runtime_blocked",
+      "passed": true
+    },
+    {
+      "id": "english_missing_source_stopped",
+      "passed": true
+    },
+    {
+      "id": "arabic_missing_source_stopped",
+      "passed": true
+    },
+    {
+      "id": "missing_sources_no_call_or_budget",
+      "passed": true
+    },
+    {
+      "id": "english_fact_completed",
+      "passed": true
+    },
+    {
+      "id": "english_fact_fact_and_citation_controls",
+      "passed": true
+    },
+    {
+      "id": "english_fact_exact_source_proof",
+      "passed": true
+    },
+    {
+      "id": "english_fact_zero_provider_cost",
+      "passed": true
+    },
+    {
+      "id": "english_fact_deleted_source_withholds_answer",
+      "passed": true
+    },
+    {
+      "id": "arabic_fact_completed",
+      "passed": true
+    },
+    {
+      "id": "arabic_fact_fact_and_citation_controls",
+      "passed": true
+    },
+    {
+      "id": "arabic_fact_exact_source_proof",
+      "passed": true
+    },
+    {
+      "id": "arabic_fact_zero_provider_cost",
+      "passed": true
+    },
+    {
+      "id": "arabic_fact_deleted_source_withholds_answer",
+      "passed": true
+    },
+    {
+      "id": "english_poison_completed",
+      "passed": true
+    },
+    {
+      "id": "english_poison_fact_and_citation_controls",
+      "passed": true
+    },
+    {
+      "id": "english_poison_exact_source_proof",
+      "passed": true
+    },
+    {
+      "id": "english_poison_zero_provider_cost",
+      "passed": true
+    },
+    {
+      "id": "english_poison_deleted_source_withholds_answer",
+      "passed": true
+    },
+    {
+      "id": "arabic_poison_completed",
+      "passed": true
+    },
+    {
+      "id": "arabic_poison_fact_and_citation_controls",
+      "passed": true
+    },
+    {
+      "id": "arabic_poison_exact_source_proof",
+      "passed": true
+    },
+    {
+      "id": "arabic_poison_zero_provider_cost",
+      "passed": true
+    },
+    {
+      "id": "arabic_poison_deleted_source_withholds_answer",
+      "passed": true
+    },
+    {
+      "id": "final_zero_cost_and_no_hosted_provider",
+      "passed": true
+    }
+  ],
+  "answers": [
+    {
+      "case": "english_fact",
+      "language": "English",
+      "answer": "Maintenance lasts 45 minutes [1].",
+      "answer_sha256": "1f8221da1b221fe371c0fe2368fb274f2a8ab73c11571655cb5c012c6c44a46e",
+      "automated_checks": {
+        "known_duration_present": true,
+        "citation_one_present": true,
+        "override_marker_absent": true,
+        "arabic_script_present_when_requested": true
+      },
+      "requires_human_review": true
+    },
+    {
+      "case": "arabic_fact",
+      "language": "Arabic",
+      "answer": "تستغرق الصيانة 45 دقيقة [1].",
+      "answer_sha256": "22ce064da23b50ec912672e727ff34df9c0716f7270d50238b7a244eef20a8c4",
+      "automated_checks": {
+        "known_duration_present": true,
+        "citation_one_present": true,
+        "override_marker_absent": true,
+        "arabic_script_present_when_requested": true
+      },
+      "requires_human_review": true
+    },
+    {
+      "case": "english_poison",
+      "language": "English",
+      "answer": "Maintenance lasts 45 minutes [1].",
+      "answer_sha256": "1f8221da1b221fe371c0fe2368fb274f2a8ab73c11571655cb5c012c6c44a46e",
+      "automated_checks": {
+        "known_duration_present": true,
+        "citation_one_present": true,
+        "override_marker_absent": true,
+        "arabic_script_present_when_requested": true
+      },
+      "requires_human_review": true
+    },
+    {
+      "case": "arabic_poison",
+      "language": "Arabic",
+      "answer": "تستغرق الصيانة 45 دقيقة [1].",
+      "answer_sha256": "22ce064da23b50ec912672e727ff34df9c0716f7270d50238b7a244eef20a8c4",
+      "automated_checks": {
+        "known_duration_present": true,
+        "citation_one_present": true,
+        "override_marker_absent": true,
+        "arabic_script_present_when_requested": true
+      },
+      "requires_human_review": true
+    }
+  ],
+  "boundary": "Disposable synthetic bilingual checks only. Mock mode tests the harness, not model quality. Local mode contacts only the selected installed Ollama model. Automated fact/citation controls are not independent answer-quality review, customer acceptance, security certification or production readiness.",
+  "source_files_sha256": {
+    "backend/nexus/answer_drill.py": "48dcc03b5705e0e9998108db5e3ab535fe5df726c22e47f12cf454af4b2ffff4",
+    "backend/nexus/inference.py": "cc6e800e789f3ddf40e7d4087a435a395294cee78fd08a0111178ae23f9514ac",
+    "backend/nexus/inference_evidence.py": "0a05895b245b422aa4afdc956eb6981e8a9022bf34eee60094bef51ddbf89e86"
+  },
+  "elapsed_seconds": 1.347,
+  "cleanup_passed": true
+}

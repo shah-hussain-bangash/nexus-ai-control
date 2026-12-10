@@ -1,5 +1,7 @@
 # NEXUS staging acceptance record
 
+[10 December local candidate](../PROCUREMENT_RELEASE_CANDIDATE_2026_12_10.md) is synthetic/local evidence only. This live staging record remains open; no checks below were performed for a deployed integrated image.
+
 **Status** Open. Fill in this record for the approved live staging environment. The repository has a passing Chromium workflow, image smoke test, Docker Compose check, and disposable PostgreSQL recovery rehearsal. Those results support the release record. The live checks below still need target-environment evidence. [CI run](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/45921147780) · [Pilot runbook](../../infra/pilot/README.md#staging-verification) · [CI recovery rehearsal](../CI_POSTGRESQL_RECOVERY.md)
 
 ## Record before testing
@@ -17,7 +19,7 @@ Keep secrets, private origins, tenant identifiers, and account details in the ap
 
 | Check | Procedure and pass condition | Required evidence | Status |
 | --- | --- | --- | --- |
-| HTTPS and runtime readiness | Run `python scripts/check_staging.py APPROVED_HTTPS_ORIGIN --expected-schema 11` for the 0.16.2 candidate. Use the schema expected for the actual release. Require HTTPS, pilot mode, HSTS, OPA readiness, disabled local login, and anonymous access denial. | Preflight JSON and deployed image digest | Pending |
+| HTTPS and runtime readiness | Run `python scripts/check_staging.py APPROVED_HTTPS_ORIGIN --expected-schema 12` for this 0.16.2 source candidate. Use the schema expected for the actual release. Require HTTPS, pilot mode, HSTS, OPA readiness, disabled local login, and anonymous access denial. | Preflight JSON and deployed image digest | Pending |
 | SSO and MFA | Confirm a provisioned account signs in with the required MFA context. Password-only and unprovisioned sessions are denied. Verify access revocation for a disposable account. | Redacted IdP and NEXUS event references | Pending |
 | Network and secret rotation | Confirm private database access and the approved service egress policy. Rotate a scoped staging credential under the approved procedure. Verify the replacement works and the previous credential is rejected. | Redacted secret version references, access policy and rotation result | Pending |
 | Metrics and alert delivery | Verify the authenticated scrape using the approved metrics credential. Simulate a controlled readiness or scrape failure within the test window. Confirm delivery to the designated operator and recovery notification within the agreed target. | Scrape receipt with firing, delivery, and resolution timestamps | Pending |

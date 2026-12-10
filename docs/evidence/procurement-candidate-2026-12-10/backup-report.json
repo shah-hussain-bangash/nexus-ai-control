@@ -1,0 +1,155 @@
+{
+  "format": "nexus-synthetic-backup-drill",
+  "format_version": 1,
+  "release": "0.16.2",
+  "schema_version": 12,
+  "created_at_utc": "2026-12-10T09:06:41.022248+00:00",
+  "connector_mode": "synthetic",
+  "key_mode": "ephemeral_disposable",
+  "passed": true,
+  "customer_acceptance": false,
+  "production_ready": false,
+  "live_restore_performed": false,
+  "postgresql_restore_verified": false,
+  "steps": [
+    {
+      "id": "isolated_current_schema_and_disposable_accounts",
+      "passed": true
+    },
+    {
+      "id": "plaintext_requires_quiescence",
+      "passed": true
+    },
+    {
+      "id": "plaintext_snapshot_created",
+      "passed": true
+    },
+    {
+      "id": "plaintext_inspection_passes",
+      "passed": true
+    },
+    {
+      "id": "control_snapshot_matches_all_source_records",
+      "passed": true
+    },
+    {
+      "id": "business_snapshot_matches_source_records",
+      "passed": true
+    },
+    {
+      "id": "plaintext_destination_never_overwritten",
+      "passed": true
+    },
+    {
+      "id": "plaintext_tampering_rejected",
+      "passed": true
+    },
+    {
+      "id": "schema_mismatch_rejected",
+      "passed": true
+    },
+    {
+      "id": "empty_manifest_rejected",
+      "passed": true
+    },
+    {
+      "id": "missing_control_snapshot_rejected",
+      "passed": true
+    },
+    {
+      "id": "encrypted_backup_requires_quiescence",
+      "passed": true
+    },
+    {
+      "id": "missing_encryption_key_rejected",
+      "passed": true
+    },
+    {
+      "id": "invalid_encryption_key_rejected",
+      "passed": true
+    },
+    {
+      "id": "encrypted_snapshot_created_without_storing_key",
+      "passed": true
+    },
+    {
+      "id": "authenticated_encrypted_inspection_passes",
+      "passed": true
+    },
+    {
+      "id": "encrypted_destination_never_overwritten",
+      "passed": true
+    },
+    {
+      "id": "wrong_encryption_key_rejected",
+      "passed": true
+    },
+    {
+      "id": "ciphertext_tampering_rejected",
+      "passed": true
+    },
+    {
+      "id": "truncated_archive_rejected",
+      "passed": true
+    },
+    {
+      "id": "unsupported_archive_header_rejected",
+      "passed": true
+    },
+    {
+      "id": "authenticated_empty_manifest_rejected",
+      "passed": true
+    },
+    {
+      "id": "excess_members_rejected_before_extraction",
+      "passed": true
+    },
+    {
+      "id": "unsafe_member_path_rejected_before_extraction",
+      "passed": true
+    },
+    {
+      "id": "plaintext_rejects_broken_declared_relationships",
+      "passed": true
+    },
+    {
+      "id": "encrypted_rejects_broken_relationships_before_publication",
+      "passed": true
+    },
+    {
+      "id": "failed_publication_retains_incomplete_archive",
+      "passed": true
+    },
+    {
+      "id": "incomplete_publication_cannot_pass_inspection",
+      "passed": true
+    },
+    {
+      "id": "failed_publication_destination_never_overwritten",
+      "passed": true
+    },
+    {
+      "id": "fresh_destination_after_failed_publication_succeeds",
+      "passed": true
+    },
+    {
+      "id": "replacement_artifact_survives_publication_failure",
+      "passed": true
+    },
+    {
+      "id": "private_plaintext_temporary_directories_removed",
+      "passed": true
+    },
+    {
+      "id": "source_records_unchanged_after_all_checks",
+      "passed": true
+    },
+    {
+      "id": "original_snapshots_remain_valid",
+      "passed": true
+    }
+  ],
+  "boundary": "Disposable synthetic SQLite backup and encrypted-inspection exercise only. No model provider or customer system was contacted. No active application database was restored or overwritten. This is not an encrypted restore, PostgreSQL restore, measured RPO/RTO, authenticated drill evidence or production readiness.",
+  "successful_backup_count": 3,
+  "source_account_count": 3
+}

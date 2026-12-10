@@ -1,5 +1,7 @@
 # NEXUS AI Control enterprise architecture
 
+[Integrated procurement candidate](PROCUREMENT_RELEASE_CANDIDATE_2026_12_10.md) at `1b8ea07` additionally rechecks current reviewer eligibility at the persisted dispatch cutoff. Revocation after that cutoff cannot undo an already sent effect; hosted/database/deployment acceptance remains separate.
+
 [Current consolidated review — 10 December 2026](CURRENT_REVIEW_2026_12_10.md) binds the latest UI and the historical full-backend scope, current package and remaining acceptance gates. This document retains its original milestone scope.
 
 [Overview aggregation follow-up](OVERVIEW_AGGREGATION.md) moves all-history totals and seven UTC chart buckets into SQL, with only six recent action records materialized. Authenticated scope remains explicit and context-bound. It adds no schema/index, expiry writer or worker; aggregate scans and PostgreSQL/load acceptance remain open.

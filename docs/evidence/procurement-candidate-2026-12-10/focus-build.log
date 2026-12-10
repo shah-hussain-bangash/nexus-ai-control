@@ -1,0 +1,31 @@
+
+> nexus-control-console@0.16.2 build
+> tsc -b && vite build --configLoader runner
+
+
+
+#
+# Fatal process out of memory: Worklist::Segment::Create
+#
+
+#
+# Fatal process out of memory: Worklist::Segment::Create
+#
+
+----- Native stack trace -----
+
+----- Native stack trace -----
+
+ 1: 00007FF680E1EABD 
+ 2: 00007FF680273386 
+ 3: 00007FF67F860056 
+ 4: 00007FF67F85D4F3 
+ 5: 00007FF67F8533CF 
+ 6: 00007FF67F84D728 
+ 7: 00007FF67F84D500 
+ 8: 00007FF6802E2CEF 
+ 9: 00007FF680E19BDB 
+10: 00007FF67FB38A26 
+11: 00007FF68121F483 
+12: 00007FF815C3DDA7 
+13: 00007FF8173F9C5C 

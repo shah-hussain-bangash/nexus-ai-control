@@ -1,5 +1,9 @@
 # Current documentation — 0.16.2 candidate
 
+- [Integrated procurement candidate — 10 December 2026](PROCUREMENT_RELEASE_CANDIDATE_2026_12_10.md): PR compatibility/disposition, final-source checks, workflow/recovery, usability/operations and release gates.
+- [Bounded actual-model evaluation](BOUNDED_AI_EVALUATION_2026_12_10.md): frozen English/Arabic controls, local model identity, citations, timing/usage and pending independent review.
+- [Image reconciliation](acceptance/IMAGE_RECONCILIATION_2026_12_10.md): separate default/experimental histories and unavailable final image evidence.
+
 - [Current consolidated review — 10 December 2026](CURRENT_REVIEW_2026_12_10.md): current combined package, revision-scoped results, integrity audit, demonstration and remaining gates. Older milestone records below retain their original dates and source scopes.
 
 - [Observed configuration summaries](CONFIGURATION_SUMMARY_STATUS.md): unavailable and cached settings/operations, honest pending count and browser evidence.

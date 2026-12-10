@@ -8,18 +8,20 @@ AI agents can propose purchases or retrieve enterprise documents. The engineerin
 
 [Walkthrough and connector contract](docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Workflow evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) · [Architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
 
-**Local review — 10 December 2026:** [Current consolidated handoff](docs/CURRENT_REVIEW_2026_12_10.md) covers source snapshot `0cfb4a5` and the latest UI at `b6b4663`: 219 frontend checks/build and twelve browser scenarios, plus a focused capture recheck. Backend runtime/tests/requirements/workflows remain unchanged from the historical full run at 9cecca6: 2,715 passes/31 skips. New evidence audit: 78 source and 258 artifact hash checks match; one older receipt schema remains unsupported. No new application test run, merge or deployment is implied. Hosted CI, PostgreSQL, independent review and broader acceptance remain open.
+**Local candidate — 10 December 2026:** [Procurement release review](docs/PROCUREMENT_RELEASE_CANDIDATE_2026_12_10.md), source `1b8ea07`, schema 12. The PR115/116/118 stack and PR119 reviewer-eligibility fix are integrated locally: 2,722 backend passes/31 skips, 219 frontend checks/build and 13 browser scenarios passed. Four actual local-model answers have separately scoped controls, timing and usage; independent quality review remains pending. [Final image assessment](docs/acceptance/IMAGE_RECONCILIATION_2026_12_10.md) is blocked by Docker access: no current image digest/scan or adoption approval. No merge, primary upgrade or deployment.
 
 [Action history](docs/ACTION_HISTORY.md) · [Approval history](docs/APPROVAL_HISTORY.md) · [Reference lookup](docs/HISTORY_REFERENCE_LOOKUP.md) · [Overview measurements](docs/OVERVIEW_AGGREGATION.md) · [Unknown attention](docs/OVERVIEW_ATTENTION.md) · [Unknown shortcut](docs/UNKNOWN_OUTCOME_SHORTCUT.md) · [Pending review shortcut](docs/PENDING_REVIEW_SHORTCUT.md)
 
 ## Engineering contribution demonstrated
 
 - Separate requesting, reviewing and operating authority; enforce organization/environment and document ACLs at the API.
-- Bind approval to canonical arguments, policy version and expiry; recheck grants, requester, destination and approval at dispatch.
+- Bind approval to canonical arguments, policy version and expiry; recheck grants, requester, current reviewer eligibility, destination and approval at dispatch.
 - Persist intent identity, worker claims, attempts, receipts and correlated audit events; preserve uncertainty instead of silently retrying a possible purchase.
 - Validate a versioned Business v1 contract, including downstream deduplication and authoritative operation lookup.
 - Test business effects and audit history alongside API responses, browser behavior, real loopback TLS failure and recovery.
 - Retain reproducible source/image/tool evidence, explicit skips and unresolved security findings. Functional CI is not security acceptance.
+
+The 216-function catalogue is a secondary design preview, not a claim that every function is delivered. The roadmap records implemented and partial boundaries.
 
 These are inspectable repository artifacts, not claims of customer adoption, employment delivery, savings or institutional certification. The selected journey is manually initiated; a model does not autonomously decide or approve this purchase. Retrieved policy text is supporting evidence, not automatically included in the action's approval hash.
 
