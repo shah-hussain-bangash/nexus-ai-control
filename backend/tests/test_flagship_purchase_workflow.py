@@ -9,7 +9,7 @@ from conftest import identifiers, assign_staging, auth
 from nexus.app import create_app
 from nexus.business_connector import HTTPBusiness
 from nexus.business_reference import ReferenceBusinessStore, create_reference_gateway
-from nexus.db import Action, Audit, Approval, Grant, Policy, User, now
+from nexus.db import Action, Audit, Approval, EnvironmentAssignment, Grant, Policy, User, now
 from nexus.security import password_hash
 from nexus.worker import run_once
 from test_business_reference import reference, counts, TOKEN
@@ -138,7 +138,7 @@ def test_flagship_purchase_authorized_evidence_review_and_reopened_reconciliatio
     finally:recovered.state.engine.dispose()
 
 
-@pytest.mark.parametrize('change',['expiry','payload','policy','grant'])
+@pytest.mark.parametrize('change',['expiry','payload','policy','grant','reviewer_inactive','reviewer_permission','reviewer_membership','reviewer_missing','self_review'])
 def test_flagship_dispatch_revalidation_never_reaches_reference_effect(ctx,reference,monkeypatch,change):
     store,gateway,_=reference;settings,connector,calls=binding(ctx,gateway,monkeypatch,mode='normal')
     client=ctx['client'];owner=login(client,'owner@nexus.local')
@@ -152,6 +152,14 @@ def test_flagship_dispatch_revalidation_never_reaches_reference_effect(ctx,refer
         if change=='payload':row.envelope={**row.envelope,'arguments':{**row.envelope['arguments'],'amount':'1.00'}}
         if change=='policy':db.scalar(select(Policy).where(Policy.org_id==row.org_id,Policy.active==1)).version+=1
         if change=='grant':db.delete(db.scalar(select(Grant).where(Grant.agent_id==row.agent_id,Grant.tool_id==row.tool_id,Grant.scope=='purchase:create')))
+        if change.startswith('reviewer_') or change=='self_review':
+            approved=db.scalar(select(Approval).where(Approval.action_id==row.id))
+            reviewer=db.get(User,approved.approver_id)
+            if change=='reviewer_inactive':reviewer.active=0
+            if change=='reviewer_permission':reviewer.role='auditor'
+            if change=='reviewer_membership':db.delete(db.get(EnvironmentAssignment,(reviewer.id,row.org_id,row.env)))
+            if change=='reviewer_missing':approved.approver_id='missing-synthetic-reviewer'
+            if change=='self_review':approved.approver_id=row.requester_id
     assert run_once(ctx['db'],settings,connector)
     assert counts(store)==(0,0) and calls==[]
     with ctx['db']() as db:
