@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+> [Reviewer control follow-up](REVIEWER_CONTROL_CONTRAST_2026_12_10.md) fixes measured low contrast in the decision label and canonical-action disclosure. Local 27-case browser and 219 frontend/build checks pass; fresh hosted and final-image evidence is required for this new source. Earlier native/image reports retain their own revisions.
+
 > [Pillow inventory follow-up](NATIVE_PILLOW_INVENTORY_2026_12_10.md) adds the omitted renderer to the selected native measurements. Fresh hosted/image verification is pending; a93b255 below remains the prior assessed baseline until the new results complete. Application runtime and dependency pins are unchanged.
 
 - [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md): assessed source a93b255, current case study, all 11 assessed-source CI jobs passed, exact skips/image identities, screenshot-source equivalence and pending external acceptance.

@@ -12,6 +12,13 @@
 :root[data-appearance="light"] .dialog .field > span {
   color: #173853;
 }
+/* The reviewer panel keeps its navy background in both workspace themes. */
+:root[data-appearance] .dialog .review-controls .field > span {
+  color: #d3e5f7;
+}
+:root[data-appearance="light"] .dialog .review-layout > section:first-child > details > summary {
+  color: #254c6c;
+}
 :root {
   --read-body: 16px;
   --read-small: 14px;
