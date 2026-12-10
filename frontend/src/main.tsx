@@ -556,7 +556,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     const context = sessionContext.capture();
     setWorkspaceRefreshing(true);
     try {
-      const result = await readWorkspace((path) => api(path));
+      const result = await readWorkspace((path, signal) => api(path, "GET", undefined, undefined, signal));
       if (!workspaceRequests.current.accepts(ticket) || !sessionContext.current(context)) return;
       setData((previous) => ({ ...previous, ...result.values }));
       setLoadedResources((previous) => [...new Set([...previous, ...Object.keys(result.values) as WorkspaceResource[]])]);

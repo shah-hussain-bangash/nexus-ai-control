@@ -12,8 +12,28 @@ export const workspaceResources = [
 ] as const;
 export type WorkspaceResource = typeof workspaceResources[number]["key"];
 
-export async function readWorkspace(read: (path: string) => Promise<unknown>) {
-  const results = await Promise.allSettled(workspaceResources.map(async r => read("/v1/" + r.path)));
+export const WORKSPACE_READ_TIMEOUT_MS = 8000;
+
+export async function readWorkspace(
+  read: (path: string, signal: AbortSignal) => Promise<unknown>,
+  timeoutMs = WORKSPACE_READ_TIMEOUT_MS,
+) {
+  const results = await Promise.allSettled(workspaceResources.map(async r => {
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new Error("Workspace read deadline exceeded"));
+        controller.abort();
+      }, timeoutMs);
+    });
+    try {
+      // The race also bounds a reader that does not honor cancellation.
+      return await Promise.race([Promise.resolve().then(() => read("/v1/" + r.path, controller.signal)), deadline]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }));
   const values: Partial<Record<WorkspaceResource, any>> = {};
   const failed: WorkspaceResource[] = [];
   workspaceResources.forEach((resource, index) => {

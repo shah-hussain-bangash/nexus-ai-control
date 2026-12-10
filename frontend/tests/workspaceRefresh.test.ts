@@ -17,6 +17,39 @@ test("one failed source keeps healthy responses without exposing its error paylo
   assert.equal(Object.hasOwn(result.values, "operations"), false);
   assert.equal(JSON.stringify(result).includes("private diagnostic"), false);
 });
+
+test("a stalled read is aborted and cannot withhold healthy values or prevent a retry", async () => {
+  let stalledSignal: AbortSignal | undefined;
+  let finishLate!: (value: unknown) => void;
+  const result = await readWorkspace((path, signal) => {
+    if (path.endsWith("agents")) {
+      stalledSignal = signal;
+      return new Promise(resolve => { finishLate = resolve; });
+    }
+    return Promise.resolve(valid(path));
+  }, 15);
+  assert.equal(stalledSignal?.aborted, true);
+  assert.deepEqual(result.failed, ["agents"]);
+  assert.deepEqual(result.values.overview, { actions: 3, pending: 1 });
+  finishLate([{ name: "late stale value" }]);
+  await Promise.resolve();
+  assert.equal(Object.hasOwn(result.values, "agents"), false);
+  const recovered = await readWorkspace(async path => valid(path), 15);
+  assert.deepEqual(recovered.failed, []);
+  assert.deepEqual(recovered.values.agents, []);
+});
+
+test("fast reads release their deadline without later aborting their signals", async () => {
+  const signals: AbortSignal[] = [];
+  const result = await readWorkspace(async (path, signal) => {
+    signals.push(signal);
+    return valid(path);
+  }, 15);
+  await new Promise(resolve => setTimeout(resolve, 30));
+  assert.equal(signals.length, workspaceResources.length);
+  assert.equal(signals.some(signal => signal.aborted), false);
+  assert.deepEqual(result.failed, []);
+});
 test("malformed collections and unusable overview counts are failures, not empty data", async () => {
   const result = await readWorkspace(async path => path.endsWith("agents") ? {} : path.endsWith("overview") ? {} : valid(path));
   assert.deepEqual(result.failed, ["overview", "agents"]);

@@ -7,6 +7,38 @@ from playwright.sync_api import expect, sync_playwright
 from test_governed_purchase import workspace, sign_in, capture_evidence
 
 
+def test_stalled_registry_read_times_out_without_blocking_healthy_sources_and_recovers(workspace, record_testsuite_property):
+    origin,password,ledger,stop_worker,_=workspace;stop_worker()
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+        page=browser.new_page(viewport={'width':1440,'height':1000});errors=[];aborted=[];held=[]
+        page.on('pageerror',lambda error:errors.append(str(error)))
+        page.on('requestfailed',lambda request:aborted.append(request.url) if request.url.endswith('/v1/agents') else None)
+        stall=True
+        def registry(route):
+            if stall:held.append(route)
+            else:route.continue_()
+        page.route('**/v1/agents',registry)
+        sign_in(page,origin,'owner@nexus.local',password)
+        page.get_by_role('link',name='Agent registry',exact=True).click()
+        expect(page.get_by_role('heading',name='Loading workspace data…',exact=True)).to_be_visible()
+        expect(page.get_by_role('heading',name='Workspace data unavailable',exact=True)).to_be_visible(timeout=15000)
+        expect(page.get_by_role('alert')).to_contain_text('Agent registry')
+        expect(page.locator('.content-footer time')).to_have_count(1)
+        expect(page.get_by_role('button',name='Register agent',exact=True)).to_have_count(0)
+        assert len(held)==1 and len(aborted)==1
+        capture_evidence(page,'refresh-deadline-unavailable.png')
+        stall=False
+        page.get_by_role('button',name='Refresh workspace',exact=True).click()
+        expect(page.get_by_role('alert')).to_have_count(0)
+        expect(page.get_by_text('Procurement Atlas',exact=True)).to_be_visible()
+        capture_evidence(page,'refresh-deadline-recovered.png')
+        assert not errors and ledger.count()==0
+        record_testsuite_property('workspace_refresh.stalled_read_deadline_ms',8000)
+        record_testsuite_property('workspace_refresh.cancelled_registry_requests',len(aborted))
+        browser.close()
+
+
 def test_partial_reads_keep_healthy_and_cached_data_and_recover(workspace, record_testsuite_property):
     origin,password,ledger,stop_worker,_=workspace;stop_worker()
     with httpx.Client(base_url=origin,trust_env=False,timeout=10) as client:
