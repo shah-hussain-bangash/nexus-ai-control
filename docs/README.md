@@ -1,22 +1,22 @@
 # Current documentation — 0.16.2 candidate
 
-- [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md): assessed source a93b255, current case study, CI/image identities, screenshot-source equivalence and pending external acceptance.
+- [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md): assessed source a93b255, current case study, all 11 assessed-source CI jobs passed, exact skips/image identities, screenshot-source equivalence and pending external acceptance.
 
-> [Hosted follow-up](HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Latest-head outcomes are tracked in PR120.
+> [Hosted follow-up](HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Assessed-source completion is in the release evidence map; documentation heads have separate scopes.
 
 - [GitHub publication and current review](GITHUB_PUBLICATION_2026_12_10.md): PR120, security PR2, archived testing draft and fresh remote reconciliation.
 
 - [Current procurement UI evidence](PROCUREMENT_FORM_READABILITY.md): readable labels, final candidate captures and 23 browser scenarios; earlier records retain their revision scopes.
 
-- [Procurement submission recovery](PROCUREMENT_SUBMISSION_RECOVERY.md): current UI source, retained inputs, safe unchanged retry, delayed-navigation fix and 19 browser scenarios.
+- [Procurement submission recovery](PROCUREMENT_SUBMISSION_RECOVERY.md): current UI source, retained inputs, unchanged retry guidance, delayed-navigation fix and 19 browser scenarios in that earlier milestone.
 
 - [Dialog header follow-up](CONSOLE_DIALOG_HEADER.md): opaque sticky headers, theme contrast, keyboard close and 17 browser scenarios; earlier backend evidence keeps its source scope.
 
 - [Integrated procurement candidate — 10 December 2026](PROCUREMENT_RELEASE_CANDIDATE_2026_12_10.md): PR compatibility/disposition, final-source checks, workflow/recovery, usability/operations and release gates.
 - [Bounded actual-model evaluation](BOUNDED_AI_EVALUATION_2026_12_10.md): frozen English/Arabic controls, local model identity, citations, timing/usage and pending independent review.
-- [Image reconciliation](acceptance/IMAGE_RECONCILIATION_2026_12_10.md): separate default/experimental histories and unavailable final image evidence.
+- [Image reconciliation](acceptance/IMAGE_RECONCILIATION_2026_12_10.md): historical local image-access failure and older default/experimental scopes; the release map links current assessed images.
 
-- [Current consolidated review — 10 December 2026](CURRENT_REVIEW_2026_12_10.md): current combined package, revision-scoped results, integrity audit, demonstration and remaining gates. Older milestone records below retain their original dates and source scopes.
+- [Earlier consolidated review — 10 December 2026](CURRENT_REVIEW_2026_12_10.md): current combined package, revision-scoped results, integrity audit, demonstration and remaining gates. Older milestone records below retain their original dates and source scopes.
 
 - [Observed configuration summaries](CONFIGURATION_SUMMARY_STATUS.md): unavailable and cached settings/operations, honest pending count and browser evidence.
 

@@ -1,20 +1,18 @@
 # NEXUS AI Control
 
-**Assessed release:** `a93b255b2129d9588d2557cfd59d932798e9e5b1`, schema 12. [Current case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) and [revision/evidence map](docs/RELEASE_EVIDENCE_MAP_2026_12_10.md) bind procurement, screenshots, CI and acceptance boundaries to that immutable source. Later documentation commits are separate from the tested application/image.
-
-> [Hosted follow-up](docs/HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Latest-head outcomes are tracked in PR120.
-
-**GitHub review:** [Consolidated draft PR #120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) is published. [Publication and companion evidence](docs/GITHUB_PUBLICATION_2026_12_10.md) distinguishes ongoing hosted checks from the source-bound local results below. No merge or deployment; adoption HOLD.
-
 **A governed execution control plane: turn a proposed business action into an independently reviewed, permission-checked operation with recoverable evidence.**
 
 AI agents can propose purchases or retrieve enterprise documents. The engineering problem is controlling what they may read and change, proving who approved the exact request, and handling a timeout when the business effect may already exist. NEXUS implements that boundary with a React/TypeScript console, FastAPI, durable SQL state, policy evaluation and a separately operated worker.
 
 **Flagship workflow:** a synthetic USD 12,500 purchase for `SUP-DEMO-104`. An authenticated requester retrieves authorized procurement evidence, submits the purchase, an independent reviewer approves its fingerprint/policy/expiry, and the worker revalidates before dispatch. A lost response remains unknown until the original operation is reconciled. The tested recovery scenario produces one downstream synthetic purchase, without an automatic second write. This is not a general exactly-once guarantee.
 
-[Walkthrough and connector contract](docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Workflow evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) · [Architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
+**Assessed application release:** `a93b255b2129d9588d2557cfd59d932798e9e5b1`, schema 12, console 0.16.2. [All 11 CI jobs passed](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48531402656): Python 3.12/3.14 each 2,731 passed/22 skipped; PostgreSQL 2,712 passed/17 skipped plus 24 recovery cases passed; browser 23 passed/0 skipped; Windows 22 passed/1 skipped; Node 22/24 each 219 checks/build; OPA, Compose and separate image gates passed. These platform suites overlap. [Raw completion receipt](https://github.com/shah-hussain-bangash/ai-security-governance/blob/61e931648c357aa631e13ba0f25a52c77bbd8eac/projects/nexus-ai-control/evidence/procurement-publication-2026-12-10/ci-completion.json).
 
-**Local candidate — 10 December 2026:** [Current procurement UI evidence](docs/PROCUREMENT_FORM_READABILITY.md), source `41d8cc0580d4c5c979affde80019ffb9557bd1b2`, passed 219 frontend checks/build and 23 browser scenarios. Includes unchanged submission retry, preserved navigation, readable light-theme field labels and opaque evidence headers. Backend runtime/tests/pins/workflows are unchanged from the [integrated candidate](docs/PROCUREMENT_RELEASE_CANDIDATE_2026_12_10.md) at 1b8ea07 (2,722 passes/31 skips), not rerun here. Exact-tree CI, current image/digest/scan and independent/external acceptance remain open. No merge, primary upgrade or deployment.
+**Adoption HOLD:** the default image retains 57 High findings. Independent security/native provenance, bilingual/accessibility and authorized external acceptance remain open. [Current case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Revision/evidence map](docs/RELEASE_EVIDENCE_MAP_2026_12_10.md) · [Draft PR 120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120). Later Markdown-only review commits are separate from the assessed application/image. No merge, primary upgrade or deployment.
+
+[Walkthrough and connector contract](docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Earlier workflow baseline](docs/evidence/flagship-purchase-2026-12-07/README.md) · [Architecture](docs/ENTERPRISE_ARCHITECTURE.md) · [Production roadmap](docs/PRODUCTION_ROADMAP.md)
+
+**Historical local UI milestone:** [UI evidence and captures](docs/PROCUREMENT_FORM_READABILITY.md), source `41d8cc0`, passed 219 frontend checks/build and 23 browser scenarios. Its tracked frontend tree is identical at assessed release a93b255. Current hosted results and remaining gates are in the [release evidence map](docs/RELEASE_EVIDENCE_MAP_2026_12_10.md).
 
 [Action history](docs/ACTION_HISTORY.md) · [Approval history](docs/APPROVAL_HISTORY.md) · [Reference lookup](docs/HISTORY_REFERENCE_LOOKUP.md) · [Overview measurements](docs/OVERVIEW_AGGREGATION.md) · [Unknown attention](docs/OVERVIEW_ATTENTION.md) · [Unknown shortcut](docs/UNKNOWN_OUTCOME_SHORTCUT.md) · [Pending review shortcut](docs/PENDING_REVIEW_SHORTCUT.md)
 
@@ -54,11 +52,14 @@ The default local installation uses SQLite, reference policy and the built-in sy
 
 ## Run in a fresh local workspace
 
-Use a **new checkout/directory**. Do not run setup over an existing-account workspace for this demonstration. Review changes are stacked above unmerged PR115/116; follow the exact review revision and CI link in the evidence record rather than assuming `main` contains them. Current review schema is12; an older schema11 installation is separate.
+Use a **new checkout/directory**. Draft PR 120 consolidates the unmerged hardening/procurement stack and reviewer guard; main remains separate. Reproduce the assessed application source a93b255 in a fresh clone. Setup creates a new schema 12 synthetic workspace; an existing schema 11 installation remains separate and must not be upgraded for this demonstration.
 
-On Windows, install Python3.12+ and Node22/24, open the new repository folder in Cursor, then:
+The hosted matrix tests Python 3.12/3.14 and Node 22/24. On Windows, create a fresh checkout, select the assessed revision, then run setup:
 
 ```powershell
+git clone https://github.com/shah-hussain-bangash/nexus-ai-control.git nexus-procurement-demo
+cd nexus-procurement-demo
+git checkout --detach a93b255b2129d9588d2557cfd59d932798e9e5b1
 npm.cmd run setup
 npm.cmd start
 ```
@@ -72,11 +73,11 @@ Use the loopback URL and generated local app password printed by setup. Requeste
 3. Inspect the execution ledger and audit timeline. Show the matching amount, result, attempt count and synthetic business reference.
 4. Run the automated workflow suite below to demonstrate permission-aware retrieval, altered/expired approval rejection, grant revocation, timeout after commit, reopened-state reconciliation and zero duplicate effects. The browser test separately stops/restarts a real OS worker process. The real loopback HTTPS test separately exercises a connection closed after commit.
 
-![Independent review of a synthetic purchase, captured from the disposable browser test](docs/evidence/flagship-purchase-2026-12-07/independent-review.png)
+![Independent review of a synthetic purchase, captured from the disposable browser test](docs/evidence/purchase-labels-2026-12-10/independent-review.png)
 
-![Verified synthetic purchase and audit timeline after a new worker process starts](docs/evidence/flagship-purchase-2026-12-07/verified-action.png)
+![Recovered synthetic purchase and audit evidence after lost response](docs/evidence/purchase-labels-2026-12-10/verified-action-timeout_after_commit.png)
 
-Screenshots show only synthetic local records. They do not depict the timeout/reconciliation scenario or an external sandbox. [Exact walkthrough, scope distinctions and reproducible commands](docs/FLAGSHIP_PURCHASE_WORKFLOW.md).
+These final local captures show synthetic independent review and timeout/reconciliation evidence at UI source 41d8cc0. Its tracked frontend tree is identical at assessed release a93b255; the full hosted browser suite separately passed 23 cases. No external sandbox or production acceptance is depicted. [Exact walkthrough, scope distinctions and reproducible commands](docs/FLAGSHIP_PURCHASE_WORKFLOW.md).
 
 ## Reproduce the governance and failure checks
 
@@ -93,15 +94,15 @@ Use disposable test databases only; leave `NEXUS_TEST_DATABASE_URL` unset for SQ
 | Local synthetic reference | Actual NEXUS API/worker + Business v1 adapter, persisted reference gateway, ACL retrieval, independent review, unknown outcome and authoritative reconciliation | In-process test transport; no external TLS/customer endpoint |
 | Local loopback HTTPS | Actual TLS adapter; untrusted CA rejection; connection lost after one synthetic commit; original-result lookup | Disposable single-tenant test service, not a customer sandbox |
 | Browser and process | Separate browser sessions, real API and OS worker replacement, matching ledger result, one synthetic purchase, readable approval heading/explanation | Built-in synthetic ledger; no model/provider/customer called |
-| Hosted CI | Supported-version backend/frontend, PostgreSQL, browser, policy, image and lifecycle checks | Exact revision/artifacts and skips in [dated evidence](docs/evidence/flagship-purchase-2026-12-07/README.md) |
+| Hosted CI | Supported-version backend/frontend, PostgreSQL, browser, policy, image and lifecycle checks | Assessed source a93b255; [raw reports, hashes and per-test skips](https://github.com/shah-hussain-bangash/ai-security-governance/blob/61e931648c357aa631e13ba0f25a52c77bbd8eac/projects/nexus-ai-control/evidence/procurement-publication-2026-12-10/ci-completion.json) |
 | External sandbox / production | [Acceptance plan](docs/acceptance/EXTERNAL_SANDBOX_VERIFICATION.md) | **Pending** approved system, scoped credentials and authoritative downstream evidence |
 
 ## Release risks and acceptance gates
 
-The baseline `4e42cad` passed11 CI jobs on7December2026. Its hosted experimental candidate still reported189 Medium/6 Low findings; the default image had55 High findings, with exact source/image/database scopes in the [security review](https://github.com/shah-hussain-bangash/ai-security-governance/blob/e01782d6e14e4af3c3a184c5641e76a3156c52de/projects/nexus-ai-control/README.md). Those are historical baseline measurements, not automatically a scan of this change. No suppression, waiver or security acceptance is implied. The current evidence record identifies subsequent CI/scans and differences.
+The baseline `4e42cad` passed 11 CI jobs on 7 December 2026. Its hosted experimental candidate still reported 189 Medium/6 Low findings; the default image had 55 High findings, with exact source/image/database scopes in the [security review](https://github.com/shah-hussain-bangash/ai-security-governance/blob/e01782d6e14e4af3c3a184c5641e76a3156c52de/projects/nexus-ai-control/README.md). Those are historical baseline measurements, not automatically a scan of this change. No suppression, waiver or security acceptance is implied. The [current assessed-source receipt](https://github.com/shah-hussain-bangash/ai-security-governance/blob/61e931648c357aa631e13ba0f25a52c77bbd8eac/projects/nexus-ai-control/evidence/procurement-publication-2026-12-10/README.md) records the new default/experimental images and findings separately.
 
 Remaining gates: supported vulnerability fixes and native-build provenance; approved external sandbox/resource mapping; institutional identity/MFA and offboarding; managed secrets/rotation and enforced egress; representative AI-quality, accessibility, sustained-load, alerting and deployment recovery/RPO/RTO acceptance. [Risk triage](docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md) · [Incident runbook](docs/operations/governed-execution-incident-runbook.md).
 
-The generated roadmap currently lists1 implemented workstream awaiting acceptance and 17 partial workstreams. The18-area/216-function catalogue and `demo-preview` are design previews, not216 working services. The authenticated application, synthetic contract exercises, optional model controls and unimplemented external acceptance are distinct. [Documentation index](docs/README.md) · [Earlier demonstration history](docs/FLAGSHIP_DEMO_GUIDE.md).
+The generated roadmap currently lists 1 implemented workstream awaiting acceptance and 17 partial workstreams. The 18-area/216-function catalogue and `demo-preview` are design previews, not 216 working services. The authenticated application, synthetic contract exercises, optional model controls and unimplemented external acceptance are distinct. [Documentation index](docs/README.md) · [Earlier demonstration history](docs/FLAGSHIP_DEMO_GUIDE.md).
 
 **Local portfolio/pilot evidence, not complete production readiness.** Existing-account data/settings are preserved; no cloud deployment, paid provisioning or customer integration is implied.

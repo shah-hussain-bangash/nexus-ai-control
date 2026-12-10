@@ -4,7 +4,7 @@ Shah Hussain Bangash · [Source and draft review](https://github.com/shah-hussai
 
 NEXUS controls one business decision from an authenticated purchase proposal through policy evaluation, independent approval, queued execution, receiver acknowledgement and correlated audit evidence. The main engineering challenge is preserving authority and handling an uncertain purchase without blindly repeating it.
 
-**Release under assessment:** `a93b255b2129d9588d2557cfd59d932798e9e5b1`, schema 12, console 0.16.2. [Revision/evidence map](../RELEASE_EVIDENCE_MAP_2026_12_10.md) · [Hosted run 48531402656](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48531402656). Adoption HOLD. Documentation revisions can follow this immutable application source; they do not constitute a newly tested image or deployment.
+**Release under assessment:** `a93b255b2129d9588d2557cfd59d932798e9e5b1`, schema 12, console 0.16.2. [Revision/evidence map](../RELEASE_EVIDENCE_MAP_2026_12_10.md) · [Hosted run 48531402656](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48531402656). All 11 jobs completed successfully; [raw reports and exact per-test skips](https://github.com/shah-hussain-bangash/ai-security-governance/blob/61e931648c357aa631e13ba0f25a52c77bbd8eac/projects/nexus-ai-control/evidence/procurement-publication-2026-12-10/ci-completion.json) are retained. Adoption HOLD. Documentation revisions can follow this immutable application source; they do not constitute a newly tested image or deployment.
 
 ## Business problem and bounded demonstration
 
@@ -82,7 +82,7 @@ Missing/deleted source requests are withheld by application gates; those are not
 
 ## Operational measurements and limits
 
-The earlier source-bound local run at 1b8ea07 passed 2,722 backend cases with 31 skips. Direct backend runtime/tests, requirements and workflows are unchanged at the assessed release; current hosted backend/PostgreSQL results must be read from their own run, not inferred from those local counts.
+The earlier source-bound local run at 1b8ea07 passed 2,722 backend cases with 31 skips. Direct backend runtime/tests, requirements and workflows are unchanged at the assessed release; the assessed-source hosted matrices separately passed 2,731/22 skipped on each Python version and 2,712/17 skipped on PostgreSQL, with 24/0 skipped recovery cases. The reports overlap and are not summed as unique coverage.
 
 One bounded 32-action/4-worker exercise measured 3.088s elapsed, end-to-end p95 2252.36ms, submission p95 800.302ms and 10.361 actions/s with zero recorded action errors. It used in-process SQLite and amounts below the independent-approval threshold. It excludes network and human review latency and is not capacity/soak acceptance.
 
