@@ -738,6 +738,10 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     observability: ["actions"],
   };
   const blockedResources = (dependencies[page] || []).filter(key => !loadedResources.includes(key));
+  const settingsLoaded = loadedResources.includes("settings");
+  const operationsLoaded = loadedResources.includes("operations");
+  const pendingLabel = !loadedResources.includes("overview") ? "Pending approvals count unavailable" :
+    `${pending} pending approvals${refreshFailures.includes("overview") ? " (last loaded; refresh failed)" : ""}`;
   const title = nav.find((n) => n[0] === page)?.[1] || "Overview";
   const descriptions: Row = {
     product:
@@ -964,7 +968,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 <Icon size={18} />
                 <span>{label}</span>
                 {key === "approvals" && pending > 0 && (
-                  <b className="nav-count">{pending}</b>
+                  <b className="nav-count" title={pendingLabel}>{pending}</b>
                 )}
               </a>
             </React.Fragment>
@@ -974,14 +978,13 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
           <div className="protected">
             <ShieldCheck size={19} />
             <div>
-              <strong>Governance is active</strong>
+              <strong>{!settingsLoaded ? "Policy configuration unavailable" : refreshFailures.includes("settings") ? "Policy configuration cached" : "Policy configuration"}</strong>
               <small>
-                {!loadedResources.includes("settings") ? "Policy engine unavailable" : data.settings.policy_engine === "opa"
-                  ? "OPA enforcement"
+                {!settingsLoaded ? "Policy engine unavailable" : data.settings.policy_engine === "opa"
+                  ? "OPA policy engine"
                   : "Reference policy engine"}
               </small>
             </div>
-            <span className="status-dot" />
           </div>
           <div className="profile">
             <span className="avatar">
@@ -1070,7 +1073,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
             </span>
             <button
               className="icon-btn notification"
-              aria-label={`${pending} pending approvals`}
+              aria-label={pendingLabel}
+              title={pendingLabel}
               onClick={() => go(PENDING_REVIEWS_ROUTE)}
             >
               <Bell size={19} />
@@ -1827,6 +1831,10 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 </div>
                 <ShieldCheck size={76} strokeWidth={1} />
               </section>
+              {(!operationsLoaded || refreshFailures.includes("operations")) && (
+                <p role="status">{operationsLoaded ? "Last loaded operations summary; refresh failed." : workspaceRefreshing ? "Loading operations summary…" : "Operations summary unavailable. Refresh workspace to retry."}</p>
+              )}
+              {operationsLoaded && (<>
               <div className="readiness-grid">
                 {(data.operations.checks || []).map((check: Row) => (
                   <section className="panel readiness-card" key={check.name}>
@@ -1845,8 +1853,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 <div>
                   <h2>Expired-record maintenance</h2>
                   <p>
-                    {loadedResources.includes("operations") ? (data.operations.expired_sessions ?? 0) : "Unavailable"} expired sessions ·{" "}
-                    {loadedResources.includes("operations") ? (data.operations.expired_exports ?? 0) : "Unavailable"} expired exports in
+                    {data.operations.expired_sessions} expired sessions ·{" "}
+                    {data.operations.expired_exports} expired exports in
                     this workspace.
                   </p>
                   <p>
@@ -1857,6 +1865,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 </div>
                 <code>python -m nexus.cli maintenance</code>
               </section>
+              </>)}
             </div>
           )}
           {page === "settings" && (
@@ -1871,25 +1880,29 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 />
               </Suspense>
               <SecretInputStatus key={recoveryPanelKey(me)} me={me} />
+              {(!settingsLoaded || refreshFailures.includes("settings")) && (
+                <p role="status">{settingsLoaded ? "Last loaded workspace settings; refresh failed." : workspaceRefreshing ? "Loading workspace settings…" : "Workspace settings unavailable. Refresh workspace to retry."}</p>
+              )}
               <div className="settings-grid">
                 <section className="panel settings-card">
                   <h2>Environment & controls</h2>
+                  {settingsLoaded ? (
                   <dl>
                     {[
                       ["Environment", me.environment],
-                      ["Runtime", friendly(data.settings.mode || "local")],
+                      ["Runtime", typeof data.settings.mode === "string" && data.settings.mode ? friendly(data.settings.mode) : "Unavailable"],
                       ["Policy engine", data.settings.policy_engine],
-                      ["Database", data.settings.database],
-                      ["Data", "Synthetic only"],
+                      ["Database", typeof data.settings.database === "string" && data.settings.database ? data.settings.database : "Unavailable"],
+                      ["Data", me.synthetic ? "Synthetic only" : "HTTP business"],
                       [
                         "SSO",
-                        data.settings.identity?.sso_configured
+                        typeof data.settings.identity?.sso_configured !== "boolean" ? "Unavailable" : data.settings.identity.sso_configured
                           ? "Configured"
                           : "Not configured",
                       ],
                       [
                         "Schema version",
-                        String(data.settings.identity?.schema_version || 3),
+                        Number.isSafeInteger(data.settings.identity?.schema_version) && data.settings.identity.schema_version > 0 ? String(data.settings.identity.schema_version) : "Unavailable",
                       ],
                       ["PKCE", "S256 / server-side state"],
                     ].map(([a, b]) => (
@@ -1899,6 +1912,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                       </div>
                     ))}
                   </dl>
+                  ) : <p>Configuration values have not loaded.</p>}
                 </section>
                 <section className="panel settings-card">
                   <h2>Implementation boundaries</h2>
@@ -1906,11 +1920,11 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                     Build status is explicit, so the interface never implies an
                     integration is live.
                   </p>
-                  <ul>
+                  {settingsLoaded ? <ul>
                     {(data.settings.limitations || []).map((v: string) => (
                       <li key={v}>{v}</li>
                     ))}
-                  </ul>
+                  </ul> : <p>Implementation boundaries have not loaded.</p>}
                   <a
                     className="text-btn"
                     href="/api/docs"
