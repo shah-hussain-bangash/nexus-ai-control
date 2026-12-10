@@ -1,12 +1,8 @@
 # Current documentation — 0.16.2 candidate
 
-> [Final procurement dialog follow-up](DIALOG_DISCLOSURE_CONTRAST_2026_12_10.md) covers the purchase disclosure alongside reviewer controls. Local 27 browser cases and 219 frontend checks/build pass; final-source hosted and image checks are pending. Earlier results retain their exact source scopes.
+- [Current NEXUS testing update draft](companion-updates/testing-procurement-409cf90-draft.md): archived repository rechecked; proposed current-source section only, no archived-repository write.
 
-> [Reviewer control follow-up](REVIEWER_CONTROL_CONTRAST_2026_12_10.md) fixes measured low contrast in the decision label and canonical-action disclosure. Local 27-case browser and 219 frontend/build checks pass; fresh hosted and final-image evidence is required for this new source. Earlier native/image reports retain their own revisions.
-
-> [Pillow inventory follow-up](NATIVE_PILLOW_INVENTORY_2026_12_10.md) adds the omitted renderer to the selected native measurements. Fresh hosted/image verification is pending; a93b255 below remains the prior assessed baseline until the new results complete. Application runtime and dependency pins are unchanged.
-
-- [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md): assessed source a93b255, current case study, all 11 assessed-source CI jobs passed, exact skips/image identities, screenshot-source equivalence and pending external acceptance.
+- [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md): assessed source 409cf90, current case study, all 11 assessed-source CI jobs passed, exact skips/image identities, screenshot-source equivalence and pending external acceptance.
 
 > [Hosted follow-up](HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Assessed-source completion is in the release evidence map; documentation heads have separate scopes.
 

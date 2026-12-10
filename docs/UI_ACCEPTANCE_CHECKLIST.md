@@ -1,6 +1,6 @@
 # UI acceptance checklist — 0.9.0
 
-> Current assessed source: `a93b255b2129d9588d2557cfd59d932798e9e5b1`, schema 12. [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md) links the exact-source hosted checks, final UI captures and separate default/experimental image records. The dated material below retains its original scope; it is not current customer/production acceptance.
+> Current assessed source: `409cf909b45505c3028e57ade63c28e815c6a32c`, schema 12. [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md) links the exact-source hosted checks, final UI captures and separate default/experimental image records. The dated material below retains its original scope; it is not current customer/production acceptance.
 
 ## Verified in this release
 

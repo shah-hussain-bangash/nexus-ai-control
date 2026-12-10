@@ -1,5 +1,7 @@
 # Procurement dialog disclosures — 10 December 2026
 
+**Completed final-source verification:** application `409cf909b45505c3028e57ade63c28e815c6a32c` passed all 11 hosted jobs. [Release map](RELEASE_EVIDENCE_MAP_2026_12_10.md) links the exact CI checkout/tree, six raw reports/skips, final screenshots and the new default/experimental images, scans and native proof. Earlier preparation paragraphs retain their original scope. No production acceptance; adoption HOLD.
+
 **Fresh committed-source captures:** application `409cf909b45505c3028e57ade63c28e815c6a32c` was rebuilt on a clean checkout; all 11 selected capture checks passed, zero failures/errors/skips. [Receipt and 24 sanitized screenshots](evidence/procurement-409cf90-captures-2026-12-10/receipt.json) include the now-readable purchase disclosure, reviewer controls and synthetic recovery/worker restart. These overlap the full 27-case browser suite.
 
 The reviewer correction exposed a matching gap in the purchase form's enabled **Synthetic failure scenario** disclosure. Its light-theme text measured 1.58:1 against white at 1440/390. The prior purchase-field check selected only label spans and missed that control. Extending its selector and requiring the disclosure to be present produces two expected light-theme failures; both dark variants pass. [Retained baseline and fixed evidence](evidence/dialog-disclosure-contrast-2026-12-10/receipt.json).

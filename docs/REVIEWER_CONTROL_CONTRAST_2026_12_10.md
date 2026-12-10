@@ -1,5 +1,7 @@
 # Reviewer control contrast — 10 December 2026
 
+**Completed exact-source hosted verification:** application `409cf909b45505c3028e57ade63c28e815c6a32c` passed all 11 jobs, including 27 browser cases. [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md) links fresh images/scans, exact skips, current native publisher evidence and pending independent/external gates. Preparation statements below keep their earlier scope. Adoption HOLD.
+
 **Fresh committed-source captures:** [receipt and 24 sanitized screenshots](evidence/procurement-409cf90-captures-2026-12-10/receipt.json) were produced after a new production build on clean source `409cf909b45505c3028e57ade63c28e815c6a32c`. All 11 selected capture checks passed, zero skips/failures/errors; they overlap the earlier full 27-case suite. This subsequent artifact-only publication is separate from that tested source. Current screenshots supersede earlier captures for the final source; older captures retain their own source scope.
 
 **Fresh committed-source captures:** [receipt and 24 sanitized screenshots](evidence/reviewer-current-captures-2026-12-10/receipt.json) were produced after a new production build on clean source `ce54d0e0943ecfe4bf817592678c1b62c7cb6f92`. All 11 selected capture checks passed, zero skips/failures/errors; they overlap the earlier full 27-case suite. This subsequent artifact-only publication is separate from that tested source. Referenced logs excluded by ignore rules in the first evidence commit are included explicitly in this follow-up.
