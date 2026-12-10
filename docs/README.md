@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Current consolidated review — 10 December 2026](CURRENT_REVIEW_2026_12_10.md): current combined package, revision-scoped results, integrity audit, demonstration and remaining gates. Older milestone records below retain their original dates and source scopes.
+
 - [Observed configuration summaries](CONFIGURATION_SUMMARY_STATUS.md): unavailable and cached settings/operations, honest pending count and browser evidence.
 
 - [Workspace read deadlines](WORKSPACE_READ_DEADLINES.md): bounded summary reads, cancellation, recovery and source-bound browser evidence.
@@ -8,7 +10,7 @@
 
 - [Console footer metadata](CONSOLE_FOOTER_METADATA.md): package-derived console version, overview-only date/time scope, unavailable state and mobile/browser evidence.
 
-- [Integrated retest on the direct-worker revision](INTEGRATED_RETEST_2026_12_07.md): latest full local backend/frontend/browser results, explicit skips, native case outcomes and historical failure boundaries.
+- [Integrated retest on the direct-worker revision](INTEGRATED_RETEST_2026_12_07.md): historical full local backend/frontend/browser results, explicit skips, native case outcomes and historical failure boundaries.
 
 - [Direct Windows venv worker supervision](DIRECT_WORKER_SUPERVISION.md): launcher process identity, venv preservation, strict native checks and remaining acceptance boundaries.
 
@@ -16,23 +18,23 @@
 
 - [Consolidated local regression and review handoff](LOCAL_REVIEW_HANDOFF.md): full-run failure/skips, same-source frontend/browser checks, native diagnostics and portable review evidence.
 
-- [Pending-review attention shortcuts](PENDING_REVIEW_SHORTCUT.md): latest local UI milestone; three pending entry points, repeat navigation, recorded-decision access and browser evidence.
+- [Pending-review attention shortcuts](PENDING_REVIEW_SHORTCUT.md): dated UI milestone; three pending entry points, repeat navigation, recorded-decision access and browser evidence.
 
-- [Unknown-outcome attention shortcut](UNKNOWN_OUTCOME_SHORTCUT.md): latest local UI milestone; automatic initial outcome filter, reload/back/forward and ordinary ledger entry evidence.
+- [Unknown-outcome attention shortcut](UNKNOWN_OUTCOME_SHORTCUT.md): dated UI milestone; automatic initial outcome filter, reload/back/forward and ordinary ledger entry evidence.
 
-- [Full-history unknown attention counts](OVERVIEW_ATTENTION.md): latest local UI milestone; full-scope server count, missing-versus-zero handling and older-than100 browser evidence.
+- [Full-history unknown attention counts](OVERVIEW_ATTENTION.md): dated UI milestone; full-scope server count, missing-versus-zero handling and older-than100 browser evidence.
 
-- [SQL overview aggregation](OVERVIEW_AGGREGATION.md): latest local backend milestone, preserved overview contract, bounded ORM loads and same-fixture evidence.
+- [SQL overview aggregation](OVERVIEW_AGGREGATION.md): dated backend milestone, preserved overview contract, bounded ORM loads and same-fixture evidence.
 
-- [Explicit request-reference lookup](HISTORY_REFERENCE_LOOKUP.md): latest local application milestone; additive indexed ID filters, short-reference collision handling, source-bound tests and disposable measurements.
+- [Explicit request-reference lookup](HISTORY_REFERENCE_LOOKUP.md): dated application milestone; additive indexed ID filters, short-reference collision handling, source-bound tests and disposable measurements.
 
 - [History query measurements and PostgreSQL handoff](HISTORY_QUERY_EVALUATION.md): current local verification tool, measured fixture/query-plan boundaries, temporary index findings and explicit PostgreSQL access dependency. Application runtime unchanged.
 
-- [Bounded approval history and deadline-aware review](APPROVAL_HISTORY.md): latest local milestone, lazy expiry/decision boundaries, measured amount-text correction, browser evidence and acceptance dependencies.
+- [Bounded approval history and deadline-aware review](APPROVAL_HISTORY.md): dated milestone, lazy expiry/decision boundaries, measured amount-text correction, browser evidence and acceptance dependencies.
 
-- [Full action-history search and pagination](ACTION_HISTORY.md): latest local milestone, endpoint contract, older-than100 reproduction, browser evidence and acceptance boundaries.
+- [Full action-history search and pagination](ACTION_HISTORY.md): dated milestone, endpoint contract, older-than100 reproduction, browser evidence and acceptance boundaries.
 
-- [7 December workspace clarity and acceptance](WORKSPACE_CLARITY_2026_12_07.md): latest local application revision, before/after UI, reproducible synthetic workflow, observed results and remaining dependencies. Historical numbered reports below keep their original revision scopes.
+- [7 December workspace clarity and acceptance](WORKSPACE_CLARITY_2026_12_07.md): dated application revision, before/after UI, reproducible synthetic workflow, observed results and remaining dependencies. Historical numbered reports below keep their original revision scopes.
 
 - [One bounded governed purchase workflow](FLAGSHIP_PURCHASE_WORKFLOW.md): contract, ACL retrieval, independent review, failure/reconciliation, browser worker restart and external acceptance gates. [Dated evidence](evidence/flagship-purchase-2026-12-07/README.md).
 

@@ -1,5 +1,7 @@
 # NEXUS AI Control enterprise architecture
 
+[Current consolidated review — 10 December 2026](CURRENT_REVIEW_2026_12_10.md) binds the latest UI and the historical full-backend scope, current package and remaining acceptance gates. This document retains its original milestone scope.
+
 [Overview aggregation follow-up](OVERVIEW_AGGREGATION.md) moves all-history totals and seven UTC chart buckets into SQL, with only six recent action records materialized. Authenticated scope remains explicit and context-bound. It adds no schema/index, expiry writer or worker; aggregate scans and PostgreSQL/load acceptance remain open.
 
 [Explicit reference lookup follow-up](HISTORY_REFERENCE_LOOKUP.md) adds request-ID equality/prefix predicates separately from broad text search, using existing ID indexes with no runtime schema/index migration. Scope and cursor binding still apply; the client requires server confirmation and exposes full references for collisions. New measurements and evidence have their own source scope; historical results below are preserved. PostgreSQL/hosted CI and deployment acceptance remain pending.
