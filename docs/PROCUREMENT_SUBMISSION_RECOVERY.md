@@ -1,5 +1,7 @@
 # Procurement submission recovery — 10 December 2026
 
+> Latest local UI and combined package: [Procurement form readability](PROCUREMENT_FORM_READABILITY.md), source 41d8cc0 with 23 browser passes. This report retains its original source/result scope.
+
 Tested UI source `a08a15983609b552a1a3644f54fcc9cc05885549`; tree `6e1a78de7ed94ae823e5ad49fbf8dc7ed093b2f6`. [Receipt and artifact hashes](evidence/submission-recovery-2026-12-10/receipt.json).
 
 The purchase form now explains recovery after a submission error: entered values remain available, an unchanged retry reuses its request key, edited values create a separate intent, and a page reload clears local retry state. Check Execution ledger before replacing an uncertain request. The existing inline error alert remains visible. This is guidance over the existing in-memory intent-key registry, not persistent recovery across reloads.

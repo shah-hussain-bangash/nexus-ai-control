@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Current procurement UI evidence](PROCUREMENT_FORM_READABILITY.md): readable labels, final candidate captures and 23 browser scenarios; earlier records retain their revision scopes.
+
 - [Procurement submission recovery](PROCUREMENT_SUBMISSION_RECOVERY.md): current UI source, retained inputs, safe unchanged retry, delayed-navigation fix and 19 browser scenarios.
 
 - [Dialog header follow-up](CONSOLE_DIALOG_HEADER.md): opaque sticky headers, theme contrast, keyboard close and 17 browser scenarios; earlier backend evidence keeps its source scope.

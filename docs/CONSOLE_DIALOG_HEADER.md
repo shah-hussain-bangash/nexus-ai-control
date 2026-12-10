@@ -1,5 +1,7 @@
 # Opaque, readable evidence-dialog headers
 
+> Latest local UI and combined package: [Procurement form readability](PROCUREMENT_FORM_READABILITY.md), source 41d8cc0 with 23 browser passes. This report retains its original source/result scope.
+
 > Superseding local review: [Submission recovery](PROCUREMENT_SUBMISSION_RECOVERY.md) records the later UI source and 19 browser scenarios. This record retains its historical revision and package scope.
 
 UI source `bdfd66ce1187b45eb388f44760ce28fc7266a980`, tree `75a949e881a28a03fd0ed2283a838eb04e6e6574`, extends `8a559befdc78081482e3596038798edf8a7cc445` on 10 December 2026. [Receipt and raw reports](evidence/dialog-header-2026-12-10/receipt.json). Frontend/build/focused checks preceded the commit on the same final working bytes; the full 17 browser selection ran on this clean committed source. No backend runtime changes.
