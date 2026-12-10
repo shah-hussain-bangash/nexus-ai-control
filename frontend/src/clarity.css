@@ -1,4 +1,14 @@
 /* Readable by default, with a user-selectable light workspace and navy identity. */
+/* Sticky dialog headings must cover the content scrolling underneath them. */
+.dialog > .dialog-head {
+  background: #0b2342;
+}
+:root[data-appearance="light"] .dialog > .dialog-head {
+  background: #fff;
+}
+:root[data-appearance="light"] .dialog > .dialog-head :is(.eyebrow, .icon-btn) {
+  color: #24536d;
+}
 :root {
   --read-body: 16px;
   --read-small: 14px;
