@@ -9,6 +9,9 @@
 :root[data-appearance="light"] .dialog > .dialog-head :is(.eyebrow, .icon-btn) {
   color: #24536d;
 }
+:root[data-appearance="light"] .dialog .field > span {
+  color: #173853;
+}
 :root {
   --read-body: 16px;
   --read-small: 14px;
