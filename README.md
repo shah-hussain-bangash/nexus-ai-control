@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+**GitHub review:** [Consolidated draft PR #120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) is published. [Publication and companion evidence](docs/GITHUB_PUBLICATION_2026_12_10.md) distinguishes ongoing hosted checks from the source-bound local results below. No merge or deployment; adoption HOLD.
+
 **A governed execution control plane: turn a proposed business action into an independently reviewed, permission-checked operation with recoverable evidence.**
 
 AI agents can propose purchases or retrieve enterprise documents. The engineering problem is controlling what they may read and change, proving who approved the exact request, and handling a timeout when the business effect may already exist. NEXUS implements that boundary with a React/TypeScript console, FastAPI, durable SQL state, policy evaluation and a separately operated worker.

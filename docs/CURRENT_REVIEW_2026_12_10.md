@@ -1,5 +1,7 @@
 # Current local review package — 10 December 2026
 
+> Publication update: [GitHub review record](GITHUB_PUBLICATION_2026_12_10.md). PR120 and security PR2 are published; earlier local-only statements retain their historical preparation scope. No merge or deployment.
+
 > Latest local UI and combined package: [Procurement form readability](PROCUREMENT_FORM_READABILITY.md), source 41d8cc0 with 23 browser passes. This report retains its original source/result scope.
 
 > Superseding local review: [Submission recovery](PROCUREMENT_SUBMISSION_RECOVERY.md) records the later UI source and 19 browser scenarios. This record retains its historical revision and package scope.

@@ -1,5 +1,7 @@
 # Readable procurement form and current candidate — 10 December 2026
 
+> Publication update: [GitHub review record](GITHUB_PUBLICATION_2026_12_10.md). PR120 and security PR2 are published; earlier local-only statements retain their historical preparation scope. No merge or deployment.
+
 **Tested source `41d8cc0580d4c5c979affde80019ffb9557bd1b2`, tree `d11b30ee64f3cad2e766535a18df97fea4495c46`, schema 12, console 0.16.2. Adoption HOLD.** [Receipt](evidence/purchase-labels-2026-12-10/receipt.json) · [Complete source identity inventory](evidence/purchase-labels-2026-12-10/source-manifest.json).
 
 The final screenshot review of [submission recovery](PROCUREMENT_SUBMISSION_RECOVERY.md) exposed pale purchase-form labels on a white light-theme dialog. The label text is a span inside a label; the existing light-theme rule styled its parent, while a more specific span rule retained a pale dark-theme color. A scoped `.dialog .field > span` light-theme color now makes those labels readable.

@@ -1,5 +1,7 @@
 # Governed procurement candidate — 10 December 2026
 
+> Publication update: [GitHub review record](GITHUB_PUBLICATION_2026_12_10.md). PR120 and security PR2 are published; earlier local-only statements retain their historical preparation scope. No merge or deployment.
+
 > Latest local UI and combined package: [Procurement form readability](PROCUREMENT_FORM_READABILITY.md), source 41d8cc0 with 23 browser passes. This report retains its original source/result scope.
 
 [Later UI follow-up](CONSOLE_DIALOG_HEADER.md) at `bdfd66c` resolves the scrolled-header overlap recorded below. It passed 219 frontend checks/build and 17 browser scenarios. This dated record and receipt retain their original 1b8ea07 source scope; independent accessibility/image/security/external acceptance remains open.
