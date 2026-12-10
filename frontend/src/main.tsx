@@ -507,6 +507,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     operations: {},
   });
   const workspaceRequests = useRef(new WorkspaceRefreshRequests());
+  const navigationVersion = useRef(0);
   const [loadedResources, setLoadedResources] = useState<WorkspaceResource[]>([]);
   const [refreshFailures, setRefreshFailures] = useState<WorkspaceResource[]>([]);
   const [workspaceRefreshing, setWorkspaceRefreshing] = useState(true);
@@ -590,6 +591,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
   }, [me]);
   function applyNavigation(target: string) {
     const next = new URL(target);
+    navigationVersion.current += 1;
     if (location.href !== target) window.history.pushState(null, "", target);
     const route = consoleRoute(next.hash);
     setPage(route.page);
@@ -2141,6 +2143,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   },
                 };
                 const fingerprint = JSON.stringify(body);
+                const submittedNavigation = navigationVersion.current;
+                const submittedContext = sessionContext.capture();
                 perform(
                   () =>
                     submitIntent(
@@ -2150,7 +2154,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                     ),
                   submissionMessage,
                 ).then((result) => {
-                  if (result) {
+                  if (result && sessionContext.current(submittedContext) &&
+                      navigationVersion.current === submittedNavigation) {
                     setFilter("all");
                     go(
                       result.status === "awaiting_approval"
@@ -2169,6 +2174,18 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   ? "This runner uses the local synthetic connector."
                   : "Approved requests can create records in the configured customer system. Review the destination in Runtime signals."}
               </StatusMessage>
+              {error && (
+                <div className="inline-note" role="status">
+                  <TriangleAlert size={17} />
+                  <span>
+                    Your entered values are kept here. If confirmation was lost,
+                    retry this form unchanged to reuse its request key. Edited
+                    values start a separate request; check Execution ledger before
+                    replacing an uncertain request. Local retry state is cleared
+                    by a page reload.
+                  </span>
+                </div>
+              )}
               <Field label="Requesting agent">
                 <select name="agent">
                   {data.agents
