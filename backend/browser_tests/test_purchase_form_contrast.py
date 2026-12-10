@@ -23,15 +23,16 @@ def test_purchase_field_labels_have_text_contrast(workspace,appearance,width,rec
           const rgb=value=>value.match(/[\d.]+/g).map(Number);
           const lum=color=>{const c=rgb(color).slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
           const a=lum(getComputedStyle(el).backgroundColor);
-          return [...el.querySelectorAll('.field > span')].map(node=>{
+          return [...el.querySelectorAll('.field > span, details.simulation > summary')].map(node=>{
             const b=lum(getComputedStyle(node).color);
             return {label:node.textContent,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
           });
         }""")
         assert len(metrics)>=6
+        assert any('Synthetic failure scenario' in m['label'] for m in metrics)
+        record_testsuite_property(f'purchase_labels.{appearance}.{width}',str(metrics))
         assert min(m['ratio'] for m in metrics)>=4.5,metrics
         assert dialog.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1')
         capture_evidence(page,f'purchase-labels-{appearance}-{width}.png')
         assert not errors and ledger.count()==0
-        record_testsuite_property(f'purchase_labels.{appearance}.{width}',str(metrics))
         browser.close()

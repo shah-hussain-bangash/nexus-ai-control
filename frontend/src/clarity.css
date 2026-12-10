@@ -16,7 +16,7 @@
 :root[data-appearance] .dialog .review-controls .field > span {
   color: #d3e5f7;
 }
-:root[data-appearance="light"] .dialog .review-layout > section:first-child > details > summary {
+:root[data-appearance="light"] .dialog summary {
   color: #254c6c;
 }
 :root {

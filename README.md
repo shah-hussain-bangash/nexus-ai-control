@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+> [Final procurement dialog follow-up](docs/DIALOG_DISCLOSURE_CONTRAST_2026_12_10.md) covers the purchase disclosure alongside reviewer controls. Local 27 browser cases and 219 frontend checks/build pass; final-source hosted and image checks are pending. Earlier results retain their exact source scopes.
+
 > [Reviewer control follow-up](docs/REVIEWER_CONTROL_CONTRAST_2026_12_10.md) fixes measured low contrast in the decision label and canonical-action disclosure. Local 27-case browser and 219 frontend/build checks pass; fresh hosted and final-image evidence is required for this new source. Earlier native/image reports retain their own revisions.
 
 > [Pillow inventory follow-up](docs/NATIVE_PILLOW_INVENTORY_2026_12_10.md) adds the omitted renderer to the selected native measurements. Fresh hosted/image verification is pending; a93b255 below remains the prior assessed baseline until the new results complete. Application runtime and dependency pins are unchanged.
