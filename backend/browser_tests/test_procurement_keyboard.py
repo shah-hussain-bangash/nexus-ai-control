@@ -35,6 +35,8 @@ def test_keyboard_navigation_dialog_focus_and_narrow_review_entry(workspace, rec
         review.focus();page.keyboard.press('Enter')
         expect(page.get_by_role('heading',name='Human approvals',exact=True)).to_be_visible()
         expect(page.locator('.sidebar')).to_have_class('sidebar ')
+        expect(page.locator('#workspace-content')).to_be_focused()
+        expect(page.locator('.sidebar')).not_to_be_in_viewport()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         capture_evidence(page,'candidate-keyboard-mobile.png')
         assert not errors and ledger.count()==0

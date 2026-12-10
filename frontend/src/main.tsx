@@ -598,6 +598,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     setFilter("all");
     setMobile(false);
     window.scrollTo(0, 0);
+    requestAnimationFrame(() => document.getElementById("workspace-content")?.focus({ preventScroll: true }));
   }
   useEffect(() => {
     const fn = (event: HashChangeEvent) => {
