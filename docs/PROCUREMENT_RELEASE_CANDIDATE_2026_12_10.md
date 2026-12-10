@@ -1,5 +1,7 @@
 # Governed procurement candidate — 10 December 2026
 
+[Later UI follow-up](CONSOLE_DIALOG_HEADER.md) at `bdfd66c` resolves the scrolled-header overlap recorded below. It passed 219 frontend checks/build and 17 browser scenarios. This dated record and receipt retain their original 1b8ea07 source scope; independent accessibility/image/security/external acceptance remains open.
+
 **Tested candidate `1b8ea07dda765fe624620be0d5f3fc0a37369643`, tree `1aad2bf16df795de9f98509241ca9f14d565f5a3`, schema 12, console 0.16.2. Adoption HOLD.** This isolated local branch integrates the hardening/procurement stack and PR119's dispatch-reviewer fix while preserving the earlier local history, supervision and UI work. The fresh observed main is `1497dbc58aa9e571400b753679ba149e14e9ec54`. [Exact receipt](evidence/procurement-candidate-2026-12-10/receipt.json) binds 635 tracked non-documentation paths, actual results, sanitized captures and retained unsuccessful attempts. A later evidence-only commit does not claim another application run; its patch/tree are in the external review manifest.
 
 ## Release compatibility and disposition

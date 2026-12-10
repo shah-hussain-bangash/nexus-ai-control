@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="17.055" timestamp="2026-12-10T14:13:31.646887+04:00" hostname="DESKTOP-48AI2L6"><properties><property name="dialog_header.dark.1440" value="{'alpha': 1, 'title': 14.774734077682744, 'eyebrow': 11.18161992165734, 'close': 10.275661215664943}" /><property name="dialog_header.light.390" value="{'alpha': 1, 'title': 12.159760585686636, 'eyebrow': 8.290101235260167, 'close': 8.290101235260167}" /><property name="dialog_header.dark.390" value="{'alpha': 1, 'title': 14.774734077682744, 'eyebrow': 11.18161992165734, 'close': 10.275661215664943}" /></properties><testcase classname="browser_tests.test_dialog_header" name="test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[1440-light]" time="7.973"><failure message="AssertionError: Locator expected to be focused&#10;Actual value: inactive &#10;Call log:&#10;  - Expect &quot;to_be_focused&quot; with timeout 5000ms&#10;  - waiting for get_by_role(&quot;row&quot;).filter(has_text=&quot;ACT-EFF08D78&quot;)&#10;    14 × locator resolved to &lt;tr tabindex=&quot;0&quot;&gt;…&lt;/tr&gt;&#10;       - unexpected value &quot;inactive&quot;&#10;&#10;Aria snapshot:&#10;- row &quot;Purchase request ACT-EFF08D78 Procurement Atlas Deny Denied Dec 10, 02:13 PM&quot;:&#10;  - cell &quot;Purchase request ACT-EFF08D78&quot;&#10;  - cell &quot;Procurement Atlas&quot;&#10;  - cell &quot;Deny&quot;&#10;  - cell &quot;Denied&quot;&#10;[+2 more lines; full report in element text]">browser_tests\test_dialog_header.py:59: in test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable
+    expect(dialog).to_have_count(0);expect(row).to_be_focused()
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Locator expected to be focused
+E   Actual value: inactive 
+E   Call log:
+E     - Expect "to_be_focused" with timeout 5000ms
+E     - waiting for get_by_role("row").filter(has_text="ACT-EFF08D78")
+E       14 × locator resolved to &lt;tr tabindex="0"&gt;…&lt;/tr&gt;
+E          - unexpected value "inactive"
+E   
+E   Aria snapshot:
+E   - row "Purchase request ACT-EFF08D78 Procurement Atlas Deny Denied Dec 10, 02:13 PM":
+E     - cell "Purchase request ACT-EFF08D78"
+E     - cell "Procurement Atlas"
+E     - cell "Deny"
+E     - cell "Denied"
+E     - cell "Dec 10, 02:13 PM"
+E     - cell</failure></testcase><testcase classname="browser_tests.test_dialog_header" name="test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[1440-dark]" time="2.898" /><testcase classname="browser_tests.test_dialog_header" name="test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[390-light]" time="2.748" /><testcase classname="browser_tests.test_dialog_header" name="test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[390-dark]" time="2.677" /></testsuite></testsuites>

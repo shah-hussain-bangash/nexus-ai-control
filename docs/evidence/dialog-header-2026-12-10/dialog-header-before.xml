@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="10.794" timestamp="2026-12-10T14:11:38.977965+04:00" hostname="DESKTOP-48AI2L6"><testcase classname="browser_tests.test_dialog_header" name="test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[1440-light]" time="2.603"><failure message="AssertionError: Sticky header must cover the content scrolling beneath it&#10;assert 0 == 1">browser_tests\test_dialog_header.py:50: in test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable
+    assert metrics['alpha']==1,'Sticky header must cover the content scrolling beneath it'
+E   AssertionError: Sticky header must cover the content scrolling beneath it
+E   assert 0 == 1</failure></testcase><testcase classname="browser_tests.test_dialog_header" name="test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[1440-dark]" time="2.417"><failure message="AssertionError: Sticky header must cover the content scrolling beneath it&#10;assert 0 == 1">browser_tests\test_dialog_header.py:50: in test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable
+    assert metrics['alpha']==1,'Sticky header must cover the content scrolling beneath it'
+E   AssertionError: Sticky header must cover the content scrolling beneath it
+E   assert 0 == 1</failure></testcase><testcase classname="browser_tests.test_dialog_header" name="test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[390-light]" time="2.434"><failure message="AssertionError: Sticky header must cover the content scrolling beneath it&#10;assert 0 == 1">browser_tests\test_dialog_header.py:50: in test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable
+    assert metrics['alpha']==1,'Sticky header must cover the content scrolling beneath it'
+E   AssertionError: Sticky header must cover the content scrolling beneath it
+E   assert 0 == 1</failure></testcase><testcase classname="browser_tests.test_dialog_header" name="test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[390-dark]" time="2.416"><failure message="AssertionError: Sticky header must cover the content scrolling beneath it&#10;assert 0 == 1">browser_tests\test_dialog_header.py:50: in test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable
+    assert metrics['alpha']==1,'Sticky header must cover the content scrolling beneath it'
+E   AssertionError: Sticky header must cover the content scrolling beneath it
+E   assert 0 == 1</failure></testcase></testsuite></testsuites>
