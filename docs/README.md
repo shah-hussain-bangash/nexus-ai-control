@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Workspace read deadlines](WORKSPACE_READ_DEADLINES.md): bounded summary reads, cancellation, recovery and source-bound browser evidence.
+
 - [Workspace refresh isolation](WORKSPACE_REFRESH_ISOLATION.md): partial failures, cached/unavailable data, latest-response guard and source-bound browser evidence.
 
 - [Console footer metadata](CONSOLE_FOOTER_METADATA.md): package-derived console version, overview-only date/time scope, unavailable state and mobile/browser evidence.
