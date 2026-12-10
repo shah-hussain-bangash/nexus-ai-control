@@ -1,0 +1,11 @@
+# Pillow native inventory follow-up — 10 December 2026
+
+The experimental image's functional probe renders a PDF through PDFium/Pillow, but its native hash collector selected NumPy, PDFium, cryptography and psycopg-binary only. Pillow was omitted. The collector now requires Pillow as the fifth selected distribution, measuring its RECORD-listed Linux shared objects with the same size, SHA-256, environment-path and unsigned RECORD checks.
+
+The output lists selected distributions explicitly and states that other wheel distributions, operating-system libraries and CPython libraries outside the environment are excluded. The probe checks the exact selected-name set and labels the check `selected_native_artifact_manifest_complete`. This is selected-inventory coverage, not a whole-image native census or publisher/build-input authentication. The additive report fields retain format version 1.
+
+[Local receipt and exact file hashes](evidence/pillow-inventory-2026-12-10/receipt.json) retains four baseline failures: Pillow absent, changed Pillow bytes unexamined, empty Pillow RECORD unexamined and missing Pillow distribution unexamined. After correction, all 15 focused native-collector/gate cases passed, zero failures/errors/skips. These use disposable synthetic files; they are not real Linux Pillow measurements. Original hash/path/refusal assertions remain. No dependency was upgraded.
+
+The new collector/probe source requires fresh hosted verification and rebuilt image evidence. Until those complete, the earlier all 11-job a93b255 result, its 40-file experimental measurements/publisher proof, images and scans remain historical to that source; they are not proof of this follow-up. PR 120 records the new source, actual checkout/tree, CI and image results when observed. Native compiler/header provenance, other unselected wheel/system coverage, independent review, current findings and external/production acceptance remain open. Adoption HOLD.
+
+Only NEXUS verification scripts/tests/evidence changed. Application runtime, direct requirements, frontend and image recipes are unchanged. No primary schema upgrade, merge, deployment, paid resource or changes to existing credentials/databases/settings/services. Cloud/MLOps and System Design drafts remain local; testing stays archived.

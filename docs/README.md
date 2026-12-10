@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+> [Pillow inventory follow-up](NATIVE_PILLOW_INVENTORY_2026_12_10.md) adds the omitted renderer to the selected native measurements. Fresh hosted/image verification is pending; a93b255 below remains the prior assessed baseline until the new results complete. Application runtime and dependency pins are unchanged.
+
 - [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md): assessed source a93b255, current case study, all 11 assessed-source CI jobs passed, exact skips/image identities, screenshot-source equivalence and pending external acceptance.
 
 > [Hosted follow-up](HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Assessed-source completion is in the release evidence map; documentation heads have separate scopes.

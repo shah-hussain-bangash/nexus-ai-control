@@ -7,10 +7,15 @@ from pathlib import Path
 import sys
 
 
+# Selected wheel distributions used by the image's native functional probes.
+# This list does not inventory every installed extension or operating-system DSO.
+SELECTED_NATIVE_DISTRIBUTIONS = ('numpy', 'pypdfium2', 'cryptography', 'psycopg-binary', 'Pillow')
+
+
 def collect_native_artifacts():
     prefix = Path(sys.prefix).resolve()
     packages = []
-    for name in ('numpy', 'pypdfium2', 'cryptography', 'psycopg-binary'):
+    for name in SELECTED_NATIVE_DISTRIBUTIONS:
         distribution = metadata.distribution(name)
         files = []
         for entry in sorted(distribution.files or [], key=str):
@@ -38,7 +43,10 @@ def collect_native_artifacts():
             raise RuntimeError('NATIVE_FILES_MISSING:' + name)
         packages.append({'name': name, 'version': distribution.version, 'files': files})
     return {'format': 'nexus-native-artifact-manifest', 'format_version': 1,
+            'selected_distributions': list(SELECTED_NATIVE_DISTRIBUTIONS),
             'packages': packages,
-            'scope': 'Hashes of actual tested-image native files and unsigned installed RECORD consistency. '
+            'scope': 'Hashes of RECORD-listed Linux shared objects in the five selected wheel distributions '
+                     'and unsigned installed RECORD consistency. Other wheel distributions, operating-system '
+                     'libraries and CPython libraries outside the environment are not inventoried here. '
                      'Not independent publisher authentication, compiler/header/build-input provenance, '
                      'absence of vulnerabilities or organizational risk acceptance.'}

@@ -51,7 +51,8 @@ check('no_packaged_bootstrap_wheels',not list(Path('/usr/share/python-wheels').g
 check('node_test_tool_absent',shutil.which('node') is None)
 check('unused_pebble_daemon_absent',not Path('/usr/bin/pebble').exists() and shutil.which('pebble') is None)
 native_artifacts=collect_native_artifacts()
-check('native_artifact_manifest_complete',len(native_artifacts['packages'])==4)
+check('selected_native_artifact_manifest_complete',
+      {p['name'] for p in native_artifacts['packages']}==set(SELECTED_NATIVE_DISTRIBUTIONS))
 with tempfile.TemporaryDirectory(prefix='candidate-native-recovery-') as folder:
  root=Path(folder)
  body='<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>synthetic-docx-safe</w:t></w:r></w:p></w:body></w:document>'
