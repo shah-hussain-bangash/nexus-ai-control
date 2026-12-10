@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+**Assessed release:** `a93b255b2129d9588d2557cfd59d932798e9e5b1`, schema 12. [Current case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) and [revision/evidence map](docs/RELEASE_EVIDENCE_MAP_2026_12_10.md) bind procurement, screenshots, CI and acceptance boundaries to that immutable source. Later documentation commits are separate from the tested application/image.
+
 > [Hosted follow-up](docs/HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Latest-head outcomes are tracked in PR120.
 
 **GitHub review:** [Consolidated draft PR #120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) is published. [Publication and companion evidence](docs/GITHUB_PUBLICATION_2026_12_10.md) distinguishes ongoing hosted checks from the source-bound local results below. No merge or deployment; adoption HOLD.

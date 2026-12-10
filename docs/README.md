@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md): assessed source a93b255, current case study, CI/image identities, screenshot-source equivalence and pending external acceptance.
+
 > [Hosted follow-up](HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Latest-head outcomes are tracked in PR120.
 
 - [GitHub publication and current review](GITHUB_PUBLICATION_2026_12_10.md): PR120, security PR2, archived testing draft and fresh remote reconciliation.

@@ -1,0 +1,16 @@
+# Release evidence map — 10 December 2026
+
+**Assessed application source `a93b255b2129d9588d2557cfd59d932798e9e5b1`, schema 12, console 0.16.2.** This immutable release source is shared by the case study, current acceptance notices, hosted run and current image evidence. Later prose/receipt commits have their own review heads and are not new image or application-test results.
+
+| Evidence | Source / identity | Measurement boundary |
+| --- | --- | --- |
+| [Hosted CI run 48531402656](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48531402656) | Head `a93b255b2129d9588d2557cfd59d932798e9e5b1`; actual checkout 0bd26925b437d4bdc0ff662972e78bfc49499b1b; both tree 270cf27e211ed0f539d6e8119b0c85cc3259c170 | At preparation: 8 jobs succeeded, Python 3.12/3.14 backend and PostgreSQL still running. Latest PR 120 description records later observed outcomes. |
+| [Browser and current image receipt](https://github.com/shah-hussain-bangash/ai-security-governance/blob/f96d522422c2391836a7c6d07987f32a15edf24d/projects/nexus-ai-control/evidence/procurement-publication-2026-12-10/receipt.json) | Same actual checkout/tree | Local 23 and hosted 23 browser cases each passed with 0 failures/errors/skips. Earlier hosted 22/1 failure, correction and cancelled duplicate runs remain recorded. New default/experimental scans are not older results carried forward. |
+| [Final UI captures](evidence/purchase-labels-2026-12-10/receipt.json) | UI source `41d8cc0580d4c5c979affde80019ffb9557bd1b2`; tracked frontend tree identical at assessed release | Sanitized production-built requester/reviewer/operator captures; computed contrast/keyboard/narrow checks. No actual screen-reader/device acceptance. |
+| [Full local backend and operational receipt](evidence/procurement-candidate-2026-12-10/receipt.json) | `1b8ea07dda765fe624620be0d5f3fc0a37369643` | 2,722 passed/31 skipped. Backend runtime/tests/pins/workflows unchanged at assessed release. No substitution for hosted matrix results. 32 actions/4 workers is bounded in-process load, not capacity. |
+| [Bounded actual-model evaluation](BOUNDED_AI_EVALUATION_2026_12_10.md) | Same 1b8ea07 source, frozen cases/model digest | Four final English/Arabic calls; fixture controls separate. Qualified independent labels, grounding/refusal/citation entailment remain pending. |
+| [Live staging record](acceptance/STAGING_ACCEPTANCE_RECORD.md) | No accepted deployment/image | Remains open. Synthetic/local/hosted checks do not accept customer IdP, secrets, cloud, production restore or rollout. |
+
+Local and hosted test counts overlap; do not sum them into unique coverage. Root Dockerfile and experimental Ubuntu candidate remain separate. Historical schema 8/11 and older CI records stay dated. Current image findings and native provenance remain HOLD; no organizational risk acceptance exists.
+
+[Case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Application draft PR 120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) · [NEXUS security draft PR 2](https://github.com/shah-hussain-bangash/ai-security-governance/pull/2). The archived testing update is a labeled draft carried in the application PR. Cloud/MLOps and System Design drafts remain local and unchanged. No merge, primary upgrade or deployment.

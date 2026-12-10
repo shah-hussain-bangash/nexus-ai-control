@@ -1,5 +1,7 @@
 # NEXUS staging acceptance record
 
+> Current assessed source: `a93b255b2129d9588d2557cfd59d932798e9e5b1`, schema 12. [Release evidence map](../RELEASE_EVIDENCE_MAP_2026_12_10.md) links the exact-source hosted checks, final UI captures and separate default/experimental image records. The dated material below retains its original scope; it is not current customer/production acceptance.
+
 [10 December local candidate](../PROCUREMENT_RELEASE_CANDIDATE_2026_12_10.md) is synthetic/local evidence only. This live staging record remains open; no checks below were performed for a deployed integrated image.
 
 **Status** Open. Fill in this record for the approved live staging environment. The repository has a passing Chromium workflow, image smoke test, Docker Compose check, and disposable PostgreSQL recovery rehearsal. Those results support the release record. The live checks below still need target-environment evidence. [CI run](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/45921147780) · [Pilot runbook](../../infra/pilot/README.md#staging-verification) · [CI recovery rehearsal](../CI_POSTGRESQL_RECOVERY.md)

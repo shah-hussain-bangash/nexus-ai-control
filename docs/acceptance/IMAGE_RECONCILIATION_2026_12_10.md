@@ -1,5 +1,7 @@
 # Image and dependency reconciliation — 10 December 2026
 
+> Current assessed source: `a93b255b2129d9588d2557cfd59d932798e9e5b1`, schema 12. [Release evidence map](../RELEASE_EVIDENCE_MAP_2026_12_10.md) links the exact-source hosted checks, final UI captures and separate default/experimental image records. The dated material below retains its original scope; it is not current customer/production acceptance.
+
 **Adoption HOLD. Current candidate `1b8ea07dda765fe624620be0d5f3fc0a37369643` has no built image, SBOM, scan or image digest.** The established `scripts/verify_candidate_image.py` ran on clean committed source and stopped at fresh-owned-tag validation because Docker engine access was denied. Its [receipt](../evidence/procurement-candidate-2026-12-10/current-image-gate.json) reports no successful stages, no image ID and unverified cleanup; do not convert that into a pass. No new container/image was built. An earlier disk-exhausted attempt could not write its complete receipt and is separately retained.
 
 | Scope / date | Source and image identity | Observed scan and provenance |
