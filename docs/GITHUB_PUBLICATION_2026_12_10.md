@@ -1,5 +1,7 @@
 # GitHub review publication — 10 December 2026
 
+> [Hosted follow-up](HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Latest-head outcomes are tracked in PR120.
+
 The user authorized publishing ongoing NEXUS work on GitHub on 10 December 2026. [Consolidated draft PR #120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) is the review candidate against main; nothing is merged or deployed. This publication record supersedes earlier dated statements that the candidate and PR-body corrections were local only.
 
 Main was freshly rechecked at `1497dbc58aa9e571400b753679ba149e14e9ec54`. PR115 `c0dd930`, PR116 `4e42cad`, PR118 `624c410` and PR119 `d721c21` remain open at their reviewed heads. Their bodies now link #120; none was closed, rebased or merged. Recommend disposition only after the consolidated candidate preservation and checks are reviewed.

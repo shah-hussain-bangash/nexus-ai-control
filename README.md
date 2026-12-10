@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+> [Hosted follow-up](docs/HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Latest-head outcomes are tracked in PR120.
+
 **GitHub review:** [Consolidated draft PR #120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) is published. [Publication and companion evidence](docs/GITHUB_PUBLICATION_2026_12_10.md) distinguishes ongoing hosted checks from the source-bound local results below. No merge or deployment; adoption HOLD.
 
 **A governed execution control plane: turn a proposed business action into an independently reviewed, permission-checked operation with recoverable evidence.**

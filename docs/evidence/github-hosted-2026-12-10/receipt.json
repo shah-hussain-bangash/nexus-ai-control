@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-10",
+  "observed_head": "b076a15bb8eccda8077ddad183271feca234d4da",
+  "actual_ci_checkout": "66d7e09b0f1bb0d9d81926864876446711852fca",
+  "tree": "a13fbda62c7c12932be536bba1ddaf39b6fce7ae",
+  "run": 48529956577,
+  "head_tree_equals_ci_checkout_tree": true,
+  "artifacts": {
+    "candidate": {
+      "id": 16399410199,
+      "zip_sha256": "42f4a3e633607fbad3a58d6cff8e337f2aa68ec2b0fb45aa6a5a53d100c5a387"
+    },
+    "default": {
+      "id": 16398293371,
+      "zip_sha256": "57314ee8b3b5c38b722a234725464e0618eb18225e539f1da4cc542ccf4e2efb"
+    },
+    "browser-failed": {
+      "id": 16398800082,
+      "zip_sha256": "43f9d55053b7efdac864728087a0c295702bfb2ad9adc2b19bea674b8b675e84"
+    }
+  },
+  "archive_hashes_recomputed": true,
+  "files": {
+    "browser-failed/browser-results.xml": "caed3d34ea801ca2626c7e15e8b91fa1f2dece1a03748c05e3c2240f52ce1e1d",
+    "candidate/candidate-build-evidence.json": "63ed118987fac841a01e1f256a6015c355bd45b00f3da247f8c1d13682e49da8",
+    "candidate/governed-image-acceptance.json": "4dd03530f24726dc62f209b6a00293ced7d9f2206da377266f06b1592e701936",
+    "candidate/runtime-native-recovery.json": "fe57f62cc23ff4fe1d19b656e072280b9a584943a4840ee427546de921db0bab",
+    "candidate/sbom.syft.json": "96600c237482436093aa01d8e5ff9716a536317e66ca8619b1814b815b5eab3e",
+    "candidate/scan-config.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "candidate/vulnerabilities.json": "0126f8f556d3d4c682e64b5316a3c16f8f63f7b476a2ab35d3079de3a68c3921",
+    "default/build-evidence.json": "f78f19b7b890608083497ef0ea5e15b2b7fa1af045609aaaa74e042019836a55",
+    "default/governed-image-acceptance.json": "f579057f2fdc743cacf95955d2bd3142a076ed29be2872d7a65ea51d7d6a5540",
+    "default/sbom.spdx.json": "7ff283ac1678696ca48b18979d954bd2db906407de514107b594eddbc8c9dc9c",
+    "default/sbom.syft.json": "9be835b5a4646bb744de08259dab580f4d9bab08daa5342bb41b706846a626b9",
+    "default/vulnerabilities.json": "7b462f74c040e34301882102d5cbdce034a35608b89420998d98be641958ebe9",
+    "hosted-sync-focused-1.xml": "5147e7e7962ed3b5036b2df0db3d0d013cbbe83257d9542926464c5d25de03fa",
+    "hosted-sync-focused-1.log": "bdb2b706dec72b8ff4391cffe13bda59e09200950fed70e97dd8481c02fc3a5d",
+    "hosted-sync-focused-2.xml": "aca2ee9c812ceb62a4d45a9a5539a8add45519773aa4a198ab625c2207ec1a63",
+    "hosted-sync-focused-2.log": "bdb2b706dec72b8ff4391cffe13bda59e09200950fed70e97dd8481c02fc3a5d"
+  },
+  "browser_failed": {
+    "passed": 22,
+    "failed": 1,
+    "skipped": 0
+  },
+  "fixed_focused_runs": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "test_canonical_sha256": "4629ff64ca8461fbd7a12dce038c0703eddf2606ac2eb662a9f8c957717d43db",
+  "scope": "Historical hosted image scans for b076a15 only; not proof for later source. Backend/PostgreSQL jobs still running when this receipt was prepared. Fixed test captures route before yielding; all existing assertions remain. Full latest-head results tracked in PR120."
+}

@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+> [Hosted follow-up](HOSTED_PUBLICATION_FOLLOWUP.md) retains the first hosted browser failure, synchronization correction and separate dated image scans. Latest-head outcomes are tracked in PR120.
+
 - [GitHub publication and current review](GITHUB_PUBLICATION_2026_12_10.md): PR120, security PR2, archived testing draft and fresh remote reconciliation.
 
 - [Current procurement UI evidence](PROCUREMENT_FORM_READABILITY.md): readable labels, final candidate captures and 23 browser scenarios; earlier records retain their revision scopes.

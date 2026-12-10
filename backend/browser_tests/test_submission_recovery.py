@@ -24,7 +24,9 @@ def test_unchanged_purchase_retry_recovers_after_response_loss(workspace,width,r
                 hold_refresh=True
                 route.fulfill(response=response)
         def overview(route):
-            if hold_refresh:held.append((route,route.fetch()))
+            # Capture before any Playwright call can yield to other browser events.
+            # Fetching inside append allowed assertions to race response completion.
+            if hold_refresh:held.append(route)
             else:route.continue_()
         page.route('**/v1/console/actions',admission)
         page.route('**/v1/overview',overview)
@@ -63,7 +65,7 @@ def test_unchanged_purchase_retry_recovers_after_response_loss(workspace,width,r
         expect(page.get_by_role('heading',name='Execution ledger',exact=True)).to_be_visible()
         assert len(held)==1
         hold_refresh=False
-        route,response=held.pop();route.fulfill(response=response)
+        route=held.pop();route.fulfill(response=route.fetch())
         page.wait_for_load_state('networkidle')
         expect(page.get_by_role('heading',name='Execution ledger',exact=True)).to_be_visible()
         expect(page.get_by_role('row').filter(has_text=reference)).to_be_visible()
