@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Observed configuration summaries](CONFIGURATION_SUMMARY_STATUS.md): unavailable and cached settings/operations, honest pending count and browser evidence.
+
 - [Workspace read deadlines](WORKSPACE_READ_DEADLINES.md): bounded summary reads, cancellation, recovery and source-bound browser evidence.
 
 - [Workspace refresh isolation](WORKSPACE_REFRESH_ISOLATION.md): partial failures, cached/unavailable data, latest-response guard and source-bound browser evidence.
