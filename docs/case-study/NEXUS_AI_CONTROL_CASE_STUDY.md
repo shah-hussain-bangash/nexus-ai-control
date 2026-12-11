@@ -1,5 +1,7 @@
 # NEXUS AI Control: governed procurement case study
 
+**Additional default-UI verification — unchanged runtime 7649459:** [Eight local cases](https://github.com/shah-hussain-bangash/ai-security-governance/blob/9d6eb92a7f0eaa5f23c401cf3e83e1e4e6a4cb59/projects/nexus-ai-control/evidence/default-supervised-7649459-ui-2026-12-11/README.md) now cover form creation, supplier lookup, separate workflow/business approvals, natural execution by the OS worker, and cancellation while purchase approval is pending. Completion records one supplier result and one purchase; cancellation records the supplier lookup and no purchase. These supplement the existing 60-case hosted report; no new runtime, CI or image assessment. Initial selector timeouts and the corrected semantic probe are retained. Independent/external acceptance and both image holds remain open.
+
 Shah Hussain Bangash · [Application draft PR120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120)
 
 NEXUS controls one synthetic USD 12,500 purchase from authenticated requester to policy decision, independent exact-request approval, queued execution, receiver acknowledgement and correlated audit evidence. Its central problem is preserving authority while recovering an uncertain business effect without blindly repeating a purchase.
@@ -32,13 +34,13 @@ The Business v1 adapter accepts only unambiguous bounded JSON receipts matching 
 
 Both Python versions and PostgreSQL retain the two registration cases and fifteen retained strict-receipt cases. Exact full-suite counts/skips are in the [release map](../RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md); suites overlap. Separate loopback TLS, durable-component recovery, competing/stale claims, native Windows shutdown and controlled browser worker replacement keep their own scopes. The fresh PostgreSQL report covers a small fixture restore and expected SQL-conflict rollback; not deployed customer cutover or measured RPO/RTO.
 
-![Readable uncertain-purchase recovery guidance](../evidence/durable-cancellation-7649459-captures-2026-12-11/uncertain-390-light-preserved.png)
+![Default supervised procurement form](../evidence/default-supervised-7649459-ui-captures-2026-12-11/complete-390-light-create.png)
 
-![Cancelled pending purchase checkpoints](../evidence/durable-cancellation-7649459-captures-2026-12-11/pending_approval-1440-dark-final.png)
+![Independent workflow review](../evidence/default-supervised-7649459-ui-captures-2026-12-11/complete-1440-dark-workflow-review.png)
 
-![Cancelled run after original-operation reconciliation](../evidence/durable-cancellation-7649459-captures-2026-12-11/uncertain-390-light-final.png)
+![Completed five-checkpoint supervised run](../evidence/default-supervised-7649459-ui-captures-2026-12-11/complete-1440-light-final.png)
 
-Twenty-eight current-source captures follow a production build using existing dependencies. Twelve local cases pass and overlap the 60-case hosted suite. Three selected views were inspected; measured warning contrast is 12.286:1. Cancellation preserves one committed mock result through authoritative reconciliation. API-admitted three-step synthetic fixtures use independent business approval and UI cancellation/reconciliation, existing in-process worker functions and fixture-only next_poll changes. They inspect MockBusiness calls/results rows, not an external purchase table; full UI creation, the default supplier/workflow-review sequence, OS restart and console-purchase cancellation are outside these cases. Actual screen-reader/device/RTL acceptance stays pending.
+Thirty-six additional captures show eight passing default-UI cases on the same runtime, using the existing production build/dependencies. Four selected views were inspected; some content continues beyond the viewport. Creation, supplier lookup, independent workflow/business review and natural OS-worker completion or pending-purchase cancellation are observed without direct API fixture admission, in-process worker calls or forced clock/poll changes. Stored MockBusiness supplier/purchase results and audit are asserted separately. These local cases supplement, rather than enlarge, the 60-case hosted report. Earlier three-step uncertainty/cancellation evidence retains its own narrower scope. No new default-workflow lost-response, OS restart/crash, real IdP, external receiver or screen-reader/device/RTL acceptance is claimed.
 
 Historical 76255f2 workload points, not rerun for this UI change, measured 32 actions/four workers in 1.456 s (e2e p95 822.523 ms), and 64/eight in 3.459 s (p95 1945.204 ms). Timed/sampling errors were zero; cleanup and separate uncertainty/expired-claim probes passed. Purchases were below review threshold; setup/auth/fault probes were outside timing, host was not isolated, and work used admission then queue hold/drain. No representative network/reviewer latency, causal scaling or safe capacity limit is established.
 
