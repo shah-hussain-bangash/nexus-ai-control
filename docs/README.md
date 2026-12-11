@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Complete default-image High vendor review — 11 December](https://github.com/shah-hussain-bangash/ai-security-governance/blob/2383cbd5adf86a5ea1a55dc8f1d3f3dd33fb89f5/projects/nexus-ai-control/evidence/default-high-vendor-2026-12-11/README.md): all 16 advisories/57 stored matches, source-version provenance, fixed versus not-affected markers and explicit unmeasured applicability; no new scan or acceptance.
+
 - [Independent bilingual review preparation](evidence/bilingual-review-packet-2026-12-11/README.md): four historical actual outputs, separate reference/candidate packets and blank bound worksheets; no new inference or independent quality acceptance.
 
 - [Current NEXUS testing update draft](companion-updates/testing-procurement-409cf90-draft.md): archived repository rechecked; proposed current-source section only, no archived-repository write.
