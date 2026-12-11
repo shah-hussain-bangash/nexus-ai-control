@@ -2539,6 +2539,17 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 </div>
                 <Badge value={modal.row.status} />
               </div>
+              {modal.row.status === "blocked" && (
+                <section className="dispatch-blocked" aria-label="Dispatch stopped">
+                  <h3>Dispatch stopped before the business call</h3>
+                  <p>
+                    The worker blocked this action at its authorization check.
+                    Review current access, approval, policy and request details
+                    before submitting a new request.
+                  </p>
+                  {modal.row.reason && <code>{modal.row.reason}</code>}
+                </section>
+              )}
               <div className="execution-facts">
                 <div>
                   <span>Business reference</span>

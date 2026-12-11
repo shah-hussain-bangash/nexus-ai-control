@@ -1957,6 +1957,20 @@ pre {
   font-size: var(--read-small, 12px);
   color: #9ba7b8;
 }
+.dispatch-blocked {
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.dispatch-blocked h3 {
+  margin: 0 0 8px;
+}
+.dispatch-blocked p {
+  margin: 0 0 10px;
+  color: inherit;
+}
 .execution-facts {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
