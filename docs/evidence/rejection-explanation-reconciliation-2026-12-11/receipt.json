@@ -1,0 +1,31 @@
+{
+  "application_source": "ce645280d3252b027fe0e067264292825175ac88",
+  "security_evidence_commit": "5ef1909389b02c541eccab285a0818db7bacb962",
+  "security_manifest_sha256": "620f62d2c67588def6473881e5a02d805736d3366d8fdb1a3d677a9eebb33838",
+  "security_artifact_hashes": 41,
+  "canonical_markdown_sha256": {
+    "README.md": "c5eb7dbbe5d05690b4be963d82c0ad4329a7afe4c5480809031ed59a3c37adc4",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "b03e20210324319a2ee58d132a486f95c89445604042858e604731fccec589ef",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_REJECTION_EXPLANATION.md": "3ca1d769a746bf98f5404d6e1cbb2844e9f7fe63d1404b0f74725e818771958c",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "ce5ea9b992f1fa05af1f36c57963d537bb29125b9b36ec871ac75b6992e356c3",
+    "docs/README.md": "40c90ba1559eba76516dac1c1a55a0019a064ecbbc8c67e9a2cbc6631faa2f89",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "44424a4399c316da491750759bc59f00f9921e04ec6b894df1d45b37340bb2e0",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "90802952f737e22fae02b1f1580b58ef7c9e2b107e40bb75f48af1764c5c5b0e"
+  },
+  "markdown_links_checked": 153,
+  "link_scope": "Local target existence and URL syntax, not full HTTP/rendered-anchor crawl.",
+  "runtime_subtrees_unchanged_from_assessed_source": 5,
+  "local_rejection_cases": 8,
+  "local_completion_cases": 4,
+  "hosted_browser_cases": 68,
+  "current_captures": 56,
+  "historical_baseline_captures": 36,
+  "selected_current_visual_reviews": 5,
+  "scope": "Current source-bound complete workflow/rejection, CI/images and dependencies; historical scopes remain separate. No production acceptance.",
+  "overlapping_local_contrast_cases": 8,
+  "minimum_rejection_notice_contrast": {
+    "light": 7.191431387560667,
+    "dark": 12.046843593750287
+  },
+  "fresh_local_setup": "source-bound disposable local clone/venv/install/build/schema12/in-process governance smoke;14 assets match; state/dependencies/caches removed"
+}
