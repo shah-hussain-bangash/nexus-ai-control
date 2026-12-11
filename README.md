@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+**Security follow-up:** [Current complete High vendor matrix](https://github.com/shah-hussain-bangash/ai-security-governance/blob/b0ef912fb56eb0c15344f29fe84a2358d935e426/projects/nexus-ai-control/evidence/current-high-vendor-76255f2-2026-12-11/README.md) covers all 58 matches / 17 advisories using fresh official Debian rows; no fixed Trixie row shown. Both images remain HOLD; local filesystem checks remain skipped after six identifier lookups. This documentation-only follow-up retains assessed source `76255f28b16475fdd494cb01539d8ca243ada7ce` and its existing CI/image results.
+
 **A governed execution control plane for one inspectable procurement workflow.** An authenticated requester submits a synthetic USD 12,500 purchase, an independent reviewer approves the exact request, and a worker rechecks authority before dispatch. If the receiver commits but the response is lost or ambiguous, the operation stays uncertain until authoritative lookup verifies the original effect.
 
 Assessed application **`76255f28b16475fdd494cb01539d8ca243ada7ce`**, schema 12, console 0.16.2. [All eleven CI jobs passed](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48755729891) · [Exact revisions, images, reports and open gates](docs/RELEASE_EVIDENCE_MAP_2026_12_11_SUPPLIER_LAYOUT.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Draft PR120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120).
