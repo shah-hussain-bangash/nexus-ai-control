@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "409cf909b45505c3028e57ade63c28e815c6a32c",
+  "documentation_base": "ad81109c69244156ce59f431cd4e26d0d92ad2dd",
+  "security_evidence_commit": "36a17b85c4451b763591379d94a88252bf14fd9a",
+  "security_evidence_blobs": {
+    "README.md": {
+      "sha256": "6cb1016948746955ded038d1f82f0ad9be769dcf869528a72b6da5d464f9e1f2",
+      "git_blob": "9efe551d1ca14c393d438abff64de6f747c7b409"
+    },
+    "collect_inventory.py": {
+      "sha256": "0da8767556d1fd7a7e4c1ffe529404f9be01c13e55cc0c3a76b39a1332410684",
+      "git_blob": "9eee55200243750eee8f864a1542ce4e20d6f44b"
+    },
+    "inventory-trace.json": {
+      "sha256": "430555370bb7a304c26308ea8ba9ef1f2a491c45bc7a71aa0c0b6b240dd2f304",
+      "git_blob": "d75ea171cc7e96ae1210cc4b581c8f8006d1f1da"
+    },
+    "validation.json": {
+      "sha256": "2c4fbdfcf770cf1d8796cb5c97416c99262ed15c8b77be5bd5d6a7ebda8958d7",
+      "git_blob": "d730146452cf5bdb21bb57f65860b2b1c3ba3f9e"
+    }
+  },
+  "canonical_markdown_sha256": {
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "4bb6ea6bca73339e9b2cae43255b1f282c0ef636ce58b8ae70726d94de7c5d2d",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_10.md": "0c2a8500340325dcc3f8dbb33cb84d909e03a64098da03808d8f6f85c7f008a5",
+    "docs/README.md": "eb8162e1751810e24a38f739e385414f6362d1874d8297ea9b06d6003021fa07",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "ef0b89a34c9d8753e5350e1b9151f1b6cf3838f6ead005e05bf5e2f1effc2b89"
+  },
+  "markdown_links_checked": 83,
+  "validation": {
+    "input_committed_blobs": 4,
+    "high_rows": 57,
+    "packages": 21,
+    "advisories": 16,
+    "predicates_recounted": 10,
+    "copied_records_checked": 526,
+    "negative_identity_controls_rejected": 3
+  },
+  "runtime_checks_skipped": "Exact assessed image unavailable locally; filesystem/module/capability and configured APT candidate checks not run. Initial restricted Docker access denied; elevated read-only inspect reached daemon and returned No such image.",
+  "new_image_build_scan_application_tests": 0,
+  "findings_closed": 0,
+  "application_subtrees_unchanged": true,
+  "acceptance": "HOLD; independent applicability, native provenance, bilingual/accessibility and external acceptance pending. Not production acceptance."
+}

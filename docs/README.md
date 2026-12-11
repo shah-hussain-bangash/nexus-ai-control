@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+**11 December retained-inventory trace:** [Reproducible default-image file and identity review](https://github.com/shah-hussain-bangash/ai-security-governance/blob/36a17b85c4451b763591379d94a88252bf14fd9a/projects/nexus-ai-control/evidence/default-inventory-trace-2026-12-11/README.md) correlates all 57 High rows / 21 package identities with the retained SBOM. Seven exact utility/library paths are recorded; zero queried Perl-module records is not runtime absence. Embedded manifest/config hashes agree, with build-receipt and repository identifiers kept distinct. Exact image was unavailable locally, so filesystem/module/capability and APT candidate checks were skipped. No new build, scan, application test, suppression or closed finding; adoption HOLD.
+
 - [Complete default-image High vendor review — 11 December](https://github.com/shah-hussain-bangash/ai-security-governance/blob/2383cbd5adf86a5ea1a55dc8f1d3f3dd33fb89f5/projects/nexus-ai-control/evidence/default-high-vendor-2026-12-11/README.md): all 16 advisories/57 stored matches, source-version provenance, fixed versus not-affected markers and explicit unmeasured applicability; no new scan or acceptance.
 
 - [Independent bilingual review preparation](evidence/bilingual-review-packet-2026-12-11/README.md): four historical actual outputs, separate reference/candidate packets and blank bound worksheets; no new inference or independent quality acceptance.
