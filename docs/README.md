@@ -1,5 +1,7 @@
 # Current documentation — 0.16.2 candidate
 
+- [Independent bilingual review preparation](evidence/bilingual-review-packet-2026-12-11/README.md): four historical actual outputs, separate reference/candidate packets and blank bound worksheets; no new inference or independent quality acceptance.
+
 - [Current NEXUS testing update draft](companion-updates/testing-procurement-409cf90-draft.md): archived repository rechecked; proposed current-source section only, no archived-repository write.
 
 - [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md): assessed source 409cf90, current case study, all 11 assessed-source CI jobs passed, exact skips/image identities, screenshot-source equivalence and pending external acceptance.

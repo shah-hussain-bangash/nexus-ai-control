@@ -1,5 +1,7 @@
 # Release evidence map — 10 December 2026
 
+**11 December review-readiness follow-up:** [Actual-output bilingual review packet](evidence/bilingual-review-packet-2026-12-11/README.md) prepares qualified reference and answer review of the four historical 1b8ea07 model outputs. All worksheets remain unfilled/unauthenticated; no new inference, model-quality score, CI run or image assessment is claimed. The assessed procurement application remains 409cf90 below.
+
 **Assessed application source `409cf909b45505c3028e57ade63c28e815c6a32c`, schema 12, console 0.16.2.** Actual CI checkout `952e2d825e3da0154e4bebfb84565f2139e61e07` and the assessed application source share tree `fce31db6167a306ee01e591927ba5c735f70657b`. Later documentation-only heads are separate from the tested application and images. No merge, primary upgrade or deployment.
 
 | Evidence | Source / identity | Measurement boundary |

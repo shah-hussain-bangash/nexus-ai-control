@@ -1,5 +1,7 @@
 # NEXUS procurement testing update — prepared draft
 
+**11 December proposed evidence addition:** [Independent review packet for four actual English/Arabic outputs](../evidence/bilingual-review-packet-2026-12-11/README.md) preserves the historical 1b8ea07 answers, separates reference review from answer assessment and supplies blank hash-bound worksheets. It is distinct from the eight canned fixtures and makes no new model/quality/acceptance claim. Qualified review stays pending; testing remains archived and this is still a proposed NEXUS-only section.
+
 The testing repository was rechecked on 10 December 2026 and remains archived at `28d2f419546468062041ec2dbb4e8e32ce30ff95`. This is a proposed NEXUS-only section for `projects/nexus-ai-control/README.md`, carried in application PR 120 for review. It is not an update to the archived repository or an independent acceptance. The earlier [base and draft manifest](publication-manifest.json) and [historical draft](../evidence/github-publication-2026-12-10/archived-testing-nexus-draft.md) remain unchanged. Cloud/MLOps and System Design drafts stay local.
 
 ## Proposed current NEXUS section
