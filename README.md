@@ -1,5 +1,7 @@
 # NEXUS AI Control
 
+**11 December receipt hardening under review:** Business v1 acknowledgements and operation lookups now require unambiguous UTF-8 JSON, unique keys, finite numbers and bounded nesting. Ambiguous receipts preserve uncertainty after a committed purchase; recovery uses authoritative GET without another purchase. This runtime follow-up requires its own CI/image assessment. The 409cf90 results below retain their historical source scope and do not cover the new candidate.
+
 **A governed execution control plane: turn a proposed business action into an independently reviewed, permission-checked operation with recoverable evidence.**
 
 AI agents can propose purchases or retrieve enterprise documents. The engineering problem is controlling what they may read and change, proving who approved the exact request, and handling a timeout when the business effect may already exist. NEXUS implements that boundary with a React/TypeScript console, FastAPI, durable SQL state, policy evaluation and a separately operated worker.

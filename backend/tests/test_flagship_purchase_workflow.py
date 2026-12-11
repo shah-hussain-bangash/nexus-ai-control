@@ -179,3 +179,34 @@ def test_flagship_connection_loss_never_automatically_retries_or_fabricates_succ
     with ctx['db']() as db:assert db.get(Action,action['id']).status=='outcome_unknown'
     assert client.post('/v1/actions/'+action['id']+'/reconcile',headers=owner).status_code==503
     with ctx['db']() as db:assert db.get(Action,action['id']).status=='outcome_unknown'
+
+
+def test_committed_purchase_with_ambiguous_json_waits_for_unambiguous_receipt(ctx,reference,monkeypatch):
+    store,gateway,_=reference;settings,connector,calls=binding(ctx,gateway,monkeypatch,mode='normal')
+    transport=connector.transport;ambiguous=True
+    def send(request):
+        response=transport.handle_request(request)
+        raw=response.read()
+        if ambiguous:raw=b'{"organization_id":"other",'+raw[1:]
+        return httpx.Response(response.status_code,headers={'Content-Type':'application/json'},content=raw)
+    connector.transport=httpx.MockTransport(send)
+    client=ctx['client'];owner=login(client,'owner@nexus.local')
+    action=client.post('/v1/console/actions',headers={**owner,'Idempotency-Key':'flagship-ambiguous-json-0001'},json=request_body(ctx)).json()
+    with TestClient(ctx['app']) as reviewer:
+        headers=login(reviewer,'reviewer@nexus.local')
+        assert decision(reviewer,headers,reviewer.get('/v1/approvals').json()[0]).status_code==200
+    assert run_once(ctx['db'],settings,connector)
+    with ctx['db']() as db:assert db.get(Action,action['id']).status=='outcome_unknown'
+    assert counts(store)==(1,1) and [m for m,_ in calls]==['POST']
+    for _ in range(3):assert not run_once(ctx['db'],settings,connector)
+    assert client.post('/v1/actions/'+action['id']+'/reconcile',headers=owner).status_code==503
+    with ctx['db']() as db:assert db.get(Action,action['id']).status=='outcome_unknown'
+    ambiguous=False
+    recovered=client.post('/v1/actions/'+action['id']+'/reconcile',headers=owner)
+    assert recovered.status_code==200 and recovered.json()['status']=='verified'
+    assert counts(store)==(1,1) and [m for m,_ in calls]==['POST','GET','GET']
+    with ctx['db']() as db:
+        row=db.get(Action,action['id']);assert row.attempts==1
+        events=list(db.scalars(select(Audit.event).where(Audit.action_id==row.id)))
+        assert events.count('execution.outcome_unknown')==events.count('execution.reconciled')==1
+        assert 'execution.verified' not in events
