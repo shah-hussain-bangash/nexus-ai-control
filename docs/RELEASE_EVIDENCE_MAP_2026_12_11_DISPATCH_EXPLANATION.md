@@ -1,5 +1,7 @@
 # Current release evidence — procurement dispatch explanation
 
+**Historical dispatch-explanation record:** current source is `76494590b6fcb68de83003d1f895b21a9e9e1c8a`; [current durable-cancellation source/CI/image/UI map](RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md). This snapshot retains its 45cd82f source and measurements.
+
 **Assessed application `45cd82fb84bc89be106fe7d50cce985b7876d763`, schema 12, console 0.16.2.** Actual hosted checkout `812c6ff60e3e7584d7796f248d19e014204822a2` shares tree `522ec1b8d0f68bbe84badcc67c1f86ac82b70fdb`. [All eleven CI jobs passed](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48766001321); later documentation/capture commits are not newly assessed runtimes/images. [Immutable complete receipt](https://github.com/shah-hussain-bangash/ai-security-governance/blob/9d3e23c0bba86b81507851ab028b461a3389b082/projects/nexus-ai-control/evidence/dispatch-explanation-45cd82f-2026-12-11/ci-completion.json).
 
 The worker already blocked revoked reviewer authority, but two pre-fix UI probes failed because the dialog omitted its recorded reason. The evidence dialog now explains that dispatch stopped before the business call, directs the operator to review current controls and displays the reason code. Four rejected/expired pre-fix cases passed; no unauthorized execution occurred. Backend runtime/schema/dependency pins and all prior dispatch/receipt/supplier guards remain unchanged.

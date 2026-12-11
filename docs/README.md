@@ -1,6 +1,6 @@
 # Current documentation — 0.16.2 candidate
 
-**Current assessed candidate — dispatch explanation:** `45cd82fb84bc89be106fe7d50cce985b7876d763`, schema 12, console 0.16.2. [Current CI/images/UI and remaining gates](RELEASE_EVIDENCE_MAP_2026_12_11_DISPATCH_EXPLANATION.md). Twelve new negative browser cases verify rejection, fixture-forced expiry and revoked reviewer access across two widths/themes. Both image paths HOLD; older notices keep their original source/date scope, with no production acceptance.
+**Current assessed candidate — durable cancellation and readable recovery guidance:** `76494590b6fcb68de83003d1f895b21a9e9e1c8a`, schema 12, console 0.16.2. [Current source, CI/images/UI and gates](RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md). Twelve new cases and 28 screenshots retain explicit API-admission/in-process-worker/mock scopes. Both images HOLD; independent security/native, bilingual/accessibility and external acceptance remain pending.
 
 - [Dated 76255f2 default-image High vendor matrix](https://github.com/shah-hussain-bangash/ai-security-governance/blob/b0ef912fb56eb0c15344f29fe84a2358d935e426/projects/nexus-ai-control/evidence/current-high-vendor-76255f2-2026-12-11/README.md): 58 match records / 17 advisories, six rejected evidence mutations and six local identifier probes; no new scan or risk acceptance.
 
