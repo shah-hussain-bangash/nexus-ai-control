@@ -9,7 +9,7 @@ from conftest import identifiers, assign_staging, auth
 from nexus.app import create_app
 from nexus.business_connector import HTTPBusiness
 from nexus.business_reference import ReferenceBusinessStore, create_reference_gateway
-from nexus.db import Action, Audit, Approval, EnvironmentAssignment, Grant, Policy, User, now
+from nexus.db import Action, Audit, Approval, EnvironmentAssignment, Grant, Policy, Tool, User, now
 from nexus.security import password_hash
 from nexus.worker import run_once
 from test_business_reference import reference, counts, TOKEN
@@ -138,7 +138,7 @@ def test_flagship_purchase_authorized_evidence_review_and_reopened_reconciliatio
     finally:recovered.state.engine.dispose()
 
 
-@pytest.mark.parametrize('change',['expiry','payload','policy','grant','reviewer_inactive','reviewer_permission','reviewer_membership','reviewer_missing','self_review'])
+@pytest.mark.parametrize('change',['expiry','payload','policy','grant','tool_status','tool_version','reviewer_inactive','reviewer_permission','reviewer_membership','reviewer_missing','self_review'])
 def test_flagship_dispatch_revalidation_never_reaches_reference_effect(ctx,reference,monkeypatch,change):
     store,gateway,_=reference;settings,connector,calls=binding(ctx,gateway,monkeypatch,mode='normal')
     client=ctx['client'];owner=login(client,'owner@nexus.local')
@@ -152,6 +152,8 @@ def test_flagship_dispatch_revalidation_never_reaches_reference_effect(ctx,refer
         if change=='payload':row.envelope={**row.envelope,'arguments':{**row.envelope['arguments'],'amount':'1.00'}}
         if change=='policy':db.scalar(select(Policy).where(Policy.org_id==row.org_id,Policy.active==1)).version+=1
         if change=='grant':db.delete(db.scalar(select(Grant).where(Grant.agent_id==row.agent_id,Grant.tool_id==row.tool_id,Grant.scope=='purchase:create')))
+        if change=='tool_status':db.get(Tool,row.tool_id).status='disabled'
+        if change=='tool_version':db.get(Tool,row.tool_id).version='2.0'
         if change.startswith('reviewer_') or change=='self_review':
             approved=db.scalar(select(Approval).where(Approval.action_id==row.id))
             reviewer=db.get(User,approved.approver_id)
@@ -163,8 +165,11 @@ def test_flagship_dispatch_revalidation_never_reaches_reference_effect(ctx,refer
     assert run_once(ctx['db'],settings,connector)
     assert counts(store)==(0,0) and calls==[]
     with ctx['db']() as db:
-        assert db.get(Action,action['id']).status=='blocked'
-        assert list(db.scalars(select(Audit.event).where(Audit.action_id==action['id']))).count('execution.blocked')==1
+        row=db.get(Action,action['id'])
+        assert row.status=='blocked' and row.reason=='DISPATCH_AUTHORIZATION_CHANGED'
+        assert row.attempts==1 and row.verification=={}
+        events=list(db.scalars(select(Audit.event).where(Audit.action_id==action['id'])))
+        assert events.count('execution.blocked')==1 and 'execution.started' not in events
 
 
 def test_flagship_connection_loss_never_automatically_retries_or_fabricates_success(ctx,reference,monkeypatch):
