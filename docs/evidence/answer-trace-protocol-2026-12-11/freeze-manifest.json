@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "files_sha256": {
+    "capture_run.py": "da8421eca4f83b83989438a4639f59a86628d8bb20ce283549ec3b6e15d5670d",
+    "cases.json": "3f0edce828e05cd6fed798fb4292e89a42eb4cd2ce43d198e269caa72639521c",
+    "protocol.json": "bf2ec239e3aa85deeff76bbaedb594b06cf164fa9923fc3217d0ec7e9a76238b",
+    "README.md": "417533077bc0d52aa99381de4ba98c5722800c6a45df3fab8efce282e864ac04"
+  },
+  "original_four_queries_contexts_developer_expectations_preserved": true,
+  "pre_freeze_fixture_report_sha256": "7f89103ee391062524b7662b0ed256864ae43b40fc8d8cd6d893e274d1bd87d7",
+  "pre_freeze_fixture_controls": 35,
+  "actual_model_runs_before_protocol_freeze": 0,
+  "independent_reference_labels": null,
+  "quality_accepted": false
+}
