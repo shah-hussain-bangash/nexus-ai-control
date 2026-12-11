@@ -1,18 +1,14 @@
 # Governed purchase: one bounded portfolio workflow
 
-**Current runtime follow-up — 11 December:** assessed application `b676f65654c2c2e881230622f9043b797e005767` has [all 11 successful jobs](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48721936306), fresh distinct image assessment and [current evidence map](RELEASE_EVIDENCE_MAP_2026_12_11.md). Strict receipt JSON hardening, 62 targeted passes and fresh 24 UI captures are source-bound. Older source/scan/model/load/provenance statements below retain their dated scopes. Adoption HOLD; no external/production acceptance.
+**Assessed application `b676f65654c2c2e881230622f9043b797e005767`, schema 12, console 0.16.2.** [All 11 hosted jobs passed](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48721936306). [Current assertion map, stored effects and audit evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/2cedc31693a5eec79373b82572e087b105db063c/projects/nexus-ai-control/evidence/receipt-json-b676f65-2026-12-11/procurement-workflow-ci-map.json) bind the current reports. [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_11.md) records image, UI, AI and operational scopes. Later documentation commits are not a newly assessed image. Adoption HOLD; external/production acceptance remains pending.
 
-> Historical 10 December assessed application `409cf909b45505c3028e57ade63c28e815c6a32c`, schema 12: [all 11 hosted jobs passed](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48555190492). [Observed workflow cases, stored-effect properties and audit trace](https://github.com/shah-hussain-bangash/ai-security-governance/blob/f56500da36e15850644b8383b7653b091543609d/projects/nexus-ai-control/evidence/procurement-409cf90-2026-12-10/procurement-workflow-ci-map.json) bind the current reports; [release map](RELEASE_EVIDENCE_MAP_2026_12_10.md) retains earlier model/load/screenshot scopes and external acceptance gates. No production acceptance.
-
-[Local UI follow-up and three browser outcomes, 7 December2026](WORKSPACE_CLARITY_2026_12_07.md) adds search, outcome filtering, an unknown→reconciled browser journey and failure-state evidence. The original milestone measurements below remain scoped to their original source.
-
-Reviewed7December2026. Baseline4e42cad (schema12), stacked above unmerged PR115/116. Exact tested source, scripts, outcomes and CI are pinned in the [dated evidence](evidence/flagship-purchase-2026-12-07/README.md). No existing-account upgrade, external acceptance or production release.
+Use the [fresh Windows checkout and exact revision commands](../README.md#run-in-a-fresh-local-workspace) before this walkthrough. The [10 December evidence](RELEASE_EVIDENCE_MAP_2026_12_10.md), [7 December milestone](evidence/flagship-purchase-2026-12-07/README.md) and [UI follow-up](WORKSPACE_CLARITY_2026_12_07.md) remain historical. Their measurements are not relabelled as current-source results.
 
 ## Business outcome and limits
 
 A requester proposes one USD12,500 purchase from synthetic supplier SUP-DEMO-104. A separate approver reviews the immutable action. A worker must revalidate authority before calling Business v1. Success requires one matching downstream purchase and an authoritative receipt, with the original operation ID, amount, supplier, currency and purpose. Unknown execution is not success. No second write is sent merely because a response was lost.
 
-The new API journey uses an engineer requester with only `operate`, an approver, and an auditor. The owner provisions the synthetic policy document; engineer/approver can retrieve it, auditor cannot. The engineer cannot change that document's ACL; approver/auditor cannot submit the purchase. Requester self-approval and a wrong fingerprint are rejected. Auth uses actual local login/session/CSRF APIs. No local test credential is a deployment credential.
+The API journey uses an engineer requester with only `operate`, an approver, and an auditor. The owner provisions the synthetic policy document; engineer/approver can retrieve it, auditor cannot. The engineer cannot change that document's ACL; approver/auditor cannot submit the purchase. Requester self-approval and a wrong fingerprint are rejected. Auth uses actual local login/session/CSRF APIs. No local test credential is a deployment credential.
 
 The requester manually enters the action. Retrieval is permission-filtered supporting evidence, not autonomous planning, generated-answer evaluation or automatic source-document binding to the approval hash. The actual approved payload/policy/expiry/destination are rechecked independently. Source ACL federation and institutional identity remain separate acceptance gates.
 
@@ -35,13 +31,15 @@ The contract uses remote organization/tenant scope; its reference gateway does n
 
 ## Reproducible tests
 
-In a new checkout with Python3.12+ and Node22/24, create a dedicated virtual environment and install `backend/requirements-dev.txt`. Do not read/copy operator `.env`, credentials or databases. From `backend`:
+After the fresh Windows setup linked above, use the dedicated environment with Python 3.14 (hosted CI also covers 3.12) and Node 22/24. Do not copy operator `.env`, credentials or databases. From the repository root:
 
 ```powershell
-python -m pytest tests/test_flagship_purchase_workflow.py tests/test_business_reference.py tests/test_business_connector.py tests/test_business_sandbox.py tests/test_execution_completion_fence.py tests/test_execution_operational_evidence.py tests/test_control_plane.py tests/test_documents.py tests/test_document_environment_context.py -q
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
+Set-Location backend
+..\.venv\Scripts\python.exe -m pytest tests/test_flagship_purchase_workflow.py tests/test_business_reference.py tests/test_business_connector.py tests/test_business_sandbox.py tests/test_execution_completion_fence.py tests/test_execution_operational_evidence.py tests/test_control_plane.py tests/test_documents.py tests/test_document_environment_context.py -q
 ```
 
-The new `test_flagship_purchase_workflow.py` has one complete API journey, nine dispatch revalidation variants (expiry, payload, policy, grant, reviewer inactive/permission/membership/missing and self-review) and one connection-loss case. It uses the actual HTTPBusiness protocol adapter with an in-process synthetic reference transport; outbound real HTTP is forbidden. The full journey reopens both persisted stores and recreates API/adapter components, reconciles the original authoritative receipt and checks one purchase, one dispatch attempt, and correlated audit events. Component recreation is not an OS-crash claim. Separate lease/late-worker tests verify competing workers cannot erase reconciliation or replay the effect.
+`test_flagship_purchase_workflow.py` has one complete API journey, nine dispatch revalidation variants (expiry, payload, policy, grant, reviewer inactive/permission/membership/missing and self-review) and one connection-loss case. It uses the actual HTTPBusiness protocol adapter with an in-process synthetic reference transport; outbound real HTTP is forbidden. The full journey reopens both persisted stores and recreates API/adapter components, reconciles the original authoritative receipt and checks one purchase, one dispatch attempt, and correlated audit events. Component recreation is not an OS-crash claim. Separate lease/late-worker tests verify competing workers cannot erase reconciliation or replay the effect.
 
 `test_business_sandbox.py` exercises real loopback TLS and a connection closed after commit, with certificate validation enabled. It is not an externally approved sandbox. `test_control_plane.py` and environment/document tests cover scope, approval and dispatch rules; exact case names/skips appear in JUnit. New failure evidence is preserved separately from corrected tests.
 
@@ -50,11 +48,11 @@ For browser/process evidence, from the root:
 ```powershell
 npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run build
-python -m pip install -r backend/requirements-browser.txt
-python -m playwright install chromium
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-browser.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
 $env:NEXUS_BROWSER_EVIDENCE_DIR = Join-Path $env:TEMP ('nexus-browser-' + [guid]::NewGuid().ToString('N'))
 Set-Location backend
-python -m pytest browser_tests/test_governed_purchase.py -q
+..\.venv\Scripts\python.exe -m pytest browser_tests/test_governed_purchase.py -q
 ```
 
 Alternatively set `NEXUS_TEST_CHROMIUM` to a trusted installed Chromium executable. Browser fixtures create ephemeral loopback API/databases/random credentials, stop the owned worker before submission, approve in a separate browser session, then start a different OS worker process and verify exactly one purchase and no browser exceptions. Screenshots contain synthetic records only. API and owned workers are stopped at teardown. The browser uses the built-in synthetic connector; do not present its screenshot as a Business v1 external service or timeout recovery capture.
