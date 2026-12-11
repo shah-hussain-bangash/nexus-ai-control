@@ -89,7 +89,12 @@ export function DurableExecution({
     [purpose, setPurpose] = useState(
       me.synthetic ? "Synthetic replacement equipment" : "",
     );
-  const scope = liveIntentScope("run", me.user.org_id, me.user.id, me.environment);
+  const scope = liveIntentScope(
+    "run",
+    me.user.org_id,
+    me.user.id,
+    me.environment,
+  );
   const [pendingRun, setPendingRun] = useState(() => pendingIntent(scope));
   const listRequests = useRef(new RunListRequests());
   const canEdit = me.permissions?.includes("operate"),
@@ -380,12 +385,36 @@ export function DurableExecution({
                 approvals and permissions still apply.
               </p>
             )}
-            {run.error && (
+            {run.status === "rejected" &&
+            run.steps.some(
+              (step: Row) =>
+                step.position === run.cursor &&
+                step.kind === "approval" &&
+                step.status === "rejected",
+            ) ? (
+              <p className="ops-alert error">
+                Workflow rejected by the reviewer. Later checkpoints will not
+                run. Earlier completed steps remain recorded.
+              </p>
+            ) : run.status === "failed" &&
+              run.steps.some(
+                (step: Row) =>
+                  step.position === run.cursor &&
+                  step.kind === "governed_action" &&
+                  step.status === "rejected" &&
+                  step.result?.status === "rejected",
+              ) ? (
+              <p className="ops-alert error">
+                Business action rejected by the reviewer. That action was not
+                sent. Earlier completed steps remain recorded. A new request
+                needs a new review.
+              </p>
+            ) : run.error ? (
               <p className="ops-alert error">
                 Run stopped: {run.error}. Inspect the affected step before
                 retrying.
               </p>
-            )}
+            ) : null}
             {run.steps.some((step: Row) => step.status === "skipped") && (
               <p>
                 Some steps were skipped by the supplier condition. Workflow
@@ -765,14 +794,24 @@ export function DocumentLibrary({ me }: { me: Row }) {
     [managing, setManaging] = useState(""),
     [note, setNote] = useState(""),
     [leave, setLeave] = useState(false);
-  const scope = liveIntentScope("document", me.user.org_id, me.user.id, me.environment);
+  const scope = liveIntentScope(
+    "document",
+    me.user.org_id,
+    me.user.id,
+    me.environment,
+  );
   const [pendingUpload, setPendingUpload] = useState(() =>
     pendingIntent(scope),
   );
   const pending = useRef<() => void>(() => {}),
     canEdit = me.permissions?.includes("operate");
   const updateScope =
-    liveIntentScope("document-update", me.user.org_id, me.user.id, me.environment) +
+    liveIntentScope(
+      "document-update",
+      me.user.org_id,
+      me.user.id,
+      me.environment,
+    ) +
     ":" +
     (detail?.id || "none");
   useEffect(() => {
@@ -1253,7 +1292,12 @@ export function DocumentLibrary({ me }: { me: Row }) {
                 </div>
               )}
               <pre className="live-document">{detail.content}</pre>
-              <DocumentCopyReview key={`${detail.id}:${detail.version}`} id={detail.id} version={detail.version} onOpen={inspect} />
+              <DocumentCopyReview
+                key={`${detail.id}:${detail.version}`}
+                id={detail.id}
+                version={detail.version}
+                onOpen={inspect}
+              />
               <div className="live-actions">
                 {canEdit && detail.can_manage && (
                   <>
