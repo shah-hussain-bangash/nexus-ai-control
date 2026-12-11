@@ -1,6 +1,6 @@
 # Governed purchase: one bounded portfolio workflow
 
-**Assessed application `76255f28b16475fdd494cb01539d8ca243ada7ce`, schema 12, console 0.16.2.** [All eleven hosted jobs passed](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48755729891). [Current assertion map](https://github.com/shah-hussain-bangash/ai-security-governance/blob/f3266d55aa380bd5d6375da1ddb73dfc1c922a1d/projects/nexus-ai-control/evidence/supplier-layout-76255f2-2026-12-11/procurement-workflow-ci-map.json) binds the current source/reports; [release map](RELEASE_EVIDENCE_MAP_2026_12_11_SUPPLIER_LAYOUT.md) records distinct image/UI/AI scopes. Both image paths HOLD; external/production acceptance remains pending.
+**Assessed application `45cd82fb84bc89be106fe7d50cce985b7876d763`, schema 12, console 0.16.2.** [All eleven hosted jobs passed](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48766001321). [Current assertion map](https://github.com/shah-hussain-bangash/ai-security-governance/blob/9d3e23c0bba86b81507851ab028b461a3389b082/projects/nexus-ai-control/evidence/dispatch-explanation-45cd82f-2026-12-11/procurement-workflow-ci-map.json) binds the current source/reports; [release map](RELEASE_EVIDENCE_MAP_2026_12_11_DISPATCH_EXPLANATION.md) records distinct image/UI/AI scopes. Both image paths HOLD; external/production acceptance remains pending.
 
 Use the [fresh Windows checkout and exact revision commands](../README.md#run-in-a-fresh-local-workspace) before this walkthrough. The [10 December evidence](RELEASE_EVIDENCE_MAP_2026_12_10.md), [7 December milestone](evidence/flagship-purchase-2026-12-07/README.md) and [UI follow-up](WORKSPACE_CLARITY_2026_12_07.md) remain historical. Their measurements are not relabelled as current-source results.
 
@@ -52,10 +52,10 @@ npm.cmd --prefix frontend run build
 .\.venv\Scripts\python.exe -m playwright install chromium
 $env:NEXUS_BROWSER_EVIDENCE_DIR = Join-Path $env:TEMP ('nexus-browser-' + [guid]::NewGuid().ToString('N'))
 Set-Location backend
-..\.venv\Scripts\python.exe -m pytest browser_tests/test_governed_purchase.py browser_tests/test_purchase_supplier_value.py -q
+..\.venv\Scripts\python.exe -m pytest browser_tests/test_governed_purchase.py browser_tests/test_purchase_supplier_value.py browser_tests/test_purchase_controls.py -q
 ```
 
-Alternatively set `NEXUS_TEST_CHROMIUM` to a trusted installed Chromium executable. Browser fixtures create ephemeral loopback API/databases/random credentials, stop the owned worker before submission, approve in a separate browser session, then start a different OS worker process and verify exactly one purchase and no browser exceptions. Screenshots contain synthetic records only. API and owned workers are stopped at teardown. The browser uses the built-in synthetic connector; do not present its screenshot as a Business v1 external service or timeout recovery capture.
+Alternatively set `NEXUS_TEST_CHROMIUM` to a trusted installed Chromium executable. Browser fixtures create ephemeral loopback API/databases/random credentials, stop the owned worker before submission, approve in a separate browser session, then start a different OS worker process and verify exactly one purchase and no browser exceptions. Screenshots contain synthetic records only. API and owned workers are stopped at teardown. The browser uses the built-in synthetic connector; its timeout/reconciliation evidence is distinct from the separate Business v1 reference/TLS tests. The twelve negative cases use fixture-only expiry/user-active changes and verify zero mock calls, not real IdP or naturally elapsed-deadline acceptance.
 
 ## Walkthrough for an interviewer or integration client
 

@@ -1,6 +1,6 @@
 # Run NEXUS AI Control in Cursor on Windows
 
-The assessed review source is `76255f28b16475fdd494cb01539d8ca243ada7ce` (schema 12, console 0.16.2). [Current source, CI and image scopes](docs/RELEASE_EVIDENCE_MAP_2026_12_11_SUPPLIER_LAYOUT.md) keep later documentation commits separate from runtime assessment. Use a separate fresh checkout for the
+The assessed review source is `45cd82fb84bc89be106fe7d50cce985b7876d763` (schema 12, console 0.16.2). [Current source, CI and image scopes](docs/RELEASE_EVIDENCE_MAP_2026_12_11_DISPATCH_EXPLANATION.md) keep later documentation commits separate from runtime assessment. Use a separate fresh checkout for the
 [bounded purchase demonstration](docs/FLAGSHIP_PURCHASE_WORKFLOW.md). Do not run
 setup over an existing-account workspace to reproduce it. Before upgrading an older installation, stop all
 API/workers, make and inspect a private backup, then follow the environment and session
