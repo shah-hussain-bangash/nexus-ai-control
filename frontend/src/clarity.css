@@ -103,6 +103,11 @@ body {
 .content .live-detail p {
   color: #d7e5f4;
 }
+:root[data-appearance] .content .live-detail p.ops-permission {
+  color: #dceaf8;
+  background: #10283f;
+  border-color: #506580;
+}
 :where(button, a, input, select, textarea):focus-visible {
   outline: 3px solid #19a6d2;
   outline-offset: 4px;
