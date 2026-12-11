@@ -123,8 +123,15 @@ def sign_in(page, origin, email, password):
 
 
 @pytest.mark.parametrize("simulation, outcome", [("normal", "Verified"), ("timeout_after_commit", "Outcome Unknown"), ("fail_before_commit", "Failed")])
-def test_independently_approved_purchase_reaches_verified_execution(workspace, record_testsuite_property, simulation, outcome):
+def test_independently_approved_purchase_reaches_verified_execution(workspace, record_testsuite_property, simulation, outcome, viewport_width=1440, evidence_prefix=''):
     origin, password, ledger, stop_worker, restart_worker = workspace
+    def capture(target, filename):
+        capture_evidence(target, evidence_prefix + filename)
+    def navigate(page, name):
+        menu = page.get_by_role('button', name='Open navigation', exact=True)
+        if menu.is_visible():
+            menu.click()
+        page.get_by_role('link', name=name, exact=isinstance(name, str)).click()
     # Hold dispatch while review is recorded; resume with a new OS process.
     stop_worker()
     with sync_playwright() as playwright:
@@ -132,17 +139,17 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
             executable_path=os.environ.get("NEXUS_TEST_CHROMIUM") or None,
         )
         exceptions = []
-        owner = browser.new_page(viewport={"width": 1440, "height": 1000})
-        reviewer = browser.new_page(viewport={"width": 1440, "height": 1000})
+        owner = browser.new_page(viewport={"width": viewport_width, "height": 1000})
+        reviewer = browser.new_page(viewport={"width": viewport_width, "height": 1000})
         for page in (owner, reviewer):
             page.on("pageerror", lambda error: exceptions.append(str(error)))
 
         sign_in(owner, origin, "owner@nexus.local", password)
         expect(owner.get_by_role("button", name="Open review queue")).to_be_visible()
         expect(owner.locator(".production-status")).not_to_be_visible()
-        capture_evidence(owner, f"overview-{simulation}.png")
+        capture(owner, f"overview-{simulation}.png")
         owner.get_by_text("Project capabilities and remaining release gates", exact=True).click()
-        capture_evidence(owner.locator(".production-status"), "remaining-work.png")
+        capture(owner.locator(".production-status"), "remaining-work.png")
         owner.get_by_text("Project capabilities and remaining release gates", exact=True).click()
         owner.get_by_role("button", name="Run governed action").click()
         owner.locator('select[name="agent"]').select_option(label="Procurement Atlas")
@@ -168,7 +175,7 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
 
         sign_in(reviewer, origin, "reviewer@nexus.local", password)
         expect(reviewer.locator('a[href="#approvals"] .nav-count')).to_have_text("1")
-        reviewer.get_by_role("link", name=re.compile(r"^Human approvals(?:\s*\d+)?$")).click()
+        navigate(reviewer, re.compile(r"^Human approvals(?:\s*\d+)?$"))
         search = reviewer.get_by_role("searchbox", name="Search approvals")
         search.fill("not-a-matching-supplier")
         reviewer.get_by_role("button", name="Search history", exact=True).click()
@@ -177,14 +184,14 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
         search.fill("SUP-DEMO-104 12500")
         reviewer.get_by_role("button", name="Search history", exact=True).click()
         expect(reviewer.get_by_role("button", name="Review request")).to_be_visible()
-        capture_evidence(reviewer, f"approvals-{simulation}.png")
+        capture(reviewer, f"approvals-{simulation}.png")
         if simulation == "normal":
             reviewer.set_viewport_size({"width": 390, "height": 844})
             expect(reviewer.locator(".sidebar")).not_to_be_in_viewport()
-            capture_evidence(reviewer, "approvals-mobile.png")
+            capture(reviewer, "approvals-mobile.png")
             overflow = reviewer.evaluate("[...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth + 1).map(el => ({tag:el.tagName,cls:el.className,width:el.getBoundingClientRect().width,right:el.getBoundingClientRect().right})).slice(0,12)")
             assert reviewer.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Review queue must reflow without page overflow: {reviewer.evaluate('({width:innerWidth, scroll:document.documentElement.scrollWidth, body:document.body.scrollWidth})')} {overflow}"
-            reviewer.set_viewport_size({"width": 1440, "height": 1000})
+            reviewer.set_viewport_size({"width": viewport_width, "height": 1000})
         reviewer.get_by_role("button", name="Review request").click()
         expect(reviewer.get_by_text("Immutable SHA-256 fingerprint")).to_be_visible()
         reviewer.locator('textarea[name="comment"]').fill("Independently reviewed the synthetic purchase.")
@@ -201,7 +208,7 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
           });
         }""")
         assert min(contrast) >= 4.5, 'Approval heading/explanation must remain readable.'
-        capture_evidence(reviewer, "independent-review.png")
+        capture(reviewer, "independent-review.png")
         with reviewer.expect_response(
             lambda response: response.url.endswith("/decision")
             and response.request.method == "POST"
@@ -211,14 +218,14 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
         assert ledger.count() == 0
         restart_worker()
 
-        owner.get_by_role("link", name="Execution ledger", exact=True).click()
+        navigate(owner, "Execution ledger")
         reference = "ACT-" + action["id"][:8].upper()
         row = owner.get_by_role("row").filter(has_text=reference)
         deadline = time.monotonic() + 20
         while time.monotonic() < deadline:
             if row.count() and outcome in row.inner_text():
                 break
-            refresh = owner.get_by_role("button", name="Refresh workspace")
+            refresh = owner.get_by_role("button", name="Refresh action history", exact=True)
             expect(refresh).to_be_enabled()
             refresh.click()
             owner.wait_for_timeout(250)
@@ -229,14 +236,14 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
         owner.get_by_role("searchbox", name="Search actions").fill(reference)
         owner.get_by_role("button", name="Search history", exact=True).click()
         expect(row).to_be_visible()
-        capture_evidence(owner, f"ledger-{simulation}.png")
+        capture(owner, f"ledger-{simulation}.png")
         row.focus()
         row.press("Enter")
         expect(owner.get_by_text("Action evidence", exact=True)).to_be_visible()
         if simulation == "timeout_after_commit":
             expect(owner.locator(".timeline-event.evidence-uncertain")).to_have_count(1)
             expect(owner.locator(".timeline-event.evidence-verified")).to_have_count(0)
-            capture_evidence(owner, "unknown-action.png")
+            capture(owner, "unknown-action.png")
             assert ledger.count() == 1
             owner.get_by_role("button", name="Reconcile", exact=True).click()
             expect(owner.get_by_text("Action evidence", exact=True)).to_have_count(0)
@@ -245,7 +252,7 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
         if simulation == "fail_before_commit":
             expect(owner.locator(".timeline-event.evidence-blocked")).to_have_count(1)
             expect(owner.locator(".timeline-event.evidence-verified")).to_have_count(0)
-            capture_evidence(owner, "failed-action.png")
+            capture(owner, "failed-action.png")
             assert ledger.count() == 0
             assert not exceptions
             browser.close()
@@ -257,5 +264,5 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace, r
         record_testsuite_property('flagship.browser_effect_count',ledger.count())
         record_testsuite_property('flagship.worker_replaced','different OS PID; stopped before submission, restarted after approval')
         record_testsuite_property('flagship.approval_text_contrast_ratios',','.join(str(round(value,3)) for value in contrast))
-        capture_evidence(owner, f"verified-action-{simulation}.png")
+        capture(owner, f"verified-action-{simulation}.png")
         browser.close()

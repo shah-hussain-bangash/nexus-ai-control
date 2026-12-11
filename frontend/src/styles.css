@@ -2790,6 +2790,9 @@ pre {
   .form-grid {
     gap: 12px;
   }
+  .dialog .procurement-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .form-grid .field > span {
     font-size: var(--read-small, 12px);
   }

@@ -2214,7 +2214,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   ))}
                 </select>
               </Field>
-              <div className="form-grid">
+              <div className="form-grid procurement-fields">
                 <Field
                   label={
                     me.synthetic
