@@ -1,5 +1,9 @@
 # Current release evidence — narrow procurement reflow
 
+**Current assessed candidate:** `cf1ff882b316232a6066233a75f8246ba6114fcc`, schema 12 / console 0.16.2. [Source-bound 11-job CI, 80 browser passes, 16 local cases, 20 captures and image identities](RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md). Native agent default reset is fixed with targeted regressions; full manual/native acceptance and both image adoption paths remain pending. This record retains its original executed revision/date/environment; older OPEN findings, captures, model/recovery/load results and receipts are historical, not relabelled as new runs or whole-candidate acceptance. No primary upgrade, merge, deployment or production acceptance.
+
+---
+
 Assessed application **7d9b010ccf1f366c03af475cf9291d08a00dfe60**, schema 12, console 0.16.2. Actual hosted checkout **e226bd7d9f16a07a907b707f507bb01cfdc35dc3**, shared tree **8ee27cecc34df203710a6bf3d8c19bfbb3936122**, equal to the assessed application tree. [All eleven CI jobs passed](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48946709803). Later documentation heads are not newly assessed whole images. [Complete CI/dependency/image receipt](https://github.com/shah-hussain-bangash/ai-security-governance/blob/5d44c15716dfa23848a285c042627f99d0fa3b85/projects/nexus-ai-control/evidence/procurement-reflow-7d9b010-2026-12-12/ci-completion.json) · [Evidence manifest](https://github.com/shah-hussain-bangash/ai-security-governance/blob/5d44c15716dfa23848a285c042627f99d0fa3b85/projects/nexus-ai-control/evidence/procurement-reflow-7d9b010-2026-12-12/manifest.json).
 
 ## Completed fixes and regression scope

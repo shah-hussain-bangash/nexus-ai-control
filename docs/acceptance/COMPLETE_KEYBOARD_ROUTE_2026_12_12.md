@@ -1,5 +1,9 @@
 # Complete procurement keyboard route — bounded automated evidence
 
+**Current assessed candidate:** `cf1ff882b316232a6066233a75f8246ba6114fcc`, schema 12 / console 0.16.2. [Source-bound 11-job CI, 80 browser passes, 16 local cases, 20 captures and image identities](../RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md). Native agent default reset is fixed with targeted regressions; full manual/native acceptance and both image adoption paths remain pending. This record retains its original executed revision/date/environment; older OPEN findings, captures, model/recovery/load results and receipts are historical, not relabelled as new runs or whole-candidate acceptance. No primary upgrade, merge, deployment or production acceptance.
+
+---
+
 Assessed application **7d9b010ccf1f366c03af475cf9291d08a00dfe60**, schema 12 / console 0.16.2. Executed from documentation checkout **290a48efa1db342851cac4fb91e94a4d07f9a1b4** on 12 December 2026. Backend, frontend, scripts, workflows and infrastructure equal the assessed source. [Raw reports/probes and limits](https://github.com/shah-hussain-bangash/ai-security-governance/blob/31889fa68279e1eefeee882f10d999f28ce1ac8d/projects/nexus-ai-control/evidence/complete-keyboard-route-7d9b010-2026-12-12/README.md) · [Validation](https://github.com/shah-hussain-bangash/ai-security-governance/blob/31889fa68279e1eefeee882f10d999f28ce1ac8d/projects/nexus-ai-control/evidence/complete-keyboard-route-7d9b010-2026-12-12/validation.json) · [Current release map](../RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md).
 
 ## Observed route and results

@@ -1,5 +1,9 @@
 # Procurement outcome visibility — settled keyboard observations
 
+**Current assessed candidate:** `cf1ff882b316232a6066233a75f8246ba6114fcc`, schema 12 / console 0.16.2. [Source-bound 11-job CI, 80 browser passes, 16 local cases, 20 captures and image identities](../RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md). Native agent default reset is fixed with targeted regressions; full manual/native acceptance and both image adoption paths remain pending. This record retains its original executed revision/date/environment; older OPEN findings, captures, model/recovery/load results and receipts are historical, not relabelled as new runs or whole-candidate acceptance. No primary upgrade, merge, deployment or production acceptance.
+
+---
+
 Assessed application **7d9b010ccf1f366c03af475cf9291d08a00dfe60**, schema 12 / console 0.16.2, executed from documentation checkout **5b26e7d8149dd0133dcaa3778a9565be8fa232c0** on 12 December 2026. Backend/frontend/scripts/workflows/infra and the 14 local production assets are unchanged. [Raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/dc36bf1dc6caced228f29145c1c5d51f6330745d/projects/nexus-ai-control/evidence/outcome-view-7d9b010-2026-12-12/README.md) · [Validation](https://github.com/shah-hussain-bangash/ai-security-governance/blob/dc36bf1dc6caced228f29145c1c5d51f6330745d/projects/nexus-ai-control/evidence/outcome-view-7d9b010-2026-12-12/validation.json) · [As-run probe](https://github.com/shah-hussain-bangash/ai-security-governance/blob/dc36bf1dc6caced228f29145c1c5d51f6330745d/projects/nexus-ai-control/evidence/outcome-view-7d9b010-2026-12-12/probe.py) · [Release map](../RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md).
 
 ## What was reproduced

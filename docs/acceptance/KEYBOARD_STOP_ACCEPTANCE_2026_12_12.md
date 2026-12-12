@@ -1,5 +1,9 @@
 # Procurement keyboard rejection and pending cancellation
 
+**Current assessed candidate:** `cf1ff882b316232a6066233a75f8246ba6114fcc`, schema 12 / console 0.16.2. [Source-bound 11-job CI, 80 browser passes, 16 local cases, 20 captures and image identities](../RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md). Native agent default reset is fixed with targeted regressions; full manual/native acceptance and both image adoption paths remain pending. This record retains its original executed revision/date/environment; older OPEN findings, captures, model/recovery/load results and receipts are historical, not relabelled as new runs or whole-candidate acceptance. No primary upgrade, merge, deployment or production acceptance.
+
+---
+
 Assessed application **7d9b010ccf1f366c03af475cf9291d08a00dfe60**, schema 12 / console 0.16.2. Executed from documentation checkout **ca75a11237a081e34ffda2d6d9bf4d4c356b202d** on 12 December 2026. Five runtime/build subtrees and 14 production asset hashes equal the assessed candidate. [Raw reports/probes](https://github.com/shah-hussain-bangash/ai-security-governance/blob/628da4e175819dd52033acd52f1f8f297fe12be5/projects/nexus-ai-control/evidence/keyboard-stop-7d9b010-2026-12-12/README.md) · [Validation](https://github.com/shah-hussain-bangash/ai-security-governance/blob/628da4e175819dd52033acd52f1f8f297fe12be5/projects/nexus-ai-control/evidence/keyboard-stop-7d9b010-2026-12-12/validation.json) · [Current release map](../RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md).
 
 ## Final observed routes
