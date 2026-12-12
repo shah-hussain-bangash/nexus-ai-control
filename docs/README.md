@@ -111,3 +111,7 @@ The records below are historical and retain their original revisions, dates, mea
 Older numbered release documents and archived reports remain historical evidence.
 Current machine-readable workstream states are checked against the API definitions in CI.
 The 216 design definitions remain separate from runtime implementation and production acceptance.
+
+## Additional current-source keyboard and browser-semantics checks
+
+Four additional local cases at unchanged assessed source `1d4543386d4da6818c2dd55799a99fab01c95cd4` now cover creation, workflow-review and exact-purchase business-review dialogs: 576 Tab/Shift+Tab observations, Escape/focus return and 56 selected Chromium AX role/name matches (16 required-state observations). Zero failures/errors/skips; read-only stored mock effects/audit pass. Existing production assets/dependencies reused; no new runtime, build, hosted CI or image scan. Actual screen-reader/full accessibility and native date/time visual-focus acceptance remain pending. [Acceptance scope and pending manual checks](acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md) · [Source/report binding](https://github.com/shah-hussain-bangash/ai-security-governance/blob/3950fb0183d96a454f85ef9c4d5ad8bfebd2d73c/projects/nexus-ai-control/evidence/procurement-keyboard-semantics-1d45433-2026-12-12/validation.json) · [20 additional capture hashes](evidence/procurement-keyboard-semantics-1d45433-2026-12-12/receipt.json). These captures supplement the earlier 29 at the same source; suites and captures retain separate receipts. Both images remain HOLD.
