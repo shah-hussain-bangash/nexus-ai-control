@@ -1,0 +1,33 @@
+{
+  "application_source": "1d4543386d4da6818c2dd55799a99fab01c95cd4",
+  "previous_documentation_checkout": "aab527cce3b9a69e27b5b1999d7b862c7b413092",
+  "security_evidence_commit": "5aebba556df2b8dc936f41a5112f18aeae4c4ac0",
+  "security_packet_path": "projects/nexus-ai-control/evidence/approved-purchase-burst-1d45433-2026-12-12",
+  "security_manifest_sha256": "f9353239f5ff0ec5959281777892b455187f09987f56f74c982afa287760c413",
+  "security_packet_hashes": 8,
+  "canonical_markdown_sha256": {
+    "README.md": "de60b87ba1ae8fc3040aed5caa467a433ccb2533138a9a0651b2191dc97e4b07",
+    "docs/README.md": "2103d40bfd13907fb484426c5b5d46785c69ff52f1482838804bf8cd45b57811",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "5fe8310aa1fcd2b87f47b74500def7a6f1f5728e80e7adb5d437f3b638b475ac",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "51c9fdf1b6b56f9f304ac886492eb4ca3922d06f02c25400dfa29d5f39d0615b",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_12_IMAGE_APPLICABILITY.md": "532a2ae8bf28ea1783527c1dd28650d3d528805f35b3e3930c949d195b970bfa",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "cdf6b1020e3b94863abf2c6fe220cf87cba2722268912b585f8d64f92dd927cc",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "fbdaf50d4c9a00bae9ad90447086b37591f58589dba58391ac89fe9d436e5133",
+    "docs/BOUNDED_AI_EVALUATION_2026_12_10.md": "64e7ea465cbc096c9f91124e5313342ff1ec141b52fb78c3015d1cd4021b7a4b",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "26bfe4a641618be4d7b4854a646541dd4a158c20e4c5b358e9129a85fa73254f",
+    "docs/acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md": "a06f6b915c69a0483035a23bede89c050b28260608a9b12a2d94d52f521ff717",
+    "docs/acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md": "f876369b2ec944e11d8a2ba4c285aef393459a24c913e0fba7b52560b25a32a6",
+    "docs/acceptance/AI_REPLAY_ACCEPTANCE_2026_12_12.md": "1d0e4837679c8c0b51c952119ce86632a0949ef6b4b75a1903783c944bbbd6bd",
+    "docs/operations/governed-execution-incident-runbook.md": "a9cf714a85fe30b6afa8514d03f9275d9f5a72b4799e58d79cc0fcddad2a3631",
+    "docs/acceptance/APPROVED_PURCHASE_BURST_2026_12_12.md": "3d12fe2085268ae0860453d6f6fd16e7a083a4be8538d8ef142aa87b5f57f0ee"
+  },
+  "markdown_links_checked": 266,
+  "link_scope": "Local file targets and URL syntax, not HTTP/anchor/rendered-page crawl.",
+  "final_cases_passed": 2,
+  "final_failures_errors_skips": 0,
+  "initial_preparation_failed": 1,
+  "initial_unexecuted_combinations_not_skips": 1,
+  "final_synthetic_purchases": 24,
+  "new_runtime_ci_image_native_model_runs": 0,
+  "scope": "Bounded approved-action burst observations, retained failed preparation and operator documentation. No representative capacity/SLO or independent/production acceptance. Earlier canonical receipts retain original publication hashes."
+}

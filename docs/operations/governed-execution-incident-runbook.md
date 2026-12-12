@@ -2,7 +2,17 @@
 
 Scope: local synthetic pilot. Follow the access and recovery authority applicable to the affected workspace. This document does not appoint an incident commander, authorize a production restore or accept image risk. Never use a synthetic receipt as permission to change actual-account data.
 
-## Bounded purchase rehearsal — 7 December 2026
+## Current approved-action observations — 12 December 2026
+
+Assessed source `1d4543386d4da6818c2dd55799a99fab01c95cd4`, schema 12. [Bounded independently approved bursts](../acceptance/APPROVED_PURCHASE_BURST_2026_12_12.md) verify 8/2 and 16/4 actions/worker threads, exact receiver records/audit, one unknown outcome per batch and one authoritative GET without extra purchase. These are local in-process API/MockTransport/synchronous-thread fixtures; older loopback TLS, UI and OS-worker restart records below retain their own sources/scopes. No production capacity, supervision, customer integration or incident authority is granted.
+
+An uncertain purchase can coexist with recent_execution_failures=0: after these bursts the actual receiver had 8/16 purchases, while the control plane reported 7/15 verified and one outcome_unknown. Do not close an incident from a zero failed-event counter, ready API or zero expired claims. Inspect unknown state and the original authoritative receipt. A worker claim attempt is not a remote-effect count; a request blocked during revalidation may have attempts=1 with no execution.started or adapter call, as separately checked in [restored reviewer revocation](../acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md).
+
+The approvals endpoint includes history. Select the exact pending approval/action and confirm its fingerprint/version/current authority in normal review controls; do not assume the first or only list row is eligible. The new probe's initial history-selection mistake is retained in its failed preparation report, corrected without product changes. Never mass-approve a list to clear a queue.
+
+Timings and descriptive percentiles are observations from tiny non-isolated fixtures, not paging thresholds, safe capacity or a production tail-latency/RPO/RTO commitment. Four threads did not improve per-action consumption rate here. Representative workload and deployment/identity/receiver/backup/secret acceptance still require qualified review and separate authorization. Both image holds and independent AI/accessibility/security gates remain open.
+
+## Historical bounded purchase rehearsal — 7 December 2026
 
 Use the [current purchase walkthrough](../FLAGSHIP_PURCHASE_WORKFLOW.md) and [dated evidence](../evidence/flagship-purchase-2026-12-07/README.md). A USD12,500 request uses independent exact-request approval. The reference-gateway API test simulates a lost response after commit, reopens durable components and reconciles without another write. The separate browser test replaces the OS worker process between approval and dispatch; the separate loopback HTTPS test closes a real connection after commit. These are different tests, not one external system acceptance run. Never restart the existing-account workspace to reproduce them; all fixtures own their API, worker and databases.
 

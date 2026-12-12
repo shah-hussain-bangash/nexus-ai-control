@@ -20,7 +20,7 @@ Use the [fresh Windows checkout and exact revision commands](../README.md#run-in
 
 ## Business outcome and limits
 
-A requester proposes one USD12,500 purchase from synthetic supplier SUP-DEMO-104. A separate approver reviews the immutable action. A worker must revalidate authority before calling Business v1. Success requires one matching downstream purchase and an authoritative receipt, with the original operation ID, amount, supplier, currency and purpose. Unknown execution is not success. No second write is sent merely because a response was lost.
+A requester proposes one USD 12,500 purchase from synthetic supplier SUP-DEMO-104. A separate approver reviews the immutable action. A worker must revalidate authority before calling Business v1. Success requires one matching downstream purchase and an authoritative receipt, with the original operation ID, amount, supplier, currency and purpose. Unknown execution is not success. No second write is sent merely because a response was lost.
 
 The API journey uses an engineer requester with only `operate`, an approver, and an auditor. The owner provisions the synthetic policy document; engineer/approver can retrieve it, auditor cannot. The engineer cannot change that document's ACL; approver/auditor cannot submit the purchase. Requester self-approval and a wrong fingerprint are rejected. Auth uses actual local login/session/CSRF APIs. No local test credential is a deployment credential.
 
@@ -104,3 +104,7 @@ Three additional local purchase-specific encrypted recovery cases pass at unchan
 ## Current-source document-backed AI replay
 
 **Current-source actual AI replay — 12 December 2026:** [Six frozen English–Arabic local-model outputs and review limits](acceptance/AI_REPLAY_ACCEPTANCE_2026_12_12.md) at `1d4543386d4da6818c2dd55799a99fab01c95cd4` follow pushed protocol freeze `f1f250bad2ab4235f30a425df6721c5f1d924222`. Separate fixture 35 and actual 36 pipeline controls pass; original prompt/source/citation/provider/API traces are retained. Actual usage 1063/142 prompt/generated tokens; provider mean 1.061853s/max 5.336891s, API mean 1.166220s/max 5.520210s with distinct scopes. Two unsupported-source answers remain ungraded; one Arabic-requested answer contains the Latin word excerpts. All independent grounding/citation/refusal/language judgments remain pending. No new runtime/CI/image assessment; both images HOLD. Earlier dated records below retain original sources and scopes.
+
+## Bounded independently approved purchase bursts
+
+Two final local cases pass at unchanged assessed source `1d4543386d4da6818c2dd55799a99fab01c95cd4`: 8 USD 12,500 purchases with 2 worker threads and 16/4, all independently approved. Exact receiver arguments/rows/receipts and audit pass; each batch reconciles one unknown outcome via one GET without another purchase. Zero failure-event signals can coexist with an uncertain action. [Measured limits, failed preparation and operator guidance](acceptance/APPROVED_PURCHASE_BURST_2026_12_12.md) · [Source-bound raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/5aebba556df2b8dc936f41a5112f18aeae4c4ac0/projects/nexus-ai-control/evidence/approved-purchase-burst-1d45433-2026-12-12/README.md). No new runtime/CI/image/native/model assessment or production capacity/SLO acceptance; both images HOLD.
