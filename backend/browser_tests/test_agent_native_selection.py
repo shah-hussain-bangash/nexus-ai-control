@@ -29,10 +29,6 @@ def test_agent_default_does_not_replace_keyboard_placeholder(workspace,width,the
         page.keyboard.press('End');frames();expect(agent).to_have_value(options[-1]['value'])
         page.keyboard.press('Home');frames();expect(agent).to_have_value('');page.keyboard.press('ArrowUp');frames();expect(agent).to_have_value('')
         submit=dialog.get_by_role('button',name='Create and queue run',exact=True)
-        for _ in range(40):
-            if submit.evaluate('el=>el===document.activeElement'):break
-            page.keyboard.press('Tab')
-        else:raise AssertionError('Keyboard did not reach submit')
-        page.keyboard.press('Enter');expect(agent).to_be_focused();expect(agent).to_have_value('');assert agent.evaluate('el=>el.validity.valueMissing')
+        expect(submit).to_be_disabled();expect(agent).to_have_value('');assert agent.evaluate('el=>el.validity.valueMissing')
         capture_evidence(page,f'agent-selection-{width}-{theme}.png');assert not admissions and not errors and ledger.count()==0
-        record_testsuite_property(f'agent_native_selection.{width}.{theme}',json.dumps({'width':width,'height':1000,'theme':theme,'initial_default_present':True,'home_preserves_empty':True,'arrow_down_selects_first_option':True,'end_selects_last_option':True,'arrow_up_preserves_empty_at_start':True,'required_validation_blocks_empty_submission':True,'new_run_admissions':0,'business_calls':0,'page_errors':errors,'browser_version':browser.version,'scope':'Control regression with existing sign-in/navigation/initial-focus helpers, native keyboard selection and two-frame observations; not a fully keyboard-only route, human/screen-reader/native-picker or independent accessibility acceptance.'},sort_keys=True));browser.close()
+        record_testsuite_property(f'agent_native_selection.{width}.{theme}',json.dumps({'width':width,'height':1000,'theme':theme,'initial_default_present':True,'home_preserves_empty':True,'arrow_down_selects_first_option':True,'end_selects_last_option':True,'arrow_up_preserves_empty_at_start':True,'empty_selection_disables_submit':True,'required_value_missing':True,'new_run_admissions':0,'business_calls':0,'page_errors':errors,'browser_version':browser.version,'scope':'Control regression with existing sign-in/navigation/initial-focus helpers, native keyboard selection and two-frame observations; not a fully keyboard-only route, human/screen-reader/native-picker or independent accessibility acceptance.'},sort_keys=True));browser.close()
