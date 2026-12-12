@@ -14,6 +14,8 @@ A separate document workflow answers from authorized excerpts and withholds save
 
 **Adoption HOLD.** Default image: 58 High/68 Medium/12 Low/55 Negligible. Experimental image: 187 Medium/6 Low. No image switch, suppression or accepted risk. Qualified security/native, independent bilingual, full accessibility and authorized external/production acceptance remain open.
 
+[SQLite path review](docs/acceptance/SQLITE_PATH_REVIEW_2026_12_12.md) binds three existing High matches to fresh official vendor rows and unchanged assessed source `cf1ff882b316232a6066233a75f8246ba6114fcc`. Two benign host observations pass on SQLite 3.50.4; the image uses 3.46.1 and Docker permission denial blocks exact-image tracing. Static source inventory/negative host indicators are not native unreachability, supported remediation or VEX/risk acceptance. All three matches remain OPEN; both image holds remain. Initial preflight/test failures and unexecuted/blocked scopes are retained.
+
 ## Verified evidence and its limits
 
 | Area | Observed | Boundary |

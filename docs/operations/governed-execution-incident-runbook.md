@@ -62,3 +62,9 @@ These are observations, not paging thresholds or accepted SLOs. No production th
 Record expected/observed outcomes, authoritative effect count, audit continuity, source/image/schema, timestamps, failures/skips and residual uncertainty. Link the incident-specific receipt and follow-up change. Leave unverified customer impact, actual backup custody, alert delivery and organizational risk acceptance explicitly open.
 
 Reproducible development evidence: `scripts/measure_governed_workload.py`, `scripts/verify_governed_image.py`, `backend/tests/test_execution_completion_fence.py`, `test_execution_operational_evidence.py`, `test_durable.py`, `test_local_runtime.py` and `test_windows_local_shutdown.py`. See the [dated case study](../case-study/security-execution-2026-12-04.md).
+
+## SQLite path follow-up — 12 December 2026
+
+[SQLite path review](../acceptance/SQLITE_PATH_REVIEW_2026_12_12.md) binds three existing High matches to fresh official vendor rows and unchanged assessed source `cf1ff882b316232a6066233a75f8246ba6114fcc`. Two benign host observations pass on SQLite 3.50.4; the image uses 3.46.1 and Docker permission denial blocks exact-image tracing. Static source inventory/negative host indicators are not native unreachability, supported remediation or VEX/risk acceptance. All three matches remain OPEN; both image holds remain. Initial preflight/test failures and unexecuted/blocked scopes are retained.
+
+Database snapshots remain native parser inputs. Checksums/authentication do not substitute for vendor fixes or trust review. This follow-up inspected only owned synthetic files; actual records and exact-image/native investigation require their separate authorized isolated scope.
