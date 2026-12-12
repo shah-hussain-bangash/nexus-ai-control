@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "pre_dispatch_protocol_commit": "3260ed4a03689758452b44ca1fa06b896b875327",
+  "security_evidence_commit": "133598f22d282058e478d4f81e0a9be163bf5816",
+  "security_publication_manifest_sha256": "e60f5b9b079d28b3131170ef2f099dd0e8fb662f668766795187d0f73c65d37c",
+  "security_measurement_summary_sha256": "1f301ef49da5a0f3c932addd198546d86d87d6ca5995fb7899f759de8af90306",
+  "canonical_markdown_sha256": {
+    "docs/BOUNDED_AI_EVALUATION_2026_12_10.md": "747353ada426116b5bf99b2594ccad4a236dcfa5c4b70b44ad2bafbedacae7f9",
+    "docs/README.md": "988fae327a6dde5d9fa9aa23ab62c88b9623c49e252430fb4435157ef18b3d4d",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "1724e0019ac9122d15a00892f579a02e05efcac7798bc9c88a447a6849332c72",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11.md": "49915d31c603cce84db639e223d00cd9e80ee832149fa726618bcbe6d28d3c7a",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "8052720799fce465bb0275a6a5f3596f45574262a104f77fc4f9e09e5a46b51d",
+    "README.md": "f21797b1905aa34578b2698c100d07c5fb2dc35fcabc12b5bd2cc99c2dd1071d"
+  },
+  "markdown_links_checked": 119,
+  "link_check_scope": "Local target existence and Markdown URL syntax; no blanket HTTP crawl.",
+  "committed_security_artifacts_hashed": 50,
+  "actual_model_calls": 6,
+  "fixture_dispatches": 6,
+  "pipeline_controls": {
+    "actual": 36,
+    "fixture": 35
+  },
+  "binding_checks": 12,
+  "negative_controls": 3,
+  "new_application_ci_image_build_scan_runs": 0,
+  "runtime_subtrees_unchanged": true,
+  "independent_labels_and_quality_scores": null,
+  "scope": "Fresh source-bound six-case AI observations; no old four-output reconstruction or score transfer. Existing full application CI/images remain scoped to b676f65. Quality/security/accessibility/external acceptance HOLD; no production acceptance."
+}

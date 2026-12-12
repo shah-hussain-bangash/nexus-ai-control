@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "security_evidence_commit": "2cedc31693a5eec79373b82572e087b105db063c",
+  "security_completion_sha256": "4b79b300abb0e5e6100dd07b9a06fbf413309777037812977ff9312457af8d74",
+  "canonical_markdown_sha256": {
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11.md": "ab68602a9400b9277347c587fca1aab5c652c27d8dacd72486e310b8024823c7",
+    "README.md": "6173c745beea8bdab769f83bc785f88aea7080dd9f8b6c63a65089382cda2035",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "52ab821ebef2d595f81ec7464cf13d40c409712808ac612b82b7a7c7b18739f3",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_10.md": "65f2bd2e10ba5cb86a314ed3dd13de97ed59883955aa81d93870305696c920cb",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "058fd8c1ddcb29430b7a5cc9c3253793df505c9a2861ce4366d1fbe219a03266",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "f8adb1f2c50acaa66997f1c1f378eafc8f5371603f122148e70ea4cb695ac712",
+    "docs/README.md": "beac985eeb961f61a28e99c12e11998a84e837c821ec805f3b1e0796ac55fcae",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "c713db9768e4abb2d73762e613a32e18c8fd3c54d6e9627fcce26908ba1e2f81"
+  },
+  "markdown_links_checked": 162,
+  "capture_files_verified": 27,
+  "runtime_test_workflow_subtrees_unchanged": true,
+  "scope": "Documentation/evidence-only publication after completed source-specific CI; no new tested runtime/image is claimed for this publication head. Adoption HOLD.",
+  "link_check_scope": "Local target existence and Markdown URL syntax; no blanket HTTP link crawl.",
+  "roadmap_source_check": "passed"
+}

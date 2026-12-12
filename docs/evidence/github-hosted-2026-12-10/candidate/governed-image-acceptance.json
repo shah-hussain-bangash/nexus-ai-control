@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "nonroot_uid",
+      "passed": true
+    },
+    {
+      "name": "schema12_ready",
+      "passed": true
+    },
+    {
+      "name": "built_portal",
+      "passed": true
+    },
+    {
+      "name": "anonymous_denied",
+      "passed": true
+    },
+    {
+      "name": "password_session_login",
+      "passed": true
+    },
+    {
+      "name": "approval_required",
+      "passed": true
+    },
+    {
+      "name": "self_approval_denied",
+      "passed": true
+    },
+    {
+      "name": "independent_reviewer_login",
+      "passed": true
+    },
+    {
+      "name": "independent_approval",
+      "passed": true
+    },
+    {
+      "name": "approved_dispatch",
+      "passed": true
+    },
+    {
+      "name": "approved_result_verified",
+      "passed": true
+    },
+    {
+      "name": "dispatch_and_result_audited",
+      "passed": true
+    },
+    {
+      "name": "one_synthetic_effect",
+      "passed": true
+    },
+    {
+      "name": "uncertain_submission",
+      "passed": true
+    },
+    {
+      "name": "timeout_after_effect_unknown",
+      "passed": true
+    },
+    {
+      "name": "restart_ready",
+      "passed": true
+    },
+    {
+      "name": "restart_credentials_usable",
+      "passed": true
+    },
+    {
+      "name": "restart_does_not_replay",
+      "passed": true
+    },
+    {
+      "name": "auditor_cannot_reconcile",
+      "passed": true
+    },
+    {
+      "name": "reconciliation_verified",
+      "passed": true
+    },
+    {
+      "name": "reconciliation_no_new_effect",
+      "passed": true
+    }
+  ],
+  "python": "3.14.4",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+  "sqlite": "3.46.1",
+  "scope": "Constrained image, disposable SQLite and synthetic purchases; in-process normal API, real image runtime libraries; not customer/TLS deployment acceptance.",
+  "image_id": "sha256:7a2cf572ca73703ead43b7304e65e5d1b3f43a0d2754df6a716a6e749a38f71e",
+  "probe_sha256": "c1f1671bcebc227e2075f0b000fb2a2a16f4df7f620d951e4b82182f04cb2219",
+  "owned_container_cleanup_verified": true
+}

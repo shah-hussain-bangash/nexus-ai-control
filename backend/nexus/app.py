@@ -2,12 +2,10 @@ import csv
 import io
 import json
 import secrets
-import time
 import hashlib
 import base64
 from decimal import Decimal
 from pathlib import Path
-from collections import Counter
 from contextlib import asynccontextmanager
 from urllib.parse import urlencode
 import httpx
@@ -154,24 +152,8 @@ def create_app(settings=None):
     def overview(request: Request):
         with factory() as db:
             u = human(request, db)
-            agents = db.scalars(select(Agent).where(Agent.org_id == u.org_id)).all()
-            actions = db.scalars(select(Action).where(Action.org_id == u.org_id)).all()
-            approvals = db.scalars(select(Approval).where(Approval.org_id == u.org_id)).all()
-            counts = Counter(a.status for a in actions)
-            daily = []
-            for day in range(6, -1, -1):
-                start = int(now() // 86400 - day) * 86400
-                subset = [a for a in actions if start <= a.created < start + 86400]
-                daily.append({'day': time.strftime('%a', time.gmtime(start)), 'allowed': sum(a.decision == 'allow' for a in subset),
-                              'denied': sum(a.decision == 'deny' for a in subset), 'approval': sum(a.decision == 'require_approval' for a in subset)})
-            pending = sum(a.status == 'pending' and a.expires > now() for a in approvals)
-            return {'agents': len(agents), 'active_agents': sum(a.status == 'active' for a in agents),
-                    'actions': len(actions), 'denied': counts['denied'], 'pending': pending,
-                    'verified': counts['verified'], 'unknown': counts['outcome_unknown'],
-                    'verification_rate': round(100 * counts['verified'] / max(1, sum(a.attempts > 0 for a in actions)), 1),
-                    'trend': daily, 'updated': now(), 'policy_engine': settings.policy_mode,
-                    'recent': [public(a) for a in sorted(actions, key=lambda a: a.created, reverse=True)[:6]],
-                    'cost': None, 'cost_note': 'Provider usage is not connected. No billed cost is claimed.'}
+            from .overview import summary
+            return summary(db, u, settings)
 
     @app.get('/v1/agents')
     def agents(request: Request):
@@ -270,6 +252,11 @@ def create_app(settings=None):
             return {'id': action.id, 'status': action.status, 'reason': action.reason,
                     'external_ref': action.external_ref, 'trace_id': action.trace_id, 'updated': action.updated}
 
+    from .action_history import register as register_action_history
+    register_action_history(app, settings, factory, human)
+    from .approval_history import register as register_approval_history, expire_visible
+    register_approval_history(app, settings, factory, human)
+
     @app.get('/v1/actions')
     def actions(request: Request, limit: int = 100):
         with factory() as db:
@@ -289,11 +276,9 @@ def create_app(settings=None):
             rows = db.scalars(select(Approval).where(Approval.org_id == u.org_id).order_by(Approval.created.desc())).all()
             result = []
             for a in rows:
-                if a.status == 'pending' and a.expires <= now():
-                    a.status = 'expired'; a.version += 1
-                    action = scoped(db, Action, a.action_id, u.org_id); action.status = 'expired'
-                    audit(db, u.org_id, 'system', 'approval.expired', action)
-                result.append({**public(a), 'action': public(scoped(db, Action, a.action_id, u.org_id)), 'self_review': a.requester_id == u.id})
+                action = scoped(db, Action, a.action_id, u.org_id)
+                expire_visible(db, a, action, now())
+                result.append({**public(a), 'action': public(action), 'self_review': a.requester_id == u.id})
             return result
 
     @app.post('/v1/approvals/{id}/decision')

@@ -1,0 +1,175 @@
+{
+  "format": "nexus-synthetic-recovery-drill",
+  "format_version": 1,
+  "release": "0.16.2",
+  "schema_version": 12,
+  "created_at_utc": "2026-12-10T09:06:43.429119+00:00",
+  "connector_mode": "synthetic",
+  "key_mode": "ephemeral_disposable",
+  "passed": true,
+  "synthetic_api_exercised": true,
+  "active_database_restored": false,
+  "postgresql_restore_verified": false,
+  "customer_acceptance": false,
+  "production_ready": false,
+  "steps": [
+    {
+      "id": "source_runtime_is_disposable_and_synthetic",
+      "passed": true
+    },
+    {
+      "id": "source_login_and_marker_saved",
+      "passed": true
+    },
+    {
+      "id": "second_workspace_has_its_own_owner_and_marker",
+      "passed": true
+    },
+    {
+      "id": "source_synthetic_receipt_saved",
+      "passed": true
+    },
+    {
+      "id": "source_has_four_disposable_accounts",
+      "passed": true
+    },
+    {
+      "id": "quiesced_encrypted_fixture_created",
+      "passed": true
+    },
+    {
+      "id": "wrong_key_creates_no_recovery_directory",
+      "passed": true
+    },
+    {
+      "id": "existing_source_directory_rejected",
+      "passed": true
+    },
+    {
+      "id": "authenticated_copy_never_activates_application",
+      "passed": true
+    },
+    {
+      "id": "all_control_records_recovered",
+      "passed": true
+    },
+    {
+      "id": "all_business_records_recovered",
+      "passed": true
+    },
+    {
+      "id": "inspection_plaintext_temporaries_removed",
+      "passed": true
+    },
+    {
+      "id": "recovered_runtime_remains_synthetic",
+      "passed": true
+    },
+    {
+      "id": "recovered_schema_ready_without_migration",
+      "passed": true
+    },
+    {
+      "id": "anonymous_recovered_access_blocked",
+      "passed": true
+    },
+    {
+      "id": "copied_session_preserves_owner_and_staging_context",
+      "passed": true
+    },
+    {
+      "id": "copied_session_can_be_revoked",
+      "passed": true
+    },
+    {
+      "id": "revoked_copied_session_cannot_authenticate",
+      "passed": true
+    },
+    {
+      "id": "recovered_credentials_allow_fresh_login",
+      "passed": true
+    },
+    {
+      "id": "live_inference_disabled",
+      "passed": true
+    },
+    {
+      "id": "recovered_marker_is_readable",
+      "passed": true
+    },
+    {
+      "id": "recovered_write_requires_csrf",
+      "passed": true
+    },
+    {
+      "id": "recovered_local_prompt_preview_works",
+      "passed": true
+    },
+    {
+      "id": "recovered_auditor_can_read",
+      "passed": true
+    },
+    {
+      "id": "recovered_auditor_cannot_write",
+      "passed": true
+    },
+    {
+      "id": "new_records_can_be_written_to_recovered_copy",
+      "passed": true
+    },
+    {
+      "id": "recovered_revision_can_advance",
+      "passed": true
+    },
+    {
+      "id": "stale_recovered_revision_rejected",
+      "passed": true
+    },
+    {
+      "id": "recovered_original_revision_retained",
+      "passed": true
+    },
+    {
+      "id": "second_owner_restores_only_its_workspace_context",
+      "passed": true
+    },
+    {
+      "id": "second_workspace_lists_only_its_recovered_marker",
+      "passed": true
+    },
+    {
+      "id": "cross_workspace_history_is_hidden",
+      "passed": true
+    },
+    {
+      "id": "cross_workspace_edit_is_blocked",
+      "passed": true
+    },
+    {
+      "id": "cross_workspace_run_is_blocked",
+      "passed": true
+    },
+    {
+      "id": "second_owner_can_write_only_its_recovered_workspace",
+      "passed": true
+    },
+    {
+      "id": "primary_workspace_remains_isolated_after_other_owner_writes",
+      "passed": true
+    },
+    {
+      "id": "synthetic_receipt_preserved_without_redispatch",
+      "passed": true
+    },
+    {
+      "id": "source_records_and_sessions_unchanged",
+      "passed": true
+    },
+    {
+      "id": "encrypted_input_unchanged",
+      "passed": true
+    }
+  ],
+  "boundary": "Disposable synthetic encrypted SQLite recovery and in-process API exercise only. No active application database was restored or overwritten. No customer system or model provider was contacted. This is not deployment cutover, PostgreSQL recovery, measured RPO/RTO, authenticated drill evidence or production readiness.",
+  "source_account_count": 4
+}

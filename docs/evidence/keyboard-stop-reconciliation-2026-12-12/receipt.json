@@ -1,0 +1,28 @@
+{
+  "application_source": "7d9b010ccf1f366c03af475cf9291d08a00dfe60",
+  "executed_documentation_checkout": "ca75a11237a081e34ffda2d6d9bf4d4c356b202d",
+  "security_publication": "628da4e175819dd52033acd52f1f8f297fe12be5",
+  "security_manifest_path": "projects/nexus-ai-control/evidence/keyboard-stop-7d9b010-2026-12-12/manifest.json",
+  "security_manifest_sha256": "a16f71b60ef502095410997da677625ffb520b7653fa1b306560bcf04bbc45dd",
+  "packet_hashes": 9,
+  "canonical_markdown_sha256": {
+    "docs/acceptance/KEYBOARD_STOP_ACCEPTANCE_2026_12_12.md": "0ee3d146415a93a780dd71e540f7f66358c4b2f6d9298ce465d98ff5fc8fd00b",
+    "README.md": "df33e881d6103e3642e9a9ee19c5448abf468b8d55e42154d4d04d274fdf90c8",
+    "docs/acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md": "cec203baeaf826b6b929236b0e159266dd7038d208c09a1ddd4077dcc29dbb25",
+    "docs/acceptance/COMPLETE_KEYBOARD_ROUTE_2026_12_12.md": "4b3b17003e73e748e0785b6aceea168b9cd52385764c3677ba08cd8d7c0fbc52",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md": "74e732b071bbe09f7f4b9c1b8bb07fafd5dd71e02a617d3b64e7e03c4beeca05",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "f74abd91d29cec65ff0fa2fdbc66aa7abc31e290f1f0cec45bb93f8a719521a4"
+  },
+  "local_markdown_links_checked": 80,
+  "link_scope": "Local targets/URL syntax, not HTTP or anchor/rendered-page crawl.",
+  "final_passed": 6,
+  "final_failed_errors_skipped": 0,
+  "initial_passed": 3,
+  "initial_failed": 1,
+  "initial_unexecuted_not_skipped": 2,
+  "selected_captures": 12,
+  "selected_visual_reviews": 9,
+  "product_changes": 0,
+  "open_finding": "UI-KEYBOARD-AGENT-HOME-001",
+  "scope": "Bounded native type-ahead stop routes only; Home/Arrow remains open. Prior captures/receipts keep original hashes. No new product/CI/image/model/native/load/backup or independent/full accessibility/production acceptance."
+}

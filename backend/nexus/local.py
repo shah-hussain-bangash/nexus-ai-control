@@ -53,6 +53,23 @@ def stop_worker(worker):
             worker.wait()
 
 
+def worker_python():
+    """Own the interpreter handle directly in a standard Windows CPython venv.
+
+    Matches CPython multiprocessing's Windows venv launch approach: retain
+    the active environment while avoiding its extra redirector process.
+    """
+    executable = sys.executable
+    environment = os.environ.copy()
+    base = getattr(sys, '_base_executable', None)
+    if (sys.platform == 'win32' and sys.prefix != sys.base_prefix and base
+            and not getattr(sys, 'frozen', False)
+            and os.path.normcase(base) != os.path.normcase(executable)):
+        environment['__PYVENV_LAUNCHER__'] = executable
+        executable = base
+    return executable, environment
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Start the local API and worker together. Keep this terminal open.')
     parser.add_argument('--port', type=int, help='Fixed port, or 0 for an available port. Default: 8000 if free, otherwise an available port.')
@@ -78,7 +95,8 @@ def main(argv=None):
     done = threading.Event()
     try:
         enable_console_interrupts()
-        worker = subprocess.Popen([sys.executable, '-m', 'nexus.worker'], cwd=Path.cwd(), env=os.environ.copy())
+        executable, environment = worker_python()
+        worker = subprocess.Popen([executable, '-m', 'nexus.worker'], cwd=Path.cwd(), env=environment)
         server = uvicorn.Server(uvicorn.Config('nexus.main:app', host='127.0.0.1', port=port))
         def supervise():
             while not done.wait(1):

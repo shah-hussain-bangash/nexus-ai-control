@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "76255f28b16475fdd494cb01539d8ca243ada7ce",
+  "security_evidence_commit": "f3266d55aa380bd5d6375da1ddb73dfc1c922a1d",
+  "security_manifest_sha256": "26f50fbc3dd85c13b403019d2514721c7fdcc58870769af6553b1e0eef89247d",
+  "security_artifacts_hashed": 36,
+  "canonical_markdown_sha256": {
+    "README.md": "87f29a039bb67b88df437339c5d1862ec52338230ab60e14972c894102225a02",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_SUPPLIER_LAYOUT.md": "d1c5c0c1d128844ce9c04f331920882e5966ecd0724fa23fb5c5b2fab565404e",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "71d78d348d47039fbc522242fe8b9f9dcedaa5eea52cdacfea80cc0ab15535f0",
+    "CURSOR_QUICKSTART.md": "09d609b1437f652b5cb2ebcd4bd54639e3f746c8108059a4e8075588c5d54d68",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "40ae689761ad1ec10a1db6c28eb5cf4fc07ebef2c7b88cd56df2ff3081c8059e",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "51e548ac268ed2c36cb6133993503286ce9e153285dade26f24cc47fcd704706",
+    "docs/README.md": "3325489e5de00ac8b4d506c6a99b3cae6b046486e3473bdce015ee9c7deb4d79",
+    "docs/CANDIDATE_IMAGE_CI.md": "1a76d29bfa95bfdf778762b77128161e03dadf550ab1faf92bf63e9a5c10b205",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "58672384840f1a897d78eb01664fdedbac337874f65185863a99e9f0b1c7c82a",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "330a89d10d6cad793e322d32c019d091fe18cc9d061217d15b35da4b7128c3d5",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_TOOL_REGISTRATION.md": "52e998decd9b773f58b03678a989c69037a97105798ee5c1412c7ea4abd97b25"
+  },
+  "markdown_links_checked": 189,
+  "link_scope": "Local target existence and URL syntax, not blanket HTTP crawling or rendered anchors.",
+  "fresh_capture_files_hashed": 42,
+  "visually_inspected": [
+    "purchase-value-light-390.png",
+    "purchase-value-dark-320.png",
+    "narrow-independent-review.png",
+    "narrow-verified-action-normal.png"
+  ],
+  "runtime_subtrees_match_assessed_source": 5,
+  "backend_runtime_unchanged_from": "b9570b05651f92b33231c5969d42b7cf3a996cdc",
+  "live_staging_pending": 6,
+  "qualified_bilingual_review": "pending_per_user_instruction",
+  "new_actual_model_runs": 0,
+  "scope": "Later documentation/capture publication, not newly assessed runtime. Supplier clipping corrected within tested cases; independent security/native/accessibility and external release gates remain."
+}

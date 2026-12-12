@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-10",
+  "source_commit": "bdfd66ce1187b45eb388f44760ce28fc7266a980",
+  "source_tree": "75a949e881a28a03fd0ed2283a838eb04e6e6574",
+  "parent": "8a559befdc78081482e3596038798edf8a7cc445",
+  "source_files": {
+    "backend/browser_tests/test_dialog_header.py": {
+      "checkout_sha256": "fc91ea42a176f319a18697a550ac7f37ccbf8608b528e5b31a9117a197a1b7e5",
+      "git_sha256": "fc91ea42a176f319a18697a550ac7f37ccbf8608b528e5b31a9117a197a1b7e5",
+      "canonical_equal": true
+    },
+    "frontend/src/clarity.css": {
+      "checkout_sha256": "84a51d0cf1a32bd9bfabc7222dd78c15b1db98c03519638036c068814d0d1fcb",
+      "git_sha256": "c0eaea5cd196fdae220d344402494bd20b9bd1783099f5b5bab33d37df3605d2",
+      "canonical_equal": true
+    }
+  },
+  "files": {
+    "dialog-header-before.xml": "bbe4d647ba06acb94c0d64ad8e38d1089bae6e8d051565588464e3fa2a5eea22",
+    "dialog-header-before.log": "8a6e3a0e08a73bed6759c0473434521935726471d8c8884ea32dda77a1d7d194",
+    "dialog-header-before-test.py": "29ccdb41f04e76fb77aa1c97c6d3022049a909225c5b3f28cb79fafeb815eb0e",
+    "dialog-header-focused.xml": "b5f51db99d795b8cbd57b1141d10afd324e5a19c5ee99d56dd6958b66648d412",
+    "dialog-header-focused.log": "8ac45503c82150088936e84797a34996fbcb961dc0e2c933b754c1719a920574",
+    "dialog-header-focused-final.xml": "88f3c847e50668da98257a238510e560515cdc2e29b08c41f995d2d78fb1567f",
+    "dialog-header-focused-final.log": "9d5a2646cfea101970d3c6e3eb8c2650770734a095b2562b4c25cf9f554c913c",
+    "dialog-header-browser-full.xml": "37d1f00502f0ecb50d607f692c20ce528f16dc3abd93255ffd83c77de8ab2038",
+    "dialog-header-browser-full.log": "97538e3d72eb5a06c53c5a4df9c6cd936cbb683d452892ca7e38e8bf5ee27ee3",
+    "dialog-header-frontend.log": "2794ca564365234b0dabb54200b4ca1583c22287ab667f5154b69a374253ba0c",
+    "dialog-header-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dialog-header-build.log": "9a4437c09000957f32e6f8769fee65fff848b5f43387ff97c8b0155666e7e625",
+    "dialog-header-dark-1440.png": "325e0c0d990a83de96d869d1bb7454adbe6e3005f7cf97e3329f20e83be53b79",
+    "dialog-header-dark-390.png": "42cee44ad155bd530a9b8954b757dd0107af5a984d12ea32629d9f9faa2ba64f",
+    "dialog-header-light-1440.png": "b6e1334e6ff51f912674e19bb7f963856e1a178b4e89df36a80c6ac731b275ea",
+    "dialog-header-light-390.png": "c942fbd881cb189a2da4dee8637816c2b8f90c325823e2ef8bba440421df7238"
+  },
+  "source_scope": "Frontend/build and focused checks ran on final working edits before commit; full17 browser scenarios ran with the clean committed source checked out. Canonical source hashes bind the final CSS/test bytes. Earlier before/first-focused runs use the retained earlier test setup; final setup explicitly navigates via UI and waits for existing content focus before opening the dialog.",
+  "before": {
+    "tests": 4,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 0
+  },
+  "first_focused": {
+    "tests": 4,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 3
+  },
+  "focused_final": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 4
+  },
+  "browser": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 17
+  },
+  "frontend": {
+    "passed": 219,
+    "failures": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "metrics": {
+    "dialog_header.light.1440": {
+      "alpha": 1,
+      "title": 12.159760585686636,
+      "eyebrow": 8.290101235260167,
+      "close": 8.290101235260167
+    },
+    "dialog_header.dark.1440": {
+      "alpha": 1,
+      "title": 14.774734077682744,
+      "eyebrow": 11.18161992165734,
+      "close": 10.275661215664943
+    },
+    "dialog_header.light.390": {
+      "alpha": 1,
+      "title": 12.159760585686636,
+      "eyebrow": 8.290101235260167,
+      "close": 8.290101235260167
+    },
+    "dialog_header.dark.390": {
+      "alpha": 1,
+      "title": 14.774734077682744,
+      "eyebrow": 11.18161992165734,
+      "close": 10.275661215664943
+    }
+  },
+  "observations": "Theme layer made sticky header transparent. Scoped opaque backgrounds now cover scrolled content; light-theme eyebrow/close colors have measured contrast. New cases use real disposable denied requests, scrollable evidence, both themes and1440/390 widths, sticky geometry, no horizontal page overflow, keyboard close/focus restoration, no page errors and zero downstream effects.",
+  "initial_failure": "Four baseline cases failed opacity alpha0. After CSS fix the first run had three passes/one close-focus assertion failure. Final test setup now waits for the existing navigation-focus transition before opening; closing/focus assertions and deadlines remain unchanged. Original reports/test bytes retained.",
+  "backend": "No backend runtime/test/dependency/workflow changes relative to1b8ea07; historical full2722 passes/31 skips is not rerun or relabelled as a full run of this UI follow-up.",
+  "remaining": [
+    "Exact-tree hosted CI and current image build/SBOM/scan/digest remain pending; prior Docker access denial not retried here",
+    "Independent security/native provenance, earlier native failure root cause and representative acceptance",
+    "Qualified bilingual answer/reference review and actual screen-reader/device/RTL acceptance",
+    "Approved external customer/identity/secret/cloud/load/deployment/recovery acceptance",
+    "Earlier unnamed restricted checks remain pending/unverified; no bypass"
+  ],
+  "publication": "Local only; no push/PR/body edit/close/merge/deployment, primary upgrade or credential/database/service changes. Testing remains archived; only local NEXUS testing/security drafts updated. Cloud/MLOps/System Design drafts untouched."
+}

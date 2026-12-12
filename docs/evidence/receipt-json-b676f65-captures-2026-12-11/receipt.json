@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-11",
+  "application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "source_tree": "0a660dc4e77a9dc2e84ca050074146264d369ca6",
+  "frontend_tree": "310b135a52b6a7a25b2a9fcc50ed65299914e890",
+  "production_build": {
+    "exit": 0,
+    "files_sha256": {
+      "index.html": "f06d2fdfda00bf56ee6aca535e532b303993dd79b5cb4e095e9644520cc77b92",
+      "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+      "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+      "assets/EnterpriseRuntime-C9ISCgxv.js": "7f54f48d26c1af09921170829cf57dfdd742b7f24b9a2c010dcb8a4df244443b",
+      "assets/EnvironmentSetupPanel-DF6AJ-3t.js": "41ad4d91ab8db2dfa06310734ed5e96b9ad9f08b8da66e20c620d68f9334172f",
+      "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+      "assets/index-30_CwMxZ.css": "6fba843c1ed4d67ffab30d2fa26544bc0c18f4e1331bf6858f50022844af68e3",
+      "assets/index-5CGjxWoP.js": "34ee119e006a82f761dafa2335194f2b3e7cf1bb31e9215f76543b7d902dd3e3",
+      "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+      "assets/IntakeQueue-DUQJ2LLD.js": "34f0ed3848a274af0f6105b2cad15df82e5199652aed13606d6905e4fc515421",
+      "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+      "assets/ProductExperienceView-D7Mz1EHn.js": "3022882b9e899c9ff8a1f48671d1218e98ed03f818fbf39faaec1e284fcfa9f7",
+      "assets/RetrievalQuality-va8MOZjy.js": "81a2e90b3cee788aa755df28827aa5a05faa4d3484ec3658b30d614d1cdffe57",
+      "assets/RuntimeOperations-CKAyw4YO.js": "9928058cd150f5141681a3a9d24795662c511b94d0b6cc99ca948ed1d6605c67"
+    },
+    "dependency_scope": "Reused existing frontend/Python dependencies; not a clean local installation."
+  },
+  "browser": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "properties": [
+    {
+      "name": "flagship.browser_effect_count",
+      "value": "1"
+    },
+    {
+      "name": "flagship.worker_replaced",
+      "value": "different OS PID; stopped before submission, restarted after approval"
+    },
+    {
+      "name": "flagship.approval_text_contrast_ratios",
+      "value": "13.513,11.378"
+    },
+    {
+      "name": "flagship.browser_effect_count",
+      "value": "1"
+    },
+    {
+      "name": "flagship.worker_replaced",
+      "value": "different OS PID; stopped before submission, restarted after approval"
+    },
+    {
+      "name": "flagship.approval_text_contrast_ratios",
+      "value": "13.513,11.378"
+    },
+    {
+      "name": "purchase_labels.light.1440",
+      "value": "[{'label': 'Requesting agent', 'ratio': 12.159760585686636}, {'label': 'Business tool', 'ratio': 12.159760585686636}, {'label': 'Synthetic supplier', 'ratio': 12.159760585686636}, {'label': 'Purchase amount (USD)', 'ratio': 12.159760585686636}, {'label': 'Purchase purpose', 'ratio': 12.159760585686636}, {'label': 'Synthetic failure scenario', 'ratio': 9.016817299569428}, {'label': 'Connector behaviour', 'ratio': 12.159760585686636}]"
+    },
+    {
+      "name": "purchase_labels.dark.1440",
+      "value": "[{'label': 'Requesting agent', 'ratio': 17.392523792953085}, {'label': 'Business tool', 'ratio': 17.392523792953085}, {'label': 'Synthetic supplier', 'ratio': 17.392523792953085}, {'label': 'Purchase amount (USD)', 'ratio': 17.392523792953085}, {'label': 'Purchase purpose', 'ratio': 17.392523792953085}, {'label': 'Synthetic failure scenario', 'ratio': 13.31094462037903}, {'label': 'Connector behaviour', 'ratio': 17.392523792953085}]"
+    },
+    {
+      "name": "purchase_labels.light.390",
+      "value": "[{'label': 'Requesting agent', 'ratio': 12.159760585686636}, {'label': 'Business tool', 'ratio': 12.159760585686636}, {'label': 'Synthetic supplier', 'ratio': 12.159760585686636}, {'label': 'Purchase amount (USD)', 'ratio': 12.159760585686636}, {'label': 'Purchase purpose', 'ratio': 12.159760585686636}, {'label': 'Synthetic failure scenario', 'ratio': 9.016817299569428}, {'label': 'Connector behaviour', 'ratio': 12.159760585686636}]"
+    },
+    {
+      "name": "purchase_labels.dark.390",
+      "value": "[{'label': 'Requesting agent', 'ratio': 17.392523792953085}, {'label': 'Business tool', 'ratio': 17.392523792953085}, {'label': 'Synthetic supplier', 'ratio': 17.392523792953085}, {'label': 'Purchase amount (USD)', 'ratio': 17.392523792953085}, {'label': 'Purchase purpose', 'ratio': 17.392523792953085}, {'label': 'Synthetic failure scenario', 'ratio': 13.31094462037903}, {'label': 'Connector behaviour', 'ratio': 17.392523792953085}]"
+    },
+    {
+      "name": "approval_controls.light.1440",
+      "value": "[{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Inspect canonical action', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Decision note', 'color': 'rgb(211, 229, 247)', 'background': 'rgb(12, 41, 75)', 'ratio': 11.377923457100026}]"
+    },
+    {
+      "name": "approval_controls.dark.1440",
+      "value": "[{'label': 'Full request references', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Decision note', 'color': 'rgb(211, 229, 247)', 'background': 'rgb(12, 41, 75)', 'ratio': 11.377923457100026}]"
+    },
+    {
+      "name": "approval_controls.light.390",
+      "value": "[{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Inspect canonical action', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Decision note', 'color': 'rgb(211, 229, 247)', 'background': 'rgb(12, 41, 75)', 'ratio': 11.377923457100026}]"
+    },
+    {
+      "name": "approval_controls.dark.390",
+      "value": "[{'label': 'Full request references', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Decision note', 'color': 'rgb(211, 229, 247)', 'background': 'rgb(12, 41, 75)', 'ratio': 11.377923457100026}]"
+    }
+  ],
+  "screenshots": 24,
+  "files": {
+    "approval-controls-dark-1440.png": "4c89b3eccd7cac8ad9186883b6a2cf97f7e1d01fbc283a47a7b3042db5952510",
+    "approval-controls-dark-390.png": "257c1cf63a3f2c945f49c9f051fc5877b5f454f878505f781db82f376b3e6300",
+    "approval-controls-light-1440.png": "8c7db0fab9c4261ad4df08455f01d58d1a0949b7691ffbddd01d762ab5245e61",
+    "approval-controls-light-390.png": "0679fb3a0b0646fdc6eca2c34995805f49c2f165b5675cdfbf9f71823154560d",
+    "approvals-fail_before_commit.png": "214a40db3526d4d2259c2e84131f3846489068c25715f03d5804b86bd6e643b6",
+    "approvals-mobile.png": "eecc11de4e0d19375de56b3e5401aaadf255b42731b4baf1f672c2f7fd072ff2",
+    "approvals-normal.png": "8fd9be7c72b0945916d4d2d1b701e4839b713593449932c3d22e789d77dd90f2",
+    "approvals-timeout_after_commit.png": "d8dcfa79824c1c9976b174ac65041629e97100ac7dfca956dd637a6f5394e2de",
+    "failed-action.png": "279977721743462be158394a85a0f7b15fa3c172bccbaf6bf1cb8cd82db54197",
+    "independent-review.png": "720fdb98658ece989032d34fe13af7aacb39f21f06ce46ad75d5d071241dbb9a",
+    "ledger-fail_before_commit.png": "dc020fce7095d4dec9cd7963cdfcd5307eb526ba39bd164a828819dcab9ac780",
+    "ledger-normal.png": "fc03438cc6b7a639176e6b304d813f718c98d75ccf466f8ce76a7cd3fd6936a6",
+    "ledger-timeout_after_commit.png": "c1f4bbd2ef8c023d60247e23247c7b8bbfb4197b42cc574555a4ebdc24eae8f1",
+    "overview-fail_before_commit.png": "fb2286b8ad5df4d69fd3348d32a721d542936e98ca878aa77c1b0538dac46ee5",
+    "overview-normal.png": "fb2286b8ad5df4d69fd3348d32a721d542936e98ca878aa77c1b0538dac46ee5",
+    "overview-timeout_after_commit.png": "fb2286b8ad5df4d69fd3348d32a721d542936e98ca878aa77c1b0538dac46ee5",
+    "purchase-labels-dark-1440.png": "2aa944fdda989d4f3110fa38169f253580ed04a8f2a543066155b7e10bf45133",
+    "purchase-labels-dark-390.png": "4080acaacf834c7d4c14e1180db5559f6a299104410b47c2bdff8b9a2bb1db8c",
+    "purchase-labels-light-1440.png": "ce41e48fd2caef8ed36e48065db46548a266be4c0741f9421852d8c0c29480e8",
+    "purchase-labels-light-390.png": "81b52e57c2a23a4154f291e77123005b69bb7c959b0b072f905a152f4b78f51c",
+    "remaining-work.png": "60b8d178ee1b11c0e82970d5c2182450ef27804c15380980ffe17b416ef651aa",
+    "unknown-action.png": "4aae66cbc74cbfdfb1893aabe69bfc053894dc73226099dfd8f2e9e23acf3d18",
+    "verified-action-normal.png": "5555e18a49e47be4c849ba96bcc8ddfc559a7f03a115a8ad1824870681dae815",
+    "verified-action-timeout_after_commit.png": "40c1fa7217aef1064351b6fdb3aa1e07bb97093f857c1625797e29a6e6303875",
+    "browser.log": "7255adf025315c1f24770bfc734730c16ddc683771368dbbaa2a01145b9774b0",
+    "browser.xml": "e70a70d5964c8ccd8fcfaf580839592ae57998172a0bef0ea3a9ed5296075cd0",
+    "build.log": "fd5c63257a1e7102013ce60e09344d44c0b2c6f4e2d6bdf03f3119767a96fadf"
+  },
+  "sanitized_files": [
+    {
+      "path": "browser.xml",
+      "raw_local_sha256": "a2120057e664dada475f786427674d280255c3dda14e978c17788c96a2b83a89",
+      "published_sha256": "e70a70d5964c8ccd8fcfaf580839592ae57998172a0bef0ea3a9ed5296075cd0",
+      "scope": "Local host/workspace labels only; metrics unchanged."
+    }
+  ],
+  "scope": "Fresh production-built screenshots and 11 selected checks on a clean committed checkout. Requester/reviewer/operator normal, failed, uncertain/reconciled outcomes, separate OS worker stop/restart, desktop/narrow and light/dark contrast. Synthetic data only. Local checks overlap hosted/full suites; do not sum. No actual screen-reader/device/RTL, external customer or production acceptance."
+}

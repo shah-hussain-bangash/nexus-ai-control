@@ -1,0 +1,25 @@
+{
+  "application_source": "76494590b6fcb68de83003d1f895b21a9e9e1c8a",
+  "base_documentation_head": "5f4deda910c5bb4d54aee754ee90641b3b1938c1",
+  "security_evidence_commit": "9d6eb92a7f0eaa5f23c401cf3e83e1e4e6a4cb59",
+  "security_manifest_sha256": "444e993aea2a479d58da5614d5bf3eea694450082ff6e2107c26b4cfa225eefc",
+  "security_artifact_hashes": 11,
+  "canonical_markdown_sha256": {
+    "README.md": "dbc1b682646735f0b1ae383236a2e1785079963e32b3af61b196ec65f31a2208",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "3ad9e8ab631c8531489fda3b195d17093ad2edb95ffba507ff7af6606fc5e042",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md": "20be249004d003c5b3ed4650f951186a84c063a1f00c1f605130c57033c9d102",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "e5bba5cbe4b4812fcdea5a3182f00d6361dfbc08ecd3d09d14557caa30c5f2be",
+    "docs/README.md": "37cd8d4d5fc9a4b77f08d0c7c7409793f083030b4776ea0ef864a0612fabe190",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "b63a994da5426deeb8e8269c954795ee0e322753366138c1ac154972870b1601",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "7e885f95a58642179f6204ae243e9e38581ee4d2f219d40a6632cb83fc1c0056"
+  },
+  "markdown_links_checked": 144,
+  "link_scope": "Local target existence/URL syntax, not full HTTP or rendered-anchor crawl.",
+  "runtime_subtrees_unchanged": 5,
+  "local_cases": 8,
+  "existing_hosted_cases": 60,
+  "new_hosted_cases": 0,
+  "captures": 36,
+  "selected_visual_reviews": 4,
+  "scope": "Evidence/documentation only on unchanged assessed runtime; no new source/CI/image assessment or production acceptance. Both image holds and independent gates remain."
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-10",
+  "testing": {
+    "head": "28d2f419546468062041ec2dbb4e8e32ce30ff95",
+    "archived": true,
+    "path": "projects/nexus-ai-control/README.md",
+    "blob": "ca6dac00491c19f49c7b07eb03e333455a401ef8",
+    "base_content_verified_against_github_blob": true,
+    "draft_sha256": "2df0d60d9b0aed90e6289bc78ebda758e841b054988e1f9e1b5786c5e27756d3",
+    "original_bytes_preserved_outside_inserted_section": true,
+    "previous_local_draft_sha256": "2f8172daa3e3f5427d986db704c4adc172ef4d6e7c24dbac00e34d0b1a8254e2",
+    "ui_source": "41d8cc0580d4c5c979affde80019ffb9557bd1b2",
+    "archived_rechecked": true,
+    "status": "Draft carried in NEXUS PR120; archived repository not modified",
+    "copied_bytes_sha256": "2df0d60d9b0aed90e6289bc78ebda758e841b054988e1f9e1b5786c5e27756d3"
+  },
+  "security": {
+    "head": "e01782d6e14e4af3c3a184c5641e76a3156c52de",
+    "archived": false,
+    "path": "projects/nexus-ai-control/README.md",
+    "blob": "a21ca33333cf7e199fa9d59188f38c18a298133b",
+    "base_content_verified_against_github_blob": true,
+    "draft_sha256": "dab9c7a111f561e450d04f0f483a97e5ffef0d7e138123c49e5c4b399c775c05",
+    "original_bytes_preserved_outside_inserted_section": true,
+    "previous_local_draft_sha256": "6780782e4d226bb6a14b0db1ca13fb5e54ff8e775695184f4758e9f87532d088",
+    "ui_source": "41d8cc0580d4c5c979affde80019ffb9557bd1b2",
+    "publication_pr": "https://github.com/shah-hussain-bangash/ai-security-governance/pull/2",
+    "published_commit": "a37360ce746661dfb7cadd830296d84738fc1bad",
+    "published_blob": "89593b323c17c134d92c8f40f30162264113a52a",
+    "published_bytes_sha256": "281b7553c521c59f31925c6a637254e907d2fb93fb59c3abaef70a62b23aa507"
+  },
+  "other_drafts": "Cloud/MLOps and System Design local and unchanged"
+}

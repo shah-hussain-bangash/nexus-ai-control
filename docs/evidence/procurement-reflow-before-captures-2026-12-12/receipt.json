@@ -1,0 +1,10 @@
+{
+  "application_source": "1d4543386d4da6818c2dd55799a99fab01c95cd4",
+  "documentation_checkout": "7a916ce917a914a1164c8bbef3c310225d0f54d3",
+  "files_sha256": {
+    "checkbox-before-320-light.png": "af3f391ac6fcf77865b58eaa06f05f02b6eb65168d925497f3a2d5e6f22f35c2",
+    "native-focus-before-320-light.png": "8915949b10ddbc60b82d25b94b1c3a21585253a8db86788869ea73e26dad9875",
+    "creation-layout-before.json": "3c597ccdc571f6b735310188c516b96b8c01e755a9e5f0f9273cc5bedd00820e"
+  },
+  "scope": "Two selected before-fix screenshots and layout diagnosis, historical source1d45433; not current candidate captures, full native focus or contrast acceptance."
+}

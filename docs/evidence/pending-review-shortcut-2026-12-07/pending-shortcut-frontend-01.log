@@ -1,0 +1,301 @@
+
+> nexus-control-console@0.16.2 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ failure, uncertainty and reconciliation never imply a verified effect (0.875ms)
+✔ approval search keeps stable references, Arabic and business fields searchable (0.5626ms)
+✔ delivery policy reviews a server binding without accepting URLs or secrets (1.1736ms)
+✔ explicit send requires a saved current firing check and review reason (0.4172ms)
+✔ notification recovery does not share manual-check or policy keys (0.4844ms)
+✔ a duplicate-sample refusal clears the rejected new intent without sending again (12.2988ms)
+✔ answer removal requires its own explicit confirmation and current policy (1.3709ms)
+✔ answer removal rejects missing previews and unreviewed reasons (0.3538ms)
+✔ answer and signed-audit retention recoveries remain separately scoped (0.5125ms)
+✔ an unacknowledged answer review retains one recovery intent within its reviewer scope (10.1069ms)
+✔ changed or unavailable answer evidence releases a rejected assessment intent (1.3217ms)
+✔ retention confirmation binds the saved policy and accepts no new target list (2.3092ms)
+✔ retention policy, preview and signed snapshot recovery scopes stay separate (0.5265ms)
+✔ automatic route review pins both enabled dependency revisions without starting a process (0.9216ms)
+✔ automatic routing cannot enable with missing dependencies or an unreviewed reason (0.3544ms)
+✔ route recovery is separate from delivery and monitor review keys (0.3625ms)
+✔ changed dependencies clear only a definitively rejected route intent (8.7367ms)
+✔ USD conversion preserves integer micro-units without floating-point amount parsing (1.7641ms)
+✔ statement request snapshots selected rows and omits unchecked optional fields (1.2089ms)
+✔ lost billing replies preserve their own scoped intent without storing statement fields (9.3428ms)
+✔ complete collection selection copies the whole set without executing search (0.6243ms)
+✔ partial, mismatched, duplicate and over-capacity collections cannot become query selection (0.3038ms)
+✔ lost collection replies retain a separate scoped queue intent (8.6749ms)
+✔ collector authorization is presented as binding status rather than a tested monitoring connection (1.0998ms)
+✔ collector status rejects secrets, paths and unknown endpoint metadata (0.504ms)
+✔ limited, refused and filtered responses retain their distinct meaning (0.6459ms)
+✔ legacy, hidden or unknown response metadata does not fabricate a completion notice (0.1636ms)
+✔ supplier review pins the connector and granted route without accepting operation or URL fields (1.7978ms)
+✔ synthetic verification and uncertain results never imply customer acceptance (0.463ms)
+✔ interrupted intake retains an actor/environment key until cancellation is acknowledged (10.3063ms)
+✖ attention shortcut opens the unknown-outcome ledger (3.6983ms)
+✖ ordinary navigation keeps all outcomes and the default overview (0.6383ms)
+✖ unrecognized and duplicate shortcut statuses are not sent to history (0.5427ms)
+✔ cost mapping pins route versions and assigns a route to one selected group (1.7476ms)
+✔ invalid groups and unavailable assignments are rejected before submission (0.6528ms)
+✔ group money display preserves integer micro-USD values above floating precision (17.8809ms)
+✔ group recovery is distinct from route limits, other actors and environments (0.5548ms)
+✔ copy preview accepts the pinned authorized source and empty visible results (1.3806ms)
+✔ copy preview rejects other account, workspace, environment and source versions (0.6077ms)
+✔ copy preview rejects mismatched pages and repeated source records (0.5781ms)
+✔ route copying pins the source and target without sending configuration or credentials (3.658ms)
+✔ route receipts must confirm required resets before acknowledgement (0.8739ms)
+✔ workflow review requires every referenced step exactly once and pins target versions (0.7724ms)
+✔ standalone copy payloads preserve their original protocol and workflow outcomes are accepted (0.2601ms)
+✔ uncertain workflow copying cannot silently replace a reviewed target mapping (9.3836ms)
+✔ copy review pins source and target versions and requires a new draft name (0.7082ms)
+✔ copy and cancellation outcomes must match the original source and safe result contract (0.3396ms)
+✔ uncertain copies retain one key until recovery or server-fenced cancellation is acknowledged (2.1128ms)
+✔ assignment confirmation pins both environment and member revisions (2.3399ms)
+✔ protected owners, archived environments and preview snapshots have no writes (0.318ms)
+✔ only active reviewed candidates can be assigned, without activating a preparing environment (0.2663ms)
+✔ missing, mismatched or incomplete acknowledgements never count as a confirmed change (0.259ms)
+✔ runtime recovery never crosses workspace, user, environment or request kind (2.9533ms)
+✔ legacy staging metadata stays recoverable without copying prompts or changing its key (2.6859ms)
+✔ legacy staging receipts cannot be adopted into production or another resource (0.2787ms)
+✔ acknowledging v2 cannot delete a different pending v1 intent (0.2704ms)
+✔ late cleanup and invalid recovery receipts preserve newer pending records (1.1285ms)
+✔ unknown and malformed acknowledgements retain the original key through a scope upgrade (11.2526ms)
+✔ storage read/write failures block submission and preserve legacy recovery (1.6166ms)
+✔ workspace provisioning remains shared while managed runtime panels get distinct keys (0.433ms)
+✔ retirement requires a paused snapshot, review and exact typed key (2.7723ms)
+✔ reviewed runtime control pins the environment version and selected-session count (0.3572ms)
+✔ runtime control rejects current, staging, busy, incomplete, nonlocal and unreviewed snapshots (0.4576ms)
+✔ preparation validates keys and audit reasons before sending a request (2.3095ms)
+✔ archive and restore preserve the reviewed version (0.3522ms)
+✔ current, runtime enabled, unknown and malformed records offer no lifecycle controls (0.6115ms)
+✔ activation requires an assigned owner, local availability, an empty preparing namespace and review (2.17ms)
+✔ selection carries both reviewed revisions and the current session binding (0.7878ms)
+✔ logout carries the selected environment and session revision after switching (32.3874ms)
+✔ all 216 function screens have valid domain controls, role guidance, states and handoff (7.0078ms)
+✔ UI review phase requires manual acceptance and remains a planning phase (1.3231ms)
+✔ every function action and screen state has an effect-free preview (4.2439ms)
+✔ unknown actions, blank review notes and unknown scenarios are rejected (0.3893ms)
+✔ secret references and percentage boundaries validate before saving (0.2431ms)
+✔ default search preserves the existing request fingerprint fields (2.0268ms)
+✔ neural mode omits LSA controls and cannot supply server model configuration (0.5196ms)
+✔ reviewed source versions are copied into the body used for intent and API (0.2167ms)
+✔ identity review pins member revision and trusted issuer without activation (2.0885ms)
+✔ identity recovery is workspace wide but separated by actor and operation kind (0.3042ms)
+✔ lost binding response retains recovery key without subject or note (8.7905ms)
+✔ queued build pins copied source versions and sends no text, model or vectors (1.9258ms)
+✔ lost queue replies retain a separate environment-bound intent (13.3179ms)
+✔ comparison preserves baseline/candidate order and submits only saved IDs (2.1655ms)
+✔ missing or identical review selections cannot request a misleading comparison (0.4057ms)
+✔ review intent contains labels and saved search ID without query or model inputs (1.8889ms)
+✔ negative expectations cannot carry hidden positive labels or precision targets (0.2336ms)
+✔ lost review replies preserve their own scoped intent without storing labels (10.4163ms)
+✔ preflight stale evidence permits a new reviewed intent (2.0494ms)
+✔ single snapshot keeps the legacy query payload (0.9777ms)
+✔ combined selection is copied, deduplicated and canonical regardless of click order (0.1922ms)
+✔ missing primary or more than eight snapshots cannot submit a partial selection (0.2527ms)
+✔ percentage input converts exactly without floating-point target drift (1.3566ms)
+✔ reviewed objective policy submits bounded integers and no execution instruction (0.4076ms)
+✔ objective input rejects fractional bounds and unreviewed reasons (0.2636ms)
+✔ objective policy and measurement recoveries remain separate and scoped (0.3953ms)
+✔ a reload recovers only scoped key and fingerprint metadata (2.5949ms)
+✔ invalid or corrupt recovery state is ignored (0.5296ms)
+✔ request fingerprints are stable and change with the requested intent (12.0741ms)
+✔ all 18 module defaults have a complete valid configuration (3.0931ms)
+✔ references, URLs and lists reject unsafe or incomplete values (0.7072ms)
+✔ review phase requires all criteria and field changes remain dirty (0.5551ms)
+✔ handoff request is a planned payload and retains configuration version (0.2657ms)
+✔ procurement requests preserve the independent gate and governed payload boundaries (2.6712ms)
+✔ real document intake rejects PDF, path names and oversized files (0.46ms)
+✔ uncertain and terminal runs expose no blind retry (0.2456ms)
+✔ reload recovery retains only a scoped key and fingerprint and reuses that key (11.3621ms)
+✔ a changed uncertain intent is blocked and definite input rejection clears it (1.7785ms)
+✔ document updates and retrieval checks have isolated recovery scopes (0.4804ms)
+✔ a stale revision rejection clears only the rejected update intent (1.937ms)
+✔ customer supplier references are bounded and never become URL paths (0.353ms)
+✔ queued file intake accepts only bounded plain supported files (0.55ms)
+✔ queued intake recovery is isolated by request kind, organization and author (0.3542ms)
+✔ reviewed text intake accepts plain TXT and Markdown names without changing direct text limits (0.2805ms)
+✔ Search and member recovery stay scoped; definitive pre-admission conflicts allow revised intent (3.1081ms)
+✔ stored-index preflight conflicts retire only their own recovery key (2.6804ms)
+✔ metrics preview checksum binds downloaded bytes to the selected context (11.2466ms)
+✔ metrics download rejects invalid format, size and timestamps (1.574ms)
+✔ a recomputed checksum cannot hide wrong environment labels or unexpected series (1.5665ms)
+✔ reviewed policy pins model versions and omits deliberately unassigned caps (1.8862ms)
+✔ zero is an explicit cap and large aggregate displays retain every micro-unit (14.6315ms)
+✔ spending policy recovery namespace never overlaps another actor/environment or billing review (0.9707ms)
+✔ route failure request pins current model versions and blank removes the guard (2.3157ms)
+✔ invalid limits and unavailable routes cannot enter a reviewed request (0.6812ms)
+✔ route failure recovery is separate from spend policy, actor and environment (0.3954ms)
+✔ manual pause is explicit and retains the limit used after resuming (0.3291ms)
+✔ optional pending limits are bounded and omitted for legacy requests (1.2743ms)
+✔ owner report pins the reviewed receipt and review version without altering transport status (1.2198ms)
+✔ investigation cannot claim independent verification or omit a reviewed snapshot (0.3871ms)
+✔ investigation recovery is separate from delivery intents and environments (0.2033ms)
+✔ a changed transport receipt clears a definitively rejected investigation intent (10.6815ms)
+✔ fixed alert rules preserve version and copy reviewed inputs (1.3733ms)
+✔ reject unknown, duplicate, fractional and out-of-range alert thresholds (0.4975ms)
+✔ policy and sample recovery keys are separate across users and environments (0.4361ms)
+✔ all 18 dedicated operational experiences have valid defaults and executable transition graphs (5.7036ms)
+✔ run pause resume cancel retry and rollback follow valid states (0.2659ms)
+✔ denied, outage, uncertain and stale reviews preserve state without auto retry (0.219ms)
+✔ invalid transitions, role denial and malformed event chains fail (0.4425ms)
+✔ numeric estimates use entered values and handle zero capacity (0.5008ms)
+✔ file intake accepts metadata only and rejects unsupported or oversized files atomically (0.3251ms)
+✔ schema, secret references and actual calendar dates validate before applying (0.3121ms)
+✔ navigation guard retains pending destination until user chooses to leave (0.2347ms)
+✔ stale cleanup cannot remove a newer active navigation guard (0.2294ms)
+✔ monitor review pins both current revisions and does not request process startup (1.1177ms)
+✔ monitor input rejects invalid schedule, revision and review reason (0.6247ms)
+✔ monitor recovery is separate from manual samples, account and environment (0.5279ms)
+✔ a changed alert-policy rejection clears only the rejected monitor intent (11.2838ms)
+✔ an interrupted proposal queue keeps its original key for read-only run recovery (11.2239ms)
+✔ a rejected stale proposal releases its key so a new preview can be reviewed (1.2708ms)
+✔ uncertain policy promotion preserves its original intent and rejects changed targets (11.0781ms)
+✔ rejected stale, busy or cancelled policy promotions release their intent for a new review (1.7704ms)
+✔ legacy and disabled targets preserve the original request shape (1.4527ms)
+✔ whole percentage targets including zero and one hundred remain explicit (0.3758ms)
+✔ invalid or unfinished enabled inputs cannot become a saved request (1.2741ms)
+✔ the product baseline covers each catalog area once and every journey target exists (2.1521ms)
+✔ all catalog functions support valid examples while refusing malformed numeric, reference and choice inputs (5.3387ms)
+✔ the review journey separates submit and decision personas and retains a versioned event trail (0.9518ms)
+✔ auditors, denied access, stale versions, empty notes and unavailable services cannot mutate examples (0.4475ms)
+✔ uncertain outcomes expose reconciliation rather than resubmission (0.3174ms)
+✔ known proposal dependency rejections retire the rejected intent and require fresh review (12.8404ms)
+✔ uncertain responses and identity conflicts preserve the original recovery intent (2.2257ms)
+✔ error prose and malformed statuses cannot masquerade as a known rejection (0.3647ms)
+✔ provider diagnostics display only fixed categories and bounded status values (1.8396ms)
+✔ legacy or malformed diagnostics cannot display raw upstream data (0.3864ms)
+✔ reranking submits only saved search identity and the explicit repeated query (1.8573ms)
+✔ lost reranking replies retain a separate key without storing private query text (11.643ms)
+✔ definitive preflight query mismatch permits a corrected explicit intent (1.6309ms)
+✔ run report retains unknown effect and verifies checksum (6.4869ms)
+✔ run evidence rejects tampering and stale account or environment (2.1046ms)
+✔ signed claims, unbounded steps and false verification claims are rejected (0.8511ms)
+✔ condition report validates the fixed route and boolean outcome (1.6314ms)
+✔ a new acknowledged intent gets a fresh key even with identical fields (2.0675ms)
+✔ an uncertain response retains its key for a retry, including after commit (0.7361ms)
+✔ different payloads do not share an uncertain request key (0.4148ms)
+✔ an incomplete acknowledgement must not retire the recovery key (0.4375ms)
+✔ success feedback identifies the actual reference and independent review state (0.4769ms)
+✔ slow response survives repeated poll ticks and can populate the list (1.9948ms)
+✔ changing view rejects an old response without releasing a newer request (0.3471ms)
+✔ explicit refresh replaces pending work and errors can release the next poll (0.2136ms)
+✔ immediate runs retain their exact request and scheduled local time becomes an absolute timestamp (1.1713ms)
+✔ invalid dates, past and out-of-window starts are rejected (0.5457ms)
+✔ context changes invalidate old requests while repeated discovery preserves the epoch (1.1889ms)
+✔ new sessions and identities reset the context; invalid discovery cannot replace it (0.5044ms)
+✔ API pins runtime requests, leaves discovery unpinned and rejects late responses (26.2342ms)
+✔ stale server context invalidates client memory (0.8455ms)
+✔ view resets retain uncertain action keys only in their original actor context (0.2792ms)
+✔ uncertain signed snapshot retains one recovery key without storing the note (12.3722ms)
+✔ confirmed key rotation clears an uncommitted intent for a fresh review (1.1117ms)
+✔ condition pins source and allowlist while preserving review and purchase steps (1.8102ms)
+✔ invalid, duplicate, empty and oversized allowlists are rejected (0.6202ms)
+✔ Python and browser canonical checksums match for Unicode and nested values (1.1228ms)
+✔ valid unsigned report retains unresolved outcome (2.5912ms)
+✔ tampering and account, environment, check or format mismatches prevent download (1.1511ms)
+✔ UI handoff round-trip preserves bounded records and complete review checklists (4.1432ms)
+✔ handoffs cannot move between account or organization scopes (2.2542ms)
+✔ missing, duplicate and unknown catalog functions are rejected (5.0441ms)
+✔ import does not trust file-defined field schemas or unsafe values (2.9614ms)
+✔ unknown flags, malformed versions and oversized or unsafe JSON fail closed (11.25ms)
+✔ review markers require all criteria and legacy markers are not promoted automatically (1.7878ms)
+✔ metadata-only export preserves UI reviews without retaining examples (1.167ms)
+✔ duplicate examples and unbounded histories cannot be restored or extended (5.6203ms)
+✔ one example for every agreed function fits into a single resumable handoff (5.3078ms)
+✔ new handoffs retain explicit environment scope in full and review-only exports (5.0639ms)
+✔ older scoped files preserve staging review work without acquiring production scope (3.8125ms)
+✔ release or schema downgrades cannot smuggle another environment into staging (3.607ms)
+✔ unscoped legacy examples remain staging-only and never restore review attestations (1.4554ms)
+✔ invalid target scope and missing new-file environment fail closed (4.2701ms)
+✔ candidate application must match its original actor, workspace and environment (1.1901ms)
+✔ a file that finishes after the context changes cannot become an import candidate (1.0254ms)
+✔ a later file selection wins and the captured target scope cannot be relabelled (2.5575ms)
+✔ XLSX is admitted only through bounded queued extraction (1.1936ms)
+✔ XLSX selection rejects paths, macro formats and oversized source bytes (0.1858ms)
+ℹ tests 211
+ℹ suites 0
+ℹ pass 208
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 944.9343
+
+✖ failing tests:
+
+test at tests\consoleRoute.test.ts:5:1
+✖ attention shortcut opens the unknown-outcome ledger (3.6983ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      actionStatus: 'outcome_unknown',
+  +   approvalStatus: 'all',
+      page: 'executions'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Gaming%20PC%20i9%203080/Documents/Codex/2026-12-07/ne/outputs/nexus-ai-control/frontend/tests/consoleRoute.test.ts:6:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { page: 'executions', actionStatus: 'outcome_unknown', approvalStatus: 'all' },
+    expected: { page: 'executions', actionStatus: 'outcome_unknown' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\consoleRoute.test.ts:9:1
+✖ ordinary navigation keeps all outcomes and the default overview (0.6383ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      actionStatus: 'all',
+  +   approvalStatus: 'all',
+      page: 'overview'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Gaming%20PC%20i9%203080/Documents/Codex/2026-12-07/ne/outputs/nexus-ai-control/frontend/tests/consoleRoute.test.ts:10:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { page: 'overview', actionStatus: 'all', approvalStatus: 'all' },
+    expected: { page: 'overview', actionStatus: 'all' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\consoleRoute.test.ts:14:1
+✖ unrecognized and duplicate shortcut statuses are not sent to history (0.5427ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      actionStatus: 'all',
+  +   approvalStatus: 'all',
+      page: 'executions'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/Gaming%20PC%20i9%203080/Documents/Codex/2026-12-07/ne/outputs/nexus-ai-control/frontend/tests/consoleRoute.test.ts:16:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { page: 'executions', actionStatus: 'all', approvalStatus: 'all' },
+    expected: { page: 'executions', actionStatus: 'all' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

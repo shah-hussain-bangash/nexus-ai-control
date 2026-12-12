@@ -1,0 +1,563 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "requirements_source_hash",
+      "passed": true
+    },
+    {
+      "name": "pip_module_absent",
+      "passed": true
+    },
+    {
+      "name": "pip_distribution_absent",
+      "passed": true
+    },
+    {
+      "name": "setuptools_module_absent",
+      "passed": true
+    },
+    {
+      "name": "setuptools_distribution_absent",
+      "passed": true
+    },
+    {
+      "name": "pip_executables_absent",
+      "passed": true
+    },
+    {
+      "name": "python3-venv_not_installed",
+      "passed": true
+    },
+    {
+      "name": "python3.14-venv_not_installed",
+      "passed": true
+    },
+    {
+      "name": "python3-pip-whl_not_installed",
+      "passed": true
+    },
+    {
+      "name": "python3-setuptools-whl_not_installed",
+      "passed": true
+    },
+    {
+      "name": "venv_interpreter_active",
+      "passed": true
+    },
+    {
+      "name": "direct_application_pins_match",
+      "passed": true
+    },
+    {
+      "name": "nonroot_uid",
+      "passed": true
+    },
+    {
+      "name": "no_packaged_bootstrap_wheels",
+      "passed": true
+    },
+    {
+      "name": "node_test_tool_absent",
+      "passed": true
+    },
+    {
+      "name": "unused_pebble_daemon_absent",
+      "passed": true
+    },
+    {
+      "name": "native_artifact_manifest_complete",
+      "passed": true
+    },
+    {
+      "name": "docx_supported_utf8_extracts",
+      "passed": true
+    },
+    {
+      "name": "docx_encoded_dtd_rejected_utf-16-le",
+      "passed": true
+    },
+    {
+      "name": "docx_encoded_dtd_rejected_utf-16-be",
+      "passed": true
+    },
+    {
+      "name": "numpy_native_linear_algebra",
+      "passed": true
+    },
+    {
+      "name": "pdfium_and_pillow_render",
+      "passed": true
+    },
+    {
+      "name": "cryptography_authenticated_roundtrip",
+      "passed": true
+    },
+    {
+      "name": "existing_encrypted_recovery_drill",
+      "passed": true
+    }
+  ],
+  "application_versions": {
+    "fastapi": "0.141.1",
+    "uvicorn": "0.52.1",
+    "pydantic": "2.13.4",
+    "SQLAlchemy": "2.0.57",
+    "httpx": "0.28.1",
+    "PyJWT": "2.15.0",
+    "psycopg": "3.3.9",
+    "pypdfium2": "5.13.0",
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5"
+  },
+  "python": "3.14.4",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+  "sqlite": "3.46.1",
+  "recovery": {
+    "format": "nexus-synthetic-recovery-drill",
+    "format_version": 1,
+    "release": "0.16.2",
+    "schema_version": 12,
+    "created_at_utc": "2026-12-10T10:56:24.988285+00:00",
+    "connector_mode": "synthetic",
+    "key_mode": "ephemeral_disposable",
+    "passed": true,
+    "synthetic_api_exercised": true,
+    "active_database_restored": false,
+    "postgresql_restore_verified": false,
+    "customer_acceptance": false,
+    "production_ready": false,
+    "steps": [
+      {
+        "id": "source_runtime_is_disposable_and_synthetic",
+        "passed": true
+      },
+      {
+        "id": "source_login_and_marker_saved",
+        "passed": true
+      },
+      {
+        "id": "second_workspace_has_its_own_owner_and_marker",
+        "passed": true
+      },
+      {
+        "id": "source_synthetic_receipt_saved",
+        "passed": true
+      },
+      {
+        "id": "source_has_four_disposable_accounts",
+        "passed": true
+      },
+      {
+        "id": "quiesced_encrypted_fixture_created",
+        "passed": true
+      },
+      {
+        "id": "wrong_key_creates_no_recovery_directory",
+        "passed": true
+      },
+      {
+        "id": "existing_source_directory_rejected",
+        "passed": true
+      },
+      {
+        "id": "authenticated_copy_never_activates_application",
+        "passed": true
+      },
+      {
+        "id": "all_control_records_recovered",
+        "passed": true
+      },
+      {
+        "id": "all_business_records_recovered",
+        "passed": true
+      },
+      {
+        "id": "inspection_plaintext_temporaries_removed",
+        "passed": true
+      },
+      {
+        "id": "recovered_runtime_remains_synthetic",
+        "passed": true
+      },
+      {
+        "id": "recovered_schema_ready_without_migration",
+        "passed": true
+      },
+      {
+        "id": "anonymous_recovered_access_blocked",
+        "passed": true
+      },
+      {
+        "id": "copied_session_preserves_owner_and_staging_context",
+        "passed": true
+      },
+      {
+        "id": "copied_session_can_be_revoked",
+        "passed": true
+      },
+      {
+        "id": "revoked_copied_session_cannot_authenticate",
+        "passed": true
+      },
+      {
+        "id": "recovered_credentials_allow_fresh_login",
+        "passed": true
+      },
+      {
+        "id": "live_inference_disabled",
+        "passed": true
+      },
+      {
+        "id": "recovered_marker_is_readable",
+        "passed": true
+      },
+      {
+        "id": "recovered_write_requires_csrf",
+        "passed": true
+      },
+      {
+        "id": "recovered_local_prompt_preview_works",
+        "passed": true
+      },
+      {
+        "id": "recovered_auditor_can_read",
+        "passed": true
+      },
+      {
+        "id": "recovered_auditor_cannot_write",
+        "passed": true
+      },
+      {
+        "id": "new_records_can_be_written_to_recovered_copy",
+        "passed": true
+      },
+      {
+        "id": "recovered_revision_can_advance",
+        "passed": true
+      },
+      {
+        "id": "stale_recovered_revision_rejected",
+        "passed": true
+      },
+      {
+        "id": "recovered_original_revision_retained",
+        "passed": true
+      },
+      {
+        "id": "second_owner_restores_only_its_workspace_context",
+        "passed": true
+      },
+      {
+        "id": "second_workspace_lists_only_its_recovered_marker",
+        "passed": true
+      },
+      {
+        "id": "cross_workspace_history_is_hidden",
+        "passed": true
+      },
+      {
+        "id": "cross_workspace_edit_is_blocked",
+        "passed": true
+      },
+      {
+        "id": "cross_workspace_run_is_blocked",
+        "passed": true
+      },
+      {
+        "id": "second_owner_can_write_only_its_recovered_workspace",
+        "passed": true
+      },
+      {
+        "id": "primary_workspace_remains_isolated_after_other_owner_writes",
+        "passed": true
+      },
+      {
+        "id": "synthetic_receipt_preserved_without_redispatch",
+        "passed": true
+      },
+      {
+        "id": "source_records_and_sessions_unchanged",
+        "passed": true
+      },
+      {
+        "id": "encrypted_input_unchanged",
+        "passed": true
+      }
+    ],
+    "boundary": "Disposable synthetic encrypted SQLite recovery and in-process API exercise only. No active application database was restored or overwritten. No customer system or model provider was contacted. This is not deployment cutover, PostgreSQL recovery, measured RPO/RTO, authenticated drill evidence or production readiness.",
+    "source_account_count": 4
+  },
+  "native_artifacts": {
+    "format": "nexus-native-artifact-manifest",
+    "format_version": 1,
+    "packages": [
+      {
+        "name": "numpy",
+        "version": "2.3.5",
+        "files": [
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+            "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+            "size_bytes": 2833617,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+            "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6",
+            "size_bytes": 250985,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12",
+            "size_bytes": 25034001,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/_core/_multiarray_tests.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "3feea367b8255d95f15f7fba53b744dcc460dd97a898ca698dc9bffe94fa7db4",
+            "size_bytes": 141784,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "61052ef771d926665ca135b1840662516f058d5c98843aa429ef2abdd7f46a04",
+            "size_bytes": 10800697,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/_core/_operand_flag_tests.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "559782780e07a8c30b803bf13c970639def8dd4a142dd73ce606a10c4ebeb285",
+            "size_bytes": 16800,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/_core/_rational_tests.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "4954272da8a4eca78ee8dd28ed0cc6d8f0f99a2e9ccb1194a038c01a5f2ff31a",
+            "size_bytes": 59592,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/_core/_simd.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "1d7c394a8123928d832361e18cfaf2a515cdbbfbf107a921c495102e49c286b9",
+            "size_bytes": 2882368,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/_core/_struct_ufunc_tests.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "35444b4cc677b34b99099db3859581930cf6f90a75d4471685aa4a500702166b",
+            "size_bytes": 16928,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/_core/_umath_tests.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "f79260e2f5d3461deb0be77d9a8b5e5d519e854d27dd6a31c3714755c3e5d46d",
+            "size_bytes": 50304,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/fft/_pocketfft_umath.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "91b9d342ade664c164039a20700fb062299e55ed7359185534580fe9c88daedb",
+            "size_bytes": 539072,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/linalg/_umath_linalg.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "ce9f59d6d4adf07b7ad262400d87484af53a3c3bafbfcca10c25327cbc75f5e9",
+            "size_bytes": 231833,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/linalg/lapack_lite.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "12c8585b6342c78d06cfbafd58e6f7f2dbea4cef2fa4da6822b193464287aa20",
+            "size_bytes": 29985,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/random/_bounded_integers.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "bbcdcd9e4d0f6ee9f1e838a188e60db65ff0c7b59850a52e263f8f4329c3a0c8",
+            "size_bytes": 311864,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/random/_common.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "15f6b44633cb382139e5471bffa67d8bc32401ed7bacd3d7c56de01d3f2691ab",
+            "size_bytes": 241304,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/random/_generator.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "e0be61876f9a32008477174de2fef9e559bb14d4a76f9639fd11c45edee1c23f",
+            "size_bytes": 813416,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/random/_mt19937.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "53d2ea7472112313cf3e12542eeeaeffa859f1ba010ae302341052e7571f594c",
+            "size_bytes": 130336,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/random/_pcg64.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "f1a2cbe33d6cf51cc266436801ce006e63656877f8cba7bf710178a9611a4a34",
+            "size_bytes": 141312,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/random/_philox.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "425ab97eeb9c98b7872288bf269d7969634661a7fc74263e171e71d959003a3a",
+            "size_bytes": 117920,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/random/_sfc64.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "a932a1a983901972ebd15a16e5939959279768823dc32dee40b249294df2daa8",
+            "size_bytes": 87408,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/random/bit_generator.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "cd3a8d37c8213c57c1db81429cd12d34558789667d89188836b4d16ce8b5b497",
+            "size_bytes": 222000,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/numpy/random/mtrand.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "0aced4f75a7d2209d0813f927bc160c2584650540493cd0b58b529dd4b19d7b1",
+            "size_bytes": 623680,
+            "matches_installed_record": true
+          }
+        ]
+      },
+      {
+        "name": "pypdfium2",
+        "version": "5.13.0",
+        "files": [
+          {
+            "path_in_environment": "lib/python3.14/site-packages/pypdfium2_raw/libpdfium.so",
+            "sha256": "224f8ece41f7e35891f11c10073b7b7062d7a18e9ef870586162a85c46130f7d",
+            "size_bytes": 7669256,
+            "matches_installed_record": true
+          }
+        ]
+      },
+      {
+        "name": "cryptography",
+        "version": "51.0.1",
+        "files": [
+          {
+            "path_in_environment": "lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so",
+            "sha256": "a4293d463889c7d16c69908e36d32a3ee2c983cfe76eb24ff207bdf9a1a3d424",
+            "size_bytes": 14884664,
+            "matches_installed_record": true
+          }
+        ]
+      },
+      {
+        "name": "psycopg-binary",
+        "version": "3.3.9",
+        "files": [
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libcom_err-2abe824b.so.2.1",
+            "sha256": "5426dcb54dd01c9eedda05e2179f0e47114e8b48a534ffe9e94916e79471b257",
+            "size_bytes": 17497,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libcom_err-55c5739a.so.3.0",
+            "sha256": "c4455194ec84307401ae1dc0049e53703d383c1f1094e613e4a54b19f90094e3",
+            "size_bytes": 25257,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libcrypt-bc2db45e.so.1",
+            "sha256": "e2a6f6ff300e287a60dfc0c6fdb76ee01e333068df7c60b4e87453d942ccda65",
+            "size_bytes": 221657,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libcrypto-3a0647ea.so.3",
+            "sha256": "e1a48391f48cb5f8392140b43ef9f2fa52f58321f8eadd8a83dc20f7fe398b9e",
+            "size_bytes": 5863273,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libgssapi_krb5-923083ce.so.2.2",
+            "sha256": "7355c441d02abe41d34959c6f51caa5fac17014799935673ad3cb987b03226e4",
+            "size_bytes": 329425,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libk5crypto-459efceb.so.3.1",
+            "sha256": "f4901987c99506969fb156c455d3774fad5aad7bff950fd572dfab8a59a901a6",
+            "size_bytes": 178817,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libkeyutils-dfe70bd6.so.1.5",
+            "sha256": "c29e41b03cf4b2dffbfb4960946e2b42f82c0ca5d53d231d3f0fc597ba274488",
+            "size_bytes": 17913,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libkrb5-f18b4d11.so.3.3",
+            "sha256": "066e6f8c94967fa3f91f0c723834bde429a18a387e8ec791d34ac56c05bf975b",
+            "size_bytes": 821993,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libkrb5support-93fbab13.so.0.1",
+            "sha256": "3404c3db9216ffbbe10f13e5b65b122e1ac6744082c639891f69f0ef28711a2f",
+            "size_bytes": 55905,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/liblber-7b3e3cc5.so.2.0.200",
+            "sha256": "42e1b323980f325b3fc45b888d026a8fd8cb669997b54885f863f50e48f8f6ef",
+            "size_bytes": 56881,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libldap-fb847fea.so.2.0.200",
+            "sha256": "841d1b8a667ab165835b08203fb10cf18904e161d5c3a8b1e4b2c623b04ad505",
+            "size_bytes": 402281,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libpq-e9b5c9ac.so.5.18",
+            "sha256": "ee8ad7e6497816c693acc1a9691528e3600db2dc0f5f97634653ec5c025ac565",
+            "size_bytes": 420153,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libsasl2-84219a89.so.3.0.0",
+            "sha256": "a01821d4716316892f28751616ad586f679ec66bc18a775205e1a0fab579f00b",
+            "size_bytes": 142953,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary.libs/libssl-6a9b88ec.so.3",
+            "sha256": "5b9d9f1923a0ffd4fd2666819846d61c5bad31f1bf3a16c65bf1fccf5aa37d17",
+            "size_bytes": 1048985,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary/_psycopg.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "46d47fe3e1a509caca98f8ff4e1d3f45f92b3872f5b4c9352fd6d0c06614cd00",
+            "size_bytes": 825057,
+            "matches_installed_record": true
+          },
+          {
+            "path_in_environment": "lib/python3.14/site-packages/psycopg_binary/pq.cpython-314-x86_64-linux-gnu.so",
+            "sha256": "0ff188f70e7050e21e6eb4e4f1932473994c6314efb96f8a21645f9d0d80ed40",
+            "size_bytes": 354009,
+            "matches_installed_record": true
+          }
+        ]
+      }
+    ],
+    "scope": "Hashes of actual tested-image native files and unsigned installed RECORD consistency. Not independent publisher authentication, compiler/header/build-input provenance, absence of vulnerabilities or organizational risk acceptance."
+  },
+  "scope": "Actual minimal candidate image modules/libraries, synthetic native operations and encrypted SQLite recovery/API only. No customer records, external provider or production acceptance."
+}

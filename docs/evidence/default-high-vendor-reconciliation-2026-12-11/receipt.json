@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "409cf909b45505c3028e57ade63c28e815c6a32c",
+  "base_documentation_head": "f09713a78977512a399c5cc0ad44165efc7c3102",
+  "security_evidence_commit": "2383cbd5adf86a5ea1a55dc8f1d3f3dd33fb89f5",
+  "security_evidence_blobs": {
+    "README.md": {
+      "sha256": "fd84a36fb962c831929551dd4eff250a029497022e241190b7e91dce9bb3317b",
+      "git_blob": "d2843e54aabf1d63f5fef899592918e7e9bcaf95"
+    },
+    "vendor-review.json": {
+      "sha256": "8bbbad01c608352f3e9ae7a968f5e03bbb1b1d9b5989552cbc3e76aaac499a87",
+      "git_blob": "93b832b8e7860bbfc7895314842afed36773b6a9"
+    },
+    "validation.json": {
+      "sha256": "b13678ce276b43952972d9d189a898cc87216d370a184dd2423d26b4e7650b2e",
+      "git_blob": "a15872d5f5a9f4eaccff970085f47fe07d04ab24"
+    }
+  },
+  "canonical_markdown_sha256": {
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "4e907ba676e7afc26ea208cb9be330c40f95d3a1ae51b0861a22063c20dc2461",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_10.md": "3b3e0a976f7e33cd28b3cf7617e5844d746e9d39a4e4afb56c36c109d276ddc1",
+    "docs/README.md": "f50a066d080798c0fe88b6626fafb412d833ec35b633f0a65c27d102c01f4de1",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "c7331c9f2c3eedef1729c8f46588dd5db52fc52af1615f5dab066cbbfd2ccf7e"
+  },
+  "markdown_links_checked": 79,
+  "original_scan_date": "2026-12-10",
+  "default_image": "sha256:8d591d4bed0c739704ccbda72723ff4e6254180109bc6cd96809620db4a75315",
+  "original_high_matches": 57,
+  "unique_advisories_reviewed": 16,
+  "vendor_pages_parsed": 16,
+  "blocked_vendor_checks": 0,
+  "findings_closed": 0,
+  "new_image_scan_or_application_test_runs": 0,
+  "runtime_dependencies_schema_image_recipes_unchanged": true,
+  "qualification": "Metadata/version-string correlation only; configured repository update candidates, native build flags/headers and runtime path applicability remain unmeasured. No suppression/risk acceptance or production acceptance. Existing CI/image results keep their own source/date scope."
+}

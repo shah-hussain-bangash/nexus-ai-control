@@ -1,7 +1,7 @@
 """Run separately: python -m nexus.worker. A durable action row is the MVP outbox."""
 import time
 from sqlalchemy import select, update
-from .db import Action, Agent, Grant, Approval, User, now
+from .db import Action, Agent, Tool, Grant, Approval, User, now
 from .config import Settings
 from .db import database
 from .mock_connector import UncertainOutcome
@@ -19,8 +19,12 @@ def run_once(factory, settings, connector):
     with factory.begin() as db:
         expired = db.scalars(select(Action).where(Action.status == 'executing', Action.lease_until < now())).all()
         for row in expired:
-            row.status = 'outcome_unknown'; row.updated = now()
-            audit(db, row.org_id, 'worker', 'execution.lease_expired', row)
+            changed = db.execute(update(Action).where(
+                Action.id == row.id, Action.status == 'executing',
+                Action.attempts == row.attempts, Action.lease_until == row.lease_until,
+                Action.lease_until < now()).values(status='outcome_unknown', updated=now()))
+            if changed.rowcount == 1:
+                audit(db, row.org_id, 'worker', 'execution.lease_expired', row)
     with factory.begin() as db:
         candidate = db.scalar(select(Action).where(Action.status == 'queued').order_by(Action.created).limit(1))
         if not candidate: return False
@@ -46,16 +50,22 @@ def run_once(factory, settings, connector):
         grant = db.scalar(select(Grant).where(Grant.org_id == candidate.org_id, Grant.env == candidate.env,
                      Grant.agent_id == candidate.agent_id, Grant.tool_id == candidate.tool_id,
                      Grant.scope == candidate.envelope['action']))
+        tool = db.scalar(select(Tool).where(Tool.id == candidate.tool_id, Tool.org_id == candidate.org_id,
+                     Tool.env == candidate.env).with_for_update())
         approval = db.scalar(select(Approval).where(Approval.action_id == candidate.id,Approval.org_id==candidate.org_id,Approval.env==candidate.env))
         valid = (agent and agent.status == 'active' and agent.generation == candidate.generation and grant and
+                 tool and tool.status == 'validated' and tool.version == candidate.envelope.get('tool_version') and
                  policy.version == candidate.policy_version and candidate.envelope.get('destination')==connector_identity(settings) and digest(canonical(candidate.envelope)) == candidate.payload_hash)
         if candidate.decision == 'require_approval':
             valid = valid and approval and approval.status == 'approved' and approval.expires > now() and approval.payload_hash == candidate.payload_hash
+            reviewer = db.get(User, approval.approver_id) if approval and approval.approver_id else None
+            valid = valid and reviewer and reviewer.active and reviewer.org_id == candidate.org_id and reviewer.id != candidate.requester_id and 'approve' in PERMISSIONS.get(reviewer.role, set()) and environment_user_allowed(db, reviewer.id, candidate.org_id, candidate.env, allow_non_staging=settings.mode == 'local')
         if not valid:
             candidate.status = 'blocked'; candidate.reason = 'DISPATCH_AUTHORIZATION_CHANGED'
             audit(db, candidate.org_id, 'worker', 'execution.blocked', candidate)
             return True
         action_id, envelope, org = candidate.id, candidate.envelope, candidate.org_id
+        attempt, lease_until = candidate.attempts, candidate.lease_until
         audit(db, org, 'worker', 'execution.started', candidate, {'attempt': candidate.attempts})
         # Commit establishes the documented dispatch cutoff. Later revocation cannot undo this external call.
     try:
@@ -69,10 +79,20 @@ def run_once(factory, settings, connector):
         # Unknown connector failures may have side effects. Avoid false failure/automatic replay.
         result, status = {}, 'outcome_unknown'
     with factory.begin() as db:
+        # Completion belongs to this still-current claim, not merely this action ID.
+        # A lease recovery/reconciliation may finish while the connector is returning.
+        changed = db.execute(update(Action).where(
+            Action.id == action_id, Action.status == 'executing',
+            Action.attempts == attempt, Action.lease_until == lease_until,
+            Action.lease_until > now()).values(
+                status=status, updated=now(), external_ref=result.get('external_ref'),
+                verification={'matched': status == 'verified', 'result': result}))
         action = db.get(Action, action_id)
-        action.status = status; action.updated = now(); action.external_ref = result.get('external_ref')
-        action.verification = {'matched': status == 'verified', 'result': result}
-        audit(db, org, 'worker', 'execution.' + status, action, {'external_ref': action.external_ref})
+        if changed.rowcount == 1:
+            audit(db, org, 'worker', 'execution.' + status, action, {'external_ref': action.external_ref})
+        else:
+            audit(db, org, 'worker', 'execution.late_result_ignored', action,
+                  {'attempt': attempt, 'reason': 'DISPATCH_CLAIM_CHANGED_OR_EXPIRED'})
     return True
 
 

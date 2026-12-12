@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="16.527" timestamp="2026-12-10T14:28:39.965832+04:00" hostname="DESKTOP-48AI2L6"><testcase classname="browser_tests.test_submission_recovery" name="test_unchanged_purchase_retry_recovers_after_response_loss[1440]" time="8.293"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; with timeout 5000ms&#10;  - waiting for get_by_role(&quot;row&quot;).filter(has_text=&quot;ACT-30CF79F4&quot;)&#10;&#10;Aria snapshot:&#10;- link &quot;Skip to workspace content&quot;:&#10;  - /url: &quot;#workspace-content&quot;&#10;- complementary:&#10;  - img&#10;  - text: NEXUS AI CONTROL N&#10;  - strong: Northstar Operations&#10;  - text: Governance workspace&#10;  - img&#10;  - text: BUILD &amp; ORCHESTRATE&#10;  - navigation:&#10;[+170 more lines; full report in element text]">browser_tests\test_submission_recovery.py:51: in test_unchanged_purchase_retry_recovers_after_response_loss
+    expect(page.get_by_role('row').filter(has_text=reference)).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_be_visible" with timeout 5000ms
+E     - waiting for get_by_role("row").filter(has_text="ACT-30CF79F4")
+E   
+E   Aria snapshot:
+E   - link "Skip to workspace content":
+E     - /url: "#workspace-content"
+E   - complementary:
+E     - img
+E     - text: NEXUS AI CONTROL N
+E     - strong: Northstar Operations
+E     - text: Governance workspace
+E     - img
+E     - text: BUILD &amp; ORCHESTRATE
+E     - navigation:
+E       - link "AI command center":
+E         - /url: "#overview"
+E         - img
+E         - text: AI command center
+E       - link "Product UI walkthrough":
+E         - /url: "#product"
+E         - img
+E         - text: Product UI walkthrough
+E       - link "Platform function map":
+E         - /url: "#scope"
+E         - img
+E         - text: Platform function map
+E       - link "Enterprise design studio":
+E         - /url: "#studio"
+E         - img
+E         - text: Enterprise design studio
+E       - link "Agent registry":
+E         - /url: "#agents"
+E         - img
+E         - text: Agent registry
+E       - link "Agent execution":
+E         - /url: "#agentRuns"
+E         - img
+E         - text: Agent execution
+E       - link "Workflow Studio":
+E         - /url: "#workflows"
+E         - img
+E         - text: Workflow Studio
+E       - link "Prompt registry":
+E         - /url: "#prompts"
+E         - img
+E         - text: Prompt registry
+E       - link "Document library":
+E         - /url: "#documents"
+E         - img
+E         - text: Document library
+E       - link "Knowledge &amp; RAG":
+E         - /url: "#knowledge"
+E         - img
+E         - text: Knowledge &amp; RAG
+E       - link "Model gateway":
+E         - /url: "#models"
+E         - img
+E         - text: Model gateway
+E       - link "Integration catalog":
+E         - /url: "#connectors"
+E         - img
+E         - text: Integration catalog
+E       - text: GOVERN &amp; PROTECT
+E       - link "Tools &amp; grants":
+E         - /url: "#tools"
+E         - img
+E         - text: Tools &amp; grants
+E       - link "Safety workbench":
+E         - /url: "#guardrails"
+E         - img
+E         - text: Safety workbench
+E       - link "Policy engine":
+E         - /url: "#policies"
+E         - img
+E         - text: Policy engine
+E       - link "Human approvals 1":
+E         - /url: "#approvals"
+E         - img
+E         - text: Human approvals 1
+E       - text: OPERATE &amp; ASSURE
+E       - link "Execution ledger":
+E         - /url: "#executions"
+E         - img
+E         - text: Execution ledger
+E       - link "Traces &amp; observability":
+E         - /url: "#observability"
+E         - img
+E         - text: Traces &amp; observability
+E       - link "Evaluation lab":
+E         - /url: "#evaluationlab"
+E         - img
+E         - text: Evaluation lab
+E       - link "Policy regression":
+E         - /url: "#evaluations"
+E         - img
+E         - text: Policy regression
+E       - link "AI FinOps":
+E         - /url: "#usage"
+E         - img
+E         - text: AI FinOps
+E       - link "Security center":
+E         - /url: "#incidents"
+E         - img
+E         - text: Security center
+E       - link "Audit explorer":
+E         - /url: "#audit"
+E         - img
+E         - text: Audit explorer
+E       - link "Release readiness":
+E         - /url: "#operations"
+E         - img
+E         - text: Release readiness
+E       - link "Workspace settings":
+E         - /url: "#settings"
+E         - img
+E         - text: Workspace settings
+E     - img
+E     - strong: Policy configuration
+E     - text: Reference policy engine AM
+E     - strong: Alex Morgan
+E     - text: Owner
+E     - button "Sign out":
+E       - img
+E   - banner:
+E     - text: Workspace
+E     - img
+E     - strong: Human approvals
+E     - button "Aa Text size"
+E     - button "Search workspace navigation":
+E       - img
+E       - text: Jump to a view ⌘ / Ctrl K
+E     - button "Choose runtime environment": staging · Switch
+E     - button "Switch workspace appearance": Light theme
+E     - text: SYNTHETIC DATA
+E     - button "1 pending approvals":
+E       - img
+E     - text: AM
+E   - main:
+E     - text: NEXUS / CONTROL PLANE
+E     - heading "Human approvals" [level=1]
+E     - paragraph: Human judgement, exactly where it matters.
+E     - button "Refresh workspace":
+E       - img
+E     - button "Run governed action":
+E       - img
+E       - text: Run governed action
+E     - region "Review requests":
+E       - heading "Review requests" [level=2]
+E       - paragraph: Search all recorded requests in this workspace and environment.
+E       - button "Refresh approval history":
+E         - img
+E         - text: Latest requests
+E       - text: Search approvals
+E       - searchbox "Search approvals"
+E       - text: Review status
+E       - combobox "Review status":
+E         - option "All review statuses" [selected]
+E         - option "Pending"
+E         - option "Approved"
+E         - option "Rejected"
+E         - option "Changes requested"
+E         - option "Expired"
+E       - button "Search history"
+E       - group: Find by request reference
+E       - paragraph: Select Search history to apply text. Refresh to include new or changed requests.
+E       - status: Page 1 · 1 request · End of results
+E       - img
+E       - text: APR-8A706AFA · POLICY V1
+E       - heading "Purchase request USD 12,500" [level=2]
+E       - paragraph: Procurement Atlas · SUP-DEMO-104
+E       - text: Pending Expires Dec 10, 02:58 PM
+E       - button "Review request":
+E         - text: Review request
+E         - img
+E       - navigation "Approval history pages":
+E         - button "Previous page" [disabled]
+E         - button "Next page" [disabled]
+E     - img
+E     - text: NEXUS AI Control · Governed actions. Verifiable outcomes. Overview snapshot
+E     - time: 12/10/2026, 2:28:43 PM
+E     - text: Console v0.16.2
+E   - status:
+E     - img
+E     - text: "ACT-30CF79F4: Awaiting approval. Sign in as the independent reviewer and open Approvals before expiry."</failure></testcase><testcase classname="browser_tests.test_submission_recovery" name="test_unchanged_purchase_retry_recovers_after_response_loss[390]" time="7.597"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; with timeout 5000ms&#10;  - waiting for get_by_role(&quot;row&quot;).filter(has_text=&quot;ACT-927C667D&quot;)&#10;&#10;Aria snapshot:&#10;- link &quot;Skip to workspace content&quot;:&#10;  - /url: &quot;#workspace-content&quot;&#10;- complementary:&#10;  - img&#10;  - text: NEXUS AI CONTROL N&#10;  - strong: Northstar Operations&#10;  - text: Governance workspace&#10;  - img&#10;  - text: BUILD &amp; ORCHESTRATE&#10;  - navigation:&#10;[+167 more lines; full report in element text]">browser_tests\test_submission_recovery.py:51: in test_unchanged_purchase_retry_recovers_after_response_loss
+    expect(page.get_by_role('row').filter(has_text=reference)).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_be_visible" with timeout 5000ms
+E     - waiting for get_by_role("row").filter(has_text="ACT-927C667D")
+E   
+E   Aria snapshot:
+E   - link "Skip to workspace content":
+E     - /url: "#workspace-content"
+E   - complementary:
+E     - img
+E     - text: NEXUS AI CONTROL N
+E     - strong: Northstar Operations
+E     - text: Governance workspace
+E     - img
+E     - text: BUILD &amp; ORCHESTRATE
+E     - navigation:
+E       - link "AI command center":
+E         - /url: "#overview"
+E         - img
+E         - text: AI command center
+E       - link "Product UI walkthrough":
+E         - /url: "#product"
+E         - img
+E         - text: Product UI walkthrough
+E       - link "Platform function map":
+E         - /url: "#scope"
+E         - img
+E         - text: Platform function map
+E       - link "Enterprise design studio":
+E         - /url: "#studio"
+E         - img
+E         - text: Enterprise design studio
+E       - link "Agent registry":
+E         - /url: "#agents"
+E         - img
+E         - text: Agent registry
+E       - link "Agent execution":
+E         - /url: "#agentRuns"
+E         - img
+E         - text: Agent execution
+E       - link "Workflow Studio":
+E         - /url: "#workflows"
+E         - img
+E         - text: Workflow Studio
+E       - link "Prompt registry":
+E         - /url: "#prompts"
+E         - img
+E         - text: Prompt registry
+E       - link "Document library":
+E         - /url: "#documents"
+E         - img
+E         - text: Document library
+E       - link "Knowledge &amp; RAG":
+E         - /url: "#knowledge"
+E         - img
+E         - text: Knowledge &amp; RAG
+E       - link "Model gateway":
+E         - /url: "#models"
+E         - img
+E         - text: Model gateway
+E       - link "Integration catalog":
+E         - /url: "#connectors"
+E         - img
+E         - text: Integration catalog
+E       - text: GOVERN &amp; PROTECT
+E       - link "Tools &amp; grants":
+E         - /url: "#tools"
+E         - img
+E         - text: Tools &amp; grants
+E       - link "Safety workbench":
+E         - /url: "#guardrails"
+E         - img
+E         - text: Safety workbench
+E       - link "Policy engine":
+E         - /url: "#policies"
+E         - img
+E         - text: Policy engine
+E       - link "Human approvals 1":
+E         - /url: "#approvals"
+E         - img
+E         - text: Human approvals 1
+E       - text: OPERATE &amp; ASSURE
+E       - link "Execution ledger":
+E         - /url: "#executions"
+E         - img
+E         - text: Execution ledger
+E       - link "Traces &amp; observability":
+E         - /url: "#observability"
+E         - img
+E         - text: Traces &amp; observability
+E       - link "Evaluation lab":
+E         - /url: "#evaluationlab"
+E         - img
+E         - text: Evaluation lab
+E       - link "Policy regression":
+E         - /url: "#evaluations"
+E         - img
+E         - text: Policy regression
+E       - link "AI FinOps":
+E         - /url: "#usage"
+E         - img
+E         - text: AI FinOps
+E       - link "Security center":
+E         - /url: "#incidents"
+E         - img
+E         - text: Security center
+E       - link "Audit explorer":
+E         - /url: "#audit"
+E         - img
+E         - text: Audit explorer
+E       - link "Release readiness":
+E         - /url: "#operations"
+E         - img
+E         - text: Release readiness
+E       - link "Workspace settings":
+E         - /url: "#settings"
+E         - img
+E         - text: Workspace settings
+E     - img
+E     - strong: Policy configuration
+E     - text: Reference policy engine AM
+E     - strong: Alex Morgan
+E     - text: Owner
+E     - button "Sign out":
+E       - img
+E   - banner:
+E     - button "Open navigation":
+E       - img
+E     - text: Workspace
+E     - img
+E     - strong: Human approvals
+E     - button "Aa"
+E     - button "Search workspace navigation":
+E       - img
+E     - button "Switch workspace appearance": Light theme
+E     - button "1 pending approvals":
+E       - img
+E     - text: AM
+E   - main:
+E     - text: NEXUS / CONTROL PLANE
+E     - heading "Human approvals" [level=1]
+E     - paragraph: Human judgement, exactly where it matters.
+E     - button "Run governed action":
+E       - img
+E       - text: Run governed action
+E     - region "Review requests":
+E       - heading "Review requests" [level=2]
+E       - paragraph: Search all recorded requests in this workspace and environment.
+E       - button "Refresh approval history":
+E         - img
+E         - text: Latest requests
+E       - text: Search approvals
+E       - searchbox "Search approvals"
+E       - text: Review status
+E       - combobox "Review status":
+E         - option "All review statuses" [selected]
+E         - option "Pending"
+E         - option "Approved"
+E         - option "Rejected"
+E         - option "Changes requested"
+E         - option "Expired"
+E       - button "Search history"
+E       - group: Find by request reference
+E       - paragraph: Select Search history to apply text. Refresh to include new or changed requests.
+E       - status: Page 1 · 1 request · End of results
+E       - img
+E       - text: APR-3C851D8B · POLICY V1
+E       - heading "Purchase request USD 12,500" [level=2]
+E       - paragraph: Procurement Atlas · SUP-DEMO-104
+E       - text: Pending Expires Dec 10, 02:58 PM
+E       - button "Review request":
+E         - text: Review request
+E         - img
+E       - navigation "Approval history pages":
+E         - button "Previous page" [disabled]
+E         - button "Next page" [disabled]
+E     - img
+E     - text: NEXUS AI Control · Governed actions. Verifiable outcomes. Overview snapshot
+E     - time: 12/10/2026, 2:28:51 PM
+E     - text: Console v0.16.2
+E   - status:
+E     - img
+E     - text: "ACT-927C667D: Awaiting approval. Sign in as the independent reviewer and open Approvals before expiry."</failure></testcase></testsuite></testsuites>

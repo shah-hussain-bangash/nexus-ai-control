@@ -1,3 +1,4 @@
+import { UNKNOWN_OUTCOMES_ROUTE, PENDING_REVIEWS_ROUTE } from "./consoleRoute";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Activity,
@@ -555,6 +556,13 @@ export function FlagshipHub({
   onNavigate: (p: string) => void;
   onRun: () => void;
 }) {
+  const unknownCount = legacy.overview.unknown;
+  const unknownLabel =
+    typeof unknownCount === "number" &&
+    Number.isSafeInteger(unknownCount) &&
+    unknownCount >= 0
+      ? `${unknownCount} unknown outcomes`
+      : "Unknown outcome count unavailable";
   const [state, setState] = useState<R>({
       assets: [],
       runs: [],
@@ -833,45 +841,38 @@ export function FlagshipHub({
 
       {page === "overview" && (
         <>
-          <ProductionStatus onNavigate={onNavigate} />
-          <section className="nx-hero">
+          <section className="nx-hero overview-work">
             <div>
               <span className="nx-eyebrow">
-                <i /> THE ENTERPRISE AI CONTROL PLANE
+                <i /> CURRENT WORKSPACE ACTIVITY
               </span>
               <h2>
-                Build with intelligence.
+                Review pending work.
                 <br />
-                <em>Operate with confidence.</em>
+                <em>Track each outcome.</em>
               </h2>
               <p>
-                From the first prompt to a governed action.
+                {legacy.overview.pending || 0} requests awaiting independent
+                review.
                 <br />
-                One workspace for your AI engineering lifecycle.
+                {unknownLabel} across this workspace and environment.
               </p>
               <div className="nx-hero-actions">
                 <button
                   className="btn btn-primary"
-                  onClick={() => onNavigate("workflows")}
+                  onClick={() => onNavigate(PENDING_REVIEWS_ROUTE)}
                 >
-                  <GitBranch size={16} /> Open Workflow Studio{" "}
+                  <LockKeyhole size={16} /> Open review queue{" "}
                   <ArrowRight size={16} />
                 </button>
                 <button
                   className="nx-link"
-                  onClick={() => onNavigate("operations")}
+                  onClick={() => onNavigate(UNKNOWN_OUTCOMES_ROUTE)}
                 >
-                  View readiness <ArrowUpRight size={14} />
+                  Inspect unknown outcomes <ArrowUpRight size={14} />
                 </button>
               </div>
             </div>
-            <img
-              src="/nexus-agent-neon.png"
-              alt="NEXUS AI assistant at a holographic control platform"
-            />
-            <span className="nx-hero-label">
-              <ShieldCheck size={14} /> Governed by design
-            </span>
           </section>
           <div className="nx-metrics">
             {[
@@ -922,88 +923,96 @@ export function FlagshipHub({
               </div>
             ))}
           </div>
-          <div className="nx-section-heading">
-            <div>
-              <span className="nx-eyebrow">YOUR ENGINEERING WORKSPACE</span>
-              <h2>Every capability. One connected lifecycle.</h2>
+          <details className="overview-catalogue">
+            <summary>Explore capabilities and design workspaces</summary>
+            <p>
+              Versioned designs, local tools and planned capabilities have
+              different acceptance scopes. The full function map remains
+              available from navigation.
+            </p>
+            <div className="nx-section-heading">
+              <div>
+                <span className="nx-eyebrow">YOUR ENGINEERING WORKSPACE</span>
+                <h2>Every capability. One connected lifecycle.</h2>
+              </div>
+              {canEdit &&
+                me.permissions?.includes("policy") &&
+                state.mode === "local" && (
+                  <button
+                    className="btn btn-outline"
+                    disabled={busy}
+                    onClick={starter}
+                  >
+                    <Sparkles size={15} /> Load synthetic starter designs
+                  </button>
+                )}
             </div>
-            {canEdit &&
-              me.permissions?.includes("policy") &&
-              state.mode === "local" && (
-                <button
-                  className="btn btn-outline"
-                  disabled={busy}
-                  onClick={starter}
-                >
-                  <Sparkles size={15} /> Load synthetic starter designs
-                </button>
-              )}
-          </div>
-          <div className="nx-capabilities">
-            {[
-              [
-                "workflows",
-                "Agent orchestration",
-                "Design pipelines, human checkpoints and controlled tool steps.",
-                "workflow",
-                "cyan",
-              ],
-              [
-                "knowledge",
-                "Knowledge & RAG",
-                "Import bilingual sources and inspect cited retrieval results.",
-                "knowledge",
-                "teal",
-              ],
-              [
-                "prompts",
-                "Prompt engineering",
-                "Version, render and test your instruction contracts.",
-                "prompt",
-                "violet",
-              ],
-              [
-                "models",
-                "Model gateway",
-                "Configure providers, token limits and timeout policies.",
-                "model",
-                "blue",
-              ],
-              [
-                "evaluationlab",
-                "Evaluation lab",
-                "Measure retrieval against repeatable, inspectable cases.",
-                "benchmark",
-                "amber",
-              ],
-              [
-                "guardrails",
-                "Safety & governance",
-                "Test input boundaries and review policy-controlled actions.",
-                "guardrail",
-                "pink",
-              ],
-            ].map(([route, label, body, k, tone]) => {
-              const Icon = icons[k];
-              return (
-                <button
-                  className={"nx-capability " + tone}
-                  key={route}
-                  onClick={() => onNavigate(route)}
-                >
-                  <span className="nx-capability-icon">
-                    <Icon size={22} />
-                  </span>
-                  <span className="nx-card-count">{count(k)} assets</span>
-                  <h3>{label}</h3>
-                  <p>{body}</p>
-                  <span className="nx-capability-link">
-                    Open workspace <ArrowUpRight size={15} />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+            <div className="nx-capabilities">
+              {[
+                [
+                  "workflows",
+                  "Agent orchestration",
+                  "Design pipelines, human checkpoints and controlled tool steps.",
+                  "workflow",
+                  "cyan",
+                ],
+                [
+                  "knowledge",
+                  "Knowledge & RAG",
+                  "Import bilingual sources and inspect cited retrieval results.",
+                  "knowledge",
+                  "teal",
+                ],
+                [
+                  "prompts",
+                  "Prompt engineering",
+                  "Version, render and test your instruction contracts.",
+                  "prompt",
+                  "violet",
+                ],
+                [
+                  "models",
+                  "Model gateway",
+                  "Configure providers, token limits and timeout policies.",
+                  "model",
+                  "blue",
+                ],
+                [
+                  "evaluationlab",
+                  "Evaluation lab",
+                  "Measure retrieval against repeatable, inspectable cases.",
+                  "benchmark",
+                  "amber",
+                ],
+                [
+                  "guardrails",
+                  "Safety & governance",
+                  "Test input boundaries and review policy-controlled actions.",
+                  "guardrail",
+                  "pink",
+                ],
+              ].map(([route, label, body, k, tone]) => {
+                const Icon = icons[k];
+                return (
+                  <button
+                    className={"nx-capability " + tone}
+                    key={route}
+                    onClick={() => onNavigate(route)}
+                  >
+                    <span className="nx-capability-icon">
+                      <Icon size={22} />
+                    </span>
+                    <span className="nx-card-count">{count(k)} assets</span>
+                    <h3>{label}</h3>
+                    <p>{body}</p>
+                    <span className="nx-capability-link">
+                      Open workspace <ArrowUpRight size={15} />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </details>
           <div className="nx-two">
             <section className="nx-panel">
               <div className="nx-panel-heading">
@@ -1072,14 +1081,14 @@ export function FlagshipHub({
               </div>
               {[
                 [
-                  "approvals",
+                  PENDING_REVIEWS_ROUTE,
                   `${legacy.overview.pending || 0} approvals pending`,
                   "Review an exact payload before the displayed expiry.",
                   LockKeyhole,
                 ],
                 [
-                  "executions",
-                  `${(legacy.actions || []).filter((a: R) => a.status === "outcome_unknown").length} unknown outcomes`,
+                  UNKNOWN_OUTCOMES_ROUTE,
+                  unknownLabel,
                   "Reconcile uncertainty before recreating a business effect.",
                   RefreshCw,
                 ],
@@ -1128,6 +1137,10 @@ export function FlagshipHub({
             </div>
             {runTable(runs)}
           </section>
+          <details className="overview-catalogue">
+            <summary>Project capabilities and remaining release gates</summary>
+            <ProductionStatus onNavigate={onNavigate} />
+          </details>
         </>
       )}
 
@@ -2036,17 +2049,31 @@ export function FlagshipHub({
                         />
                       </Field>
                     </div>
-                    <Field label={c.provider === "Ollama" ? "Local Ollama endpoint" : "HTTPS endpoint (optional)"}>
+                    <Field
+                      label={
+                        c.provider === "Ollama"
+                          ? "Local Ollama endpoint"
+                          : "HTTPS endpoint (optional)"
+                      }
+                    >
                       <input
                         value={c.endpoint}
-                        placeholder={c.provider === "Ollama" ? "http://127.0.0.1:11434" : "https://your-resource.example"}
+                        placeholder={
+                          c.provider === "Ollama"
+                            ? "http://127.0.0.1:11434"
+                            : "https://your-resource.example"
+                        }
                         readOnly={c.provider === "Ollama"}
                         onChange={(e) => config("endpoint", e.target.value)}
                       />
                     </Field>
                     <Field
                       label="Credential environment reference"
-                      hint={c.provider === "Ollama" ? "Leave empty for local Ollama. Enable the exact installed model in server settings." : "Reference only, for example env:NEXUS_LLM_API_KEY. Never paste a credential."}
+                      hint={
+                        c.provider === "Ollama"
+                          ? "Leave empty for local Ollama. Enable the exact installed model in server settings."
+                          : "Reference only, for example env:NEXUS_LLM_API_KEY. Never paste a credential."
+                      }
                     >
                       <input
                         value={c.credential_ref}

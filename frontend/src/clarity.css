@@ -1,4 +1,24 @@
 /* Readable by default, with a user-selectable light workspace and navy identity. */
+/* Sticky dialog headings must cover the content scrolling underneath them. */
+.dialog > .dialog-head {
+  background: #0b2342;
+}
+:root[data-appearance="light"] .dialog > .dialog-head {
+  background: #fff;
+}
+:root[data-appearance="light"] .dialog > .dialog-head :is(.eyebrow, .icon-btn) {
+  color: #24536d;
+}
+:root[data-appearance="light"] .dialog .field > span {
+  color: #173853;
+}
+/* The reviewer panel keeps its navy background in both workspace themes. */
+:root[data-appearance] .dialog .review-controls .field > span {
+  color: #d3e5f7;
+}
+:root[data-appearance="light"] .dialog summary {
+  color: #254c6c;
+}
 :root {
   --read-body: 16px;
   --read-small: 14px;
@@ -82,6 +102,11 @@ body {
 .content .nx-panel-heading p,
 .content .live-detail p {
   color: #d7e5f4;
+}
+:root[data-appearance] .content .live-detail p.ops-permission {
+  color: #dceaf8;
+  background: #10283f;
+  border-color: #506580;
 }
 :where(button, a, input, select, textarea):focus-visible {
   outline: 3px solid #19a6d2;

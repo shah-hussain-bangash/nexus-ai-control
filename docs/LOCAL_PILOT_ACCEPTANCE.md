@@ -1,5 +1,7 @@
 # Local pilot acceptance on this PC
 
+> Current assessed source: `409cf909b45505c3028e57ade63c28e815c6a32c`, schema 12. [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md) links the exact-source hosted checks, final UI captures and separate default/experimental image records. The dated material below retains its original scope; it is not current customer/production acceptance.
+
 Target: one operator on this Windows PC, loopback-only NEXUS and installed local
 Ollama weights. This is a development-mode pilot, not a production deployment or
 approval for sensitive customer data. Do not expose the app or Ollama to the LAN

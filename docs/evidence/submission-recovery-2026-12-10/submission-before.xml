@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="17.103" timestamp="2026-12-10T14:26:17.954935+04:00" hostname="DESKTOP-48AI2L6"><testcase classname="browser_tests.test_submission_recovery" name="test_unchanged_purchase_retry_recovers_after_response_loss[1440]" time="8.328"><failure message="AssertionError: Locator expected to contain text 'retry this form unchanged'&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_contain_text&quot; with timeout 5000ms&#10;  - waiting for get_by_role(&quot;dialog&quot;, name=&quot;Run a governed action&quot;, exact=True).get_by_role(&quot;status&quot;)&#10;&#10;Aria snapshot:&#10;- link &quot;Skip to workspace content&quot;:&#10;  - /url: &quot;#workspace-content&quot;&#10;- complementary:&#10;  - img&#10;  - text: NEXUS AI CONTROL N&#10;  - strong: Northstar Operations&#10;  - text: Governance workspace&#10;  - img&#10;[+250 more lines; full report in element text]">browser_tests\test_submission_recovery.py:39: in test_unchanged_purchase_retry_recovers_after_response_loss
+    expect(recovery).to_contain_text('retry this form unchanged')
+E   AssertionError: Locator expected to contain text 'retry this form unchanged'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_contain_text" with timeout 5000ms
+E     - waiting for get_by_role("dialog", name="Run a governed action", exact=True).get_by_role("status")
+E   
+E   Aria snapshot:
+E   - link "Skip to workspace content":
+E     - /url: "#workspace-content"
+E   - complementary:
+E     - img
+E     - text: NEXUS AI CONTROL N
+E     - strong: Northstar Operations
+E     - text: Governance workspace
+E     - img
+E     - text: BUILD &amp; ORCHESTRATE
+E     - navigation:
+E       - link "AI command center":
+E         - /url: "#overview"
+E         - img
+E         - text: AI command center
+E       - link "Product UI walkthrough":
+E         - /url: "#product"
+E         - img
+E         - text: Product UI walkthrough
+E       - link "Platform function map":
+E         - /url: "#scope"
+E         - img
+E         - text: Platform function map
+E       - link "Enterprise design studio":
+E         - /url: "#studio"
+E         - img
+E         - text: Enterprise design studio
+E       - link "Agent registry":
+E         - /url: "#agents"
+E         - img
+E         - text: Agent registry
+E       - link "Agent execution":
+E         - /url: "#agentRuns"
+E         - img
+E         - text: Agent execution
+E       - link "Workflow Studio":
+E         - /url: "#workflows"
+E         - img
+E         - text: Workflow Studio
+E       - link "Prompt registry":
+E         - /url: "#prompts"
+E         - img
+E         - text: Prompt registry
+E       - link "Document library":
+E         - /url: "#documents"
+E         - img
+E         - text: Document library
+E       - link "Knowledge &amp; RAG":
+E         - /url: "#knowledge"
+E         - img
+E         - text: Knowledge &amp; RAG
+E       - link "Model gateway":
+E         - /url: "#models"
+E         - img
+E         - text: Model gateway
+E       - link "Integration catalog":
+E         - /url: "#connectors"
+E         - img
+E         - text: Integration catalog
+E       - text: GOVERN &amp; PROTECT
+E       - link "Tools &amp; grants":
+E         - /url: "#tools"
+E         - img
+E         - text: Tools &amp; grants
+E       - link "Safety workbench":
+E         - /url: "#guardrails"
+E         - img
+E         - text: Safety workbench
+E       - link "Policy engine":
+E         - /url: "#policies"
+E         - img
+E         - text: Policy engine
+E       - link "Human approvals":
+E         - /url: "#approvals"
+E         - img
+E         - text: Human approvals
+E       - text: OPERATE &amp; ASSURE
+E       - link "Execution ledger":
+E         - /url: "#executions"
+E         - img
+E         - text: Execution ledger
+E       - link "Traces &amp; observability":
+E         - /url: "#observability"
+E         - img
+E         - text: Traces &amp; observability
+E       - link "Evaluation lab":
+E         - /url: "#evaluationlab"
+E         - img
+E         - text: Evaluation lab
+E       - link "Policy regression":
+E         - /url: "#evaluations"
+E         - img
+E         - text: Policy regression
+E       - link "AI FinOps":
+E         - /url: "#usage"
+E         - img
+E         - text: AI FinOps
+E       - link "Security center":
+E         - /url: "#incidents"
+E         - img
+E         - text: Security center
+E       - link "Audit explorer":
+E         - /url: "#audit"
+E         - img
+E         - text: Audit explorer
+E       - link "Release readiness":
+E         - /url: "#operations"
+E         - img
+E         - text: Release readiness
+E       - link "Workspace settings":
+E         - /url: "#settings"
+E         - img
+E         - text: Workspace settings
+E     - img
+E     - strong: Policy configuration
+E     - text: Reference policy engine AM
+E     - strong: Alex Morgan
+E     - text: Owner
+E     - button "Sign out":
+E       - img
+E   - banner:
+E     - text: Workspace
+E     - img
+E     - strong: AI command center
+E     - button "Aa Text size"
+E     - button "Search workspace navigation":
+E       - img
+E       - text: Jump to a view ⌘ / Ctrl K
+E     - button "Choose runtime environment": staging · Switch
+E     - button "Switch workspace appearance": Light theme
+E     - text: SYNTHETIC DATA
+E     - button "0 pending approvals":
+E       - img
+E     - text: AM
+E   - main:
+E     - text: YOUR GOVERNANCE WORKSPACE
+E     - heading "AI command center" [level=1]
+E     - paragraph: Your agents, actions and decisions. One connected view.
+E     - button "Refresh workspace":
+E       - img
+E     - button "Run governed action":
+E       - img
+E       - text: Run governed action
+E     - alert:
+E       - img
+E       - text: Failed to fetch
+E       - button "Dismiss error":
+E         - img
+E     - text: CURRENT WORKSPACE ACTIVITY
+E     - heading "Review pending work. Track each outcome." [level=2]:
+E       - text: Review pending work.
+E       - emphasis: Track each outcome.
+E     - paragraph: 0 requests awaiting independent review. 0 unknown outcomes across this workspace and environment.
+E     - button "Open review queue":
+E       - img
+E       - text: Open review queue
+E       - img
+E     - button "Inspect unknown outcomes":
+E       - text: Inspect unknown outcomes
+E       - img
+E     - text: Active agents
+E     - img
+E     - strong: "2"
+E     - text: Registered workload identities Governed actions
+E     - img
+E     - strong: "0"
+E     - text: Actual policy decisions Pending approvals
+E     - img
+E     - strong: "0"
+E     - text: Independent human review Verified outcomes
+E     - img
+E     - strong: "0"
+E     - text: Recorded business outcomes Design assets
+E     - img
+E     - strong: "0"
+E     - text: Versioned workspace records Workbench runs
+E     - img
+E     - strong: "0"
+E     - text: Latest 100 recorded previews
+E     - group: Explore capabilities and design workspaces
+E     - heading "Action activity" [level=2]
+E     - paragraph: Policy decisions over the last 7 days
+E     - text: Runtime records Allowed Approval required Denied Fri Sat Sun Mon Tue Wed Thu Counts come from recorded action decisions.
+E     - button "View ledger":
+E       - text: View ledger
+E       - img
+E     - heading "Attention &amp; assurance" [level=2]
+E     - paragraph: Signals that require a human decision
+E     - img
+E     - button "0 approvals pending Review an exact payload before the displayed expiry.":
+E       - img
+E       - strong: 0 approvals pending
+E       - paragraph: Review an exact payload before the displayed expiry.
+E       - img
+E     - button "0 unknown outcomes Reconcile uncertainty before recreating a business effect.":
+E       - img
+E       - strong: 0 unknown outcomes
+E       - paragraph: Reconcile uncertainty before recreating a business effect.
+E       - img
+E     - button "External connections unverified Design contracts are saved; provider access is not activated.":
+E       - img
+E       - strong: External connections unverified
+E       - paragraph: Design contracts are saved; provider access is not activated.
+E       - img
+E     - button "Production readiness gates Inspect identity, telemetry, recovery and release evidence.":
+E       - img
+E       - strong: Production readiness gates
+E       - paragraph: Inspect identity, telemetry, recovery and release evidence.
+E       - img
+E     - heading "Recent workbench evidence" [level=2]
+E     - paragraph: Measured local runs linked to versioned assets
+E     - button "All traces":
+E       - text: All traces
+E       - img
+E     - img
+E     - heading "No runs recorded yet" [level=3]
+E     - paragraph: Run a saved workflow preview, retrieval query or evaluation to generate real local evidence.
+E     - button "Open Workflow Studio":
+E       - text: Open Workflow Studio
+E       - img
+E     - group: Project capabilities and remaining release gates
+E     - img
+E     - text: NEXUS AI Control · Governed actions. Verifiable outcomes. Overview snapshot
+E     - time: 12/10/2026, 2:26:20 PM
+E     - text: Console v0.16.2
+E   - dialog "Run a governed action":
+E     - text: NEXUS WORKSPACE
+E     - heading "Run a governed action" [level=2]
+E     - button "Close dialog":
+E       - img
+E     - alert:
+E       - img
+E       - text: Failed to fetch
+E     - img
+E     - text: Select a business tool explicitly. Supplier directory performs a read-only lookup. Purchase requests evaluates the amount and purpose against policy. This runner uses the local synthetic connector. Requesting agent
+E     - combobox "Requesting agent":
+E       - option "Procurement Atlas" [selected]
+E       - option "Supplier Scout"
+E     - text: Business tool
+E     - combobox "Business tool":
+E       - option "Choose a business tool" [disabled]
+E       - option "Supplier directory"
+E       - option "Purchase requests" [selected]
+E     - text: Synthetic supplier
+E     - combobox "Synthetic supplier":
+E       - option "SUP-DEMO-104" [selected]
+E       - option "SUP-DEMO-205"
+E     - text: Purchase amount (USD)
+E     - spinbutton "Purchase amount (USD)": "12500.00"
+E     - text: Purchase purpose
+E     - textbox "Purchase purpose": Synthetic retained form after admission response loss
+E     - img
+E     - text: Purchase request selected. Policy may allow it, require independent approval, or deny it.
+E     - group:
+E       - img
+E       - text: Synthetic failure scenario
+E     - button "Submit for policy evaluation":
+E       - img
+E       - text: Submit for policy evaluation</failure></testcase><testcase classname="browser_tests.test_submission_recovery" name="test_unchanged_purchase_retry_recovers_after_response_loss[390]" time="7.875"><failure message="AssertionError: Locator expected to contain text 'retry this form unchanged'&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_contain_text&quot; with timeout 5000ms&#10;  - waiting for get_by_role(&quot;dialog&quot;, name=&quot;Run a governed action&quot;, exact=True).get_by_role(&quot;status&quot;)&#10;&#10;Aria snapshot:&#10;- link &quot;Skip to workspace content&quot;:&#10;  - /url: &quot;#workspace-content&quot;&#10;- complementary:&#10;  - img&#10;  - text: NEXUS AI CONTROL N&#10;  - strong: Northstar Operations&#10;  - text: Governance workspace&#10;  - img&#10;[+247 more lines; full report in element text]">browser_tests\test_submission_recovery.py:39: in test_unchanged_purchase_retry_recovers_after_response_loss
+    expect(recovery).to_contain_text('retry this form unchanged')
+E   AssertionError: Locator expected to contain text 'retry this form unchanged'
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_contain_text" with timeout 5000ms
+E     - waiting for get_by_role("dialog", name="Run a governed action", exact=True).get_by_role("status")
+E   
+E   Aria snapshot:
+E   - link "Skip to workspace content":
+E     - /url: "#workspace-content"
+E   - complementary:
+E     - img
+E     - text: NEXUS AI CONTROL N
+E     - strong: Northstar Operations
+E     - text: Governance workspace
+E     - img
+E     - text: BUILD &amp; ORCHESTRATE
+E     - navigation:
+E       - link "AI command center":
+E         - /url: "#overview"
+E         - img
+E         - text: AI command center
+E       - link "Product UI walkthrough":
+E         - /url: "#product"
+E         - img
+E         - text: Product UI walkthrough
+E       - link "Platform function map":
+E         - /url: "#scope"
+E         - img
+E         - text: Platform function map
+E       - link "Enterprise design studio":
+E         - /url: "#studio"
+E         - img
+E         - text: Enterprise design studio
+E       - link "Agent registry":
+E         - /url: "#agents"
+E         - img
+E         - text: Agent registry
+E       - link "Agent execution":
+E         - /url: "#agentRuns"
+E         - img
+E         - text: Agent execution
+E       - link "Workflow Studio":
+E         - /url: "#workflows"
+E         - img
+E         - text: Workflow Studio
+E       - link "Prompt registry":
+E         - /url: "#prompts"
+E         - img
+E         - text: Prompt registry
+E       - link "Document library":
+E         - /url: "#documents"
+E         - img
+E         - text: Document library
+E       - link "Knowledge &amp; RAG":
+E         - /url: "#knowledge"
+E         - img
+E         - text: Knowledge &amp; RAG
+E       - link "Model gateway":
+E         - /url: "#models"
+E         - img
+E         - text: Model gateway
+E       - link "Integration catalog":
+E         - /url: "#connectors"
+E         - img
+E         - text: Integration catalog
+E       - text: GOVERN &amp; PROTECT
+E       - link "Tools &amp; grants":
+E         - /url: "#tools"
+E         - img
+E         - text: Tools &amp; grants
+E       - link "Safety workbench":
+E         - /url: "#guardrails"
+E         - img
+E         - text: Safety workbench
+E       - link "Policy engine":
+E         - /url: "#policies"
+E         - img
+E         - text: Policy engine
+E       - link "Human approvals":
+E         - /url: "#approvals"
+E         - img
+E         - text: Human approvals
+E       - text: OPERATE &amp; ASSURE
+E       - link "Execution ledger":
+E         - /url: "#executions"
+E         - img
+E         - text: Execution ledger
+E       - link "Traces &amp; observability":
+E         - /url: "#observability"
+E         - img
+E         - text: Traces &amp; observability
+E       - link "Evaluation lab":
+E         - /url: "#evaluationlab"
+E         - img
+E         - text: Evaluation lab
+E       - link "Policy regression":
+E         - /url: "#evaluations"
+E         - img
+E         - text: Policy regression
+E       - link "AI FinOps":
+E         - /url: "#usage"
+E         - img
+E         - text: AI FinOps
+E       - link "Security center":
+E         - /url: "#incidents"
+E         - img
+E         - text: Security center
+E       - link "Audit explorer":
+E         - /url: "#audit"
+E         - img
+E         - text: Audit explorer
+E       - link "Release readiness":
+E         - /url: "#operations"
+E         - img
+E         - text: Release readiness
+E       - link "Workspace settings":
+E         - /url: "#settings"
+E         - img
+E         - text: Workspace settings
+E     - img
+E     - strong: Policy configuration
+E     - text: Reference policy engine AM
+E     - strong: Alex Morgan
+E     - text: Owner
+E     - button "Sign out":
+E       - img
+E   - banner:
+E     - button "Open navigation":
+E       - img
+E     - text: Workspace
+E     - img
+E     - strong: AI command center
+E     - button "Aa"
+E     - button "Search workspace navigation":
+E       - img
+E     - button "Switch workspace appearance": Light theme
+E     - button "0 pending approvals":
+E       - img
+E     - text: AM
+E   - main:
+E     - text: YOUR GOVERNANCE WORKSPACE
+E     - heading "AI command center" [level=1]
+E     - paragraph: Your agents, actions and decisions. One connected view.
+E     - button "Run governed action":
+E       - img
+E       - text: Run governed action
+E     - alert:
+E       - img
+E       - text: Failed to fetch
+E       - button "Dismiss error":
+E         - img
+E     - text: CURRENT WORKSPACE ACTIVITY
+E     - heading "Review pending work. Track each outcome." [level=2]:
+E       - text: Review pending work.
+E       - emphasis: Track each outcome.
+E     - paragraph: 0 requests awaiting independent review. 0 unknown outcomes across this workspace and environment.
+E     - button "Open review queue":
+E       - img
+E       - text: Open review queue
+E       - img
+E     - button "Inspect unknown outcomes":
+E       - text: Inspect unknown outcomes
+E       - img
+E     - text: Active agents
+E     - img
+E     - strong: "2"
+E     - text: Registered workload identities Governed actions
+E     - img
+E     - strong: "0"
+E     - text: Actual policy decisions Pending approvals
+E     - img
+E     - strong: "0"
+E     - text: Independent human review Verified outcomes
+E     - img
+E     - strong: "0"
+E     - text: Recorded business outcomes Design assets
+E     - img
+E     - strong: "0"
+E     - text: Versioned workspace records Workbench runs
+E     - img
+E     - strong: "0"
+E     - text: Latest 100 recorded previews
+E     - group: Explore capabilities and design workspaces
+E     - heading "Action activity" [level=2]
+E     - paragraph: Policy decisions over the last 7 days
+E     - text: Runtime records Allowed Approval required Denied Fri Sat Sun Mon Tue Wed Thu Counts come from recorded action decisions.
+E     - button "View ledger":
+E       - text: View ledger
+E       - img
+E     - heading "Attention &amp; assurance" [level=2]
+E     - paragraph: Signals that require a human decision
+E     - img
+E     - button "0 approvals pending Review an exact payload before the displayed expiry.":
+E       - img
+E       - strong: 0 approvals pending
+E       - paragraph: Review an exact payload before the displayed expiry.
+E       - img
+E     - button "0 unknown outcomes Reconcile uncertainty before recreating a business effect.":
+E       - img
+E       - strong: 0 unknown outcomes
+E       - paragraph: Reconcile uncertainty before recreating a business effect.
+E       - img
+E     - button "External connections unverified Design contracts are saved; provider access is not activated.":
+E       - img
+E       - strong: External connections unverified
+E       - paragraph: Design contracts are saved; provider access is not activated.
+E       - img
+E     - button "Production readiness gates Inspect identity, telemetry, recovery and release evidence.":
+E       - img
+E       - strong: Production readiness gates
+E       - paragraph: Inspect identity, telemetry, recovery and release evidence.
+E       - img
+E     - heading "Recent workbench evidence" [level=2]
+E     - paragraph: Measured local runs linked to versioned assets
+E     - button "All traces":
+E       - text: All traces
+E       - img
+E     - img
+E     - heading "No runs recorded yet" [level=3]
+E     - paragraph: Run a saved workflow preview, retrieval query or evaluation to generate real local evidence.
+E     - button "Open Workflow Studio":
+E       - text: Open Workflow Studio
+E       - img
+E     - group: Project capabilities and remaining release gates
+E     - img
+E     - text: NEXUS AI Control · Governed actions. Verifiable outcomes. Overview snapshot
+E     - time: 12/10/2026, 2:26:29 PM
+E     - text: Console v0.16.2
+E   - dialog "Run a governed action":
+E     - text: NEXUS WORKSPACE
+E     - heading "Run a governed action" [level=2]
+E     - button "Close dialog":
+E       - img
+E     - alert:
+E       - img
+E       - text: Failed to fetch
+E     - img
+E     - text: Select a business tool explicitly. Supplier directory performs a read-only lookup. Purchase requests evaluates the amount and purpose against policy. This runner uses the local synthetic connector. Requesting agent
+E     - combobox "Requesting agent":
+E       - option "Procurement Atlas" [selected]
+E       - option "Supplier Scout"
+E     - text: Business tool
+E     - combobox "Business tool":
+E       - option "Choose a business tool" [disabled]
+E       - option "Supplier directory"
+E       - option "Purchase requests" [selected]
+E     - text: Synthetic supplier
+E     - combobox "Synthetic supplier":
+E       - option "SUP-DEMO-104" [selected]
+E       - option "SUP-DEMO-205"
+E     - text: Purchase amount (USD)
+E     - spinbutton "Purchase amount (USD)": "12500.00"
+E     - text: Purchase purpose
+E     - textbox "Purchase purpose": Synthetic retained form after admission response loss
+E     - img
+E     - text: Purchase request selected. Policy may allow it, require independent approval, or deny it.
+E     - group:
+E       - img
+E       - text: Synthetic failure scenario
+E     - button "Submit for policy evaluation":
+E       - img
+E       - text: Submit for policy evaluation</failure></testcase></testsuite></testsuites>

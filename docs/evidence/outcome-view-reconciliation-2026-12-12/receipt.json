@@ -1,0 +1,24 @@
+{
+  "application_source": "7d9b010ccf1f366c03af475cf9291d08a00dfe60",
+  "executed_documentation_checkout": "5b26e7d8149dd0133dcaa3778a9565be8fa232c0",
+  "security_publication": "dc36bf1dc6caced228f29145c1c5d51f6330745d",
+  "security_manifest_path": "projects/nexus-ai-control/evidence/outcome-view-7d9b010-2026-12-12/manifest.json",
+  "security_manifest_sha256": "cd11f338194e417033f0110b52316f68359269c707ec07433ce553f22c99bf8a",
+  "packet_hashes": 6,
+  "canonical_markdown_sha256": {
+    "docs/acceptance/OUTCOME_VIEW_DIAGNOSIS_2026_12_12.md": "284291e27fd2ad3944706b7e1ab634265704e5dabfc36cc6aaba33b693371e15",
+    "README.md": "7a9ae088dbdd92ed300bd2ccc8df7871ae13345dd54dd1c40204ec6d11e536a1",
+    "docs/acceptance/COMPLETE_KEYBOARD_ROUTE_2026_12_12.md": "0ab95c075a291cf46cbc80c619d3ab9635d73b3e67ca7d9b2413b808743c09a9",
+    "docs/acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md": "256aeb69470e5cde6c725f183e00cc29334b2d205d4641bf0bd7ff2fcd498a84",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md": "340dfab31c8ed8fd586bb2c4c0ebe52eeca28da0ab437ebdf0582d307bdd8feb",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "1d78427425c14614a21298fbdffa7ed30931bc95002e159281616adacc9e9bb9"
+  },
+  "local_markdown_links_checked": 77,
+  "link_scope": "Local targets and URL syntax, not HTTP/anchor/rendered-page crawl.",
+  "cases_passed": 2,
+  "failed_errors_skipped": 0,
+  "selected_captures": 6,
+  "selected_visual_reviews": 6,
+  "product_changes": 0,
+  "scope": "Scroll/capture diagnosis and corrected settled observation only; prior captures/receipts retain original hashes. No new product/CI/image/model/native/load/backup or independent/full accessibility/production acceptance."
+}

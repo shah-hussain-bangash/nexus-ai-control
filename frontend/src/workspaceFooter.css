@@ -1,0 +1,25 @@
+.content-footer > .workspace-footer-meta:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+}
+.workspace-footer-meta time {
+  white-space: normal;
+}
+@media (max-width: 650px) {
+  .content-footer {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .content-footer > span,
+  .content-footer .workspace-footer-meta {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .content-footer > .workspace-footer-meta:last-child {
+    justify-content: flex-start;
+  }
+}

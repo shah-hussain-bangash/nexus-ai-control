@@ -1,0 +1,7 @@
+..                                                                       [100%]
+============================== warnings summary ===============================
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\_pytest\cacheprovider.py:487
+  C:\Users\Gaming PC i9 3080\Documents\Codex\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\_pytest\cacheprovider.py:487: PytestCacheWarning: could not create cache path C:\Users\Gaming PC i9 3080\Documents\Codex\2026-12-07\ne\outputs\nexus-procurement-candidate\backend\.pytest_cache\v\cache\nodeids: [WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\Gaming PC i9 3080\\Documents\\Codex\\2026-12-07\\ne\\outputs\\nexus-procurement-candidate\\backend\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

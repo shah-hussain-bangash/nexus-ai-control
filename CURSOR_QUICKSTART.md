@@ -1,6 +1,8 @@
 # Run NEXUS AI Control in Cursor on Windows
 
-The current source uses schema 11. Before upgrading an older installation, stop all
+The assessed review source is `76494590b6fcb68de83003d1f895b21a9e9e1c8a` (schema 12, console 0.16.2). [Current source, CI and image scopes](docs/RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md) keep later documentation commits separate from runtime assessment. Use a separate fresh checkout for the
+[bounded purchase demonstration](docs/FLAGSHIP_PURCHASE_WORKFLOW.md). Do not run
+setup over an existing-account workspace to reproduce it. Before upgrading an older installation, stop all
 API/workers, make and inspect a private backup, then follow the environment and session
 upgrade notes in `docs/PHASE_1_ENVIRONMENT_FOUNDATION.md` and
 `docs/PHASE_1_SESSION_CONTEXT.md`. Fresh setup uses the current schema automatically.
@@ -14,7 +16,7 @@ the default local workspace. Live model inference requires separate provider set
 Extract the ZIP to a normal writable folder. In Cursor, use File > Open Folder
 and select `nexus-ai-control`, the folder containing this guide and `package.json`.
 Install Python and Node.js if they are missing, and reopen Cursor after installation.
-The verification environment used Python 3.14 and Node.js 24.
+The hosted matrix covers Python 3.12/3.14 and Node.js 22/24. The [README fresh-clone instructions](README.md#run-in-a-fresh-local-workspace) select the exact assessed source and a Python 3.14 environment. An arbitrary downloaded ZIP is not evidence that this revision was selected.
 
 ## 2. Set up once
 

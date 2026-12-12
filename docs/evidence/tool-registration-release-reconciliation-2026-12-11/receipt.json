@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "b9570b05651f92b33231c5969d42b7cf3a996cdc",
+  "security_evidence_commit": "6fee8891eea5047d9e6515a00310440cc01536a9",
+  "security_manifest_sha256": "b2733584db451758ccbedcc030239951d6d3f5e93bc318527d7379dfe4e574f3",
+  "security_artifacts_hashed": 32,
+  "canonical_markdown_sha256": {
+    "README.md": "b074d94436eb7c4f4175fb1e4b022d41cae77dde1496d93327ddb8db7a7b36c1",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_TOOL_REGISTRATION.md": "1d5f720ca8676c6d2b6c58dfe916bcda945d92cfcd744cf0b91e60acc68c8b80",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "84a692b170ad9fa1c01a1fb386acd527dc29d7471849374720092a59e2f3ba00",
+    "docs/README.md": "b69055ec730e61904921962b0027b67bfd15d0f43f7bd688cf1aab4a32beaed2",
+    "docs/CANDIDATE_IMAGE_CI.md": "ef32b88025d65e8273a7dc3623c0a6a632c9b43236e19468099437371240371b",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "41d38b44a9ce591eb65f986d5ef7a89414c6d1c1891878bd52c61ff760421a89",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "fbe941b48fd72724128cb1e7ac40f6712bb7e554a57ab482350caab3b665d0b1",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11.md": "5e0b93dff5085624b47a654365cfe8f72c8597b8a4cfb66e8acd23b484f3fae7",
+    "CURSOR_QUICKSTART.md": "a288c72f8bb6d29558ff00bffcffa045dfae6522684058375066b6c7a87c1723",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "ae8c1c5d22419b956eab60f653d23bd6464cb2051e8e41fd9809d78ed20cca06",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "8eac46857365b5287e27b5df9a11e5e09bacc4a91e90d05f72896f6795cc4fa7"
+  },
+  "markdown_links_checked": 196,
+  "link_scope": "Local file existence and URL syntax, not blanket HTTP crawl/rendered anchors.",
+  "fresh_capture_files_hashed": 27,
+  "visually_inspected": [
+    "independent-review.png",
+    "unknown-action.png",
+    "verified-action-timeout_after_commit.png",
+    "purchase-labels-light-390.png"
+  ],
+  "runtime_subtrees_equal_assessed_source": 5,
+  "live_staging_pending": 6,
+  "new_actual_model_runs": 0,
+  "scope": "Later documentation/capture publication, not a new runtime/image assessment. Qualified bilingual review remains pending per user instruction; all release holds retained."
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-10",
+  "prior_assessed_application": "a93b255b2129d9588d2557cfd59d932798e9e5b1",
+  "parent_documentation_head": "88078dcd15d923e21aab856861b488fc5d5e4e06",
+  "canonical_working_file_sha256": {
+    "scripts/native_artifacts.py": "ae555c39f379cd4802086ba3a9b2ab6dd525c7e29f519f0a0d4356e6be1a2bce",
+    "scripts/verify_candidate_image.py": "db71b53e803ad3b21ec85d2b884d555539b2f12c8817bb28555017bec3e8ac94",
+    "backend/tests/test_native_artifact_evidence.py": "3ae3711ce3d17957f4f8fe7365e496673ea1f2cb2a075fab4755e5c0816fac4e"
+  },
+  "files": {
+    "pillow-inventory-before.log": "fc05f214cb9902c8e5c093db715e555a4315a7f6262d0154f497b120d45e1c92",
+    "pillow-inventory-before.xml": "343eb9896fecf2bce0a53403dfaafb7cb8f9b60fa5a2d5818933f861e655026e",
+    "pillow-inventory-focused.log": "16fd4e01470cab035246d3e59fa5cd72a4af79cf4c0a0fc845c3a074c8110819",
+    "pillow-inventory-focused.xml": "66780aa067da6f8da5efa9fa297c7b4d5a458fd2556efa8ce8c71cbee0c75912"
+  },
+  "baseline": {
+    "tests": 4,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 0
+  },
+  "focused": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 15
+  },
+  "scope": "Focused disposable-file/unit checks on final working source before commit. Real image/Pillow native measurement, fresh scans and whole-source hosted CI remain pending; prior-image proof is not transferred. Native collector/probe/tests only; application runtime/requirements/image recipes unchanged."
+}

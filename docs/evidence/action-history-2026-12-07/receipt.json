@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "e2f27dbc9c14f2ce36d57b0cf76f24fba7780290",
+  "application_tree": "17b63cfa8779ce40028980347456eb0f4c5f5a51",
+  "base": "6724531eee751e71f691651b2c6b22ff841240ee",
+  "source_scope": "Final runs preceded commit. The eight tested source/test checkout files equal committed content after newline normalization; no application bytes changed afterward.",
+  "source_files": {
+    "backend/browser_tests/test_action_history.py": {
+      "checkout_sha256": "13261abcc4316cc7c97604341072d0914690fc523214806a05e1accc542ab041",
+      "git_sha256": "13261abcc4316cc7c97604341072d0914690fc523214806a05e1accc542ab041",
+      "normalized_equal": true
+    },
+    "backend/browser_tests/test_governed_purchase.py": {
+      "checkout_sha256": "2a1b6e17a15f3f707041da2a7a757bd895d882d0861fec2f7ef3a4732fcde690",
+      "git_sha256": "74d210b42bc83982a271ae83472e65911476dda8e0e58d394df9c3ad2ce132db",
+      "normalized_equal": true
+    },
+    "backend/nexus/action_history.py": {
+      "checkout_sha256": "e1f29622fdb4ec5d48e532cfc5ba634875f5d98b3bd07a3a81324cd8dff9c959",
+      "git_sha256": "e1f29622fdb4ec5d48e532cfc5ba634875f5d98b3bd07a3a81324cd8dff9c959",
+      "normalized_equal": true
+    },
+    "backend/nexus/app.py": {
+      "checkout_sha256": "46122dd1636f083df499eb86036efab726aba95650def7967025b5bf33566e07",
+      "git_sha256": "530b1c99405ec858b9b14b3ba6071d687d56a822489f489c5f7a8862f3248ec8",
+      "normalized_equal": true
+    },
+    "backend/tests/test_action_history.py": {
+      "checkout_sha256": "87e24805c0291fdf56ffbabe7b5feafb83f0c74f869bc50ae1b31e835f841450",
+      "git_sha256": "87e24805c0291fdf56ffbabe7b5feafb83f0c74f869bc50ae1b31e835f841450",
+      "normalized_equal": true
+    },
+    "frontend/src/ActionHistory.tsx": {
+      "checkout_sha256": "0ce5d387c6d19c183b894f435ce76a3e945e28a74b413b20631eebb2a047bca6",
+      "git_sha256": "0ce5d387c6d19c183b894f435ce76a3e945e28a74b413b20631eebb2a047bca6",
+      "normalized_equal": true
+    },
+    "frontend/src/actionHistory.css": {
+      "checkout_sha256": "ba79037bb3d8981c4544107d4b4386a969e7ba2aa2ce03f51261dc6caf2eb1f7",
+      "git_sha256": "ba79037bb3d8981c4544107d4b4386a969e7ba2aa2ce03f51261dc6caf2eb1f7",
+      "normalized_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "66bce0cc292d5b4b0b123f3c3693f757ef6fc8a45a7438b77b5295f0ac91418e",
+      "git_sha256": "66bce0cc292d5b4b0b123f3c3693f757ef6fc8a45a7438b77b5295f0ac91418e",
+      "normalized_equal": true
+    }
+  },
+  "reports": {
+    "history-backend-01.xml": {
+      "sha256": "1f1c7fbea03aac0809294d06cb856ffed416540d1c30f2a1d5fe67a2b30762d7",
+      "counts": {
+        "tests": 19,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 6.525
+    },
+    "history-backend-02.xml": {
+      "sha256": "67c95bbd3e37417caebeed4b655830e62f46ed1fa00635354eac1de57028360f",
+      "counts": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 6.887
+    },
+    "history-regression.xml": {
+      "sha256": "9dc8804ec0056cfc64bbad3a9035e9cc150f703aac3866fab873036d86672740",
+      "counts": {
+        "tests": 165,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 87.033
+    },
+    "history-browser-01.xml": {
+      "sha256": "92048e65171c4afb7ad80009d8ca6ea8bc0d8202b384b8330f132ec7f347f8b0",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 24.481
+    },
+    "history-browser-final.xml": {
+      "sha256": "fe0c708aef298c4dda2ba34fb4766c2e267ae969e421c66cbd088ea563bc462d",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 24.227
+    }
+  },
+  "screenshots": {
+    "older-search.png": {
+      "sha256": "dbdfd7c1d76b3b19998565b86415ce87e8bf42529116e7f44d7202ad434016f6",
+      "source": "e2f27dbc9c14f2ce36d57b0cf76f24fba7780290",
+      "data": "Disposable synthetic records only"
+    },
+    "page-five.png": {
+      "sha256": "0d9634fa5faa2a5ce485cd1c9d072f10bcebf420b135939576f206270cbb56f8",
+      "source": "e2f27dbc9c14f2ce36d57b0cf76f24fba7780290",
+      "data": "Disposable synthetic records only"
+    },
+    "mobile.png": {
+      "sha256": "3f561e2e44dcd25210dc6e8f357a2729fb8aed495c044c4ea14d5c84be7d5425",
+      "source": "e2f27dbc9c14f2ce36d57b0cf76f24fba7780290",
+      "data": "Disposable synthetic records only"
+    },
+    "recovery.png": {
+      "sha256": "e7d59d1e1a0673cc3d5468399ac61e1d2ac8986b475b2e1fca5382e700368236",
+      "source": "e2f27dbc9c14f2ce36d57b0cf76f24fba7780290",
+      "data": "Disposable synthetic records only"
+    }
+  },
+  "python": "3.14.8",
+  "node": "v24.21.0",
+  "frontend": {
+    "passed": 208,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "3820d4f5e77d665c70cc9a973201a552c0ef929ed0f359d65f0f0984965fe811",
+    "build": "passed with existing chunk-size advisory",
+    "build_log_sha256": "6cc309c3d010d51e12f9e7a46c1d7af656751a0f6181659eb8c09ad1b5436743"
+  },
+  "browser_history_scope": {
+    "denied_requests": 110,
+    "business_effects": 0,
+    "oldest_request_excluded_by_legacy_100": true,
+    "oldest_request_returned_on_page": 5,
+    "older_unicode_search": true,
+    "delayed_old_response_ignored": true,
+    "controlled_load_failure_recovered": true,
+    "viewport_width": 390
+  },
+  "earlier_failure": "18 pass/1 failure in initial history API tests: existing switch helper returns a dictionary, not an HTTP response. Corrected test assertion; original failure preserved.",
+  "unperformed": [
+    "New hosted CI",
+    "PostgreSQL verification",
+    "Representative query-load benchmark",
+    "External sandbox acceptance",
+    "Independent security review",
+    "Deployment or primary schema change"
+  ],
+  "historical_restriction": "Prior unnamed content-restriction checks remain pending/unverified; no content restriction encountered in this milestone."
+}

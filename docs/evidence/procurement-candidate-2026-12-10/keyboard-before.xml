@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="6.995" timestamp="2026-12-10T12:53:05.475844+04:00" hostname="DESKTOP-48AI2L6"><testcase classname="browser_tests.test_procurement_keyboard" name="test_keyboard_navigation_dialog_focus_and_narrow_review_entry" time="5.856"><failure message="playwright._impl._errors.TargetClosedError: Page.goto: Page crashed&#10;Call log:&#10;  - navigating to &quot;http://127.0.0.1:64535/&quot;, waiting until &quot;load&quot;">browser_tests\test_procurement_keyboard.py:13: in test_keyboard_navigation_dialog_focus_and_narrow_review_entry
+    sign_in(page,origin,'owner@nexus.local',password)
+browser_tests\test_governed_purchase.py:118: in sign_in
+    page.goto(origin)
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\sync_api\_generated.py:9875: in goto
+    self._sync(
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_page.py:560: in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_frame.py:156: in goto
+    await self._channel.send(
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TargetClosedError: Page.goto: Page crashed
+E   Call log:
+E     - navigating to "http://127.0.0.1:64535/", waiting until "load"</failure></testcase></testsuite></testsuites>

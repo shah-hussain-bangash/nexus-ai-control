@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "experimental_image": "sha256:b19ba298aea256e395436a5a63499b505331468d5a2c4bebcb18c3b5af4ddfd4",
+  "security_evidence_commit": "ce185df727a26d6de6e56094c1e7bce327cab2f3",
+  "security_manifest_sha256": "a119d8a258b2ffcab6979503abb44641e5d167ab0d804dea3103ac591ba83c8d",
+  "committed_security_files_hashed": 10,
+  "canonical_markdown_sha256": {
+    "README.md": "1362c37ed2abef282e8b451f1fc3bc6c70e041060569413ed7bcfe48471a9e7a",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11.md": "cfcf2e34e0acdaec69ad022be51d08d33341b33d75e019d8dfbd364006356f64",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "c8490a535735ad71600275a7fa86635e998f56edeb4590b6bb1b510f3f1691eb",
+    "docs/CANDIDATE_IMAGE_CI.md": "01b76168256dd52794967532321daa20f7af6956663af98735074fa372e4cbb7",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "357a6fb28e2a9516d2be97a8cd80638322cafb52bf1437b116b35e403447f6f2",
+    "docs/README.md": "2b8f5af4344dbfe8caae8a7b4cf7a3683e4f3540ebcc0585522baaf5981bebdc",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "ac505d56de8e0932ec30d0ac261db1d36c188017e12cb70e79122c120701b32f"
+  },
+  "markdown_links_checked": 158,
+  "link_check_scope": "Local target existence and URL syntax; no blanket HTTP crawl.",
+  "exact_version_archives_inspected": 4,
+  "selected_payload_hash_matches": 8,
+  "proposed_corrections": 3,
+  "accepted_dispositions": 0,
+  "findings_closed": 0,
+  "suppressions_added": 0,
+  "portable_wrong_sbom_and_optimized_python_guards": "both rejected as expected",
+  "new_application_ci_image_builds_scans": 0,
+  "runtime_dependency_recipe_subtrees_unchanged": true,
+  "independent_bilingual_review": "pending_per_user_instruction",
+  "scope": "Public HTTPS/archive and retained payload correlation; not archive-key authentication, binary rebuild provenance, accepted VEX, new image assessment or production acceptance. Both image paths HOLD."
+}

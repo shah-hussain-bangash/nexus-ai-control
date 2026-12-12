@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.141" timestamp="2026-12-10T16:30:29.776898+04:00" hostname="DESKTOP-48AI2L6"><testcase classname="tests.test_native_artifact_evidence" name="test_pillow_rendering_library_is_measured" time="0.005"><failure message="AssertionError: The native renderer must not be absent from the selected inventory&#10;assert None is not None">tests\test_native_artifact_evidence.py:102: in test_pillow_rendering_library_is_measured
+    assert package is not None, 'The native renderer must not be absent from the selected inventory'
+E   AssertionError: The native renderer must not be absent from the selected inventory
+E   assert None is not None</failure></testcase><testcase classname="tests.test_native_artifact_evidence" name="test_changed_pillow_bytes_cannot_keep_inventory_pass" time="0.004"><failure message="Failed: DID NOT RAISE RuntimeError">tests\test_native_artifact_evidence.py:113: in test_changed_pillow_bytes_cannot_keep_inventory_pass
+    with pytest.raises(RuntimeError, match='NATIVE_RECORD_HASH_MISMATCH'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RuntimeError</failure></testcase><testcase classname="tests.test_native_artifact_evidence" name="test_empty_pillow_record_cannot_keep_inventory_pass" time="0.003"><failure message="Failed: DID NOT RAISE RuntimeError">tests\test_native_artifact_evidence.py:120: in test_empty_pillow_record_cannot_keep_inventory_pass
+    with pytest.raises(RuntimeError, match='NATIVE_FILES_MISSING:Pillow'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RuntimeError</failure></testcase><testcase classname="tests.test_native_artifact_evidence" name="test_missing_pillow_distribution_cannot_keep_inventory_pass" time="0.003"><failure message="Failed: DID NOT RAISE PackageNotFoundError">tests\test_native_artifact_evidence.py:131: in test_missing_pillow_distribution_cannot_keep_inventory_pass
+    with pytest.raises(metadata.PackageNotFoundError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PackageNotFoundError</failure></testcase></testsuite></testsuites>

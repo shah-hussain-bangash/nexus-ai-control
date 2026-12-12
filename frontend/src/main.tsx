@@ -1,3 +1,7 @@
+import { readWorkspace, resourceLabel, type WorkspaceResource } from "./workspaceRefresh";
+import { RunListRequests as WorkspaceRefreshRequests } from "./runListRequests";
+import { WorkspaceFooter } from "./WorkspaceFooter";
+import { consoleRoute, PENDING_REVIEWS_ROUTE } from "./consoleRoute";
 import { SecretInputStatus } from "./SecretInputStatus";
 import { AuditRetention } from "./AuditRetention";
 import { SignedAuditEvidence } from "./SignedAuditEvidence";
@@ -60,6 +64,8 @@ import {
   Zap,
 } from "lucide-react";
 import { api, setCsrf } from "./api";
+import { evidenceTone, matchesAction } from "./actionPresentation";
+import { ActionHistory, ApprovalHistory } from "./ActionHistory";
 import { sessionContext } from "./sessionContext";
 import { EnvironmentSwitcher } from "./EnvironmentSwitcher";
 import { recoveryPanelKey } from "./recoveryContext";
@@ -68,7 +74,11 @@ import { RuntimeConsole } from "./RuntimeConsole";
 import { ProductionBoard } from "./ProductionBoard";
 import { ImplementationStudio } from "./ImplementationStudio";
 
-import { submitIntent, submissionMessage, IntentKeyRegistry } from "./runIntent";
+import {
+  submitIntent,
+  submissionMessage,
+  IntentKeyRegistry,
+} from "./runIntent";
 import "./styles.css";
 import "./neon.css";
 import "./flagship.css";
@@ -79,9 +89,12 @@ const RuntimeOperations = React.lazy(() =>
   import("./RuntimeOperations").then((m) => ({ default: m.RuntimeOperations })),
 );
 const ProductExperience = React.lazy(() =>
-  import("./ProductExperienceView").then((m) => ({ default: m.ProductExperience })),
+  import("./ProductExperienceView").then((m) => ({
+    default: m.ProductExperience,
+  })),
 );
 import "./studio.css";
+import "./actionHistory.css";
 try {
   document.documentElement.dataset.appearance =
     localStorage.getItem("nexus.appearance") || "light";
@@ -95,7 +108,9 @@ const MemberAdmin = lazy(() =>
   import("./EnterpriseRuntime").then((m) => ({ default: m.MemberAdmin })),
 );
 const EnvironmentSetup = lazy(() =>
-  import("./EnvironmentSetupPanel").then((m) => ({ default: m.EnvironmentSetup })),
+  import("./EnvironmentSetupPanel").then((m) => ({
+    default: m.EnvironmentSetup,
+  })),
 );
 type Row = Record<string, any>;
 const nav = [
@@ -473,12 +488,16 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
   }, [largeText]);
   const [me, setMe] = useState<Row | null>(null),
     [loading, setLoading] = useState(true),
-    [page, setPage] = useState(location.hash.slice(1) || "overview");
+    [page, setPage] = useState(consoleRoute(location.hash).page);
+  const [ledgerEntry, setLedgerEntry] = useState(() => ({
+    status: consoleRoute(location.hash).actionStatus,
+    reviewStatus: consoleRoute(location.hash).approvalStatus,
+    revision: 0,
+  }));
   const [data, setData] = useState<Row>({
     agents: [],
     tools: [],
     policies: [],
-    approvals: [],
     actions: [],
     audit: [],
     evaluations: [],
@@ -487,6 +506,11 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     settings: {},
     operations: {},
   });
+  const workspaceRequests = useRef(new WorkspaceRefreshRequests());
+  const navigationVersion = useRef(0);
+  const [loadedResources, setLoadedResources] = useState<WorkspaceResource[]>([]);
+  const [refreshFailures, setRefreshFailures] = useState<WorkspaceResource[]>([]);
+  const [workspaceRefreshing, setWorkspaceRefreshing] = useState(true);
   const [query, setQuery] = useState(""),
     [error, setError] = useState(""),
     [toast, setToast] = useState(""),
@@ -504,6 +528,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     [auditError, setAuditError] = useState("");
   const auditRequest = useRef(0);
   const [auditRevision, setAuditRevision] = useState(0);
+  const [actionHistoryRevision, setActionHistoryRevision] = useState(0);
   function openRun() {
     setRunToolId("");
     setModal({ type: "run" });
@@ -517,7 +542,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
       setMe(r);
       setCsrf(r.csrf);
     } catch (e) {
-      if ((e as {code?:string}).code === "STALE_CONTEXT_RESPONSE") return;
+      if ((e as { code?: string }).code === "STALE_CONTEXT_RESPONSE") return;
       sessionContext.clear();
       setCsrf("");
       setMe(null);
@@ -525,68 +550,62 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
       setLoading(false);
     }
   }
-  async function refresh() {
+  async function refresh(force = true) {
     if (!me) return;
+    const ticket = workspaceRequests.current.start(force);
+    if (ticket === null) return;
+    const context = sessionContext.capture();
+    setWorkspaceRefreshing(true);
     try {
-      const paths = [
-        "overview",
-        "agents",
-        "tools",
-        "policies",
-        "approvals",
-        "actions",
-        "audit-events",
-        "evaluations",
-        "incidents",
-        "settings",
-        "operations",
-      ];
-      const results = await Promise.all(paths.map((p) => api("/v1/" + p)));
-      setData({
-        overview: results[0],
-        agents: results[1],
-        tools: results[2],
-        policies: results[3],
-        approvals: results[4],
-        actions: results[5],
-        audit: results[6],
-        evaluations: results[7],
-        incidents: results[8],
-        settings: results[9],
-        operations: results[10],
-      });
-      setError("");
-    } catch (e) {
-      setError((e as Error).message);
+      const result = await readWorkspace((path, signal) => api(path, "GET", undefined, undefined, signal));
+      if (!workspaceRequests.current.accepts(ticket) || !sessionContext.current(context)) return;
+      setData((previous) => ({ ...previous, ...result.values }));
+      setLoadedResources((previous) => [...new Set([...previous, ...Object.keys(result.values) as WorkspaceResource[]])]);
+      setRefreshFailures(result.failed);
+    } finally {
+      if (workspaceRequests.current.finish(ticket) && sessionContext.current(context)) setWorkspaceRefreshing(false);
     }
   }
+
   useEffect(() => {
     session();
-    const discover = () => { if (document.visibilityState === "visible") session(); };
+    const discover = () => {
+      if (document.visibilityState === "visible") session();
+    };
     window.addEventListener("focus", discover);
     document.addEventListener("visibilitychange", discover);
-    return () => { window.removeEventListener("focus",discover); document.removeEventListener("visibilitychange",discover); };
+    return () => {
+      window.removeEventListener("focus", discover);
+      document.removeEventListener("visibilitychange", discover);
+    };
   }, []);
   useEffect(() => {
     if (me) {
       refresh();
-      const id = setInterval(refresh, 10000);
-      return () => clearInterval(id);
+      const id = setInterval(() => refresh(false), 10000);
+      return () => {
+        clearInterval(id);
+        workspaceRequests.current.invalidate();
+      };
     }
   }, [me]);
+  function applyNavigation(target: string) {
+    const next = new URL(target);
+    navigationVersion.current += 1;
+    if (location.href !== target) window.history.pushState(null, "", target);
+    const route = consoleRoute(next.hash);
+    setPage(route.page);
+    setLedgerEntry((entry) => ({ status: route.actionStatus, reviewStatus: route.approvalStatus, revision: entry.revision + 1 }));
+    setQuery("");
+    setFilter("all");
+    setMobile(false);
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => document.getElementById("workspace-content")?.focus({ preventScroll: true }));
+  }
   useEffect(() => {
     const fn = (event: HashChangeEvent) => {
       const target = event.newURL;
-      const apply = () => {
-        const next = new URL(target);
-        if (location.href !== target)
-          window.history.pushState(null, "", target);
-        setPage(next.hash.slice(1) || "overview");
-        setQuery("");
-        setFilter("all");
-        setMobile(false);
-        window.scrollTo(0, 0);
-      };
+      const apply = () => applyNavigation(target);
       if (requestNavigationGuard(apply)) {
         window.history.replaceState(null, "", event.oldURL);
         return;
@@ -665,7 +684,11 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     }
   }
   const go = (p: string) => {
-    location.hash = p;
+    if (location.hash === "#" + p) {
+      const target = location.href;
+      const apply = () => applyNavigation(target);
+      if (!requestNavigationGuard(apply)) apply();
+    } else location.hash = p;
   };
   async function perform(
     fn: () => Promise<any>,
@@ -675,9 +698,11 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     setBusy(true);
     try {
       const result = await fn();
+      setError("");
       if (close) setModal(null);
       setToast(typeof message === "function" ? message(result) : message);
       await refresh();
+      setActionHistoryRevision((value) => value + 1);
       return result;
     } catch (e) {
       setError((e as Error).message);
@@ -708,8 +733,18 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
     );
   if (!me) return <Login onSignedIn={session} />;
   const o = data.overview,
-    pending = data.approvals.filter((a: Row) => a.status === "pending").length,
+    pending = Number(data.overview.pending || 0),
     policy = data.policies.find((p: Row) => p.active);
+  const dependencies: Record<string, WorkspaceResource[]> = {
+    overview: ["overview"], agents: ["agents"], tools: ["tools"],
+    policies: ["policies"], evaluations: ["evaluations"], incidents: ["incidents"],
+    observability: ["actions"],
+  };
+  const blockedResources = (dependencies[page] || []).filter(key => !loadedResources.includes(key));
+  const settingsLoaded = loadedResources.includes("settings");
+  const operationsLoaded = loadedResources.includes("operations");
+  const pendingLabel = !loadedResources.includes("overview") ? "Pending approvals count unavailable" :
+    `${pending} pending approvals${refreshFailures.includes("overview") ? " (last loaded; refresh failed)" : ""}`;
   const title = nav.find((n) => n[0] === page)?.[1] || "Overview";
   const descriptions: Row = {
     product:
@@ -782,75 +817,94 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
       <button
         className="btn btn-primary"
         onClick={openRun}
-        disabled={!can("operate")}
+        disabled={!can("operate") || !loadedResources.includes("agents") || !loadedResources.includes("tools")}
       >
         <Play size={15} />
         Run governed action
       </button>
     );
+  const actionMatches = (rows: Row[]) =>
+    page === "executions"
+      ? rows
+      : rows.filter((a: Row) =>
+          matchesAction(
+            a,
+            query,
+            data.agents.find((v: Row) => v.id === a.agent_id)?.name,
+          ),
+        );
   const tableActions = (rows: Row[]) =>
     rows.length ? (
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Action / reference</th>
-              <th>Agent</th>
-              <th>Policy decision</th>
-              <th>Outcome</th>
-              <th>Created</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {matching(rows).map((a: Row) => (
-              <tr
-                key={a.id}
-                onClick={() => detail(a)}
-                tabIndex={0}
-                onKeyDown={(e) => e.key === "Enter" && detail(a)}
-              >
-                <td>
-                  <div className="table-title">
-                    <span
-                      className={
-                        "small-icon " +
-                        (a.envelope.action === "supplier:read"
-                          ? "teal"
-                          : "blue")
-                      }
-                    >
-                      <GitBranch size={16} />
-                    </span>
-                    <div>
-                      <strong>
-                        {a.envelope.action === "supplier:read"
-                          ? "Supplier lookup"
-                          : "Purchase request"}
-                      </strong>
-                      <small>ACT-{short(a.id)}</small>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  {data.agents.find((v: Row) => v.id === a.agent_id)?.name ||
-                    short(a.agent_id)}
-                </td>
-                <td>
-                  <Badge value={a.decision} />
-                </td>
-                <td>
-                  <Badge value={a.status} />
-                </td>
-                <td className="muted">{date(a.created)}</td>
-                <td>
-                  <ChevronRight size={16} />
-                </td>
+      actionMatches(rows).length ? (
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Action / reference</th>
+                <th>Agent</th>
+                <th>Policy decision</th>
+                <th>Outcome</th>
+                <th>Created</th>
+                <th />
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {actionMatches(rows).map((a: Row) => (
+                <tr
+                  key={a.id}
+                  onClick={() => detail(a)}
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === "Enter" && detail(a)}
+                >
+                  <td>
+                    <div className="table-title">
+                      <span
+                        className={
+                          "small-icon " +
+                          (a.envelope.action === "supplier:read"
+                            ? "teal"
+                            : "blue")
+                        }
+                      >
+                        <GitBranch size={16} />
+                      </span>
+                      <div>
+                        <strong>
+                          {a.envelope.action === "supplier:read"
+                            ? "Supplier lookup"
+                            : "Purchase request"}
+                        </strong>
+                        <small>ACT-{short(a.id)}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    {a.agent_name ||
+                      data.agents.find((v: Row) => v.id === a.agent_id)?.name ||
+                      short(a.agent_id)}
+                  </td>
+                  <td>
+                    <Badge value={a.decision} />
+                  </td>
+                  <td>
+                    <Badge value={a.status} />
+                  </td>
+                  <td className="muted">{date(a.created)}</td>
+                  <td>
+                    <ChevronRight size={16} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <Empty
+          icon={Search}
+          title="No actions match these filters"
+          body="Clear the search or choose another outcome to inspect loaded requests."
+        />
+      )
     ) : (
       <Empty
         icon={Activity}
@@ -917,7 +971,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 <Icon size={18} />
                 <span>{label}</span>
                 {key === "approvals" && pending > 0 && (
-                  <b className="nav-count">{pending}</b>
+                  <b className="nav-count" title={pendingLabel}>{pending}</b>
                 )}
               </a>
             </React.Fragment>
@@ -927,14 +981,13 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
           <div className="protected">
             <ShieldCheck size={19} />
             <div>
-              <strong>Governance is active</strong>
+              <strong>{!settingsLoaded ? "Policy configuration unavailable" : refreshFailures.includes("settings") ? "Policy configuration cached" : "Policy configuration"}</strong>
               <small>
-                {data.settings.policy_engine === "opa"
-                  ? "OPA enforcement"
+                {!settingsLoaded ? "Policy engine unavailable" : data.settings.policy_engine === "opa"
+                  ? "OPA policy engine"
                   : "Reference policy engine"}
               </small>
             </div>
-            <span className="status-dot" />
           </div>
           <div className="profile">
             <span className="avatar">
@@ -1023,8 +1076,9 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
             </span>
             <button
               className="icon-btn notification"
-              aria-label={`${pending} pending approvals`}
-              onClick={() => go("approvals")}
+              aria-label={pendingLabel}
+              title={pendingLabel}
+              onClick={() => go(PENDING_REVIEWS_ROUTE)}
             >
               <Bell size={19} />
               {pending > 0 && <i />}
@@ -1061,6 +1115,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 onClick={() => {
                   refresh();
                   setAuditRevision((v) => v + 1);
+                  setActionHistoryRevision((v) => v + 1);
                 }}
                 aria-label="Refresh workspace"
               >
@@ -1076,7 +1131,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 ((page === "agents" && can("manage")) ||
                   (page === "policies" && can("policy")) ||
                   !["agents", "policies"].includes(page)) &&
-                primary}
+                blockedResources.length === 0 && primary}
             </div>
           </div>
           {error && (
@@ -1088,10 +1143,29 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               </button>
             </div>
           )}
-          {page === "agentRuns" && (
-            <DurableExecution key={recoveryPanelKey(me)} me={me} data={data} onNavigate={go} />
+          {refreshFailures.length > 0 && (
+            <div className="error global-error" role="alert">
+              <TriangleAlert size={17} />
+              <span>Workspace refresh incomplete: {refreshFailures.map(resourceLabel).join(", ")}. Previously loaded data is kept where available. Refresh workspace to retry.</span>
+            </div>
           )}
-          {page === "documents" && <DocumentLibrary key={recoveryPanelKey(me)} me={me} />}
+          {blockedResources.length > 0 ? (
+            <section className="panel" role="status" style={{ padding: 24 }}>
+              <h2>{workspaceRefreshing ? "Loading workspace data…" : "Workspace data unavailable"}</h2>
+              <p>{blockedResources.map(resourceLabel).join(", ")} has not loaded. Other views remain available.</p>
+            </section>
+          ) : (<>
+          {page === "agentRuns" && (
+            <DurableExecution
+              key={recoveryPanelKey(me)}
+              me={me}
+              data={data}
+              onNavigate={go}
+            />
+          )}
+          {page === "documents" && (
+            <DocumentLibrary key={recoveryPanelKey(me)} me={me} />
+          )}
           {page === "product" && (
             <React.Suspense
               fallback={<p role="status">Loading product UI walkthrough…</p>}
@@ -1451,29 +1525,13 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
             </>
           )}
           {page === "approvals" && (
-            <>
-              <div className="toolbar">
-                <div className="segmented">
-                  {["all", "pending", "approved", "rejected", "expired"].map(
-                    (x) => (
-                      <button
-                        className={filter === x ? "selected" : ""}
-                        key={x}
-                        onClick={() => setFilter(x)}
-                      >
-                        {friendly(x)}
-                      </button>
-                    ),
-                  )}
-                </div>
-                <span className="muted">
-                  {pending} awaiting independent review
-                </span>
-              </div>
-              <div className="approval-list">
-                {data.approvals
-                  .filter((a: Row) => filter === "all" || a.status === filter)
-                  .map((a: Row) => (
+            <ApprovalHistory
+              key={`${recoveryPanelKey(me)}:${ledgerEntry.revision}`}
+              initialStatus={ledgerEntry.reviewStatus}
+              revision={actionHistoryRevision}
+              renderRows={(rows) => (
+                <div className="approval-list">
+                  {rows.map((a: Row) => (
                     <div className="panel approval-card" key={a.id}>
                       <span className="approval-art">
                         <FileCheck2 size={25} />
@@ -1492,11 +1550,10 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                           </span>
                         </h2>
                         <p>
-                          {
+                          {a.action.agent_name ||
                             data.agents.find(
                               (v: Row) => v.id === a.action.agent_id,
-                            )?.name
-                          }{" "}
+                            )?.name}{" "}
                           · {a.action.envelope.arguments.supplier_id}
                         </p>
                         <div>
@@ -1504,7 +1561,9 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                           <span className="muted">
                             {a.status === "pending"
                               ? "Expires " + date(a.expires)
-                              : "Reviewed request"}
+                              : a.status === "expired"
+                                ? "Review window closed"
+                                : "Decision recorded"}
                           </span>
                         </div>
                       </div>
@@ -1517,39 +1576,17 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                       </button>
                     </div>
                   ))}
-              </div>
-              {!data.approvals.filter(
-                (a: Row) => filter === "all" || a.status === filter,
-              ).length && (
-                <section className="panel">
-                  <Empty
-                    icon={CheckCheck}
-                    title="All clear in this queue"
-                    body="Requests that require independent review will appear here."
-                  />
-                </section>
+                </div>
               )}
-            </>
+            />
           )}
           {page === "executions" && (
-            <section className="panel">
-              <div className="panel-heading">
-                <div>
-                  <h2>Action ledger</h2>
-                  <p>Queued, denied, reviewed and executed intents</p>
-                </div>
-                <div className="search compact">
-                  <Search size={16} />
-                  <input
-                    aria-label="Search actions"
-                    placeholder="Search actions…"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                </div>
-              </div>
-              {tableActions(data.actions)}
-            </section>
+            <ActionHistory
+              key={`${recoveryPanelKey(me)}:${ledgerEntry.revision}`}
+              initialStatus={ledgerEntry.status}
+              renderRows={tableActions}
+              revision={actionHistoryRevision}
+            />
           )}
           {page === "audit" && (
             <section className="panel">
@@ -1768,7 +1805,9 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               </StatusMessage>
             </>
           )}
-          {["models", "usage"].includes(page) && <RuntimeConsole key={recoveryPanelKey(me)} me={me} />}
+          {["models", "usage"].includes(page) && (
+            <RuntimeConsole key={recoveryPanelKey(me)} me={me} />
+          )}
           {page === "operations" && operationsTab === "signals" && (
             <div
               role="tabpanel"
@@ -1795,6 +1834,10 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 </div>
                 <ShieldCheck size={76} strokeWidth={1} />
               </section>
+              {(!operationsLoaded || refreshFailures.includes("operations")) && (
+                <p role="status">{operationsLoaded ? "Last loaded operations summary; refresh failed." : workspaceRefreshing ? "Loading operations summary…" : "Operations summary unavailable. Refresh workspace to retry."}</p>
+              )}
+              {operationsLoaded && (<>
               <div className="readiness-grid">
                 {(data.operations.checks || []).map((check: Row) => (
                   <section className="panel readiness-card" key={check.name}>
@@ -1813,8 +1856,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 <div>
                   <h2>Expired-record maintenance</h2>
                   <p>
-                    {data.operations.expired_sessions ?? 0} expired sessions ·{" "}
-                    {data.operations.expired_exports ?? 0} expired exports in
+                    {data.operations.expired_sessions} expired sessions ·{" "}
+                    {data.operations.expired_exports} expired exports in
                     this workspace.
                   </p>
                   <p>
@@ -1825,6 +1868,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 </div>
                 <code>python -m nexus.cli maintenance</code>
               </section>
+              </>)}
             </div>
           )}
           {page === "settings" && (
@@ -1833,28 +1877,35 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 fallback={<p role="status">Loading account controls…</p>}
               >
                 <MemberAdmin key={recoveryPanelKey(me)} me={me} />
-                <EnvironmentSetup key={`${me.user.org_id}:${me.user.id}`} me={{ user: me.user }} />
+                <EnvironmentSetup
+                  key={`${me.user.org_id}:${me.user.id}`}
+                  me={{ user: me.user }}
+                />
               </Suspense>
               <SecretInputStatus key={recoveryPanelKey(me)} me={me} />
+              {(!settingsLoaded || refreshFailures.includes("settings")) && (
+                <p role="status">{settingsLoaded ? "Last loaded workspace settings; refresh failed." : workspaceRefreshing ? "Loading workspace settings…" : "Workspace settings unavailable. Refresh workspace to retry."}</p>
+              )}
               <div className="settings-grid">
                 <section className="panel settings-card">
                   <h2>Environment & controls</h2>
+                  {settingsLoaded ? (
                   <dl>
                     {[
                       ["Environment", me.environment],
-                      ["Runtime", friendly(data.settings.mode || "local")],
+                      ["Runtime", typeof data.settings.mode === "string" && data.settings.mode ? friendly(data.settings.mode) : "Unavailable"],
                       ["Policy engine", data.settings.policy_engine],
-                      ["Database", data.settings.database],
-                      ["Data", "Synthetic only"],
+                      ["Database", typeof data.settings.database === "string" && data.settings.database ? data.settings.database : "Unavailable"],
+                      ["Data", me.synthetic ? "Synthetic only" : "HTTP business"],
                       [
                         "SSO",
-                        data.settings.identity?.sso_configured
+                        typeof data.settings.identity?.sso_configured !== "boolean" ? "Unavailable" : data.settings.identity.sso_configured
                           ? "Configured"
                           : "Not configured",
                       ],
                       [
                         "Schema version",
-                        String(data.settings.identity?.schema_version || 3),
+                        Number.isSafeInteger(data.settings.identity?.schema_version) && data.settings.identity.schema_version > 0 ? String(data.settings.identity.schema_version) : "Unavailable",
                       ],
                       ["PKCE", "S256 / server-side state"],
                     ].map(([a, b]) => (
@@ -1864,6 +1915,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                       </div>
                     ))}
                   </dl>
+                  ) : <p>Configuration values have not loaded.</p>}
                 </section>
                 <section className="panel settings-card">
                   <h2>Implementation boundaries</h2>
@@ -1871,11 +1923,11 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                     Build status is explicit, so the interface never implies an
                     integration is live.
                   </p>
-                  <ul>
+                  {settingsLoaded ? <ul>
                     {(data.settings.limitations || []).map((v: string) => (
                       <li key={v}>{v}</li>
                     ))}
-                  </ul>
+                  </ul> : <p>Implementation boundaries have not loaded.</p>}
                   <a
                     className="text-btn"
                     href="/api/docs"
@@ -1889,19 +1941,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               </div>
             </>
           )}
-          <footer className="content-footer">
-            <span>
-              <ShieldCheck size={14} />
-              NEXUS AI Control · Governed actions. Verifiable outcomes.
-            </span>
-            <span>
-              Updated{" "}
-              {o.updated
-                ? new Date(o.updated * 1000).toLocaleTimeString()
-                : "—"}{" "}
-              · Engineering workspace v0.16.0
-            </span>
-          </footer>
+          </>)}
+          <WorkspaceFooter overviewUpdated={o.updated} overviewRefreshFailed={refreshFailures.includes("overview")} />
         </main>
       </div>
       {quickOpen && (
@@ -2102,14 +2143,19 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   },
                 };
                 const fingerprint = JSON.stringify(body);
+                const submittedNavigation = navigationVersion.current;
+                const submittedContext = sessionContext.capture();
                 perform(
                   () =>
-                    submitIntent(intentKeys.forContext(recoveryPanelKey(me)), fingerprint, (key) =>
-                      api("/v1/console/actions", "POST", body, key),
+                    submitIntent(
+                      intentKeys.forContext(recoveryPanelKey(me)),
+                      fingerprint,
+                      (key) => api("/v1/console/actions", "POST", body, key),
                     ),
                   submissionMessage,
                 ).then((result) => {
-                  if (result) {
+                  if (result && sessionContext.current(submittedContext) &&
+                      navigationVersion.current === submittedNavigation) {
                     setFilter("all");
                     go(
                       result.status === "awaiting_approval"
@@ -2128,6 +2174,18 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   ? "This runner uses the local synthetic connector."
                   : "Approved requests can create records in the configured customer system. Review the destination in Runtime signals."}
               </StatusMessage>
+              {error && (
+                <div className="inline-note" role="status">
+                  <TriangleAlert size={17} />
+                  <span>
+                    Your entered values are kept here. If confirmation was lost,
+                    retry this form unchanged to reuse its request key. Edited
+                    values start a separate request; check Execution ledger before
+                    replacing an uncertain request. Local retry state is cleared
+                    by a page reload.
+                  </span>
+                </div>
+              )}
               <Field label="Requesting agent">
                 <select name="agent">
                   {data.agents
@@ -2156,7 +2214,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   ))}
                 </select>
               </Field>
-              <div className="form-grid">
+              <div className="form-grid procurement-fields">
                 <Field
                   label={
                     me.synthetic
@@ -2342,6 +2400,25 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                     Immutable SHA-256 fingerprint
                   </label>
                   <code className="hash">{modal.row.payload_hash}</code>
+                  <details className="full-references">
+                    <summary>Full request references</summary>
+                    <Field label="Full approval reference">
+                      <input
+                        readOnly
+                        dir="ltr"
+                        value={"APR-" + modal.row.id}
+                        onFocus={(event) => event.currentTarget.select()}
+                      />
+                    </Field>
+                    <Field label="Full action reference">
+                      <input
+                        readOnly
+                        dir="ltr"
+                        value={"ACT-" + modal.row.action.id}
+                        onFocus={(event) => event.currentTarget.select()}
+                      />
+                    </Field>
+                  </details>
                   <details>
                     <summary>Inspect canonical action</summary>
                     <pre>
@@ -2436,6 +2513,17 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
           )}
           {modal.type === "execution" && (
             <>
+              <details className="full-references">
+                <summary>Full request references</summary>
+                <Field label="Full action reference">
+                  <input
+                    readOnly
+                    dir="ltr"
+                    value={"ACT-" + modal.row.id}
+                    onFocus={(event) => event.currentTarget.select()}
+                  />
+                </Field>
+              </details>
               <div className="execution-summary">
                 <span className="small-icon blue">
                   <GitBranch size={23} />
@@ -2451,6 +2539,17 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 </div>
                 <Badge value={modal.row.status} />
               </div>
+              {modal.row.status === "blocked" && (
+                <section className="dispatch-blocked" aria-label="Dispatch stopped">
+                  <h3>Dispatch stopped before the business call</h3>
+                  <p>
+                    The worker blocked this action at its authorization check.
+                    Review current access, approval, policy and request details
+                    before submitting a new request.
+                  </p>
+                  {modal.row.reason && <code>{modal.row.reason}</code>}
+                </section>
+              )}
               <div className="execution-facts">
                 <div>
                   <span>Business reference</span>
@@ -2470,9 +2569,23 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
               <h3 className="section-title">The evidence timeline</h3>
               <div className="timeline">
                 {modal.row.events.map((ev: Row) => (
-                  <div className="timeline-event" key={ev.id}>
-                    <span>
-                      <Check size={13} />
+                  <div
+                    className={
+                      "timeline-event evidence-" +
+                      evidenceTone(ev.event, ev.detail)
+                    }
+                    key={ev.id}
+                  >
+                    <span aria-hidden="true">
+                      {evidenceTone(ev.event, ev.detail) === "verified" ? (
+                        <Check size={13} />
+                      ) : evidenceTone(ev.event, ev.detail) === "blocked" ? (
+                        <X size={13} />
+                      ) : evidenceTone(ev.event, ev.detail) === "uncertain" ? (
+                        <TriangleAlert size={13} />
+                      ) : (
+                        <Clock3 size={13} />
+                      )}
                     </span>
                     <div>
                       <strong>{friendly(ev.event.replaceAll(".", " "))}</strong>
@@ -2493,7 +2606,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                   <div>
                     <strong>Outcome is unknown. Do not blindly retry.</strong>
                     <p>
-                      Look up the authoritative mock business result using this
+                      Look up the authoritative business result using this
                       action's stable reference.
                     </p>
                   </div>
@@ -2539,7 +2652,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 <div>
                   <Badge value={modal.row.status} />
                   <p>
-                    {modal.row.framework} · v{modal.row.version} · {me.environment}
+                    {modal.row.framework} · v{modal.row.version} ·{" "}
+                    {me.environment}
                   </p>
                 </div>
               </div>
@@ -2771,8 +2885,8 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
 }
 function ContextRoot() {
   const intentKeys = useRef(new IntentKeyRegistry());
-  const [epoch,setEpoch] = useState(() => sessionContext.capture().epoch);
-  useEffect(() => sessionContext.subscribe(setEpoch),[]);
+  const [epoch, setEpoch] = useState(() => sessionContext.capture().epoch);
+  useEffect(() => sessionContext.subscribe(setEpoch), []);
   return <App key={epoch} intentKeys={intentKeys.current} />;
 }
 createRoot(document.getElementById("root")!).render(

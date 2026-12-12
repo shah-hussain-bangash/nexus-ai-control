@@ -1,5 +1,9 @@
 # Production acceptance reference
 
+> Current assessed source: `409cf909b45505c3028e57ade63c28e815c6a32c`, schema 12. [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_10.md) links the exact-source hosted checks, final UI captures and separate default/experimental image records. The dated material below retains its original scope; it is not current customer/production acceptance.
+
+[Latest local history/review acceptance status, 7 December2026](APPROVAL_HISTORY.md) and [earlier broader workspace matrix](WORKSPACE_CLARITY_2026_12_07.md). Local functional passes do not close independent security or deployment gates. Historical requirements below remain historical.
+
 The sections below retain historical 0.5/0.6 acceptance requirements. For current
 source delivery states, use `PRODUCTION_ROADMAP.md` and `PRODUCTION_GAPS_0_16_0.md`.
 For the current local baseline review, use `PHASE_0_BASELINE.md`. Historical counts

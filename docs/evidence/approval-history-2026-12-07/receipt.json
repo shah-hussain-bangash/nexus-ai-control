@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "7117bf659c7fecefbe6b5f5b5894c3c081f00692",
+  "application_tree": "3fe78c8bf066bcc5e33353774d8ae151abdc21f8",
+  "initial_implementation": "f22f416e6623e390ce0c4237054adb2f7523b39f",
+  "base": "7536e9e9217ad563f4ef29f5905cb6562ca8fe1f",
+  "source_scope": "Backend code/test bytes were unchanged after the 200-test run. Final frontend/build/browser checks cover focus correction. Runs preceded their respective commits; all nine current checked files match normalized committed bytes.",
+  "source_files": {
+    "backend/browser_tests/test_approval_history.py": {
+      "checkout_sha256": "4350f8af6c18e500ccef03ed827000ff56a0a92ca987dc4d2f078c7cff95d7c8",
+      "git_sha256": "4350f8af6c18e500ccef03ed827000ff56a0a92ca987dc4d2f078c7cff95d7c8",
+      "normalized_equal": true
+    },
+    "backend/browser_tests/test_governed_purchase.py": {
+      "checkout_sha256": "796b59c462f3a1b2ba6d47e0b089ae6de4ad4a18c077c1b1106ba25c94ce83fa",
+      "git_sha256": "e5ec03499d3707879f5854a90cea4cfdf279493d65149c03e5f6881416c16ef4",
+      "normalized_equal": true
+    },
+    "backend/nexus/action_history.py": {
+      "checkout_sha256": "d624551b56f66a6d9e737b95b188af78d94ffbdd894f2a590a53256c04210946",
+      "git_sha256": "d624551b56f66a6d9e737b95b188af78d94ffbdd894f2a590a53256c04210946",
+      "normalized_equal": true
+    },
+    "backend/nexus/app.py": {
+      "checkout_sha256": "6bf48da4b1d3fd91e5ac62de9645c4fea8d77ce2a3c8b4083cdf37acc51fc0b0",
+      "git_sha256": "b04635094891bf240d6546a6642632555fff72ac986976ff47696d02b42a0b16",
+      "normalized_equal": true
+    },
+    "backend/nexus/approval_history.py": {
+      "checkout_sha256": "ba28d5bc83953666cdb8e64beb8e13af558f3344e6e0c390b82ea67072d01a06",
+      "git_sha256": "ba28d5bc83953666cdb8e64beb8e13af558f3344e6e0c390b82ea67072d01a06",
+      "normalized_equal": true
+    },
+    "backend/tests/test_approval_history.py": {
+      "checkout_sha256": "cdedcf9795383543efe6d54b68aca3d9812b587f675530577887736037665568",
+      "git_sha256": "cdedcf9795383543efe6d54b68aca3d9812b587f675530577887736037665568",
+      "normalized_equal": true
+    },
+    "frontend/src/ActionHistory.tsx": {
+      "checkout_sha256": "6972925aef20b94cea452c9e006ea168ff041946e51b3b897b44dfe6a6a8e86b",
+      "git_sha256": "6972925aef20b94cea452c9e006ea168ff041946e51b3b897b44dfe6a6a8e86b",
+      "normalized_equal": true
+    },
+    "frontend/src/actionHistory.css": {
+      "checkout_sha256": "6cf3771ef380ad8c8891ebec3ca4f382c2e4f56056d539e01a2172612ee8598f",
+      "git_sha256": "6cf3771ef380ad8c8891ebec3ca4f382c2e4f56056d539e01a2172612ee8598f",
+      "normalized_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "f2461f5ecaa45497f916c182ac0a3e2ab706c23b0b8f9f42916f4181ce76ba7c",
+      "git_sha256": "f2461f5ecaa45497f916c182ac0a3e2ab706c23b0b8f9f42916f4181ce76ba7c",
+      "normalized_equal": true
+    }
+  },
+  "reports": {
+    "approval-backend-01.xml": {
+      "sha256": "e4b120eae146b74cc2294ca7675f817815737cdd60fd277361c6341606b25a98",
+      "counts": {
+        "tests": 22,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 8.67,
+      "approval_properties": []
+    },
+    "approval-backend-02.xml": {
+      "sha256": "a367b28932c32ec114700c6b039a9bc420a1b031ccc4cd03a3df6b2142c3ee7a",
+      "counts": {
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 7.804,
+      "approval_properties": []
+    },
+    "approval-regression.xml": {
+      "sha256": "7ec942039d4350c4b17c5bde941e325a9d302eb1177df0f19d1ecbbc5294106f",
+      "counts": {
+        "tests": 200,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 99.313,
+      "approval_properties": []
+    },
+    "approval-browser-01.xml": {
+      "sha256": "0008a932c6c4c9149cda824c43aa22d0db38db3305eb07b21afcd42693431c71",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 34.044,
+      "approval_properties": [
+        {
+          "name": "approval_history.synthetic_requests",
+          "value": "60"
+        },
+        {
+          "name": "approval_history.legacy_full_list_downloads",
+          "value": "0"
+        },
+        {
+          "name": "approval_history.downstream_effects_with_stopped_worker",
+          "value": "0"
+        }
+      ]
+    },
+    "approval-contrast-before.xml": {
+      "sha256": "66d130b67b330e662acad4808d0214773f59b1ad01ea3028a4093a3d679f1e06",
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 4.708,
+      "approval_properties": []
+    },
+    "approval-browser-final.xml": {
+      "sha256": "8a89040b556c3ad9ecccd34bf6ea1b0879c12ed54974aa54538db92f0e567810",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 29.271,
+      "approval_properties": [
+        {
+          "name": "approval_history.synthetic_requests",
+          "value": "60"
+        },
+        {
+          "name": "approval_history.amount_contrast",
+          "value": "9.017"
+        },
+        {
+          "name": "approval_history.legacy_full_list_downloads",
+          "value": "0"
+        },
+        {
+          "name": "approval_history.downstream_effects_with_stopped_worker",
+          "value": "0"
+        }
+      ]
+    },
+    "approval-focus-before.xml": {
+      "sha256": "6ff2a9c616d72f970a103df3b8ad1e6772cf3f5c26748fae26079954ab21915c",
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 18.843,
+      "approval_properties": []
+    },
+    "approval-browser-focus-final.xml": {
+      "sha256": "82ba6ae42fe214c165b0b42f2c045b95d50aaec004abdb1fd8342ac8d7266c85",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 39.357,
+      "approval_properties": [
+        {
+          "name": "approval_history.synthetic_requests",
+          "value": "60"
+        },
+        {
+          "name": "approval_history.amount_contrast",
+          "value": "9.017"
+        },
+        {
+          "name": "approval_history.focus_survives_automatic_refresh",
+          "value": "True"
+        },
+        {
+          "name": "approval_history.legacy_full_list_downloads",
+          "value": "0"
+        },
+        {
+          "name": "approval_history.downstream_effects_with_stopped_worker",
+          "value": "0"
+        }
+      ]
+    }
+  },
+  "python": "3.14.8",
+  "node": "v24.21.0",
+  "frontend": {
+    "passed": 208,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "0681cea640bc7aabcc9a7382f24115df06e191093972764d18ebc79f07edfc8f",
+    "build": "passed with existing chunk-size advisory",
+    "build_log_sha256": "613976ac92439533d10c033f712b4b32aabab5cc69db22a035d38c02e34a8cb4"
+  },
+  "screenshots": {
+    "older-search.png": {
+      "sha256": "b35bd45a588f9b6d851588c17ab7c727b0eab6d91103be6a991edfd586ca7c03",
+      "application_source": "7117bf659c7fecefbe6b5f5b5894c3c081f00692",
+      "data": "Disposable synthetic records only"
+    },
+    "page-three.png": {
+      "sha256": "c4ccee80060b09e92270b2507a4810973b9c5022119327816935a08f45c084b0",
+      "application_source": "7117bf659c7fecefbe6b5f5b5894c3c081f00692",
+      "data": "Disposable synthetic records only"
+    },
+    "recorded-decision.png": {
+      "sha256": "dc5675dc3b71d7701ec6eb1d6dfae64dae7915551a3020c0f77fff27d1fa87aa",
+      "application_source": "7117bf659c7fecefbe6b5f5b5894c3c081f00692",
+      "data": "Disposable synthetic records only"
+    },
+    "mobile.png": {
+      "sha256": "ac2f062ff1969a545e14f620536c0560d1d4b42c3dc36fc01e54e674de07ff07",
+      "application_source": "7117bf659c7fecefbe6b5f5b5894c3c081f00692",
+      "data": "Disposable synthetic records only"
+    },
+    "recovery.png": {
+      "sha256": "33d4c5fa232064da5292cd84f41d26aaa0fa37b7e6b6ded5ea2dc156cdf1fb57",
+      "application_source": "7117bf659c7fecefbe6b5f5b5894c3c081f00692",
+      "data": "Disposable synthetic records only"
+    }
+  },
+  "contrast_before": {
+    "sha256": "5c1e692482e3dbe9f57e4775760dc2c95d52dfb9865ba88191f393989222b447",
+    "ratio": 1.731,
+    "source_scope": "Initial f22f416 runtime before its CSS amount correction; CSS bytes at base7536e9e. Not a clean-base screenshot.",
+    "css_git_sha256": "ba79037bb3d8981c4544107d4b4386a969e7ba2aa2ce03f51261dc6caf2eb1f7",
+    "intermediate_css_reconstructed_from_initial_commit": true
+  },
+  "contrast_after": 9.017,
+  "background_refresh_focus": "Final browser waits for a real automatic response and confirms unchanged Review request remains focused.",
+  "scope": {
+    "disposable_approval_requests": 60,
+    "default_page_size": 25,
+    "oldest_on_page": 3,
+    "legacy_full_list_browser_downloads": 0,
+    "effects_with_stopped_worker": 0,
+    "expiry": "Effective deadline filtering; only returned pending-overdue rows conditionally transition, with one audit/version increment; legacy endpoint shares the helper.",
+    "schema": "No migration; disposable schema12. Existing-account workspace untouched."
+  },
+  "failure_history": [
+    "Initial API fixture changed envelope purpose without updating bound hashes; exact-payload guard correctly rejected it. Corrected synthetic fixture, not application enforcement.",
+    "New amount contrast assertion failed at1.731 before style correction, then passed at9.017.",
+    "New real automatic-refresh focus assertion failed before preserving matching same-page content; final same assertion passed.",
+    "An intermediate git-diff invocation used the non-repository parent; the proper repository whitespace check was rerun and passed."
+  ],
+  "unperformed": [
+    "Hosted CI",
+    "PostgreSQL verification",
+    "Representative query-load benchmark",
+    "Independent security review",
+    "External sandbox acceptance",
+    "Deployment or primary upgrade"
+  ],
+  "historical_platform_restriction": "Prior unnamed content-restriction checks remain pending/unverified. No content restriction encountered in these checks."
+}

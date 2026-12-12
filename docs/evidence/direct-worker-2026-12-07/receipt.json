@@ -1,0 +1,443 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "b1f3d5d74c214b4120b96acbbb75f4b8319f8242",
+  "application_tree": "a02782cc0f24e32bc73cb67a7a8f8049fefb5a2b",
+  "parent": "a892b7eb011aff35ba5769753a45f9a0a8278079",
+  "source_scope": "Final23-case target and20 native repetition cases ran before commit on a892b7e plus these source/test edits. Raw checkout and normalized committed Git hashes bind the final bytes. The first23-case development report preceded strengthening the package-version equality assertion; it is not added to final totals. No checkout-at-new-commit run is claimed.",
+  "source_files": {
+    ".github/workflows/ci.yml": {
+      "checkout_sha256": "33343fee85d58d308030029a407f4631c61ddfc7d1a6e05cba9c71e33c595542",
+      "git_sha256": "0d3b22433f35f36e43324227d290347cfdf28386235ad49f1661be53320066c8",
+      "normalized_equal": true
+    },
+    "backend/nexus/local.py": {
+      "checkout_sha256": "5c487ca9e02e00c07b7989cf4d1ba8b06f6116ba5a50050b251e8168bed878ee",
+      "git_sha256": "852cf017870c8623fe31ce700a9beeca6fc042e1d581e8e127319d6c31ac14f6",
+      "normalized_equal": true
+    },
+    "backend/tests/test_local_worker_identity.py": {
+      "checkout_sha256": "b7186cb59cc4b34c933e83716adc8995d7ce109ccccea9701ee3c56be0217ce6",
+      "git_sha256": "b7186cb59cc4b34c933e83716adc8995d7ce109ccccea9701ee3c56be0217ce6",
+      "normalized_equal": true
+    }
+  },
+  "reports": {
+    "worker-identity-01": {
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 22
+    },
+    "worker-identity-final": {
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 22
+    },
+    "worker-direct-console-1": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "worker-direct-console-2": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "worker-direct-console-3": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "worker-direct-console-4": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "worker-direct-console-5": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "worker-direct-console-6": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "worker-direct-console-7": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "worker-direct-console-8": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "worker-direct-console-9": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "worker-direct-console-10": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    }
+  },
+  "files": {
+    "worker-identity-01.xml": "08ed74764b3db77b7a5716099e0d143ff9cac28aaa8135c2e695f0d090f252be",
+    "worker-identity-01.log": "311c7fec3233efb943fe7dcedf8700dad67ebf44f3657bcf4588d366aa8df4a7",
+    "worker-identity-final.xml": "b171f0e8ca4913dd2b84d2aa9508a8a9c4c55782952985f2f7f18bda2178a6cd",
+    "worker-identity-final.log": "311c7fec3233efb943fe7dcedf8700dad67ebf44f3657bcf4588d366aa8df4a7",
+    "worker-direct-console-1.xml": "747fbf975dbc0bb3b58ab5169f8d08937bcb6bfe65f759bc109a8081878e96cc",
+    "worker-direct-console-1.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "worker-direct-console-2.xml": "f0eb4f9f194963379221f82dce957ec50570e402045afe4c5242149959dd16b5",
+    "worker-direct-console-2.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "worker-direct-console-3.xml": "6c2b450f13da9ccf52d522cc10f36321d0c74d0f1faa3cbb41551bc3eb0edb19",
+    "worker-direct-console-3.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "worker-direct-console-4.xml": "c6c575551e0e04cfaf5d2aa73fb86019e1ce092c5785693d63df01d901ac1c0d",
+    "worker-direct-console-4.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "worker-direct-console-5.xml": "477b585f1ac4b182631c460f68c5dd084f18be5a915b60e0ea7ad6ffd07beeac",
+    "worker-direct-console-5.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "worker-direct-console-6.xml": "1e3efb6272cbede988aab90ae110bc483be52e479f0ad4a6573bd862d7cbc20d",
+    "worker-direct-console-6.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "worker-direct-console-7.xml": "891db6ce1b330e070c0a2c9d7e07b4c80344e2cc20d180a2d97c4fb5c19f5c4a",
+    "worker-direct-console-7.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "worker-direct-console-8.xml": "c7c8216e211b6567531d6d3aaf74860e1e9b61a83cd773747dedc6e35e16b0ea",
+    "worker-direct-console-8.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "worker-direct-console-9.xml": "bb4c2890ff3ae48b6ccd768a36c5f083ee3b91a2bd9125e83028bdd44ab52955",
+    "worker-direct-console-9.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "worker-direct-console-10.xml": "c70b8e403cc4990004d06c8537d3df6806ae71da2337b1ee1c56d174cc8abe12",
+    "worker-direct-console-10.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "baseline-result.json": "5b2edad0341ab5bb4d09f3d37ff2c8e3f0ff172044bc2887158749a4b365df73"
+  },
+  "properties": [
+    {
+      "report": "worker-identity-01",
+      "name": "local_worker.direct_interpreter_handle",
+      "value": "True"
+    },
+    {
+      "report": "worker-identity-01",
+      "name": "local_worker.venv_preserved",
+      "value": "True"
+    },
+    {
+      "report": "worker-identity-01",
+      "name": "local_worker.stopped",
+      "value": "True"
+    },
+    {
+      "report": "worker-identity-01",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 76624, \"image\": \"python.exe\", \"created\": 134411185974934093}, {\"pid\": 74984, \"image\": \"conhost.exe\", \"created\": 134411185975042135}, {\"pid\": 13184, \"image\": \"python.exe\", \"created\": 134411185975533303}, {\"pid\": 67108, \"image\": \"python.exe\", \"created\": 134411185985692062}]"
+    },
+    {
+      "report": "worker-identity-01",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-identity-01",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 61696, \"image\": \"python.exe\", \"created\": 134411186026616355}, {\"pid\": 61612, \"image\": \"conhost.exe\", \"created\": 134411186026693492}, {\"pid\": 64888, \"image\": \"python.exe\", \"created\": 134411186027003361}, {\"pid\": 66848, \"image\": \"python.exe\", \"created\": 134411186034247297}]"
+    },
+    {
+      "report": "worker-identity-01",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-identity-final",
+      "name": "local_worker.direct_interpreter_handle",
+      "value": "True"
+    },
+    {
+      "report": "worker-identity-final",
+      "name": "local_worker.venv_preserved",
+      "value": "True"
+    },
+    {
+      "report": "worker-identity-final",
+      "name": "local_worker.stopped",
+      "value": "True"
+    },
+    {
+      "report": "worker-identity-final",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 79916, \"image\": \"python.exe\", \"created\": 134411187367804900}, {\"pid\": 81380, \"image\": \"conhost.exe\", \"created\": 134411187367878336}, {\"pid\": 40528, \"image\": \"python.exe\", \"created\": 134411187368114012}, {\"pid\": 66848, \"image\": \"python.exe\", \"created\": 134411187374265306}]"
+    },
+    {
+      "report": "worker-identity-final",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-identity-final",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 80972, \"image\": \"python.exe\", \"created\": 134411187413808249}, {\"pid\": 29916, \"image\": \"conhost.exe\", \"created\": 134411187413927640}, {\"pid\": 69856, \"image\": \"python.exe\", \"created\": 134411187414261761}, {\"pid\": 68648, \"image\": \"python.exe\", \"created\": 134411187421205428}]"
+    },
+    {
+      "report": "worker-identity-final",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-1",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 73872, \"image\": \"python.exe\", \"created\": 134411187491147279}, {\"pid\": 81636, \"image\": \"conhost.exe\", \"created\": 134411187491215032}, {\"pid\": 10492, \"image\": \"python.exe\", \"created\": 134411187491448628}, {\"pid\": 63876, \"image\": \"python.exe\", \"created\": 134411187497766251}]"
+    },
+    {
+      "report": "worker-direct-console-1",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-1",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 79644, \"image\": \"python.exe\", \"created\": 134411187536962327}, {\"pid\": 68012, \"image\": \"conhost.exe\", \"created\": 134411187537064134}, {\"pid\": 29940, \"image\": \"python.exe\", \"created\": 134411187537355550}, {\"pid\": 74192, \"image\": \"python.exe\", \"created\": 134411187544178473}]"
+    },
+    {
+      "report": "worker-direct-console-1",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-2",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 81044, \"image\": \"python.exe\", \"created\": 134411187599114644}, {\"pid\": 68004, \"image\": \"conhost.exe\", \"created\": 134411187599183763}, {\"pid\": 65320, \"image\": \"python.exe\", \"created\": 134411187599425068}, {\"pid\": 39648, \"image\": \"python.exe\", \"created\": 134411187606204507}]"
+    },
+    {
+      "report": "worker-direct-console-2",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-2",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 71740, \"image\": \"python.exe\", \"created\": 134411187645545684}, {\"pid\": 48916, \"image\": \"conhost.exe\", \"created\": 134411187645681720}, {\"pid\": 46408, \"image\": \"python.exe\", \"created\": 134411187646228353}, {\"pid\": 62256, \"image\": \"python.exe\", \"created\": 134411187654076577}]"
+    },
+    {
+      "report": "worker-direct-console-2",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-3",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 67008, \"image\": \"python.exe\", \"created\": 134411187718939707}, {\"pid\": 80972, \"image\": \"conhost.exe\", \"created\": 134411187719009523}, {\"pid\": 44152, \"image\": \"python.exe\", \"created\": 134411187719253394}, {\"pid\": 64924, \"image\": \"python.exe\", \"created\": 134411187725979542}]"
+    },
+    {
+      "report": "worker-direct-console-3",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-3",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 2096, \"image\": \"python.exe\", \"created\": 134411187778321814}, {\"pid\": 60144, \"image\": \"conhost.exe\", \"created\": 134411187778399322}, {\"pid\": 66732, \"image\": \"python.exe\", \"created\": 134411187778638232}, {\"pid\": 81492, \"image\": \"python.exe\", \"created\": 134411187784910647}]"
+    },
+    {
+      "report": "worker-direct-console-3",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-4",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 66640, \"image\": \"python.exe\", \"created\": 134411187839987714}, {\"pid\": 16552, \"image\": \"conhost.exe\", \"created\": 134411187840054711}, {\"pid\": 74792, \"image\": \"python.exe\", \"created\": 134411187840285942}, {\"pid\": 78128, \"image\": \"python.exe\", \"created\": 134411187846772351}]"
+    },
+    {
+      "report": "worker-direct-console-4",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-4",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 11020, \"image\": \"python.exe\", \"created\": 134411187885648249}, {\"pid\": 39684, \"image\": \"conhost.exe\", \"created\": 134411187885709523}, {\"pid\": 34196, \"image\": \"python.exe\", \"created\": 134411187885960511}, {\"pid\": 68968, \"image\": \"python.exe\", \"created\": 134411187893501423}]"
+    },
+    {
+      "report": "worker-direct-console-4",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-5",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 41728, \"image\": \"python.exe\", \"created\": 134411187958378194}, {\"pid\": 46976, \"image\": \"conhost.exe\", \"created\": 134411187958447753}, {\"pid\": 71968, \"image\": \"python.exe\", \"created\": 134411187958668805}, {\"pid\": 51288, \"image\": \"python.exe\", \"created\": 134411187964822937}]"
+    },
+    {
+      "report": "worker-direct-console-5",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-5",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 11528, \"image\": \"python.exe\", \"created\": 134411188001803129}, {\"pid\": 42904, \"image\": \"conhost.exe\", \"created\": 134411188001890177}, {\"pid\": 46512, \"image\": \"python.exe\", \"created\": 134411188002208595}, {\"pid\": 78836, \"image\": \"python.exe\", \"created\": 134411188009595581}]"
+    },
+    {
+      "report": "worker-direct-console-5",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-6",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 77568, \"image\": \"python.exe\", \"created\": 134411188075121107}, {\"pid\": 11760, \"image\": \"conhost.exe\", \"created\": 134411188075176757}, {\"pid\": 51360, \"image\": \"python.exe\", \"created\": 134411188075429274}, {\"pid\": 77200, \"image\": \"python.exe\", \"created\": 134411188081619543}]"
+    },
+    {
+      "report": "worker-direct-console-6",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-6",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 71016, \"image\": \"python.exe\", \"created\": 134411188117888214}, {\"pid\": 16168, \"image\": \"conhost.exe\", \"created\": 134411188117964807}, {\"pid\": 64104, \"image\": \"python.exe\", \"created\": 134411188118219560}, {\"pid\": 61712, \"image\": \"python.exe\", \"created\": 134411188124878445}]"
+    },
+    {
+      "report": "worker-direct-console-6",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-7",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 78780, \"image\": \"python.exe\", \"created\": 134411188177088621}, {\"pid\": 79312, \"image\": \"conhost.exe\", \"created\": 134411188177154690}, {\"pid\": 68788, \"image\": \"python.exe\", \"created\": 134411188177406094}, {\"pid\": 81144, \"image\": \"python.exe\", \"created\": 134411188183655562}]"
+    },
+    {
+      "report": "worker-direct-console-7",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-7",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 75600, \"image\": \"python.exe\", \"created\": 134411188220792365}, {\"pid\": 65500, \"image\": \"conhost.exe\", \"created\": 134411188220853899}, {\"pid\": 78448, \"image\": \"python.exe\", \"created\": 134411188221088366}, {\"pid\": 67492, \"image\": \"python.exe\", \"created\": 134411188228152276}]"
+    },
+    {
+      "report": "worker-direct-console-7",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-8",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 29636, \"image\": \"python.exe\", \"created\": 134411188279383506}, {\"pid\": 76756, \"image\": \"conhost.exe\", \"created\": 134411188279452233}, {\"pid\": 79280, \"image\": \"python.exe\", \"created\": 134411188279725326}, {\"pid\": 58492, \"image\": \"python.exe\", \"created\": 134411188286584282}]"
+    },
+    {
+      "report": "worker-direct-console-8",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-8",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 76056, \"image\": \"python.exe\", \"created\": 134411188322768242}, {\"pid\": 32980, \"image\": \"conhost.exe\", \"created\": 134411188322876160}, {\"pid\": 60272, \"image\": \"python.exe\", \"created\": 134411188323285290}, {\"pid\": 66936, \"image\": \"python.exe\", \"created\": 134411188331798118}]"
+    },
+    {
+      "report": "worker-direct-console-8",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-9",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 72664, \"image\": \"python.exe\", \"created\": 134411188394619762}, {\"pid\": 72672, \"image\": \"conhost.exe\", \"created\": 134411188394687967}, {\"pid\": 65148, \"image\": \"python.exe\", \"created\": 134411188394971938}, {\"pid\": 49356, \"image\": \"python.exe\", \"created\": 134411188402365341}]"
+    },
+    {
+      "report": "worker-direct-console-9",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-9",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 67064, \"image\": \"python.exe\", \"created\": 134411188441916800}, {\"pid\": 7608, \"image\": \"conhost.exe\", \"created\": 134411188441983425}, {\"pid\": 79908, \"image\": \"python.exe\", \"created\": 134411188442283416}, {\"pid\": 68840, \"image\": \"python.exe\", \"created\": 134411188449134872}]"
+    },
+    {
+      "report": "worker-direct-console-9",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-10",
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 56840, \"image\": \"python.exe\", \"created\": 134411188513370838}, {\"pid\": 34692, \"image\": \"conhost.exe\", \"created\": 134411188513461644}, {\"pid\": 78288, \"image\": \"python.exe\", \"created\": 134411188513742992}, {\"pid\": 47272, \"image\": \"python.exe\", \"created\": 134411188519916937}]"
+    },
+    {
+      "report": "worker-direct-console-10",
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "report": "worker-direct-console-10",
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 80732, \"image\": \"python.exe\", \"created\": 134411188558475366}, {\"pid\": 79332, \"image\": \"conhost.exe\", \"created\": 134411188558610120}, {\"pid\": 71092, \"image\": \"python.exe\", \"created\": 134411188559016367}, {\"pid\": 58100, \"image\": \"python.exe\", \"created\": 134411188565597473}]"
+    },
+    {
+      "report": "worker-direct-console-10",
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    }
+  ],
+  "local_environment": {
+    "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "venv": true,
+    "inspected_stdlib_sha256": "92731df48729b713148f0de65cb21bbb60a2602a490abb84ab102e13a7799bb1"
+  },
+  "implementation_references": [
+    "https://github.com/python/cpython/blob/v3.12.0/Lib/multiprocessing/popen_spawn_win32.py",
+    "https://github.com/python/cpython/blob/v3.14.0/Lib/multiprocessing/popen_spawn_win32.py"
+  ],
+  "baseline_probe": {
+    "source": "a892b7eb011aff35ba5769753a45f9a0a8278079",
+    "result": {
+      "popen_pid": 81828,
+      "interpreter_pid": 77456,
+      "same_process": false,
+      "child_alive_after_stop_worker": false,
+      "venv_prefix_preserved": true,
+      "boundary": "Harmless sleeping interpreter, owned hidden subprocess, no app database or worker dispatch."
+    },
+    "scope": "Harmless hidden sleeping interpreter; no application database/worker dispatch. Popen PID differed from interpreter PID, but baseline stop_worker did terminate the child. This probe did not reproduce an orphan."
+  },
+  "verified_behavior": "On this Windows CPython venv, direct handle PID equals actual interpreter PID; active venv executable/prefix/base_prefix and FastAPI version match the parent. stop_worker leaves that held interpreter handle stopped. Real API/worker supplier verification and strict Ctrl+C assertions pass in both inherited modes. Other interpreter/platform/frozen fallbacks retain the prior selection.",
+  "ci": "Windows lane now creates a venv and includes identity cases so they are exercised there. Hosted CI/Python3.12 not run locally; local native evidence uses3.14.8.",
+  "original_failure": "Original05553ab full run remains2699 passes/31 skips/one native survivor failure. Cause unconfirmed; this process-supervision improvement does not prove a fix. Full backend/frontend/browser selections not rerun for this local-launcher change.",
+  "publication": "Local only; no push/PR/merge/deployment or primary workspace/database/credential changes. No cloud companion writes; testing stays archived.",
+  "open_gates": [
+    "Original intermittent native shutdown failure",
+    "Exact-tree hosted CI and platform/Python3.12 lanes",
+    "PostgreSQL under prior Docker access denial/no authorized endpoint",
+    "Independent security/native provenance",
+    "External business sandbox/deployment/load acceptance"
+  ],
+  "historical_restriction": "Earlier unnamed restricted checks remain pending/unverified; no expanded access or bypass."
+}

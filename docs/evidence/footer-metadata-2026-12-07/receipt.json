@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "a72d74c1e263ad1be897a37cdf3048e049498d05",
+  "application_tree": "d1b313a84760a23ddefbebd0769d9e6dbec41920",
+  "parent": "6ff65914984ae813ddd6280b5b4e0d3cde70d1c0",
+  "source_scope": "Frontend/build and full8 browser selection ran before commit with6ff6591 as HEAD plus these final UI edits. After that selection, only the footer test gained a stronger real-server recovery transition assertion; the focused1-case rerun covers the final test bytes. UI bytes stayed unchanged. The other seven scenario modules are unchanged. The new commit was not checked out during these runs.",
+  "source_files": {
+    "backend/browser_tests/test_workspace_footer.py": {
+      "checkout_sha256": "b47edf70fb358ae12bebe281a214574fe78713d48ba4e742b3da84ad76916aa7",
+      "git_sha256": "df3fb0d053f7b571b78a5b3e3804c264fbb50ce821b8c77721c0d65db6374eb9",
+      "normalized_equal": true
+    },
+    "frontend/src/WorkspaceFooter.tsx": {
+      "checkout_sha256": "a1ad6b901f7d27f0be3153cd99005a4f0a0a3e9f2e2321e216ece504a37b5092",
+      "git_sha256": "a1ad6b901f7d27f0be3153cd99005a4f0a0a3e9f2e2321e216ece504a37b5092",
+      "normalized_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "6aa7cea8da32d5632c6f6ee66993e158937d94d63b048b14ca26233c0b3b4896",
+      "git_sha256": "5985d895a53e37947fa86d3a52f95c636ee3bf2ccb058670384b4cacf4e28e1c",
+      "normalized_equal": true
+    },
+    "frontend/src/workspaceFooter.css": {
+      "checkout_sha256": "b79a1f0d91405fb36e06eda1ac6755287cc8c2dacf00fc45da368a55d755e6f4",
+      "git_sha256": "b79a1f0d91405fb36e06eda1ac6755287cc8c2dacf00fc45da368a55d755e6f4",
+      "normalized_equal": true
+    }
+  },
+  "console_package": {
+    "version": "0.16.2",
+    "checkout_sha256": "9fe911d321918e9b9ecc73232ee4d0928e7707c430071c12f3674151684cc0a2",
+    "git_sha256": "a6cc920b9bdebe7763c0e68470ad73f8c9013a00fa94c78e21300204647a5086"
+  },
+  "reports": {
+    "footer-browser-confirmed": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "footer-recovery-final": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "files": {
+    "footer-browser-confirmed.xml": "5c13d030ebb44db03f4ae4f7138a1805ea4506ff4212d0f5c85efac5d04108de",
+    "footer-browser-confirmed.log": "b3f363fc61420f83576b0b639aab5a098ce98c454c3e4a81afd953f4bc98ad23",
+    "footer-recovery-final.xml": "313a38ed2d59f3b5204bc48716a25c87cc065535a840d3221c3103b958270028",
+    "footer-recovery-final.log": "914192d0b998765b000418f37d07a01536c2ae674628eb5a10b106f2b50ebb92",
+    "footer-frontend-final.log": "439a253e9985abb305fec9fce23f1db2eb5fdd28df72a0d4b2cb986f6056844f",
+    "footer-build-final.log": "23cfed91b1a502a022abda7a91c10723566829c7543bbd2c9fee3847633cf35c",
+    "footer-mobile.png": "a85aace3aa3bfcb55233b225e1917d3c11d59625f470ff03eb239e91e4251cb2",
+    "footer-unavailable.png": "45952ea6e758d705ac70479adf58f4cfccb1ee2f2658432ccd254878314477f3",
+    "footer-version-snapshot.png": "0bfc3afc5e29ad63402ce5787ff6b93f282c5b5c185944093a14c644405e6ec6"
+  },
+  "frontend": {
+    "passed": 213,
+    "failures": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "build_completed_before_full_browser_suite": true,
+  "build_log_last_write_utc": "2026-12-07T12:47:18.170560+00:00",
+  "full_browser_suite_start": "2026-12-07T16:47:19.059024+04:00",
+  "browser_scope": "Actual disposable API with controlled overview timestamp responses: fixed valid UTC epoch checked through semantic datetime and browser-local full display; missing/string/out-of-range payloads each force valid->unavailable->valid; final footer-only rerun confirms unavailable->real API recovery. Version matches frontend package. Desktop/390px metadata visible, sidebar transition complete, no horizontal overflow/page errors/downstream effects. Existing seven workflow/history scenarios pass in full selection.",
+  "backend": "No backend runtime changes. Earlier integrated9cecca6 full result2715 passes/31 skips, native and identity passes remains historical, not rerun here. Original native failure cause remains unconfirmed.",
+  "version_scope": "Build-time console package release only; no backend release, Git revision, deployment, hosted CI or production acceptance inference.",
+  "timestamp_scope": "Last loaded server overview snapshot; not a timestamp for every page or a live freshness guarantee. Missing/invalid data is unavailable; no client-clock substitute.",
+  "publication": "Local commits/drafts only; no push/PR/merge/deployment, primary workspace/database/credential changes or cloud writes; testing companion remains archived.",
+  "remaining": [
+    "Exact integration-tree hosted CI/platforms",
+    "PostgreSQL under prior Docker access denial/no authorized endpoint",
+    "Original intermittent native failure cause/representative acceptance",
+    "Independent security/native provenance",
+    "External sandbox/deployment/load acceptance"
+  ],
+  "historical_restriction": "Earlier unnamed restricted checks remain pending/unverified; no expanded access or bypass."
+}

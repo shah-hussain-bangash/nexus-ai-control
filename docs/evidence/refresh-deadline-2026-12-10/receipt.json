@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Dubai",
+  "application_commit": "a001639614195904c47afb49f94061faf7603aa5",
+  "application_tree": "1f16d35bbc553f30451709623be0e1e5813b5d3d",
+  "parent": "e4468580a72e97197d509b3bd099bc89be755583",
+  "source_scope": "Relevant checks ran on working files before the final source commit. Six files are canonically equal to committed blobs. After build/browser checks, only the standalone API cancellation test gained an explicit populated context assertion; all219 frontend checks were rerun successfully on that final test. Runtime and browser-test bytes were unchanged. Earlier source commit548fa55 was amended to bind the final test. No claim the final commit was checked out during runs.",
+  "source_files": {
+    "backend/browser_tests/test_workspace_refresh.py": {
+      "checkout_sha256": "6b0ad8aec724cdd4754f451baad3d0442434b598c355204f075ec613f24c9d2b",
+      "git_sha256": "6b0ad8aec724cdd4754f451baad3d0442434b598c355204f075ec613f24c9d2b",
+      "normalized_equal": true
+    },
+    "frontend/src/api.ts": {
+      "checkout_sha256": "e68c0245968c8d834d53df2d5ce2c059a0636aad225442cf80e5f5b5fc5c028d",
+      "git_sha256": "dd0ec6fef562bd787f8b1aee715730d4d1902f6a369d6a2cdef1ca84db925313",
+      "normalized_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "db580532200cb6d33e34d09a4e00322b61d7c3dadb3234c9394f0b3db9d27a89",
+      "git_sha256": "b4659542db78976c461b44b451e0bd13df8b0842285b8c5a2d9c3f4025858288",
+      "normalized_equal": true
+    },
+    "frontend/src/workspaceRefresh.ts": {
+      "checkout_sha256": "3d14a11ad0b81eff46d43e4e0958769524732b9f9d0baa956d6e40fd2389b60a",
+      "git_sha256": "3d14a11ad0b81eff46d43e4e0958769524732b9f9d0baa956d6e40fd2389b60a",
+      "normalized_equal": true
+    },
+    "frontend/tests/apiCancellation.test.ts": {
+      "checkout_sha256": "d01e46625bf13e25aa92be9e3f70363eadcba7d0e1fe25dbb97b76c8c3291850",
+      "git_sha256": "d01e46625bf13e25aa92be9e3f70363eadcba7d0e1fe25dbb97b76c8c3291850",
+      "normalized_equal": true
+    },
+    "frontend/tests/workspaceRefresh.test.ts": {
+      "checkout_sha256": "fad817fff6ddc5e33600361885949858c0a51561bd55e8be645fb424279d56f3",
+      "git_sha256": "fad817fff6ddc5e33600361885949858c0a51561bd55e8be645fb424279d56f3",
+      "normalized_equal": true
+    }
+  },
+  "files": {
+    "refresh-deadline-browser.xml": "bfd7dff72670e6347a4d7df0c9c10643991aa49db86beef30f7bfa364cc0b813",
+    "refresh-deadline-browser.log": "7255adf025315c1f24770bfc734730c16ddc683771368dbbaa2a01145b9774b0",
+    "refresh-deadline-frontend.log": "aa3afeb23f9de118e2e426ba28af33f8da57520a174554595ead5954f60583bf",
+    "refresh-deadline-build.log": "82957fe9dfedfaea45018389b3227bc19afc09f4db9d087e7237e7b72a0a8cbe",
+    "refresh-deadline-recovered.png": "5ddc0ab610944c014bf102fdab8ee1c8ca3369df0aa4fca530c1f158d3bdcbc8",
+    "refresh-deadline-unavailable.png": "5eeb49a9872bb935231dd88aa2a82b09a341565cc335a640658b3e113b1262f9"
+  },
+  "frontend": {
+    "passed": 219,
+    "failed": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browser_seconds": 70.598,
+  "observed": "Controlled held registry request reaches 8000ms production deadline, browser reports cancellation, dependent view leaves loading for unavailable, healthy overview arrives, missing registry primary action withheld, manual retry recovers. No page errors or synthetic downstream effects in new case. Existing ten browser scenarios pass.",
+  "limits": [
+    "Deadline applies only to ten workspace summary reads, not writes, all paged views or the whole service",
+    "Timers require a responsive browser event loop; cancellation is best effort and does not prove server work stopped",
+    "No immediate cancellation on supersession/unmount; generation and session guards remain, pending reads bounded by own deadline",
+    "Healthy read results are committed after batch settles or reaches deadlines; not streamed progressively",
+    "Response guards are not complete schemas",
+    "Backend runtime unchanged; full historical 2715 passes/31 skips at9cecca6 not rerun",
+    "Original native failure cause unconfirmed; hosted CI/platforms, PostgreSQL, independent security/native provenance, external sandbox/deployment/load acceptance open",
+    "Earlier unnamed platform-restricted checks pending/unverified; no bypass or broader access"
+  ],
+  "publication": "Local commits/drafts only; no push/PR/merge/deployment/cloud write or primary data/schema/credential changes; testing remains archived"
+}

@@ -1,0 +1,70 @@
+# Governed execution incident runbook
+
+**Current assessed candidate:** `cf1ff882b316232a6066233a75f8246ba6114fcc`, schema 12 / console 0.16.2. [Source-bound 11-job CI, 80 browser passes, 16 local cases, 20 captures and image identities](../RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md). Native agent default reset is fixed with targeted regressions; full manual/native acceptance and both image adoption paths remain pending. Earlier dated sections retain their original source/scopes and meaning of current; follow the linked map for the newest assessment. No primary upgrade, merge, deployment or production acceptance.
+
+---
+
+**Current assessed reflow candidate:** `7d9b010ccf1f366c03af475cf9291d08a00dfe60`, schema 12/console 0.16.2. [Source-bound CI/images, 76 browser cases, 14 final local UI cases, 58 captures and explicit gates](../RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md). Narrow checkbox/reviewer overflow fixed; both images HOLD (default 58 High, experimental 187 Medium/6 Low). New scanner DB 12 December changes matching, not binary remediation by this UI patch. Earlier dated sections below retain original sources, dates, results and meaning of current; they are historical, not proof for this new whole candidate.
+
+---
+
+Scope: local synthetic pilot. Follow the access and recovery authority applicable to the affected workspace. This document does not appoint an incident commander, authorize a production restore or accept image risk. Never use a synthetic receipt as permission to change actual-account data.
+
+## Current approved-action observations — 12 December 2026
+
+Assessed source `1d4543386d4da6818c2dd55799a99fab01c95cd4`, schema 12. [Bounded independently approved bursts](../acceptance/APPROVED_PURCHASE_BURST_2026_12_12.md) verify 8/2 and 16/4 actions/worker threads, exact receiver records/audit, one unknown outcome per batch and one authoritative GET without extra purchase. These are local in-process API/MockTransport/synchronous-thread fixtures; older loopback TLS, UI and OS-worker restart records below retain their own sources/scopes. No production capacity, supervision, customer integration or incident authority is granted.
+
+An uncertain purchase can coexist with recent_execution_failures=0: after these bursts the actual receiver had 8/16 purchases, while the control plane reported 7/15 verified and one outcome_unknown. Do not close an incident from a zero failed-event counter, ready API or zero expired claims. Inspect unknown state and the original authoritative receipt. A worker claim attempt is not a remote-effect count; a request blocked during revalidation may have attempts=1 with no execution.started or adapter call, as separately checked in [restored reviewer revocation](../acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md).
+
+The approvals endpoint includes history. Select the exact pending approval/action and confirm its fingerprint/version/current authority in normal review controls; do not assume the first or only list row is eligible. The new probe's initial history-selection mistake is retained in its failed preparation report, corrected without product changes. Never mass-approve a list to clear a queue.
+
+Timings and descriptive percentiles are observations from tiny non-isolated fixtures, not paging thresholds, safe capacity or a production tail-latency/RPO/RTO commitment. Four threads did not improve per-action consumption rate here. Representative workload and deployment/identity/receiver/backup/secret acceptance still require qualified review and separate authorization. Both image holds and independent AI/accessibility/security gates remain open.
+
+## Historical bounded purchase rehearsal — 7 December 2026
+
+Use the [current purchase walkthrough](../FLAGSHIP_PURCHASE_WORKFLOW.md) and [dated evidence](../evidence/flagship-purchase-2026-12-07/README.md). A USD12,500 request uses independent exact-request approval. The reference-gateway API test simulates a lost response after commit, reopens durable components and reconciles without another write. The separate browser test replaces the OS worker process between approval and dispatch; the separate loopback HTTPS test closes a real connection after commit. These are different tests, not one external system acceptance run. Never restart the existing-account workspace to reproduce them; all fixtures own their API, worker and databases.
+
+Expected incident signals: `outcome_unknown`, one `execution.started`, one unknown event, then one authorized reconciliation event and a matching original receipt. Confirm the reference downstream count remains one and attempts remain one. A connection failure with no receipt stays unknown rather than fabricating success. The safe retry bound for these HTTP writes is zero automatic retries. Preserve the original operation, destination and audit before any human follow-up.
+
+## Detect and distinguish
+
+Use the authenticated `/v1/runtime-operations` response for the selected workspace/environment. If separately configured, `/metrics` requires the server-side `X-Nexus-Metrics-Token` header; never place it in a URL. Global metrics deliberately omit workspace/record labels and require separate custody.
+
+| Observation | Interpretation and first action |
+| --- | --- |
+| Growing `oldest_queued_action_age_seconds` with queued work | Consumption is absent or slower than arrival. Compare consecutive samples and authorized worker process/logs. API readiness does not establish worker health. |
+| `expired_executing_claims` greater than zero | A dispatch claim is past its 60-second lease. The next worker poll moves it to unknown without replay; investigate the connector ledger before any retry. |
+| `oldest_executing_action_age_seconds` grows | Measure total residence age, not exact connector service time. Check lease expiry, process status and bounded upstream timeouts. |
+| `recent_execution_failures` rises | Counts `execution.failed` audit events in the last 900 seconds, not cumulative lifetime failures. Examine safe reason/state fields and correlated action traces. |
+| Unknown action count or `recent_late_results_ignored` rises | An effect may already exist, or a stale worker returned after its claim changed. Preserve audit/connector evidence and reconcile the original operation ID. |
+| Local launcher's worker-exit message and API shutdown | The owned child worker exited. Native lifecycle tests exercise this supervisor boundary. This is not distributed heartbeat monitoring or verified alert delivery. |
+
+These are observations, not paging thresholds or accepted SLOs. No production threshold/owner is inferred. Clock changes, short sampling windows and an unavailable database can affect signals. There is no independent worker heartbeat in this milestone; an external supervisor/process check remains necessary to distinguish no demand from a dead worker.
+
+## Investigate and preserve
+
+1. Record UTC time, source/tree/image identity, schema, safe runtime signals and process state. Restrict all evidence to its workspace/environment. Keep raw logs, private configuration and records out of public issues.
+2. Preserve the original action ID, request key, immutable payload/policy/destination binding, independent approval and correlated audit sequence. Do not edit database rows to manufacture success or to reset a claim.
+3. Check `execution.started`, `execution.lease_expired`, `execution.late_result_ignored`, result and reconciliation events. A late response is recorded without replacing recovered/reconciled state. The lease is not a remote transaction abort.
+4. Query the authorized connector's original operation lookup using the reviewed binding and organization. Missing, mismatched or unavailable lookup remains unknown; absence is not permission to repeat a possibly committed purchase.
+5. If a process failed, preserve its safe error output before restarting only the owned local process. Do not stop unrelated host services to free a port or memory. A ready API alone is insufficient evidence of resumed dispatch.
+
+## Recover conservatively
+
+- For queued/awaiting-review workflow cancellation, use version-bound workflow controls. Confirm no connector effect and inspect cancellation audit. Cancellation after dispatch cannot reverse an external operation; cancelling/unknown work requires investigation and reconciliation.
+- For an uncertain effect, use `/v1/actions/{id}/reconcile` with an authorized operator session and CSRF token. A matching authoritative result may verify the original action. This endpoint does not resubmit it. Preserve mismatches and repeat lookup only when justified.
+- Revoked grants, requester/environment access, altered payload, expired approval or stale policy block dispatch. Restore authorization only through reviewed normal controls; do not bypass it for incident convenience.
+- Restart from durable rows using the same compatible source/schema and reviewed connector. Confirm no extra connector ledger entry after restart/reconciliation. There is no general exactly-once guarantee across an arbitrary remote system.
+- Restoration of actual records requires separate authorization, protected backup/key custody, an isolated destination and matched-version rollback planning. Current accepted recovery scope remains synthetic. Never overwrite an active database as an incident shortcut.
+
+## Close with evidence
+
+Record expected/observed outcomes, authoritative effect count, audit continuity, source/image/schema, timestamps, failures/skips and residual uncertainty. Link the incident-specific receipt and follow-up change. Leave unverified customer impact, actual backup custody, alert delivery and organizational risk acceptance explicitly open.
+
+Reproducible development evidence: `scripts/measure_governed_workload.py`, `scripts/verify_governed_image.py`, `backend/tests/test_execution_completion_fence.py`, `test_execution_operational_evidence.py`, `test_durable.py`, `test_local_runtime.py` and `test_windows_local_shutdown.py`. See the [dated case study](../case-study/security-execution-2026-12-04.md).
+
+## SQLite path follow-up — 12 December 2026
+
+[SQLite path review](../acceptance/SQLITE_PATH_REVIEW_2026_12_12.md) binds three existing High matches to fresh official vendor rows and unchanged assessed source `cf1ff882b316232a6066233a75f8246ba6114fcc`. Two benign host observations pass on SQLite 3.50.4; the image uses 3.46.1 and Docker permission denial blocks exact-image tracing. Static source inventory/negative host indicators are not native unreachability, supported remediation or VEX/risk acceptance. All three matches remain OPEN; both image holds remain. Initial preflight/test failures and unexecuted/blocked scopes are retained.
+
+Database snapshots remain native parser inputs. Checksums/authentication do not substitute for vendor fixes or trust review. This follow-up inspected only owned synthetic files; actual records and exact-image/native investigation require their separate authorized isolated scope.

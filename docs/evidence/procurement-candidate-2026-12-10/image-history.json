@@ -1,0 +1,100 @@
+{
+  "scope": "Historical PR118 only; not the current image. Artifact digests are API metadata, not locally recomputed archive hashes.",
+  "default": {
+    "source_revision": "1935cc4c96b16114d6fc264a7c1752558860744e",
+    "local_image_id": "sha256:ec8485f0bb55dea75ed6e80801dd2fa868ddb821d6226106ee98b634d3752701",
+    "smoke_test": "passed",
+    "scan_policy": "fail on Critical; report High and below without risk acceptance",
+    "critical_gate_passed": true,
+    "packages": 123,
+    "matches_by_severity": {
+      "High": 55,
+      "Low": 15,
+      "Medium": 75,
+      "Negligible": 55
+    },
+    "sbom_sha256": "397d9a08a1437e6607a430e7c09755af14ed57b62ff617ceeb02c77a9f49be43",
+    "scan_sha256": "499c47bd6078ca872ac0858c8ba87c96218db1a607651b39a601603257b87780",
+    "inventory_tool": {
+      "name": "syft",
+      "version": "1.57.2"
+    },
+    "scanner": {
+      "name": "grype",
+      "version": "0.122.1"
+    },
+    "scanner_database": {
+      "schemaVersion": "v6.1.10",
+      "built": "2026-12-07T06:29:24Z",
+      "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-07T00:24:14Z_1796624964.tar.zst?checksum=sha256%3A78c2acbe4df16b06bb03f7803e072cd852fcbfc24024b961954e92a123455205",
+      "valid": true
+    },
+    "image_inventory_identity": {
+      "imageID": "sha256:e8cab822e08992a1603a6c4c40a0675c602da98ce784dad47e0a8f691fb80c36",
+      "manifestDigest": "sha256:8defb9e49f146ea1d4c99b2467d1041fa6c835be3f7746f5f720ee366eeed3a1",
+      "repoDigests": [
+        "nexus-pilot-smoke@sha256:ec8485f0bb55dea75ed6e80801dd2fa868ddb821d6226106ee98b634d3752701"
+      ]
+    }
+  },
+  "experimental": {
+    "passed": true,
+    "source_revision": "1935cc4c96b16114d6fc264a7c1752558860744e",
+    "local_image_id": "sha256:f88fec099a91652807b1b047a13c34645ff1a7b849928272e6421ba51743951d",
+    "stages": {
+      "build": true,
+      "governed_api": true,
+      "runtime_native_recovery": true,
+      "inventory_and_scan": true
+    },
+    "failure": null,
+    "matches_by_severity": {
+      "Low": 6,
+      "Medium": 189
+    },
+    "owned_container_cleanup_verified": true,
+    "owned_image_tag_cleanup_verified": true
+  },
+  "artifact_metadata": [
+    {
+      "id": 16039902081,
+      "name": "candidate-image-evidence",
+      "size_in_bytes": 1037372,
+      "url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/artifacts/16039902081",
+      "archive_download_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/artifacts/16039902081/zip",
+      "expired": false,
+      "created_at": "2026-12-07T07:49:48Z",
+      "expires_at": "2027-03-07T07:47:18Z",
+      "updated_at": "2026-12-07T07:49:48Z",
+      "digest": "sha256:59b6edef9c8c944c87e3c6f8eec8e38ad1ed87d9eaaac7ce52747ae375ae3e5b",
+      "workflow_run": {
+        "id": 47774681432,
+        "repository_id": 1462469625,
+        "head_repository_id": 1462469625,
+        "head_branch": "codex/flagship-procurement-20261207",
+        "head_sha": "624c4108751a5996d9b862e213bf625ebe1294a1"
+      }
+    },
+    {
+      "id": 16040082536,
+      "name": "pilot-image-evidence",
+      "size_in_bytes": 1036483,
+      "url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/artifacts/16040082536",
+      "archive_download_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/artifacts/16040082536/zip",
+      "expired": false,
+      "created_at": "2026-12-07T07:49:30Z",
+      "expires_at": "2027-03-07T07:47:18Z",
+      "updated_at": "2026-12-07T07:49:30Z",
+      "digest": "sha256:d3dc1a5231b00a2396787099872ecd290e3644515657f9e6b5894b38e8cb09fd",
+      "workflow_run": {
+        "id": 47774681432,
+        "repository_id": 1462469625,
+        "head_repository_id": 1462469625,
+        "head_branch": "codex/flagship-procurement-20261207",
+        "head_sha": "624c4108751a5996d9b862e213bf625ebe1294a1"
+      }
+    }
+  ],
+  "experimental_database": "Not available in fetched summary logs; raw archive file reference materialized but local byte retrieval failed.",
+  "main_rechecked": "1497dbc58aa9e571400b753679ba149e14e9ec54"
+}

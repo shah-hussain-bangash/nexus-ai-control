@@ -102,13 +102,21 @@ PY
 if [[ -n "${NEXUS_IMAGE_EVIDENCE_DIR:-}" ]]; then
     evidence="$NEXUS_IMAGE_EVIDENCE_DIR"
     mkdir "$evidence"
+    python3 scripts/verify_governed_image.py --image "$image" \
+        --output "$evidence/governed-image-acceptance.json"
     "${NEXUS_SYFT:-syft}" "docker:$image" -o "json=$evidence/sbom.syft.json" \
         -o "spdx-json=$evidence/sbom.spdx.json"
     "${NEXUS_GRYPE:-grype}" "sbom:$evidence/sbom.syft.json" -o json > "$evidence/vulnerabilities.json"
+    # Collect facts before cleanup removes this exact image. This is not a VEX or risk disposition.
+    python3 scripts/collect_image_applicability.py --image "$image" \
+        --sbom "$evidence/sbom.syft.json" --scan "$evidence/vulnerabilities.json" \
+        --source-revision "$(git rev-parse HEAD)" --source-tree "$(git rev-parse HEAD^{tree})" \
+        --output "$evidence/runtime-applicability.json"
     image_id="$(docker image inspect "$image" --format '{{.Id}}')"
     revision="$(git rev-parse HEAD)"
     python3 - "$evidence" "$image_id" "$revision" <<'PY'
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -120,16 +128,33 @@ packages = sbom["artifacts"]
 assert any(package["name"].lower() == "fastapi" and package["type"] == "python"
            for package in packages), "Expected FastAPI in the image package inventory."
 scan = json.loads((destination / "vulnerabilities.json").read_text())
+runtime = json.loads((destination / "runtime-applicability.json").read_text())
+assert runtime["collected"] and runtime["owned_container_cleanup_verified"]
+assert runtime["docker_inspect_id"] == sys.argv[2] and runtime["source_revision"] == sys.argv[3]
+assert runtime["sbom_sha256"] == hashlib.sha256((destination / "sbom.syft.json").read_bytes()).hexdigest()
+assert runtime["scan_sha256"] == hashlib.sha256((destination / "vulnerabilities.json").read_bytes()).hexdigest()
 counts = Counter(match["vulnerability"]["severity"] for match in scan["matches"])
 receipt = {
     "source_revision": sys.argv[3],
     "local_image_id": sys.argv[2],
     "smoke_test": "passed",
-    "scan_policy": "report-only",
+    "scan_policy": "fail on Critical; report High and below without risk acceptance",
+    "critical_gate_passed": counts["Critical"] == 0,
     "packages": len(packages),
     "matches_by_severity": dict(sorted(counts.items())),
+    "sbom_sha256": hashlib.sha256((destination / "sbom.syft.json").read_bytes()).hexdigest(),
+    "scan_sha256": hashlib.sha256((destination / "vulnerabilities.json").read_bytes()).hexdigest(),
+    "inventory_tool": {key: sbom["descriptor"].get(key) for key in ("name", "version")},
+    "scanner": {key: scan["descriptor"].get(key) for key in ("name", "version")},
+    "scanner_database": {key: scan["descriptor"].get("db", {}).get("status", {}).get(key)
+                         for key in ("schemaVersion", "built", "from", "valid")},
+    "image_inventory_identity": {key: sbom.get("source", {}).get("metadata", {}).get(key)
+                                 for key in ("imageID", "manifestDigest", "repoDigests")},
+    "runtime_applicability_sha256": hashlib.sha256((destination / "runtime-applicability.json").read_bytes()).hexdigest(),
 }
 (destination / "build-evidence.json").write_text(json.dumps(receipt, indent=2) + "\n")
 print(json.dumps(receipt))
+if not receipt["critical_gate_passed"]:
+    raise SystemExit("Critical image findings require remediation or an explicit reviewed policy change; no findings were suppressed.")
 PY
 fi

@@ -1,0 +1,29 @@
+{
+  "application_source": "1d4543386d4da6818c2dd55799a99fab01c95cd4",
+  "previous_documentation_checkout": "6ec9c7a53d8e6af180840f9e6b543ff8e914fd33",
+  "security_evidence_commit": "46c3017a495a35886a4b4c538b97b648c37f5758",
+  "security_packet_path": "projects/nexus-ai-control/evidence/procurement-encrypted-recovery-1d45433-2026-12-12",
+  "security_manifest_sha256": "80303cac206f61a88d637fd34dadd684c4f28919cec115016ee0d4e38302bb5f",
+  "security_packet_hashes": 10,
+  "canonical_markdown_sha256": {
+    "README.md": "73bcdafac215f215adf325db6fcf90b87a9c33c6d444d551110ad1d52184d2de",
+    "docs/README.md": "9fae11061912dd284c8df0bc731f76d01ebef0c7a606cb912a2c36ebe02ca328",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "58164936cc223dbb92189977dd18fe6c9e998506b3a3a1f2a9522cd86812227f",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "f2d2d7d0d93b5bb7261338744de65ff25457ef8bb1da7e6461d8e18e11b8f3fa",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_12_IMAGE_APPLICABILITY.md": "aa08294fd25bcabf9212ae892c6c5495213f552a634873957bfaca7c3a82abcc",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "15ea067f5af2a5f86dff9b43609a994ad14617bc11e78fd5f9d66a5fd1f8086c",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "5049e04f742066f719849531b4608d386e830534e1bd2eb5ccbc7d413787312f",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "26bfe4a641618be4d7b4854a646541dd4a158c20e4c5b358e9129a85fa73254f",
+    "docs/acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md": "a06f6b915c69a0483035a23bede89c050b28260608a9b12a2d94d52f521ff717",
+    "docs/acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md": "f876369b2ec944e11d8a2ba4c285aef393459a24c913e0fba7b52560b25a32a6"
+  },
+  "markdown_links_checked": 227,
+  "link_scope": "Local file targets/URL syntax; not HTTP, anchor or rendered-page crawl.",
+  "new_local_cases": 3,
+  "failures_errors_skips": 0,
+  "preparatory_runs_overlap": true,
+  "existing_ci_run": 48935705744,
+  "existing_ci_jobs": 11,
+  "existing_hosted_browser_cases": 68,
+  "scope": "Purchase-specific encrypted-copy recovery at unchanged assessed source. No new runtime/CI/image/native assessment, real network/TLS/UI/OS restart or production recovery/RPO/RTO. Earlier canonical file receipts retain original publication hashes."
+}

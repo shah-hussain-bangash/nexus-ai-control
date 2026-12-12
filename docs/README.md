@@ -1,21 +1,29 @@
-# Current documentation — 0.16.2 candidate
+# NEXUS procurement documentation
 
-- [Enterprise architecture](ENTERPRISE_ARCHITECTURE.md) maps trust boundaries, runtime code, tests and pilot acceptance evidence.
+Assessed product source **cf1ff882b316232a6066233a75f8246ba6114fcc**, schema 12 / console 0.16.2. [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md) binds the case study, CI, screenshots, dependencies and both image identities to this source. Later documentation commits are not new product tests, images or scans.
 
-- `PHASE_1_RUNTIME_ACCESS.md`: current staging access enforcement, worker fences, limitations and code-only update from 0.16.1.
+**Adoption HOLD for both images.** Default: 58 High / 68 Medium / 12 Low / 55 Negligible. Experimental: 187 Medium / 6 Low. No suppression, accepted risk or production acceptance. Current source-specific CI has 11 successful jobs and 80 browser passes; its exact skips and measurement scopes remain in the release map.
 
-- `PHASE_1_ENVIRONMENT_FOUNDATION.md`: current environment foundation, schema 9 migration, and maintenance plan. Existing 0.16.0 reports below are historical.
+## Start here
 
-- `PRODUCTION_GAPS_0_16_0.md`: detailed implemented boundaries and remaining software.
-- `PRODUCTION_ROADMAP.md` / `PRODUCTION_WORKSTREAMS.json`: current source delivery states, generated from `backend/nexus/readiness.py`.
-- `FUNCTION_IMPLEMENTATION_MAP_0_16_0.csv`: every planned function and its actual runtime boundary.
-- `IMPLEMENTATION_REPORT.md` / `UPGRADE_0_16_0.md`: release behavior and upgrade instructions; schema 8.
-- `HYBRID_RETRIEVAL_0_16_0.md`: ACL-first local LSA/BM25 search and remaining vector/answer-quality work.
-- `IDENTITY_LIFECYCLE_0_16_0.md`: member administration and remaining identity lifecycle work.
-- `PHASE_0_BASELINE.md`: baseline stabilization work, validation and open findings.
-- `VERIFICATION.json`: historical verification for the original 0.16.0 release.
-- Root `CURSOR_VERIFICATION.json`: historical verification of the initial Windows package.
+| Need | Record | Scope |
+| --- | --- | --- |
+| Run the demo | [Repository README](../README.md) | Fresh isolated checkout; synthetic procurement, no primary upgrade |
+| Understand the engineering | [Case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Architecture](ENTERPRISE_ARCHITECTURE.md) | Authority, durable execution, remote reconciliation and trade-offs |
+| Review the release | [Source, CI and image evidence](RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md) | One assessed source; default and experimental digests remain separate |
+| Verify procurement behavior | [Workflow and reproduction](FLAGSHIP_PURCHASE_WORKFLOW.md) | Requester, independent approvals, queued execution, stored synthetic effects and audit |
+| Operate or recover locally | [Incident runbook](operations/governed-execution-incident-runbook.md) · [Recovery acceptance](acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md) | Unknown outcomes require authoritative status; dated disposable-state observations are not production RPO/RTO |
+| Review image findings | [Image triage](acceptance/IMAGE_VULNERABILITY_TRIAGE.md) · [SQLite path review](acceptance/SQLITE_PATH_REVIEW_2026_12_12.md) | Findings remain open; host SQLite 3.50.4 is not image SQLite 3.46.1; exact-image follow-up blocked by Docker access |
+| Review UI evidence | [Accessibility acceptance](acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md) · [Current captures](evidence/native-agent-fix-cf1ff88-captures-2026-12-12/receipt.json) | Automated native-selection regression verified; qualified manual/native-picker, full contrast/focus and screen-reader acceptance pending |
+| Review actual AI measurements | [AI replay acceptance](acceptance/AI_REPLAY_ACCEPTANCE_2026_12_12.md) | Six actual outputs measured at earlier 1d45433; independent English–Arabic reference/answer review pending; no new quality score |
+| Review measured load limits | [Approved purchase bursts](acceptance/APPROVED_PURCHASE_BURST_2026_12_12.md) | Earlier bounded 8/2 and 16/4 synthetic observations at 1d45433, not production capacity |
+| Understand remaining scope | [Production roadmap](PRODUCTION_ROADMAP.md) | Implemented behavior and pending acceptance; the 216-function catalogue is design scope |
+| Review companion testing proposal | [NEXUS testing update](companion-updates/testing-procurement-409cf90-draft.md) | Proposal stays in this repository while testing remains archived |
 
-Older numbered release documents and archived reports remain historical evidence.
-Current machine-readable workstream states are checked against the API definitions in CI.
-The 216 design definitions remain separate from runtime implementation and production acceptance.
+## Release decisions
+
+Supported image remediation and qualified security/native review, independent bilingual review, full accessibility and authorized customer sandbox/real identity-provider/managed-secret/cloud/production acceptance remain pending. Older PRs remain open and unmerged; supersession follows coherent candidate review. [Application draft PR120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) · [Security draft PR2](https://github.com/shah-hussain-bangash/ai-security-governance/pull/2).
+
+## Historical records
+
+[Complete prior index through 12 December 2026](DOCUMENTATION_INDEX_HISTORY_2026_12_12.md) preserves all dated entries and links. Historical references to current/latest apply only to their original revision and date. Their tests, scans, model runs and receipts are not transferred to the current candidate. Primary installation/schema/state/settings/services and other-project drafts remain unchanged. No merge, deployment or paid resource is authorized.

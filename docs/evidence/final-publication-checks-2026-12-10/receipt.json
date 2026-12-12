@@ -1,0 +1,64 @@
+{
+  "checked_at_utc": "2026-12-10T13:59:06.518234+00:00",
+  "assessed_application_source": "409cf909b45505c3028e57ade63c28e815c6a32c",
+  "actual_ci_checkout": "952e2d825e3da0154e4bebfb84565f2139e61e07",
+  "tree": "fce31db6167a306ee01e591927ba5c735f70657b",
+  "base_review_head": "8bb5eb6c98b49df2d6abfbb61ece2abc15c10dd9",
+  "security_evidence_commit": "f56500da36e15850644b8383b7653b091543609d",
+  "markdown_files": 15,
+  "markdown_links_checked": 170,
+  "canonical_markdown_sha256": {
+    "README.md": "13c3f6bff1910ef055f4dcef690b951649df686e0a3c8f72ca03016c52b948dc",
+    "docs/DIALOG_DISCLOSURE_CONTRAST_2026_12_10.md": "e1edcc8f2e5b4bb9d777cad45a59e889a32339e9f95cc9c031372b34b934a0eb",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "c055e46c66831831d98f82168a8eedbc1c56b0223fd46adf8f4d210447baf6a4",
+    "docs/LOCAL_PILOT_ACCEPTANCE.md": "f5a1f5a56d69f7c2a343bcd94be28991b51c4b165dcd148a0cc54ed321e0c4bf",
+    "docs/NATIVE_PILLOW_INVENTORY_2026_12_10.md": "5c036f9888078e2322537f6f01151b18c5c59fecf13f4fbe837a6c3246a76db2",
+    "docs/PRODUCTION_ACCEPTANCE.md": "df9efffd04b04cc520ee67897e61e5784a1fa16798f70dd8cc678f7ab08eb880",
+    "docs/README.md": "855f5af4c18b80e55896cffc24cdeee3ae809e8a1602235ed566ca724ace8237",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_10.md": "d6ab9f4cb6ee787da0b4156c513aa9af4695f44c47fabcab381e04d96e8a0a0b",
+    "docs/REVIEWER_CONTROL_CONTRAST_2026_12_10.md": "89c703cd61dda7ae21b9345a49d175c8ca73a0ade8341db608775245ddd252ce",
+    "docs/UI_ACCEPTANCE_CHECKLIST.md": "d4599f10e4f473763e05a407c2248e27f4d319f17e39a52f82ec8ce7f50057dc",
+    "docs/acceptance/IMAGE_RECONCILIATION_2026_12_10.md": "1b4fbefc4e54bc3d1470de30b814b87e4c996f64cf55153b5547bb5cbba126b8",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "6c07070a7b59516167f9830e4f9bfc6aa4c34375da7dd74a425e9123b85f0b14",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "0b65fe74ca012d04c12b4e31bc822c6dbe32d60802d3e5b4516d331c51de3dde",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "5fb5f10de38cdd4d0a0d7ec98dc5ba37f475241b900111273a8bf3e7e3fb7d3b",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "56d31d5bd694a6c811d9c2ab7ccbd614af43471ac240ca7979cffbc7a7a3731e"
+  },
+  "roadmap": {
+    "result": "pass",
+    "log_sha256": "9241a7eb6e659b973a6f13ca8d3ef6d19234939895dc4af4622c546433f3b01f",
+    "earlier_attempt": "Default Python lacked SQLAlchemy and stopped at import before checking the roadmap. Retried with the existing trusted project test environment; no installation or dependency upgrade."
+  },
+  "immutable_source_subtrees": {
+    "backend": "96dcb700da02a3daf1c70e9e36d4ad18c938a050",
+    "frontend": "310b135a52b6a7a25b2a9fcc50ed65299914e890",
+    "scripts": "f9143fbd6568b38bc62185aa0e97911ea33e2603",
+    ".github/workflows": "809b8d89aef764f2c08996f1987e34fed017e965"
+  },
+  "source_log_lines_verified": 11,
+  "artifact_archives_rehashed": 7,
+  "raw_junit_reports": 6,
+  "all_hosted_jobs_passed": 11,
+  "compatibility_review": {
+    "mains": {
+      "nexus-ai-control": "1497dbc58aa9e571400b753679ba149e14e9ec54",
+      "ai-security-governance": "e01782d6e14e4af3c3a184c5641e76a3156c52de",
+      "ai-testing-prompts": "28d2f419546468062041ec2dbb4e8e32ce30ff95"
+    },
+    "older_prs_open_unmerged": true,
+    "testing_archived": true,
+    "stack_ancestry": {
+      "c0dd93040204119af3904840230f1e43068b8dd3": true,
+      "4e42cadb8219655db92ef929a462491f11832a0f": true,
+      "624c4108751a5996d9b862e213bf625ebe1294a1": true
+    },
+    "pr119_regression_port": {
+      "canonical_test_sha256": "1fb9ffcfdf97aa5a5741e8dcb337c15deb3dccefb8e80481f228a5798769d34b",
+      "matches_original": true,
+      "runtime_preserved_from_integrated_1b8ea07": true
+    },
+    "source_resolution_note": "Independent PR119 commit is not in local ancestry; original immutable GitHub file was compared to the integrated canonical bytes and matched."
+  },
+  "documentation_guard_correction": "Link check caught a narrow screenshot filename absent from the final capture set. Case study now uses the actual final-source narrow purchase image with a matching caption; no older screenshot was relabelled.",
+  "scope": "Final NEXUS Markdown/artifact publication only, not a new whole-tree application/image test of the later review commit. Frozen application source above owns all CI/image claims. Screenshots are fresh on that clean source; historical model/load evidence keeps its original scope. Independent/security/native/bilingual/accessibility and external customer/production gates remain open. No merge, primary upgrade or deployment."
+}
