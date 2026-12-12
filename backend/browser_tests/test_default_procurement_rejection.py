@@ -36,8 +36,14 @@ def wait_read(factory,predicate):
     raise AssertionError('Owned worker did not reach the expected persisted checkpoint')
 
 
+def assert_dialog_reflows(dialog):
+    state=dialog.evaluate("""el=>{const r=el.getBoundingClientRect();return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,left:r.left,right:r.right,clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,surfaces:[...el.querySelectorAll('.dialog-body,.ops-dialog-body,form,.review-controls')].filter(x=>x.clientWidth>0).map(x=>({clientWidth:x.clientWidth,scrollWidth:x.scrollWidth}))}}""")
+    assert state['documentWidth']<=state['viewport']+1 and state['left']>=-1 and state['right']<=state['viewport']+1,state
+    assert state['scrollWidth']<=state['clientWidth']+1 and all(s['scrollWidth']<=s['clientWidth']+1 for s in state['surfaces']),state
+
+
 @pytest.mark.parametrize('theme',['light','dark'])
-@pytest.mark.parametrize('width',[390,1440])
+@pytest.mark.parametrize('width',[320,390,1440])
 @pytest.mark.parametrize('outcome',['reject_workflow','reject_purchase'])
 def test_default_supervised_rejection(workspace,width,theme,outcome,record_testsuite_property):
     origin,password,ledger,_,_=workspace
@@ -61,6 +67,7 @@ def test_default_supervised_rejection(workspace,width,theme,outcome,record_tests
         form.get_by_label('Amount USD',exact=True).fill('12500.00')
         form.get_by_role('textbox',name='Purchase purpose',exact=True).fill(purpose)
         expect(form).to_contain_text('Supplier lookup → independent workflow review')
+        assert_dialog_reflows(form)
         capture_evidence(owner,prefix+'-create.png')
         with owner.expect_response(lambda r:r.url==origin+'/v1/agent-runs' and r.request.method=='POST') as created:
             form.get_by_role('button',name='Create and queue run',exact=True).click()
@@ -89,6 +96,7 @@ def test_default_supervised_rejection(workspace,width,theme,outcome,record_tests
         rdetail.get_by_role('button',name=decision_button,exact=True).click()
         review=reviewer.get_by_role('dialog')
         review.get_by_label('Operator / decision note',exact=True).fill('Independent workflow '+workflow_decision+' for synthetic rejection acceptance.')
+        assert_dialog_reflows(review)
         capture_evidence(reviewer,prefix+'-workflow-review.png')
         with reviewer.expect_response(lambda r:r.url==origin+'/v1/agent-runs/'+rid+'/decision') as decided:
             review.get_by_role('button',name='Confirm '+workflow_decision,exact=True).click()
@@ -104,6 +112,7 @@ def test_default_supervised_rejection(workspace,width,theme,outcome,record_tests
             reviewer.get_by_role('button',name='Review request',exact=True).click()
             expect(reviewer.get_by_text('Immutable SHA-256 fingerprint',exact=True)).to_be_visible()
             reviewer.locator('textarea[name="comment"]').fill('Independent rejection of this exact synthetic USD purchase.')
+            assert_dialog_reflows(reviewer.get_by_role('dialog',name='Review requested action',exact=True))
             capture_evidence(reviewer,prefix+'-business-review.png')
             with reviewer.expect_response(lambda r:r.url.endswith('/decision') and '/approvals/' in r.url) as rejected:
                 reviewer.get_by_role('button',name='Reject',exact=True).click()

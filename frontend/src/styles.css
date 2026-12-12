@@ -1933,6 +1933,7 @@ pre {
 }
 .review-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 9px;
   justify-content: flex-end;
 }
@@ -2789,7 +2790,7 @@ pre {
     font-size: 14px;
   }
   .review-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
   .dialog-head {
