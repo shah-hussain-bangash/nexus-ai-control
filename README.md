@@ -25,6 +25,8 @@ A separate document workflow answers from authorized excerpts and withholds save
 
 [58 current source/asset-bound captures](docs/evidence/procurement-reflow-7d9b010-completion-captures-2026-12-12/receipt.json): 20 completion, [16 narrow journeys](docs/evidence/procurement-reflow-7d9b010-narrow-captures-2026-12-12/receipt.json), [18 rejections](docs/evidence/procurement-reflow-7d9b010-rejection-captures-2026-12-12/receipt.json) and [four checkbox controls](docs/evidence/procurement-reflow-7d9b010-checkbox-captures-2026-12-12/receipt.json). Six selected final visual reviews record viewport limits; not manual review of all captures. Five failed preparation/control reports and one passing precursor remain separate. Existing build-size warning remains. CI/local cases must not be summed into unique operations.
 
+[Additional complete keyboard route](docs/acceptance/COMPLETE_KEYBOARD_ROUTE_2026_12_12.md): two current-source automated 320px light/dark completions now include local sign-in, navigation and both approvals using keyboard input only. Initial 1-pass/1-failure preparation and 16 new captures retain visual limits. Product/CI/image identities are unchanged; full human keyboard and screen-reader acceptance remains pending.
+
 ## Architecture and trade-offs
 
 ```mermaid
