@@ -1,0 +1,26 @@
+{
+  "application_source": "1d4543386d4da6818c2dd55799a99fab01c95cd4",
+  "security_evidence_commit": "d28f2a432c3aeedcb430fe8c536a8928fefe50b2",
+  "security_manifest_sha256": "d7eb26383865846fd805831487dcec0a297dd30d7c864a7514ab68d35a417cfb",
+  "security_artifact_hashes": 37,
+  "canonical_markdown_sha256": {
+    "README.md": "7fc8ab4f0530abb5291312b95fa2786399416d809a8ff44abe411d7b28547a00",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "ec6007986c6b8abdcd99ce7e5410919b643b677d56a4b2dae58f0a091a9932db",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_12_IMAGE_APPLICABILITY.md": "f7190f8784a1c0688313d9bd891909f00cb350927d119810a68ca70fa9adfe46",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "fc6d3c14ba0a0e9c1aa0efa521acad2a147df4fa2d33c9d673f67844e4e0ad23",
+    "docs/README.md": "25d4bf2925c64f8b266932672d2e781fbf3fe191f82e085119d3102a86f7c6a1",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "27236d63a9b40c8356595ddb34180e04d131716acdf8eee0e8f7e6baa9fdf414",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "a1416a5865808a3509ab6187ab85f745f907ea1713cb28ffa17ba01ed4d8cae7",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "26bfe4a641618be4d7b4854a646541dd4a158c20e4c5b358e9129a85fa73254f"
+  },
+  "markdown_links_checked": 182,
+  "link_scope": "Local targets/URL syntax, not full HTTP/rendered-anchor crawl.",
+  "local_controls": 18,
+  "local_completion_cases": 4,
+  "local_rejection_samples": 2,
+  "rejection_deselected_not_skipped": 6,
+  "current_captures": 29,
+  "selected_visual_reviews": 4,
+  "runtime_subtrees_preserved_from_assessed_source": 5,
+  "scope": "Exact-source CI/image facts and complete default local workflow, not security disposition or production acceptance."
+}
