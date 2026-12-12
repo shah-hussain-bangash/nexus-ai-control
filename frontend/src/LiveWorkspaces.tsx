@@ -101,9 +101,13 @@ export function DurableExecution({
     canReview = me.permissions?.includes("approve"),
     run = rows.find((r) => r.id === selected) || rows[0],
     agents = (data.agents || []).filter((a: Row) => a.status === "active");
+  const agentDefaultApplied = useRef(false);
   useEffect(() => {
-    if (!agent && agents.length) setAgent(agents[0].id);
-  }, [data.agents, agent]);
+    if (!agentDefaultApplied.current && agents.length) {
+      agentDefaultApplied.current = true;
+      setAgent((current) => current || agents[0].id);
+    }
+  }, [data.agents]);
   async function load(force = true) {
     const epoch = listRequests.current.start(force);
     if (epoch === null) return;
