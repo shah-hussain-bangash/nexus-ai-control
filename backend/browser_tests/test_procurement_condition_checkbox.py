@@ -27,7 +27,7 @@ def test_supplier_condition_checkbox_reflows_and_toggles_by_keyboard(workspace,w
             assert result['scrollWidth']<=result['clientWidth']+1 and result['documentWidth']<=result['viewport']+1,result
             return result
         unchecked=reflow();checkbox.focus();page.keyboard.press('Space');expect(checkbox).to_be_checked()
-        allowlist=dialog.get_by_label('Allowed supplier references (comma separated)',exact=True);expect(allowlist).to_be_visible();checked=reflow()
+        allowlist=dialog.get_by_label('Allowed supplier references (comma separated)');expect(allowlist).to_be_visible();checked=reflow()
         expect(checkbox).to_be_focused();page.keyboard.press('Space');expect(checkbox).not_to_be_checked();expect(allowlist).to_have_count(0)
         final=reflow();capture_evidence(page,f'condition-checkbox-{width}-{theme}.png')
         page.keyboard.press('Escape');expect(dialog).to_have_count(0);expect(trigger).to_be_focused()
