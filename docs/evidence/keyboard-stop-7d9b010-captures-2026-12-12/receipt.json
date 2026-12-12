@@ -1,0 +1,36 @@
+{
+  "application_source": "7d9b010ccf1f366c03af475cf9291d08a00dfe60",
+  "executed_documentation_checkout": "ca75a11237a081e34ffda2d6d9bf4d4c356b202d",
+  "production_assets_sha256": {
+    "index.html": "1ac4fe173b15db8a4db637485d3ad4729e007b7407216e808a870d62cbe1c276",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-CKB9-H-7.js": "b1352110ab769efdc1e478e27dc9d2b8cae81bf80af1646517c712e9edadf80a",
+    "assets/EnvironmentSetupPanel-Ba2kyhRi.js": "1cfa43aa22c12cc5c4929e54be3cc223fc28ca5388c12614d21da40231962c0e",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-p2mbGCYJ.css": "2e5cec29ad5fa8751925d5d59a73aad14b8f99cc2637164d57b8b4c40951f515",
+    "assets/index-pGAiwr4Z.js": "e2d8bbfd361d03c21ac90f50f7aef5cf389a3229aca1d0267026f8eff1f0e292",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-D74gkq6q.js": "21953c6ea5941e2e184445dd9db88a7166f9d99ea7caa12f724ffe8b9f4f54ba",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-BklfQDGg.js": "2c7896dee20ef00779a7eb37a3e6ae2ab02409088ff02fa1a6700dbfcdf205b5",
+    "assets/RetrievalQuality-soyW_kGZ.js": "cff447316fc151ebdf5d1c28270bfbf1e6ac4ac2f4535899af3a54169cad5cf8",
+    "assets/RuntimeOperations-BvBlfU1L.js": "78ea0ffd04a3db3489c8b40ae4f9953946ada60fb041129851f2c1f7a24d13e4"
+  },
+  "files_sha256": {
+    "keyboard-stop-reject_workflow-320-light-final.png": "ea71232dab5f7171be8cf8c5afe331e8c6756daf80b2e22f02d2c1b94a6972ed",
+    "keyboard-stop-reject_workflow-320-light-workflow-review.png": "9931c627b0d922a6c190055827f6809b755be3fc13296673d8eec9a6e4ae2f18",
+    "keyboard-stop-reject_workflow-320-dark-final.png": "649396540426412da32d0b9e7bcd0ad254fd5b0fb5ee582827e2c258d4f22f8a",
+    "keyboard-stop-reject_workflow-320-dark-workflow-review.png": "b447126c06ff9c25e8e3f215d22a35b1f68030d04d8da639f3d5541a895b00b7",
+    "keyboard-stop-reject_purchase-320-light-final.png": "337234a75c432ecffe8270cd105a60052c7dbb24bbf88187797a876134bf23b8",
+    "keyboard-stop-reject_purchase-320-light-business-review.png": "16c6742a9efb3451b3cc588446a4e12a0b18329c0fbf3029391c979230ebd24d",
+    "keyboard-stop-reject_purchase-320-dark-final.png": "b6bf5395e7fb1fbf038107f86d29c2f7ba07c062bb96e163a5a64535c2670860",
+    "keyboard-stop-reject_purchase-320-dark-business-review.png": "0f734364fde5b65ca2379384ee07646d78a5322b963dd1d7975c04ae18252f6c",
+    "keyboard-stop-cancel_pending-320-light-final.png": "77767ba71250af1ad2f1c401f81684f08ee09599d0faaf076b24dab4f5149673",
+    "keyboard-stop-cancel_pending-320-light-cancel-review.png": "3cc7957b8c9168c70db75a56370591e80e23becd8a6087274095af9bc36f873e",
+    "keyboard-stop-cancel_pending-320-dark-final.png": "b8dea82d5da6fe30cd569bb30fcc2c374a1f4c6b1f4f19ca293fdc3c80872743",
+    "keyboard-stop-cancel_pending-320-dark-cancel-review.png": "507f0bf8c5f43945e926133335999f74e04b76f134d9809e1447982eceff4cf0"
+  },
+  "screenshots": 12,
+  "scope": "Twelve selected decision/outcome captures from six native keyboard type-ahead stop routes; nine selected views visually reviewed. Other16 captured images not published or counted as visual reviews. CSS viewport320x1000, not actual zoom/device/screen-reader/full keyboard acceptance. Outcome messages were settled within20\u2013780px before capture."
+}

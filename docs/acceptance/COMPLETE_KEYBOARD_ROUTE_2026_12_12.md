@@ -29,3 +29,7 @@ Both task fixture trees were removed after their API/worker cleanup; reports and
 ## Outcome visibility follow-up — 12 December 2026
 
 [Outcome-capture diagnosis](OUTCOME_VIEW_DIAGNOSIS_2026_12_12.md): two unchanged-source light/dark journeys reproduce transient scroll geometry and show succeeded/checkpoint 5 of 5 after settled keyboard framing. Six diagnostic views retain the original failure and corrected observation. This corrects the evidence method, not a confirmed product defect; prior captures remain unchanged and full accessibility stays pending.
+
+## Keyboard stopping routes and open native selection — 12 December 2026
+
+[Six keyboard type-ahead stop routes](KEYBOARD_STOP_ACCEPTANCE_2026_12_12.md) pass at 320px in light/dark: workflow rejection, exact-purchase rejection and pending cancellation each preserve supplier lookup and produce no purchase attempt/result. Initial 3-pass/1-failure preparation and two unexecuted cases remain; recurring **UI-KEYBOARD-AGENT-HOME-001 is OPEN**, despite prior option-readiness waits. Type-ahead is a tested route, not a Home/Arrow fix or full keyboard acceptance. Product source/CI/images are unchanged; both images HOLD.

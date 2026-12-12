@@ -18,6 +18,11 @@ CI has 76 browser passes including 12 rejection cases with reflow assertions at 
 
 [Outcome-capture diagnosis](OUTCOME_VIEW_DIAGNOSIS_2026_12_12.md): two unchanged-source light/dark journeys reproduce transient scroll geometry and show succeeded/checkpoint 5 of 5 after settled keyboard framing. Six diagnostic views retain the original failure and corrected observation. This corrects the evidence method, not a confirmed product defect; prior captures remain unchanged and full accessibility stays pending.
 
+
+## Bounded keyboard rejection/cancellation and open native issue
+
+[Six keyboard type-ahead stop routes](KEYBOARD_STOP_ACCEPTANCE_2026_12_12.md) pass at 320px in light/dark: workflow rejection, exact-purchase rejection and pending cancellation each preserve supplier lookup and produce no purchase attempt/result. Initial 3-pass/1-failure preparation and two unexecuted cases remain; recurring **UI-KEYBOARD-AGENT-HOME-001 is OPEN**, despite prior option-readiness waits. Type-ahead is a tested route, not a Home/Arrow fix or full keyboard acceptance. Product source/CI/images are unchanged; both images HOLD.
+
 ## Manual acceptance still pending
 
 Use a new disposable workspace and the production build pinned above. Record the exact application revision, asset receipt, OS/browser/assistive-technology versions, viewport/zoom/theme, reviewer identity/qualification, date, observed result and sanitized evidence. Keep real credentials and business payloads out of captures. A completed row requires an actual observation and reviewer; no qualified reviewer has accepted these rows.
@@ -25,6 +30,7 @@ Use a new disposable workspace and the production build pinned above. Record the
 | Pending gate | Required manual observation | Status |
 | --- | --- | --- |
 | Full keyboard journey | Sign in and navigate without mouse/programmatic focus; create, inspect evidence, review, decline, cancel and recover with understandable focus order and no trap | PENDING |
+| Native agent Home/Arrow selection | Diagnose UI-KEYBOARD-AGENT-HOME-001; compare selected value/focus/events and qualify native keyboard behavior. Passing type-ahead does not close this issue. | OPEN |
 | Native date/time focus | Inspect focus in every date/time subfield and picker, light/dark, both widths and keyboard directions; inspect error and close behavior | PENDING |
 | Screen-reader requester | Read navigation, dialog title, labels, required/invalid state, selected values, purpose/amount, errors and queue/review state using actual assistive technology | PENDING |
 | Screen-reader independent reviewer | Read supplier, exact amount/purpose, policy version, expiry, fingerprint/references, decision note and approval boundary; verify Escape/focus return and reading order | PENDING |
