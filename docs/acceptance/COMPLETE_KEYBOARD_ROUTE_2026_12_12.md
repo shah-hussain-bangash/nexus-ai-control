@@ -25,3 +25,7 @@ This improves evidence from sign-in/navigation through completion, not full huma
 Both images remain HOLD; independent English–Arabic reference/answer review remains pending by user decision. The existing [11-job CI run](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48946709803) and fresh image packet retain their original source, dates and limits. No new product, CI, image scan, model, native, load or backup run is claimed. Earlier AI/recovery/burst measurements remain at 1d45433.
 
 Both task fixture trees were removed after their API/worker cleanup; reports and probes remain. Primary installation/schema/state, existing credentials/settings/services, main branches and archived testing status are preserved. Cloud/MLOps and System Design drafts remain local. No merge, upgrade, paid resource or deployment. Synthetic automated observations are not production or independent accessibility acceptance.
+
+## Outcome visibility follow-up — 12 December 2026
+
+[Outcome-capture diagnosis](OUTCOME_VIEW_DIAGNOSIS_2026_12_12.md): two unchanged-source light/dark journeys reproduce transient scroll geometry and show succeeded/checkpoint 5 of 5 after settled keyboard framing. Six diagnostic views retain the original failure and corrected observation. This corrects the evidence method, not a confirmed product defect; prior captures remain unchanged and full accessibility stays pending.

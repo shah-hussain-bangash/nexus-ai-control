@@ -51,3 +51,7 @@ PR 115/116/118 ancestry and the separately based PR 119 guard/test port are pres
 ## Additional keyboard-input completion evidence — 12 December 2026
 
 [Two current-source routes from local sign-in/navigation through both approvals and completion](acceptance/COMPLETE_KEYBOARD_ROUTE_2026_12_12.md) pass in light/dark at 320px. Product source `7d9b010ccf1f366c03af475cf9291d08a00dfe60`, existing CI/images and their dates remain unchanged. The initial one-pass/one-failure probe and 16 new captures retain explicit readiness/visual limitations; no full human keyboard, screen-reader, independent or production acceptance. Earlier measurements and receipts retain their original publication hashes.
+
+## Outcome visibility follow-up — 12 December 2026
+
+[Outcome-capture diagnosis](acceptance/OUTCOME_VIEW_DIAGNOSIS_2026_12_12.md): two unchanged-source light/dark journeys reproduce transient scroll geometry and show succeeded/checkpoint 5 of 5 after settled keyboard framing. Six diagnostic views retain the original failure and corrected observation. This corrects the evidence method, not a confirmed product defect; prior captures remain unchanged and full accessibility stays pending.

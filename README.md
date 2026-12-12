@@ -27,6 +27,8 @@ A separate document workflow answers from authorized excerpts and withholds save
 
 [Additional complete keyboard route](docs/acceptance/COMPLETE_KEYBOARD_ROUTE_2026_12_12.md): two current-source automated 320px light/dark completions now include local sign-in, navigation and both approvals using keyboard input only. Initial 1-pass/1-failure preparation and 16 new captures retain visual limits. Product/CI/image identities are unchanged; full human keyboard and screen-reader acceptance remains pending.
 
+[Outcome-capture diagnosis](docs/acceptance/OUTCOME_VIEW_DIAGNOSIS_2026_12_12.md): two unchanged-source light/dark journeys reproduce transient scroll geometry and show succeeded/checkpoint 5 of 5 after settled keyboard framing. Six diagnostic views retain the original failure and corrected observation. This corrects the evidence method, not a confirmed product defect; prior captures remain unchanged and full accessibility stays pending.
+
 ## Architecture and trade-offs
 
 ```mermaid

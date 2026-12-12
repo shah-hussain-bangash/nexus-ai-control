@@ -13,6 +13,11 @@ CI has 76 browser passes including 12 rejection cases with reflow assertions at 
 
 [Two additional current-source light/dark completion routes](COMPLETE_KEYBOARD_ROUTE_2026_12_12.md) pass with no locator mouse/focus/form-fill helpers. Separate requester/reviewer sessions and a natural worker verify actual stored synthetic effects and audit. Initial one-pass/one-failure preparation and all viewport limits are retained. Sixteen new captures remain separate from the earlier 58; four selected views were reviewed. Full human keyboard, rejection/cancellation/recovery keyboard routes, visual focus and screen-reader gates below remain pending.
 
+
+## Settled outcome visibility diagnosis
+
+[Outcome-capture diagnosis](OUTCOME_VIEW_DIAGNOSIS_2026_12_12.md): two unchanged-source light/dark journeys reproduce transient scroll geometry and show succeeded/checkpoint 5 of 5 after settled keyboard framing. Six diagnostic views retain the original failure and corrected observation. This corrects the evidence method, not a confirmed product defect; prior captures remain unchanged and full accessibility stays pending.
+
 ## Manual acceptance still pending
 
 Use a new disposable workspace and the production build pinned above. Record the exact application revision, asset receipt, OS/browser/assistive-technology versions, viewport/zoom/theme, reviewer identity/qualification, date, observed result and sanitized evidence. Keep real credentials and business payloads out of captures. A completed row requires an actual observation and reviewer; no qualified reviewer has accepted these rows.
