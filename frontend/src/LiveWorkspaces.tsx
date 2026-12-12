@@ -641,7 +641,7 @@ export function DurableExecution({
             </label>
             {mode === "procurement" && (
               <>
-                <label>
+                <label className="live-checkbox">
                   <input
                     type="checkbox"
                     checked={conditional}
