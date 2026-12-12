@@ -1,0 +1,15 @@
+{
+  "application_source": "1d4543386d4da6818c2dd55799a99fab01c95cd4",
+  "date": "2026-12-12",
+  "files_sha256": {
+    "README.md": "75387485d382b020ef4c8f2b78240647edc692cbca691a0368041ba33d699f43",
+    "cases.json": "3f0edce828e05cd6fed798fb4292e89a42eb4cd2ce43d198e269caa72639521c",
+    "capture_run.py": "470537ae2e621d8ee4435e1103804973acd2a6f36db720ce7d723d2a1e30d14c",
+    "protocol.json": "01bd2302e09f440e9c2f26c501abee1457b309a293285ccdfc4871faf18eaf41"
+  },
+  "pre_freeze_fixture_report_sha256": "3559fbf477a0b5f08de329d8401893caeceb4791644e8036b084a5f9e94bc769",
+  "fixture_controls_passed": 35,
+  "actual_model_calls_before_freeze": 0,
+  "independent_reference_and_answer_review": "PENDING",
+  "scope": "Frozen protocol before actual inference; six fixture canned dispatches are not model outputs or quality acceptance."
+}
