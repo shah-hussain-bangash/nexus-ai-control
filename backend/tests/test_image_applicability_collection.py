@@ -18,7 +18,7 @@ def load_collector():
 
 def inventories():
     item = {'id': 'pkg-id', 'name': 'libsqlite3-0', 'version': '3.46.1-7', 'type': 'deb'}
-    return {'artifacts': [item]}, {'matches': [{'artifact': dict(item),
+    return {'artifacts': [item], 'source': {'metadata': {'imageID': 'sha256:' + 'b' * 64}}}, {'matches': [{'artifact': dict(item),
             'vulnerability': {'id': 'CVE-FIXTURE', 'severity': 'High'}}]}
 
 
@@ -51,10 +51,30 @@ def test_non_dpkg_high_matches_stay_explicit_and_duplicates_do_not_repeat_packag
     compile(module.PROBE, 'container-applicability-probe', 'exec')
 
 
-@pytest.mark.parametrize('scenario', ['success', 'timeout', 'probe_failure', 'foreign', 'daemon_unavailable', 'cleanup_failure', 'package_mismatch'])
+def test_foreign_sbom_image_is_rejected_before_starting_a_container(tmp_path, monkeypatch):
+    module = load_collector()
+    sbom, scan = inventories()
+    sbom['source']['metadata']['imageID'] = 'sha256:' + 'e' * 64
+    sp, vp = tmp_path / 'sbom.json', tmp_path / 'scan.json'
+    sp.write_text(json.dumps(sbom)); vp.write_text(json.dumps(scan))
+    monkeypatch.setattr(sys, 'argv', ['probe', '--image', 'tag', '--sbom', str(sp), '--scan', str(vp),
+        '--source-revision', 'c' * 40, '--source-tree', 'd' * 40, '--output', str(tmp_path / 'facts.json')])
+    monkeypatch.setattr(module.subprocess, 'check_output', lambda *a, **k: json.dumps([{'Id': 'sha256:' + 'b' * 64}]))
+    def must_not_run(*a, **k):
+        pytest.fail('A foreign SBOM must not start or remove a container')
+    monkeypatch.setattr(module.subprocess, 'run', must_not_run)
+    with pytest.raises(SystemExit, match='SBOM image identity'):
+        module.main()
+
+
+@pytest.mark.parametrize('scenario', ['success', 'repo_digest_binding', 'timeout', 'probe_failure', 'foreign', 'daemon_unavailable', 'cleanup_failure', 'package_mismatch'])
 def test_collection_never_removes_foreign_containers_or_writes_a_false_receipt(tmp_path, monkeypatch, scenario):
     module = load_collector()
     sbom, scan = inventories()
+    if scenario == 'repo_digest_binding':
+        # Containerd may inspect an index ID while Syft records distinct config/manifest IDs.
+        sbom['source']['metadata'] = {'imageID': 'sha256:' + 'e' * 64,
+            'manifestDigest': 'sha256:' + 'f' * 64, 'repoDigests': ['nexus-fixture@sha256:' + 'b' * 64]}
     sp, vp = tmp_path / 'sbom.json', tmp_path / 'scan.json'
     sp.write_text(json.dumps(sbom)); vp.write_text(json.dumps(scan))
     output = tmp_path / 'public' / 'facts.json'
@@ -81,7 +101,7 @@ def test_collection_never_removes_foreign_containers_or_writes_a_false_receipt(t
         assert command[2] == 'rm'
         return subprocess.CompletedProcess(command, 1 if scenario == 'cleanup_failure' else 0, '', '')
     monkeypatch.setattr(module.subprocess, 'run', run)
-    if scenario == 'success':
+    if scenario in ('success', 'repo_digest_binding'):
         module.main()
         receipt = json.loads(output.read_text())
         assert receipt['owned_container_cleanup_verified'] and receipt['docker_inspect_id'] == image_id

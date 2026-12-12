@@ -149,6 +149,11 @@ def main():
     image_id = inspected['Id']
     if not re.fullmatch(r'sha256:[a-f0-9]{64}', image_id):
         raise SystemExit('Unrecognized immutable image identity')
+    metadata = sbom.get('source', {}).get('metadata', {})
+    identities = {metadata.get('imageID'), metadata.get('manifestDigest')}
+    identities.update(v.rsplit('@', 1)[-1] for v in metadata.get('repoDigests', []) if isinstance(v, str))
+    if image_id not in identities:
+        raise SystemExit('SBOM image identity does not bind the inspected image; no probe started')
     token = secrets.token_hex(16)
     container = 'nexus-applicability-' + token
     profile = ['--network', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
