@@ -1,5 +1,9 @@
 # Bounded document-backed AI evaluation — 10 December 2026
 
+**Historical component measurement preserved:** this record was executed at 1d45433, not rerun for current reflow source `7d9b010ccf1f366c03af475cf9291d08a00dfe60`. [Current release and exact backend/build compatibility](RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md) retain its original source/date/environment; byte identity is not a new model, recovery, load or whole-candidate acceptance. Both current images HOLD; independent review and external acceptance stay pending.
+
+---
+
 **Current-source actual AI replay — 12 December 2026:** [Six frozen English–Arabic local-model outputs and review limits](acceptance/AI_REPLAY_ACCEPTANCE_2026_12_12.md) at `1d4543386d4da6818c2dd55799a99fab01c95cd4` follow pushed protocol freeze `f1f250bad2ab4235f30a425df6721c5f1d924222`. Separate fixture 35 and actual 36 pipeline controls pass; original prompt/source/citation/provider/API traces are retained. Actual usage 1063/142 prompt/generated tokens; provider mean 1.061853s/max 5.336891s, API mean 1.166220s/max 5.520210s with distinct scopes. Two unsupported-source answers remain ungraded; one Arabic-requested answer contains the Latin word excerpts. All independent grounding/citation/refusal/language judgments remain pending. No new runtime/CI/image assessment; both images HOLD. Earlier dated records below retain original sources and scopes.
 
 ---

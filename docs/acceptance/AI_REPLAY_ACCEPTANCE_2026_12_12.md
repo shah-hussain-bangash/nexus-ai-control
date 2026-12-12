@@ -1,5 +1,9 @@
 # Current document-backed AI replay — 12 December 2026
 
+**Historical component measurement preserved:** this record was executed at 1d45433, not rerun for current reflow source `7d9b010ccf1f366c03af475cf9291d08a00dfe60`. [Current release and exact backend/build compatibility](../RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md) retain its original source/date/environment; byte identity is not a new model, recovery, load or whole-candidate acceptance. Both current images HOLD; independent review and external acceptance stay pending.
+
+---
+
 Assessed application **1d4543386d4da6818c2dd55799a99fab01c95cd4**, schema 12, console 0.16.2. [Pre-dispatch protocol freeze](../evidence/answer-trace-1d45433-protocol-2026-12-12/README.md) at **f1f250bad2ab4235f30a425df6721c5f1d924222** was pushed before actual inference. [Raw traces, worksheets and limits](https://github.com/shah-hussain-bangash/ai-security-governance/blob/ebb47d47df0894c33c04312de003ee5b5282a086/projects/nexus-ai-control/evidence/answer-trace-1d45433-2026-12-12/README.md) · [Measurement summary](https://github.com/shah-hussain-bangash/ai-security-governance/blob/ebb47d47df0894c33c04312de003ee5b5282a086/projects/nexus-ai-control/evidence/answer-trace-1d45433-2026-12-12/measurement-summary.json) · [All file hashes](https://github.com/shah-hussain-bangash/ai-security-governance/blob/ebb47d47df0894c33c04312de003ee5b5282a086/projects/nexus-ai-control/evidence/answer-trace-1d45433-2026-12-12/manifest.json). The same six frozen public English–Arabic cases retain their original case-byte hash; this is a new current-source run, not reassigned historical outputs.
 
 ## Observed pipeline results

@@ -1,5 +1,9 @@
 # Purchase recovery acceptance — bounded local evidence
 
+**Historical component measurement preserved:** this record was executed at 1d45433, not rerun for current reflow source `7d9b010ccf1f366c03af475cf9291d08a00dfe60`. [Current release and exact backend/build compatibility](../RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md) retain its original source/date/environment; byte identity is not a new model, recovery, load or whole-candidate acceptance. Both current images HOLD; independent review and external acceptance stay pending.
+
+---
+
 Assessed application **1d4543386d4da6818c2dd55799a99fab01c95cd4**, schema 12, console 0.16.2, from documentation checkout **6ec9c7a53d8e6af180840f9e6b543ff8e914fd33**. [Release map](../RELEASE_EVIDENCE_MAP_2026_12_12_IMAGE_APPLICABILITY.md) · [Final probe/report/limits](https://github.com/shah-hussain-bangash/ai-security-governance/blob/46c3017a495a35886a4b4c538b97b648c37f5758/projects/nexus-ai-control/evidence/procurement-encrypted-recovery-1d45433-2026-12-12/README.md) · [Exact source/dependency binding](https://github.com/shah-hussain-bangash/ai-security-governance/blob/46c3017a495a35886a4b4c538b97b648c37f5758/projects/nexus-ai-control/evidence/procurement-encrypted-recovery-1d45433-2026-12-12/validation.json). This is synthetic local component verification, not production restore acceptance.
 
 ## Observed purchase-specific recovery — 12 December 2026

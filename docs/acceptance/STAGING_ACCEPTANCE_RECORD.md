@@ -1,5 +1,9 @@
 # NEXUS staging acceptance record
 
+**Current assessed reflow candidate:** `7d9b010ccf1f366c03af475cf9291d08a00dfe60`, schema 12/console 0.16.2. [Source-bound CI/images, 76 browser cases, 14 final local UI cases, 58 captures and explicit gates](../RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md). Narrow checkbox/reviewer overflow fixed; both images HOLD (default 58 High, experimental 187 Medium/6 Low). New scanner DB 12 December changes matching, not binary remediation by this UI patch. Earlier dated sections below retain original sources, dates, results and meaning of current; they are historical, not proof for this new whole candidate.
+
+---
+
 **Current assessed candidate — exact-image fact collection:** `1d4543386d4da6818c2dd55799a99fab01c95cd4`, schema 12, console 0.16.2. [Source-bound release evidence](../RELEASE_EVIDENCE_MAP_2026_12_12_IMAGE_APPLICABILITY.md). CI collects bounded package/file/startup-library/SQLite/context facts before deleting the exact default image. Facts support independent review; both images remain HOLD. Earlier dated records below retain their own revisions, dates and meaning of current; they are not relabelled as this source.
 
 ---

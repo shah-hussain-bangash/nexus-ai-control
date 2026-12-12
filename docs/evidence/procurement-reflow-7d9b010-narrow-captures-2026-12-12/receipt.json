@@ -1,0 +1,47 @@
+{
+  "application_source": "7d9b010ccf1f366c03af475cf9291d08a00dfe60",
+  "source_tree": "8ee27cecc34df203710a6bf3d8c19bfbb3936122",
+  "production_assets_sha256": {
+    "index.html": "1ac4fe173b15db8a4db637485d3ad4729e007b7407216e808a870d62cbe1c276",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-CKB9-H-7.js": "b1352110ab769efdc1e478e27dc9d2b8cae81bf80af1646517c712e9edadf80a",
+    "assets/EnvironmentSetupPanel-Ba2kyhRi.js": "1cfa43aa22c12cc5c4929e54be3cc223fc28ca5388c12614d21da40231962c0e",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-p2mbGCYJ.css": "2e5cec29ad5fa8751925d5d59a73aad14b8f99cc2637164d57b8b4c40951f515",
+    "assets/index-pGAiwr4Z.js": "e2d8bbfd361d03c21ac90f50f7aef5cf389a3229aca1d0267026f8eff1f0e292",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-D74gkq6q.js": "21953c6ea5941e2e184445dd9db88a7166f9d99ea7caa12f724ffe8b9f4f54ba",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-BklfQDGg.js": "2c7896dee20ef00779a7eb37a3e6ae2ab02409088ff02fa1a6700dbfcdf205b5",
+    "assets/RetrievalQuality-soyW_kGZ.js": "cff447316fc151ebdf5d1c28270bfbf1e6ac4ac2f4535899af3a54169cad5cf8",
+    "assets/RuntimeOperations-BvBlfU1L.js": "78ea0ffd04a3db3489c8b40ae4f9953946ada60fb041129851f2c1f7a24d13e4"
+  },
+  "local_cases": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 2
+  },
+  "files_sha256": {
+    "narrow-320-dark-business-review.png": "604f834cc357641972b45eb2a21a2a2fd6e47b3cf9e7179564921ed42b706a32",
+    "narrow-320-dark-create.png": "0ebf62236eabd108fb24612f4423db6dc1fd600e26ce4027ae77a20d2cbe878f",
+    "narrow-320-dark-final.png": "befeb9234bbf3bd63a9fff13be34c0228e4347ee123a11d906f46257035ad4d6",
+    "narrow-320-dark-native-slot-0.png": "81829858e34e8b9c9bc1bda23a690d3e495d66d4dda3059ee0b92909cb50c157",
+    "narrow-320-dark-native-slot-2.png": "baa64e73eb660d47e12af81a90deb46a6889b1d6962245b978a41b67d260bf6a",
+    "narrow-320-dark-native-slot-4.png": "14455b634fbd9a00a00c31e1e1fb2d816e10c6810497892262e9f95f2c93a607",
+    "narrow-320-dark-workflow-review.png": "b8014cf485a243b3be335c4d748160176c8a70b7b47b663a640c3b09290e0ce7",
+    "narrow-320-dark-workflow-wait.png": "8ab8f0118ee54ebe5406f720944b12a27f9aef5077e7f62b84c940df002eb67a",
+    "narrow-320-light-business-review.png": "c8e85b6557396bfae773b17022b4887adff7aa490f87f358abe2afece84dea7c",
+    "narrow-320-light-create.png": "cab5c9a820c7b77bc9cc1d0c6f667f76d4713e9bb61dcabd04f729a55896d6e8",
+    "narrow-320-light-final.png": "af9efae45fc8a1f92bd2bc4b065418d0496d8e15a0c0a4a8aa74ca213a3a5383",
+    "narrow-320-light-native-slot-0.png": "6cd660c786124cd28e008e07a00230cd8df73fc9a147f442a037af4a9377822b",
+    "narrow-320-light-native-slot-2.png": "2462251d17795dc9e0ca8a861e7b9bcf7029f49dfa1fc98a73c395de3dcccf7d",
+    "narrow-320-light-native-slot-4.png": "dec46e53f43b1aca1b4bdea9944c7e265023e1ad5ec7f1baea9ce029ce3258d9",
+    "narrow-320-light-workflow-review.png": "da8226869e72bf5884d88994b2f478a3c88b777f57d621d3068bf852af5465a0",
+    "narrow-320-light-workflow-wait.png": "3b853fb9713c76bc756b2a415cc01d2e235fee307d9448639d9d3b8f3703abec"
+  },
+  "screenshots": 16,
+  "scope": "Current-source local production-built UI, separate disposable fixtures; not actual zoom/device/screen-reader/full accessibility, image-rendered UI or production acceptance. Source-built CI images are separately assessed."
+}

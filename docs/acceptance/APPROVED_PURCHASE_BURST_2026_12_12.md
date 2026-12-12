@@ -1,5 +1,9 @@
 # Bounded approved-purchase observations — 12 December 2026
 
+**Historical component measurement preserved:** this record was executed at 1d45433, not rerun for current reflow source `7d9b010ccf1f366c03af475cf9291d08a00dfe60`. [Current release and exact backend/build compatibility](../RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md) retain its original source/date/environment; byte identity is not a new model, recovery, load or whole-candidate acceptance. Both current images HOLD; independent review and external acceptance stay pending.
+
+---
+
 Assessed application **1d4543386d4da6818c2dd55799a99fab01c95cd4**, schema 12, console 0.16.2, from documentation checkout **aab527cce3b9a69e27b5b1999d7b862c7b413092**. [Probe, final/preparation reports and source bindings](https://github.com/shah-hussain-bangash/ai-security-governance/blob/5aebba556df2b8dc936f41a5112f18aeae4c4ac0/projects/nexus-ai-control/evidence/approved-purchase-burst-1d45433-2026-12-12/README.md) · [Per-call and operator measurements](https://github.com/shah-hussain-bangash/ai-security-governance/blob/5aebba556df2b8dc936f41a5112f18aeae4c4ac0/projects/nexus-ai-control/evidence/approved-purchase-burst-1d45433-2026-12-12/observed-facts.json) · [Current release map](../RELEASE_EVIDENCE_MAP_2026_12_12_IMAGE_APPLICABILITY.md). Synthetic local component verification, not representative load/capacity or production acceptance.
 
 ## Observed outcomes

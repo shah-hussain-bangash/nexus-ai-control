@@ -1,5 +1,9 @@
 # Governed execution incident runbook
 
+**Current assessed reflow candidate:** `7d9b010ccf1f366c03af475cf9291d08a00dfe60`, schema 12/console 0.16.2. [Source-bound CI/images, 76 browser cases, 14 final local UI cases, 58 captures and explicit gates](../RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md). Narrow checkbox/reviewer overflow fixed; both images HOLD (default 58 High, experimental 187 Medium/6 Low). New scanner DB 12 December changes matching, not binary remediation by this UI patch. Earlier dated sections below retain original sources, dates, results and meaning of current; they are historical, not proof for this new whole candidate.
+
+---
+
 Scope: local synthetic pilot. Follow the access and recovery authority applicable to the affected workspace. This document does not appoint an incident commander, authorize a production restore or accept image risk. Never use a synthetic receipt as permission to change actual-account data.
 
 ## Current approved-action observations — 12 December 2026
