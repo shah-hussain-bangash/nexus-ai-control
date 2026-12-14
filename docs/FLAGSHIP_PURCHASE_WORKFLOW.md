@@ -1,6 +1,6 @@
 # Governed procurement workflow — current candidate
 
-Assessed product **e2835acc22cedd68d0dd5addcfc11785fc08da57**, schema 12 / console 0.16.2. [Review status and exact protocol scopes](RELEASE_REVIEW_STATUS_2026_12_14_OPERATOR_WARNING.md) · [CI, image and dependency evidence](RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md). Both images remain HOLD. This is a synthetic portfolio workflow, not customer or production acceptance. [Unmodified prior guide and historical assessments](FLAGSHIP_PURCHASE_WORKFLOW_HISTORY_2026_12_14.md) retain their original revisions, dates and meanings of current.
+Assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12 / console 0.16.2. [Review status and exact protocol scopes](RELEASE_REVIEW_STATUS_2026_12_14_APPROVAL_EXPIRY.md) · [CI, image and dependency evidence](RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md). Both images remain HOLD. This is a synthetic portfolio workflow, not customer or production acceptance. [Unmodified prior guide and historical assessments](FLAGSHIP_PURCHASE_WORKFLOW_HISTORY_2026_12_14.md) retain their original revisions, dates and meanings of current.
 
 ## Run the inspectable business journey
 
@@ -22,7 +22,7 @@ Typing procurement inputs is deliberate. A document-backed answer can support th
 | Rejected or cancelled before dispatch | Earlier supplier evidence remains; the stopped UI routes assert no purchase attempt/result. Cancellation cannot undo an already-sent external effect. |
 | Revoked, changed or expired approval | Dispatch denies stale authority, payload, policy, grant, tool or expiry. Exact historical/current case scope appears in raw hosted reports. |
 | Uncertain purchase | Preserve the original operation and audit. A response lost after commit is not proof of absence; no automatic purchase-write retry. |
-| Recovered | Authorized authoritative original-operation lookup verifies only a matching receipt. Current encrypted-copy and burst cases assert stored reference receiver effects and GET-only recovery. Missing/mismatched/unavailable lookup remains inconclusive. |
+| Recovered | Authorized authoritative original-operation lookup verifies only a matching receipt. Historical encrypted-copy and burst cases assert stored reference receiver effects and GET-only recovery. Missing/mismatched/unavailable lookup remains inconclusive. |
 | Same-state local restart | A completed purchase keeps its result/audit without redispatch; a pending approval retains identity/hash and still needs independent review. This is separate from backup restore, uncertain in-flight recovery and production cutover. |
 
 The [Business v1 contract](../contracts/nexus-business-v1.openapi.json) and [reference guide](PHASE1_BUSINESS_REFERENCE.md) define fixed destination, tenant/organization scope, immutable operation-key deduplication, conflicting-key rejection and authoritative lookup. Receiver behavior is a remote-contract obligation; a durable SQL outbox does not make arbitrary external purchases universally exactly once. MockBusiness UI effects, in-process reference receiver effects, loopback TLS and customer acceptance are distinct protocols.
@@ -52,6 +52,10 @@ Browser installation can download local test binaries. Do not point browser fixt
 
 [Recovery](acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md) · [Worker replacement UI](acceptance/WORKER_REPLACEMENT_2026_12_14.md) · [Same-state restart](acceptance/SAME_STATE_SERVICE_RESTART_2026_12_14.md) · [Bounded purchase bursts](acceptance/APPROVED_PURCHASE_BURST_2026_12_14.md) · [Historical actual-model outputs and pending review](acceptance/AI_REPLAY_ACCEPTANCE_2026_12_12.md) · [Incident runbook](operations/governed-execution-incident-runbook.md).
 
-[Current direct-action operator recovery and warning check](acceptance/OPERATOR_RECONCILIATION_2026_12_14.md) is separate from the five-checkpoint journey and prior e15a012 lifecycle/recovery/burst records linked above. Those operational records retain their original source/date; they were not rerun by this CSS fix.
+[Earlier e2835ac direct-action operator recovery and warning check](acceptance/OPERATOR_RECONCILIATION_2026_12_14.md) is separate from the five-checkpoint journey and prior e15a012 lifecycle/recovery/burst records linked above. Those operational records retain their original source/date; they were not rerun by this expiry-guidance change.
 
 Qualified security/native provenance, supported image remediation, independent English–Arabic review, full accessibility and authorized customer/IdP/managed-secret/cloud/production acceptance remain pending. Testing stays archived; only its NEXUS-specific proposal is prepared in application docs. No merge, primary schema upgrade, paid resource or deployment is authorized.
+
+## Expired approvals
+
+An expired approval cannot be decided. If still needed, the requester must submit a new governed request for independent review. Requester evidence and reviewer controls now explain this; terminal notes are disabled. [Exact current-source UI, CI and image scope](acceptance/EXPIRED_APPROVAL_GUIDANCE_2026_12_14.md). Earlier local lifecycle/AI/TLS observations in linked dated records keep their original source; this is not new production acceptance.
