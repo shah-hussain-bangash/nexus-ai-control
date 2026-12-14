@@ -45,3 +45,7 @@ Required decisions remain supported image remediation and qualified security/nat
 ## Current-source worker replacement
 
 [Four controlled worker-replacement routes](../acceptance/WORKER_REPLACEMENT_2026_12_14.md) pass at 320/1440 light/dark using the source-built UI. An approved purchase stays queued with zero attempts after its owned worker is terminated. A distinct replacement resumes and completes five checkpoints with one purchase attempt, independent review, unchanged fingerprint, stored supplier/purchase results and audit. The four selected final captures are reviewed with viewport limits. This is before-dispatch replacement, not an in-flight crash or full service restart; the encrypted-copy/GET-only and hosted fault cases remain separate. No production RTO/SLO or unique-operation sum is claimed.
+
+## Current-source native shutdown check
+
+[Two native Windows console tests](../acceptance/NATIVE_WINDOWS_SHUTDOWN_2026_12_14.md) pass after a verified synthetic supplier read. Normal/inherited-ignore Ctrl+C cases leave no survivors in the new held launcher family and close its loopback port. Identity/console membership checks confine the signal and cleanup to newly owned processes. This uses a stub frontend and existing dependencies; it is not a production-UI purchase test, whole-service restart, distributed supervision or production recovery acceptance.

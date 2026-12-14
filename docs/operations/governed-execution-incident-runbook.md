@@ -6,6 +6,8 @@
 
 **Current controlled worker observation:** [Four e15a012 UI cases](../acceptance/WORKER_REPLACEMENT_2026_12_14.md) show purchase approval can succeed while the owned worker is stopped: the UI serves review/queue state, but no purchase attempt occurs until a distinct replacement runs. Use worker/process and queue evidence together; a responsive review API is not proof of active consumption. These fixtures stop before dispatch and do not authorize primary service restart, in-flight replay or production failover.
 
+**Current native shutdown observation:** [Two e15a012 Windows hidden-console cases](../acceptance/NATIVE_WINDOWS_SHUTDOWN_2026_12_14.md) verify normal/inherited-ignore Ctrl+C after a supplier read: no held owned process survives and its port closes. This supports the bounded local launcher shutdown path; it is not authority to signal an arbitrary PID, attach to an existing operator console, stop a port owner or perform a production restart. Whole-service restart/quiescence, unexpected worker failure, supervision and cutover acceptance remain separate.
+
 Scope: local synthetic rehearsal. Follow the access and recovery authority applicable to the affected workspace. This document does not appoint an incident commander, authorize a production restore or accept image risk. Never use a synthetic receipt as permission to change actual-account data.
 
 ## Historical approved-action observations — 12 December 2026
