@@ -42,6 +42,8 @@ flowchart LR
 
 Default: **58 High /68 Medium /14 Low /55 Negligible**. Experimental: **187 Medium /6 Low**. Each new image has its own source/digest, scan/SBOM hashes, scanner/database/date and21 governed checks. Stable advisory rows/package identities are unchanged against the previous scan, despite the newer database; this is not remediation. No suppression, accepted VEX/risk or finding closure. Qualified supported-remediation, applicability and native provenance review remain pending. [Fresh image evidence](docs/RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md#fresh-images--both-adoption-hold).
 
+[Fresh vendor-table review](docs/acceptance/DEFAULT_HIGH_VENDOR_REVIEW_2026_12_14.md) keeps all 58 High matches open: no selected Trixie fixed row identified,configured APT/native checks remain unperformed/pending,and other-suite fixed labels are not verified updates for this image. No dependency/image change or risk acceptance.
+
 ## Run in a fresh local workspace
 
 Use a separate directory with Git, Python 3.14 and Node 22 or 24 on Windows; hosted CI also covers Python 3.12. This unmerged draft initializes synthetic schema 12 state. Keep it separate from existing-account installations.

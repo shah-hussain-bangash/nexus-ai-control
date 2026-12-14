@@ -36,3 +36,7 @@ A passing source test or scan policy does not grant adoption. No findings suppre
 ## Coherent release review handoff — 14 December
 
 [Coherent candidate review handoff](RELEASE_REVIEW_HANDOFF_2026_12_14.md) records exact PR dependencies/overlaps, conditional older-PR dispositions, canonical PR119 guard/test preservation, clean original worker-file text compatibility, correctly scoped PR118/current CI and a pinned release manifest. This is a read-only review audit,not new product tests or merge/adoption authorization. Maintainer review is the next decision; both image holds and independent/external gates remain.
+
+## Current default High vendor follow-up — 14 December
+
+[Current default-image High vendor review](acceptance/DEFAULT_HIGH_VENDOR_REVIEW_2026_12_14.md) fetched/reparsed 17 official Debian tables and bound 58 High matches across 21 binary packages/7 source mappings to the existing e2835ac scan/SBOM. All matching version strings remain listed vulnerable; no selected Trixie fixed row. Only 10 rows have explicit sourceVersion; 48 use binary-version string fallback and 4 source-name fallbacks are util-linux. Target rows/policy unchanged versus 12 December ce64528,while 12 raw page hashes changed. APT candidates/new exact-image execution NOT_RUN; native applicability/provenance and supported remediation pending. No findings resolved/suppressed/accepted,no new build/scan/runtime or experimental vendor review; both images HOLD.
