@@ -1,5 +1,7 @@
 # NEXUS procurement testing update — prepared draft
 
+**Fresh local setup supplement:** [Eight passing stages plus scoped pip/npm checks](../acceptance/FRESH_LOCAL_SETUP_2026_12_14.md) at unchanged e15a012 verify a clean local source clone/install/build/schema-12 init and independent-approval in-process smoke. Fourteen assets match the earlier build; state/caches removed. No new full UI/OS-worker/CI/image/model run or production acceptance. Testing remains archived; this is a NEXUS-only prepared proposal.
+
 **Current assessed product — 14 December:** `e15a012bf47a52e615ccb10ca7828acea7be7f2e`, schema 12/console 0.16.2. [Fresh source-bound CI/images, close-icon fix, local checks and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md). Both images remain HOLD. The earlier source-specific assessments below are historical; their scans, screenshots, model/operational measurements and review limits are not relabelled as this source. Full manual accessibility, independent bilingual/security/native and external acceptance remain pending.
 
 ## Historical assessment records

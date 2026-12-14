@@ -8,7 +8,7 @@ Assessed product source **e15a012bf47a52e615ccb10ca7828acea7be7f2e**, schema 12 
 
 | Need | Record | Scope |
 | --- | --- | --- |
-| Run the demo | [Repository README](../README.md) | Fresh isolated checkout; synthetic procurement, no primary upgrade |
+| Run the demo | [Repository README](../README.md) · [Fresh setup evidence](acceptance/FRESH_LOCAL_SETUP_2026_12_14.md) | Fresh local clone/install/build/init and in-process approval smoke; separate from browser/OS-worker/customer acceptance |
 | Understand the engineering | [Case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Architecture](ENTERPRISE_ARCHITECTURE.md) | Authority, durable execution, remote reconciliation and trade-offs |
 | Review the release | [Source, CI and image evidence](RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md) | One assessed source; default and experimental digests remain separate |
 | Verify procurement behavior | [Workflow and reproduction](FLAGSHIP_PURCHASE_WORKFLOW.md) | Requester, independent approvals, queued execution, stored synthetic effects and audit |

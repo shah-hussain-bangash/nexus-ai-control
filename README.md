@@ -61,7 +61,7 @@ npm.cmd start
 
 Use the loopback URL and generated password printed by setup. Local requester/reviewer/auditor accounts are separate demo identities; keep credentials private. Setup writes this checkout's backend/.env and local data. Keep the launcher terminal open; Ctrl+C stops its owned API/worker. Use **Agent execution → Start durable run → Supervised procurement → Procurement Atlas → SUP-DEMO-104**, USD 12,500.00 and a synthetic purpose. In a separate reviewer session approve the workflow checkpoint, then the exact purchase under Human approvals. No paid model key or customer adapter is needed. [Setup and lifecycle](CURSOR_QUICKSTART.md) · [Workflow and reproduction](docs/FLAGSHIP_PURCHASE_WORKFLOW.md).
 
-Hosted CI uses clean runner installs; local builds reused existing dependencies. A fresh local dependency installation/download is not claimed for this candidate.
+[A fresh disposable Windows setup](docs/acceptance/FRESH_LOCAL_SETUP_2026_12_14.md) now passes at this exact source: dependency installation, production build, schema-12 init and independent-approval API smoke. Pip check passes and npm audit reports zero findings at its recorded scope. All 14 frontend assets match the earlier build. The source clone was local, not a GitHub network download; earlier full UI cases retain their separate backend installation and were not rerun by this setup smoke.
 
 ## Release decisions
 
