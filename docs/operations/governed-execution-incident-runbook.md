@@ -4,9 +4,11 @@
 
 **Current local recovery observations:** [Three e15a012 encrypted-copy cases](../acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md) verify stored receiver rows/receipt and original audit continuity. Recovered committed-unknown work performs GET only; revoked reviewer state blocks with no adapter call. This is not authority to activate an arbitrary older snapshot or restart the primary service. Establish matched-version receiver state, recovery authority and key custody first. A worker claim count is not a remote purchase count.
 
+**Current controlled worker observation:** [Four e15a012 UI cases](../acceptance/WORKER_REPLACEMENT_2026_12_14.md) show purchase approval can succeed while the owned worker is stopped: the UI serves review/queue state, but no purchase attempt occurs until a distinct replacement runs. Use worker/process and queue evidence together; a responsive review API is not proof of active consumption. These fixtures stop before dispatch and do not authorize primary service restart, in-flight replay or production failover.
+
 Scope: local synthetic rehearsal. Follow the access and recovery authority applicable to the affected workspace. This document does not appoint an incident commander, authorize a production restore or accept image risk. Never use a synthetic receipt as permission to change actual-account data.
 
-## Current approved-action observations — 12 December 2026
+## Historical approved-action observations — 12 December 2026
 
 Assessed source `1d4543386d4da6818c2dd55799a99fab01c95cd4`, schema 12. [Bounded independently approved bursts](../acceptance/APPROVED_PURCHASE_BURST_2026_12_12.md) verify 8/2 and 16/4 actions/worker threads, exact receiver records/audit, one unknown outcome per batch and one authoritative GET without extra purchase. These are local in-process API/MockTransport/synchronous-thread fixtures; older loopback TLS, UI and OS-worker restart records below retain their own sources/scopes. No production capacity, supervision, customer integration or incident authority is granted.
 

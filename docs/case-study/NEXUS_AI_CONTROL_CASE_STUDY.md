@@ -41,3 +41,7 @@ Required decisions remain supported image remediation and qualified security/nat
 ## Current-source recovery repeat
 
 [Three encrypted SQLite purchase-copy cases](../acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md) pass at e15a012. The receiver stays outside the snapshot: an approved queue dispatches once after recovery, a revoked reviewer blocks with no receiver calls, and a committed unknown outcome uses GET only with original receiver rows unchanged. Exact receiver arguments/receipt and audit continuity are asserted alongside wrong-key/no-overwrite guards. This is a quiesced API/MockTransport/synchronous-worker drill using existing host dependencies, not OS restart, live key custody/cutover, arbitrary older-snapshot safety or production RPO/RTO. Older recovery and unchanged model/load records retain their original scopes.
+
+## Current-source worker replacement
+
+[Four controlled worker-replacement routes](../acceptance/WORKER_REPLACEMENT_2026_12_14.md) pass at 320/1440 light/dark using the source-built UI. An approved purchase stays queued with zero attempts after its owned worker is terminated. A distinct replacement resumes and completes five checkpoints with one purchase attempt, independent review, unchanged fingerprint, stored supplier/purchase results and audit. The four selected final captures are reviewed with viewport limits. This is before-dispatch replacement, not an in-flight crash or full service restart; the encrypted-copy/GET-only and hosted fault cases remain separate. No production RTO/SLO or unique-operation sum is claimed.

@@ -1,5 +1,7 @@
 # NEXUS procurement testing update — prepared draft
 
+**Current-source controlled worker replacement:** [Four UI cases](../acceptance/WORKER_REPLACEMENT_2026_12_14.md) pass at e15a012, 320/1440 light/dark: queued approved purchase has zero attempts while the owned worker is stopped; a distinct replacement completes with exact stored results/audit. Zero failures/errors/skips; source/fixture/build/selected capture hashes retained. Before-dispatch replacement only, no whole-service/in-flight/production acceptance or new CI/image/model run.
+
 **Current-source recovery repeat:** [Three passing encrypted-copy procurement cases](../acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md) at e15a012 assert actual receiver rows/arguments/receipt and original audit continuity: approved queue, restored reviewer revocation and GET-only committed unknown. Zero failures/errors/skips, one retained TestClient warning; owned synthetic state removed. Existing host component scope, no OS restart/real IdP/cutover/RPO/RTO or new CI/image/model acceptance.
 
 **Fresh local setup supplement:** [Eight passing stages plus scoped pip/npm checks](../acceptance/FRESH_LOCAL_SETUP_2026_12_14.md) at unchanged e15a012 verify a clean local source clone/install/build/schema-12 init and independent-approval in-process smoke. Fourteen assets match the earlier build; state/caches removed. No new full UI/OS-worker/CI/image/model run or production acceptance. Testing remains archived; this is a NEXUS-only prepared proposal.
