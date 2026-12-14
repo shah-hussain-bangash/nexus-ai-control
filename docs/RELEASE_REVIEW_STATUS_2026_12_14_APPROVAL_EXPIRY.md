@@ -10,7 +10,7 @@ All 11 hosted jobs succeed; exact raw report counts/skips, source guards and 7 a
 | Default image | HOLD: {"High": 58, "Low": 14, "Medium": 68, "Negligible": 55}; all findings OPEN |
 | Experimental image | HOLD: {"Low": 6, "Medium": 187}; separate candidate, not accepted replacement |
 | Supported fixes/native provenance | PENDING: no configured APT or independent source/compiler/header/applicability verdict; prior vendor review retains e2835ac scan scope |
-| Rendering/capture stability | OPEN: one dark1440 image blank despite DOM checks; bounded delayed capture populated, no established root cause/fix |
+| Prior blank-panel report | WITHDRAWN AS UNSUPPORTED: saved full panel pixels match accepted counterparts exactly; [correction](acceptance/REVIEW_PANEL_PIXEL_CORRECTION_2026_12_14.md). No product defect/wait fix demonstrated; full accessibility still pending |
 | Full accessibility | PENDING:actual screen-reader/full keyboard/focus/device/RTL/zoom and full contrast review; targeted text checks are bounded |
 | Independent English–Arabic review | PENDING by user decision; historical actual outputs stay at 1d45433, no new calls/labels/quality scores |
 | Representative operations | PENDING:old e15a012 setup/backup/restart/bursts retain source/scopes; not new representative capacity/SLO/RPO/RTO |

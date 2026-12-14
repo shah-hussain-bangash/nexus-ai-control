@@ -14,7 +14,7 @@ Expired decisions were disabled but gave generic review instructions. The review
 
 ![Current expired approval guidance](../evidence/expiry-guidance-6a9e50b-captures-2026-12-14/expired-1440-light-evidence.png)
 
-Eight selected captures are inspected and hash-bound. A dark desktop capture had blank controls despite DOM assertions; it is retained, and a bounded delayed repeat populated the panel. No root cause/permanent rendering fix is claimed. Narrow evidence expiry timeline rows are below frame and checked DOM/SQL; full keyboard/screen-reader/accessibility acceptance remains pending.
+Eight selected captures are inspected and hash-bound. The prior blank-panel interpretation is withdrawn: raw panel pixels are identical in the original and accepted delayed files. [Twelve fresh local cases and 36 heading observations](../acceptance/REVIEW_PANEL_PIXEL_CORRECTION_2026_12_14.md) support the correction, not a browser/product fix or universal visual acceptance. Narrow evidence expiry timeline rows are below frame and checked DOM/SQL; full keyboard/screen-reader/accessibility acceptance remains pending.
 
 ## Accurate evidence boundaries
 

@@ -8,7 +8,7 @@ Current assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12
 | Architecture/trade-offs | [Case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Architecture](ENTERPRISE_ARCHITECTURE.md) |
 | Current expired-state guidance | [Acceptance scope](acceptance/EXPIRED_APPROVAL_GUIDANCE_2026_12_14.md) · [Capture receipt](evidence/expiry-guidance-6a9e50b-captures-2026-12-14/receipt.json) |
 | Source/CI/image identity | [Current map](RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md); raw reports, skips, digests/scans and separate default/experimental scopes |
-| Pending decisions | [Current review ledger](RELEASE_REVIEW_STATUS_2026_12_14_APPROVAL_EXPIRY.md); image holds, rendering/full accessibility, bilingual/security/native/external gates |
+| Pending decisions | [Current review ledger](RELEASE_REVIEW_STATUS_2026_12_14_APPROVAL_EXPIRY.md); image holds, full accessibility, bilingual/security/native/external gates |
 | Conservative operations | [Incident runbook](operations/governed-execution-incident-runbook.md); uncertain effects require authoritative lookup |
 | Earlier e2835ac observations | [Prior map](RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md); operator warning, TLS, fixtures, vendor review keep executed scopes |
 | Earlier operations | [e15a012 ledger](RELEASE_REVIEW_STATUS_2026_12_14.md); not current-source capacity/SLO/RPO/RTO |
@@ -18,3 +18,5 @@ Current assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12
 | Archived-testing proposal | [NEXUS-only prepared update](companion-updates/testing-procurement-409cf90-draft.md); repository remains archived |
 
 Primary state/schema/settings/credentials/services preserved; Cloud/MLOps/System Design drafts local. No merge, paid resource or deployment. Historical latest/current headings apply to their own revisions; older scans/results are not reassigned. Synthetic local/hosted acceptance is not production acceptance.
+
+[Corrected blank-panel assessment](acceptance/REVIEW_PANEL_PIXEL_CORRECTION_2026_12_14.md): full panel pixels match; 12 bounded local cases pass and 36 heading observations contain painted text. Prior rendering gate withdrawn as unsupported, no product change or full accessibility acceptance.

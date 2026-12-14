@@ -28,5 +28,7 @@
     "expired-1440-dark-review.png": "19cc87b1cff6ebe116f1f6d3bca3646d52a3325f2492367b6bd8e7c016df1df0"
   },
   "selected_images_individually_inspected": 8,
-  "scope": "Six final-run images and repeated dark1440 pair. Final-run dark1440 review has blank controls despite DOM checks and is retained,rejected as complete proof. The repeated pair adds a bounded750ms observation wait; root cause unresolved. Narrow review scrolls to guidance; narrow evidence lower expiry event is below frame,asserted DOM/SQL only. No credentials/real business data/full accessibility acceptance."
+  "scope": "Corrected blank-panel interpretation: original and delayed dark1440 review-panel RGB bytes are identical within each source pair. Prior incomplete/blank claim withdrawn; no wait or code repair demonstrated. Selected image bytes/source/14asset hashes unchanged. Narrow scroll/clipping and full accessibility limits remain; see correction record.",
+  "prior_scope_superseded_for_blank_panel_claim": "Six final-run images and repeated dark1440 pair. Final-run dark1440 review has blank controls despite DOM checks and is retained,rejected as complete proof. The repeated pair adds a bounded750ms observation wait; root cause unresolved. Narrow review scrolls to guidance; narrow evidence lower expiry event is below frame,asserted DOM/SQL only. No credentials/real business data/full accessibility acceptance.",
+  "correction_record": "docs/acceptance/REVIEW_PANEL_PIXEL_CORRECTION_2026_12_14.md"
 }
