@@ -1,6 +1,8 @@
 # Procurement accessibility — targeted fix and pending manual gates
 
-**Current assessed product:** `e2835acc22cedd68d0dd5addcfc11785fc08da57`, schema 12/console 0.16.2. [Current source/CI/rebuilt images and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md) · [Warning contrast/operator protocol](../acceptance/OPERATOR_RECONCILIATION_2026_12_14.md). All 11 hosted jobs succeed; 10 final local passes,86 hosted browser passes. Both images HOLD and findings OPEN. Earlier e15a012/cf1/1d records below retain original source/date/protocol scopes; no operational/model/scan acceptance is transferred. Independent bilingual/security/native/full accessibility and authorized external/production gates remain pending.
+**Current assessed product:** `6a9e50b14fcffe078f38d75bd3813ed90d6a4b44`, schema 12 / console 0.16.2. [Current source/CI/rebuilt images and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md) · [Current keyboard-input campaign](KEYBOARD_WORKFLOW_2026_12_14.md). Fourteen local workflow cases and four separate helper controls pass, zero final failures/errors/skips/warnings. Existing CI 49277467252 still has 11 successful jobs at this source; no rerun or added hosted totals. Both images HOLD, findings OPEN. Full human/AT/independent accessibility remains PENDING; earlier dated records below keep original source/scopes.
+
+The current automated campaign covers four complete five-checkpoint routes at 320/1440 light/dark, six rejection/cancellation routes at 320 light/dark, and four separate direct-action keyboard recoveries at 320/1440 light/dark. It records 12 modal traversals,12 selected AX snapshots and 28 empty datetime focus samples with no mouse/direct-focus/form helpers. App-managed focus, keyboard text insertion and browser observations do not substitute for human keyboard assessment or spoken output. The retained initial 1 pass/1failure assumed automatic action-history polling; Latest requests is the keyboard refresh step. Prior blank-panel interpretation remains withdrawn by the separate [raw-pixel correction](REVIEW_PANEL_PIXEL_CORRECTION_2026_12_14.md).
 
 ## Historical and separately scoped observations
 
@@ -20,11 +22,11 @@ Twenty selected current captures share 14 hashed assets; fifteen selected views 
 
 ## Manual acceptance still pending
 
-Use a new disposable workspace and the production build pinned above. Record the exact application revision, asset receipt, OS/browser/assistive-technology versions, viewport/zoom/theme, reviewer identity/qualification, date, observed result and sanitized evidence. Keep real credentials and business payloads out of captures. A completed row requires an actual observation and reviewer; no qualified reviewer has accepted these rows.
+Use a new disposable workspace and the current 6a9e50b production build pinned above. Record the exact application revision, asset receipt, OS/browser/assistive-technology versions, viewport/zoom/theme, reviewer identity/qualification, date, observed result and sanitized evidence. Keep real credentials and business payloads out of captures. A completed row requires an actual observation and reviewer; no qualified reviewer has accepted these rows.
 
 | Pending gate | Required manual observation | Status |
 | --- | --- | --- |
-| Full keyboard journey | Sign in and navigate without mouse/programmatic focus; create, inspect evidence, review, decline, cancel and recover with understandable focus order and no trap | PENDING |
+| Full keyboard journey | Current automated 14-case input campaign covers completion/rejection/cancellation and separate recovery; qualified human keyboard/focus/appearance observation of the supported journey is still required | AUTOMATED PREREQUISITES OBSERVED; HUMAN PENDING |
 | Native agent Home/Arrow selection | One-time default implementation and four regressions pass at cf1ff88; qualified human/native-picker validation remains required. Earlier OPEN records remain historical. | IMPLEMENTED; MANUAL PENDING |
 | Native date/time focus | Inspect focus in every date/time subfield and picker, light/dark, both widths and keyboard directions; inspect error and close behavior | PENDING |
 | Screen-reader requester | Read navigation, dialog title, labels, required/invalid state, selected values, purpose/amount, errors and queue/review state using actual assistive technology | PENDING |
@@ -40,4 +42,4 @@ For screen-reader rows, save the observed spoken output or reviewer notes with t
 
 ## Review and release gates
 
-Both images remain HOLD; [current CI/image/source evidence](../RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md) supersedes older whole-candidate headings without relabelling old tests. Independent security/native applicability, English–Arabic reference/answer review and authorized external/production gates remain pending. Assign qualified manual/assistive-technology review for the table above. No screen reader or existing OS accessibility setting was changed. No merge, primary upgrade, paid resource or deployment. [Draft PR120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) · [security PR2](https://github.com/shah-hussain-bangash/ai-security-governance/pull/2).
+Both images remain HOLD; [current CI/image/source evidence](../RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md) supersedes older whole-candidate headings without relabelling old tests. Independent security/native applicability, English–Arabic reference/answer review and authorized external/production gates remain pending. Assign qualified manual/assistive-technology review for the table above. No screen reader or existing OS accessibility setting was changed. No merge, primary upgrade, paid resource or deployment. [Draft PR120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) · [security PR2](https://github.com/shah-hussain-bangash/ai-security-governance/pull/2).

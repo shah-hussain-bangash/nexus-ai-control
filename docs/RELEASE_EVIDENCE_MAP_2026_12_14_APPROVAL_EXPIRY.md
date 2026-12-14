@@ -45,3 +45,7 @@ Maintainer review of coherent draft PR120 remains required before conditional su
 Both PRs stay drafts. The 216-function catalogue is design scope. Testing remains archived with its NEXUS-only proposal prepared in app docs; Cloud/MLOps/System Design drafts stay local. No merge, primary schema upgrade, paid resource or deployment. Synthetic local/hosted results are not production acceptance.
 
 [Immutable packet](https://github.com/shah-hussain-bangash/ai-security-governance/tree/2174a7d205e8a1e2a6d36fabd35467a2657d7eb4/projects/nexus-ai-control/evidence/expiry-guidance-6a9e50b-2026-12-14) · [Previous e2835ac map](RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md).
+
+## Current-source keyboard campaign — 14 December
+
+[Current-source keyboard workflow and recovery](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md): 14 workflow cases and 4 separate helper controls passed, zero final failures/errors/skips/warnings. Four complete five-checkpoint journeys,six workflow/purchase rejection or pending-cancellation routes,and four separate direct-action operator recovery cases. App-managed focus plus page.keyboard input,static/runtime helper guards, 12 modal checks/12 selected AX snapshots/28 empty datetime focus samples;not human/screen-reader/full accessibility acceptance. Initial 1 pass/1failure retained:use Latest requests by keyboard to refresh saved execution history. No product/build/CI/image/model change;both images HOLD.

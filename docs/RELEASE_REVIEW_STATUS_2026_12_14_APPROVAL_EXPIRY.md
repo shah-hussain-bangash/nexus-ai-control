@@ -17,3 +17,7 @@ All 11 hosted jobs succeed; exact raw report counts/skips, source guards and 7 a
 | Customer/real IdP/managed-secret/cloud/production | PENDING / NOT_PERFORMED:separate access and authorization required |
 
 Both draft reviews and main branches remain unmerged; primary state/schema/settings/credentials/services preserved. Testing stays archived with NEXUS-only local proposal; other-project drafts remain local. The 216-function catalogue is design scope. No suppression/risk acceptance, primary upgrade, paid resource or deployment. Synthetic local/hosted acceptance is not production acceptance.
+
+## Current-source keyboard campaign — 14 December
+
+[Current-source keyboard workflow and recovery](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md): 14 workflow cases and 4 separate helper controls passed, zero final failures/errors/skips/warnings. Four complete five-checkpoint journeys,six workflow/purchase rejection or pending-cancellation routes,and four separate direct-action operator recovery cases. App-managed focus plus page.keyboard input,static/runtime helper guards, 12 modal checks/12 selected AX snapshots/28 empty datetime focus samples;not human/screen-reader/full accessibility acceptance. Initial 1 pass/1failure retained:use Latest requests by keyboard to refresh saved execution history. No product/build/CI/image/model change;both images HOLD.

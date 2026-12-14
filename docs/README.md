@@ -20,3 +20,5 @@ Current assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12
 Primary state/schema/settings/credentials/services preserved; Cloud/MLOps/System Design drafts local. No merge, paid resource or deployment. Historical latest/current headings apply to their own revisions; older scans/results are not reassigned. Synthetic local/hosted acceptance is not production acceptance.
 
 [Corrected blank-panel assessment](acceptance/REVIEW_PANEL_PIXEL_CORRECTION_2026_12_14.md): full panel pixels match; 12 bounded local cases pass and 36 heading observations contain painted text. Prior rendering gate withdrawn as unsupported, no product change or full accessibility acceptance.
+
+[Current-source keyboard campaign](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md) records 14 workflow passes and 4 separate guard controls,initial refresh-assumption failure,and selected focus/AX observations. [Full human/AT gates](acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md) remain pending. No product/image/model change.

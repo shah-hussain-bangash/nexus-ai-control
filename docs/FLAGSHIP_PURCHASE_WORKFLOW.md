@@ -59,3 +59,7 @@ Qualified security/native provenance, supported image remediation, independent E
 ## Expired approvals
 
 An expired approval cannot be decided. If still needed, the requester must submit a new governed request for independent review. Requester evidence and reviewer controls now explain this; terminal notes are disabled. [Exact current-source UI, CI and image scope](acceptance/EXPIRED_APPROVAL_GUIDANCE_2026_12_14.md). Earlier local lifecycle/AI/TLS observations in linked dated records keep their original source; this is not new production acceptance.
+
+## Reading current execution history
+
+In **Execution ledger**, use **Latest requests** to refresh the saved history when following worker progress. A displayed Executing row can be older than the stored outcome. Tab to that control and press Enter;then inspect the current row. Never resubmit an uncertain purchase to refresh its status. [Current keyboard routes and exact observed scope](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md).
