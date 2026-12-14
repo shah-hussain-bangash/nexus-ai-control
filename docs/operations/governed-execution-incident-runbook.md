@@ -1,8 +1,12 @@
 # Governed execution incident runbook
 
+**Current assessed product:** `e2835acc22cedd68d0dd5addcfc11785fc08da57`, schema 12/console 0.16.2. [Current source/CI/rebuilt images and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md) · [Warning contrast/operator protocol](../acceptance/OPERATOR_RECONCILIATION_2026_12_14.md). All 11 hosted jobs succeed; 10 final local passes,86 hosted browser passes. Both images HOLD and findings OPEN. Earlier e15a012/cf1/1d records below retain original source/date/protocol scopes; no operational/model/scan acceptance is transferred. Independent bilingual/security/native/full accessibility and authorized external/production gates remain pending.
+
+## Historical and separately scoped observations
+
 [Current review status and evidence scopes](../RELEASE_REVIEW_STATUS_2026_12_14.md) separates current local restart/burst records, historical actual AI measurements and unresolved gates. No production or incident authority is granted.
 
-**Current assessed product:** `e15a012bf47a52e615ccb10ca7828acea7be7f2e`, schema 12 / console 0.16.2. [Current source-bound CI/images and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md) · [Fresh local setup and its limits](../acceptance/FRESH_LOCAL_SETUP_2026_12_14.md). Earlier operational measurements below retain their executed revisions/dates/environments; a fresh setup smoke is not an OS-worker restart or production recovery. Both image holds and independent/external acceptance remain pending.
+**Earlier assessed product:** `e15a012bf47a52e615ccb10ca7828acea7be7f2e`, schema 12 / console 0.16.2. [Current source-bound CI/images and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md) · [Fresh local setup and its limits](../acceptance/FRESH_LOCAL_SETUP_2026_12_14.md). Earlier operational measurements below retain their executed revisions/dates/environments; a fresh setup smoke is not an OS-worker restart or production recovery. Both image holds and independent/external acceptance remain pending.
 
 **Current local recovery observations:** [Three e15a012 encrypted-copy cases](../acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md) verify stored receiver rows/receipt and original audit continuity. Recovered committed-unknown work performs GET only; revoked reviewer state blocks with no adapter call. This is not authority to activate an arbitrary older snapshot or restart the primary service. Establish matched-version receiver state, recovery authority and key custody first. A worker claim count is not a remote purchase count.
 

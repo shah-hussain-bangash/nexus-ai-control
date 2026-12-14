@@ -1,0 +1,26 @@
+# Procurement candidate review status — warning fix
+
+Assessed product **e2835acc22cedd68d0dd5addcfc11785fc08da57**, tree **cb643b5871c9ed2a53bc13d821db45776c39bace**, schema 12 / console 0.16.2. Review candidate, not an adopted release. [Detailed source/CI/image map](RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md) · [Operator protocol and retained failures](acceptance/OPERATOR_RECONCILIATION_2026_12_14.md).
+
+| Evidence | Current scope |
+| --- | --- |
+| Hosted CI49247258094 | All 11 jobs success; exact tree/source guards and seven archive hashes retained; browser 86 passes, frontend Node 22/24 each 219; exact Python/PostgreSQL/Windows counts/skips in map, overlapping suites not summed |
+| Final local UI | Four direct-action operator/role/recovery/contrast cases plus six retained native/close-icon controls; 10 passes, zero failures/errors/skips/warnings; mixed mouse/focus/form/Enter helpers, not full manual accessibility |
+| Current local captures/build | Eight unknown/recovered views individually inspected, 14 asset hashes, frontend 219/build pass; lower timeline events off-frame in recovered captures; not screenshot proof of every checkpoint |
+| Fresh current images | Default and experimental rebuilt/scanned separately at this source; 21 governed checks each; both HOLD and all findings OPEN |
+| Earlier e15a012 operations | [Prior ledger](RELEASE_REVIEW_STATUS_2026_12_14.md) retains encrypted-copy, worker/lifecycle, same-state restart, setup and 8/2,16/4 burst protocols; no transfer to this source or representative capacity/RPO/RTO |
+| Actual AI | [Six historical actual outputs](acceptance/AI_REPLAY_ACCEPTANCE_2026_12_12.md) at 1d45433 remain separate from fixtures; independent grounding/citation/refusal/language judgments NOT MEASURED; no new model run |
+
+## Unresolved gates
+
+| Gate | Status and required decision |
+| --- | --- |
+| Coherent candidate review | PENDING: draft app PR120/security PR2; preserve older fixes and decide overlap/supersession after review; no PR merged/closed |
+| Default image | HOLD: 58 High / 68 Medium / 14 Low / 55 Negligible; qualified supported-remediation/applicability/native provenance review |
+| Experimental image | HOLD: 187 Medium / 6 Low; separate experimental candidate, not accepted replacement |
+| Independent English–Arabic reference/answer review | PENDING by user decision; no invented qualified reviewer, labels, semantic citation/grounding/refusal/language scores |
+| Full accessibility | PENDING: actual screen-reader/reading/announcement, full focus order/appearance, native/date fields, dark gradients/button/focus-ring contrast, actual zoom/device/RTL and qualified review |
+| Representative operations/load | PENDING: authorized representative arrival/soak/overload/resource/deployment workload, actual secret/backup custody, cutover and SLO/RPO/RTO review; bounded historical timings do not select capacity |
+| External and production acceptance | PENDING / NOT PERFORMED: customer sandbox, real IdP/MFA, managed secrets, cloud and production require separate access/authorization |
+
+A passing source test or scan policy does not grant adoption. No findings suppressed/closed, accepted VEX/risk invented or historical scan/model result reassigned. The 216-function catalogue is design scope; the [generated roadmap](PRODUCTION_ROADMAP.md) describes implementation, not deployment acceptance. Both PRs remain draft. Testing stays archived with NEXUS-only proposal in app docs; Cloud/MLOps/System Design drafts stay local. Primary installation/state/settings/credentials/services are preserved. No merge, primary schema upgrade, paid resource or deployment is authorized.

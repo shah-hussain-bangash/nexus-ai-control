@@ -1,6 +1,6 @@
 # Governed procurement workflow — current candidate
 
-Assessed product **e15a012bf47a52e615ccb10ca7828acea7be7f2e**, schema 12 / console 0.16.2. [Review status and exact protocol scopes](RELEASE_REVIEW_STATUS_2026_12_14.md) · [CI, image and dependency evidence](RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md). Both images remain HOLD. This is a synthetic portfolio workflow, not customer or production acceptance. [Unmodified prior guide and historical assessments](FLAGSHIP_PURCHASE_WORKFLOW_HISTORY_2026_12_14.md) retain their original revisions, dates and meanings of current.
+Assessed product **e2835acc22cedd68d0dd5addcfc11785fc08da57**, schema 12 / console 0.16.2. [Review status and exact protocol scopes](RELEASE_REVIEW_STATUS_2026_12_14_OPERATOR_WARNING.md) · [CI, image and dependency evidence](RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md). Both images remain HOLD. This is a synthetic portfolio workflow, not customer or production acceptance. [Unmodified prior guide and historical assessments](FLAGSHIP_PURCHASE_WORKFLOW_HISTORY_2026_12_14.md) retain their original revisions, dates and meanings of current.
 
 ## Run the inspectable business journey
 
@@ -51,5 +51,7 @@ Set-Location backend
 Browser installation can download local test binaries. Do not point browser fixtures at the primary installation. Original hosted/source-bound reports and separately published local probes remain the evidence for their executed dates; these reproduction instructions are not a claim that commands were rerun during this documentation correction.
 
 [Recovery](acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md) · [Worker replacement UI](acceptance/WORKER_REPLACEMENT_2026_12_14.md) · [Same-state restart](acceptance/SAME_STATE_SERVICE_RESTART_2026_12_14.md) · [Bounded purchase bursts](acceptance/APPROVED_PURCHASE_BURST_2026_12_14.md) · [Historical actual-model outputs and pending review](acceptance/AI_REPLAY_ACCEPTANCE_2026_12_12.md) · [Incident runbook](operations/governed-execution-incident-runbook.md).
+
+[Current direct-action operator recovery and warning check](acceptance/OPERATOR_RECONCILIATION_2026_12_14.md) is separate from the five-checkpoint journey and prior e15a012 lifecycle/recovery/burst records linked above. Those operational records retain their original source/date; they were not rerun by this CSS fix.
 
 Qualified security/native provenance, supported image remediation, independent English–Arabic review, full accessibility and authorized customer/IdP/managed-secret/cloud/production acceptance remain pending. Testing stays archived; only its NEXUS-specific proposal is prepared in application docs. No merge, primary schema upgrade, paid resource or deployment is authorized.
