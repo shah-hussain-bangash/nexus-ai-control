@@ -40,3 +40,7 @@ A passing source test or scan policy does not grant adoption. No findings suppre
 ## Current default High vendor follow-up — 14 December
 
 [Current default-image High vendor review](acceptance/DEFAULT_HIGH_VENDOR_REVIEW_2026_12_14.md) fetched/reparsed 17 official Debian tables and bound 58 High matches across 21 binary packages/7 source mappings to the existing e2835ac scan/SBOM. All matching version strings remain listed vulnerable; no selected Trixie fixed row. Only 10 rows have explicit sourceVersion; 48 use binary-version string fallback and 4 source-name fallbacks are util-linux. Target rows/policy unchanged versus 12 December ce64528,while 12 raw page hashes changed. APT candidates/new exact-image execution NOT_RUN; native applicability/provenance and supported remediation pending. No findings resolved/suppressed/accepted,no new build/scan/runtime or experimental vendor review; both images HOLD.
+
+## Expired approval UI verification — 14 December
+
+[Four current-source forced-expiry cases and one overlapping screenshot confirmation](acceptance/EXPIRED_APPROVAL_UI_2026_12_14.md) passed with zero failures/errors/skips/warnings,zero attempts/business calls and one expiry audit each. Four initial cases are not added to existing hosted totals. One incomplete capture is retained; eight selected images have source/build receipts. Generic disabled controls lack requester next-step guidance: expired-outcome usability remains OPEN. No product/build/CI/image/model change or full accessibility/production acceptance.

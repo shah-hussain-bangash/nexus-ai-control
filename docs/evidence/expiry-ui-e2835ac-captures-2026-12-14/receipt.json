@@ -1,0 +1,32 @@
+{
+  "application_source": "e2835acc22cedd68d0dd5addcfc11785fc08da57",
+  "source_tree": "cb643b5871c9ed2a53bc13d821db45776c39bace",
+  "documentation_checkout": "c154a7f0f333e600f565bb6b731ac7fded5d7b6e",
+  "production_assets_sha256": {
+    "index.html": "6d945176a9926fd10c71a0614cd4edee10d088ca12382d9ee16eff5d8b5c7f33",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-BxCM93RK.js": "a577ac6d3c4825195f30d39bff029114ab9f97deec6870b570f683580e1b70ff",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/EnvironmentSetupPanel-DUC7PjFD.js": "d9c8b72a012ce2be92f09718a3778918af892afd262194b0a432d4f7584f3054",
+    "assets/index-BfsKZEjm.css": "a2daf3756b2497d0cae948d08ff25edb18b2bd3c10e46cb177a7f780e114c39c",
+    "assets/index-CqBPg9fR.js": "2d5a34e2d0fa43526b2b83570afe327f8dc50c6d899dd8ede18c017604fdc8a2",
+    "assets/IntakeQueue-Bvq4DuDU.js": "8267c89776ef934d421eca7880eac84781184443355fe10685b258c118d8c7c5",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-Nyov_R3H.js": "6c23abf2568401e05fc9f77db6c610a81531737caa917a29d0d38774ae6e44f3",
+    "assets/RetrievalQuality-BgJErdls.js": "78762c4fb0f4d88f293ac2a8ad745c1453b3b11aaec6e94e94444bc3d468acb8",
+    "assets/RuntimeOperations-a3E--You.js": "c39d29459125483d220ada53fe7ff448bf9b6d2517967e4fd17bd3cf20aa6776"
+  },
+  "files_sha256": {
+    "expired-1440-light-evidence.png": "ebd1cd85ff366737671259a76552b56366601fa4097dfdf2081e955a049b6772",
+    "expired-1440-light-review.png": "0f5f583749f6876b61eb7d1c84003207ddbef61f8dec1aa27d789f3d127734f0",
+    "expired-390-dark-evidence.png": "dec7643dfeaa942cb50edb82f1e4f283e609182b4d8cd20fa29ebb02ff21150c",
+    "expired-390-dark-review.png": "3ab229cf5d4d8cf6f59c8a608e33d3a2ac789e44841d2fe336156d4cc1f221df",
+    "expired-390-light-evidence.png": "e5aca6ffac5e08eed49f2b1fdb2a21ba82c235a26c220fa81258f3d379955314",
+    "expired-390-light-review.png": "9e89e9835cfb360fc238fa15d9b3cd79170143d395808c5c2bc36132958f5a5b",
+    "expired-1440-dark-evidence.png": "6ff0567ab6392b1b015fe20cba22adf3a858ad6fb40ac3f0aad9a892f634a2a5",
+    "expired-1440-dark-review.png": "6005dad1068ba4142c0cad363de688ac3499d1013f00cbfda595f58d8edcd623"
+  },
+  "scope": "Eight selected screenshots individually inspected. Six are initial run; dark1440 pair comes from separate repeated case with font/two-frame readiness. Initial dark1440 review has blank controls and is retained in security packet,not accepted as complete visual evidence. Narrow review captures scroll to decision controls; Expired badge is above frame. Narrow evidence lower verification details are below frame. Synthetic local data only; no credentials/real procurement. DOM disabled checks are separate from image appearance; no full accessibility or next-step guidance acceptance."
+}

@@ -24,3 +24,7 @@ Assessed product **e2835acc22cedd68d0dd5addcfc11785fc08da57**, schema 12/console
 ## Historical records
 
 [Prior e15a012 detailed map](RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md) · [Complete earlier index](DOCUMENTATION_INDEX_HISTORY_2026_12_12.md) · [Prior walkthrough](FLAGSHIP_PURCHASE_WORKFLOW_HISTORY_2026_12_14.md). Historical current/latest headings apply to their original date/revision; scans,AI outputs,receipts and operational results are not transferred to this source. Primary state/settings/credentials/services and other-project drafts are unchanged. No merge,paid resource or deployment is authorized.
+
+## Expired approval UI verification — 14 December
+
+[Four current-source forced-expiry cases and one overlapping screenshot confirmation](acceptance/EXPIRED_APPROVAL_UI_2026_12_14.md) passed with zero failures/errors/skips/warnings,zero attempts/business calls and one expiry audit each. Four initial cases are not added to existing hosted totals. One incomplete capture is retained; eight selected images have source/build receipts. Generic disabled controls lack requester next-step guidance: expired-outcome usability remains OPEN. No product/build/CI/image/model change or full accessibility/production acceptance.
