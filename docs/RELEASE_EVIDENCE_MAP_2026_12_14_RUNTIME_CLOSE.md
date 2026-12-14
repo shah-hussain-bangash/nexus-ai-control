@@ -1,4 +1,6 @@
-# Current release evidence — runtime close-icon contrast
+# Current procurement release evidence
+
+[Concise review status, historical AI scope and unresolved release gates](RELEASE_REVIEW_STATUS_2026_12_14.md). This detailed map retains each protocol and its measurement boundary.
 
 Assessed product source **e15a012bf47a52e615ccb10ca7828acea7be7f2e**, tree **58af09b5228540b5180465598ab1415ca08c9097**, schema 12/console 0.16.2. Actual CI checkout **d4e952369f22f63a24395e6e832b2e214e4d24ef** has the same tree. [CI 49219699893](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/49219699893) has **11 successful jobs**; [immutable packet](https://github.com/shah-hussain-bangash/ai-security-governance/tree/e8c042b513212ca16913b6367b82387b68d2a61c/projects/nexus-ai-control/evidence/runtime-close-e15a012-2026-12-14) retains seven verified artifact archive hashes, all 11 source guards, raw reports, scans/SBOMs and image records. Later documentation commits are not newly tested images.
 

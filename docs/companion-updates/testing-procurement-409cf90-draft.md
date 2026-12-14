@@ -1,5 +1,7 @@
 # NEXUS procurement testing update — prepared draft
 
+[Current review status and evidence scopes](../RELEASE_REVIEW_STATUS_2026_12_14.md) separates current local restart/burst records, historical actual AI measurements and unresolved gates. No production or incident authority is granted.
+
 **Current-source worker-exit supervisor:** [Two cases pass](../acceptance/WORKER_EXIT_SUPERVISION_2026_12_14.md) for held owned worker exit 0/23 after verified supplier read: diagnostic, API/port shutdown, launcher exit 1, zero held survivors and preserved supplier action/audit. Clarifies coupled launcher versus independent API/worker browser fixture. Observation-only PID wrapper, stub frontend, existing environment; zero failures/errors/skips, one retained warning. No in-flight/purchase/production acceptance or new CI/image/model run; owned state removed.
 
 **Current-source native Windows shutdown:** [Two passing native Ctrl+C cases](../acceptance/NATIVE_WINDOWS_SHUTDOWN_2026_12_14.md) at e15a012, zero failures/errors/skips, one retained TestClient warning. Hidden new consoles, four held owned identities each, verified supplier read, zero survivors and closed port. No production UI/purchase, full same-state service restart, in-flight/customer/cutover acceptance or new CI/image/model run. Owned fixtures removed; testing remains archived.
