@@ -1,6 +1,10 @@
 # NEXUS procurement testing update — prepared draft
 
-**Current assessed candidate:** `cf1ff882b316232a6066233a75f8246ba6114fcc`, schema 12 / console 0.16.2. [Source-bound 11-job CI, 80 browser passes, 16 local cases, 20 captures and image identities](../RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md). Native agent default reset is fixed with targeted regressions; full manual/native acceptance and both image adoption paths remain pending. Earlier dated sections retain their original source/scopes and meaning of current; follow the linked map for the newest assessment. No primary upgrade, merge, deployment or production acceptance.
+**Current assessed product — 14 December:** `e15a012bf47a52e615ccb10ca7828acea7be7f2e`, schema 12/console 0.16.2. [Fresh source-bound CI/images, close-icon fix, local checks and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md). Both images remain HOLD. The earlier source-specific assessments below are historical; their scans, screenshots, model/operational measurements and review limits are not relabelled as this source. Full manual accessibility, independent bilingual/security/native and external acceptance remain pending.
+
+## Historical assessment records
+
+**Historical assessed candidate:** `cf1ff882b316232a6066233a75f8246ba6114fcc`, schema 12 / console 0.16.2. [Source-bound 11-job CI, 80 browser passes, 16 local cases, 20 captures and image identities](../RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md). Native agent default reset is fixed with targeted regressions; full manual/native acceptance and both image adoption paths remain pending. Earlier dated sections retain their original source/scopes and meaning of current; follow the linked map for the newest assessment. No primary upgrade, merge, deployment or production acceptance.
 
 ---
 
@@ -24,7 +28,7 @@ The records below are historical and retain their original revisions, dates, mea
 
 **Proposed NEXUS-only current update:** `76494590b6fcb68de83003d1f895b21a9e9e1c8a`; [twelve durable UI cases, all CI jobs and fresh images](https://github.com/shah-hussain-bangash/ai-security-governance/blob/5d12c0a9a7cdd538f514919053a0359c89f62710/projects/nexus-ai-control/evidence/durable-cancellation-7649459-2026-12-11/README.md), with 28 sanitized captures. Earlier installation/recovery/workload/model records retain original scopes; testing stays archived.
 
-**Current assessed candidate — durable cancellation and readable recovery guidance:** `76494590b6fcb68de83003d1f895b21a9e9e1c8a`, schema 12, console 0.16.2. [Current source, CI/images/UI and gates](../RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md). Twelve new cases and 28 screenshots retain explicit API-admission/in-process-worker/mock scopes. Both images HOLD; independent security/native, bilingual/accessibility and external acceptance remain pending.
+**Current assessed candidate — durable cancellation and readable recovery guidance:** `76494590b6fcb68de83003d1f895b21a9e9e1c8a`, schema 12, console 0.16.2. [Current source, CI/images/UI and gates](../RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md). Twelve new cases and 28 screenshots retain explicit API-admission/in-process-worker/mock scopes. Both images remain HOLD; independent security/native, bilingual/accessibility and external acceptance remain pending.
 
 **Prior 45cd82f proposal:** assessed `45cd82fb84bc89be106fe7d50cce985b7876d763`; [all eleven CI jobs, 48 hosted browser cases and twelve new negative journeys](https://github.com/shah-hussain-bangash/ai-security-governance/blob/9d3e23c0bba86b81507851ab028b461a3389b082/projects/nexus-ai-control/evidence/dispatch-explanation-45cd82f-2026-12-11/README.md). Forty fresh sanitized screenshots, fresh local installation and 52/1 local recovery checks retain exact limits. Earlier workload/model/vendor/cryptographic dates remain scoped; both images HOLD. Testing stays archived; this is a proposed companion update in the application PR.
 

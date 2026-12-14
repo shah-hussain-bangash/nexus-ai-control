@@ -1,0 +1,30 @@
+{
+  "application_source": "e15a012bf47a52e615ccb10ca7828acea7be7f2e",
+  "source_tree": "58af09b5228540b5180465598ab1415ca08c9097",
+  "production_assets_sha256": {
+    "index.html": "2cc1b40908556eea3198bb4f10899d3403913d92f764d462b8a60836ef4adb7c",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-DvCQGduE.js": "d4606af356c91c1e03ec58315850b389f2f6e06e753b5a5334815d03affa5e73",
+    "assets/EnvironmentSetupPanel-Bb6X2GYl.js": "fc7678f2f6f2eaf1c87603a87bf355407af746de3dbcc45b45e137f29edbdbc6",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-BLyffr1Z.js": "c48d633ef8ab1ef4de44f144fd0110be7e69549865267284889b10c42a32f6ee",
+    "assets/index-C0IRZp-g.css": "c8b1e7944805d347a519202857363ea2a9ceaa2b12b40e98ea4aab99d4bd5879",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-u0znI1Rm.js": "0a2f9bbd53026d884d23a1948a246ef38321d88040e849e44d913a8231a524dd",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-CJz1is2u.js": "af60dd51dc78b99fb09c25e431f19ebc4af4256ad09ab242c2435d93eef3b95e",
+    "assets/RetrievalQuality-Bn8gTEvc.js": "b757a32b068074158069a8ceb58a58e75ea333b42e551fbc4fc7a3afe443e40c",
+    "assets/RuntimeOperations-BBnQbIKP.js": "d8d1f28ce423076d6368e0bf95ee8b736d46f7a565171084faf94ba6f2c876d8"
+  },
+  "files_sha256": {
+    "runtime-close-320-light.png": "1c74a3525a147aafdd10f6dcafcd815fb58af0c2626738229e1a17c6aad54c63",
+    "runtime-close-1440-light.png": "047b814fd19c9b23be0e036e8d2118c915ae55b3f195854d5d6f786297ef2271",
+    "keyboard-route-320-dark-final.png": "545bee1b838380b08061595a5d3698a72f2164387d84c86f76cea6ae11281925",
+    "keyboard-route-320-light-final.png": "654d8c4f458c7db0f10ed69a0668d9ba6da1b432a3c646b5d7c96a6c7a0e5562",
+    "keyboard-route-1440-dark-final.png": "58f6dc043187e9cfe9ace4ccb01a8ae6bcc3ca83a29a6e317e19bb1778ec7789",
+    "keyboard-route-1440-light-final.png": "fc10f6b19c82ae88d3ec9e2c7552853c06f9b60960a0a39174ec3ff3cbbba254"
+  },
+  "selected_visual_reviews": 6,
+  "scope": "Six individually inspected local production-built selected views only; narrow footer/lower checkpoints and desktop topbar/run-card edges outside frames. No full focus/contrast/native picker, screen reader, independent or production acceptance."
+}

@@ -1,5 +1,9 @@
 # Procurement accessibility — targeted fix and pending manual gates
 
+**Current assessed product — 14 December:** `e15a012bf47a52e615ccb10ca7828acea7be7f2e`, schema 12/console 0.16.2. [Fresh source-bound CI/images, close-icon fix, local checks and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md). Both images remain HOLD. The earlier source-specific assessments below are historical; their scans, screenshots, model/operational measurements and review limits are not relabelled as this source. Full manual accessibility, independent bilingual/security/native and external acceptance remain pending.
+
+## Historical assessment records
+
 Assessed application **cf1ff882b316232a6066233a75f8246ba6114fcc**, schema 12 / console 0.16.2. [Current release map](../RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md) · [Current reports/disposition](https://github.com/shah-hussain-bangash/ai-security-governance/blob/a5fe5f6813e1f6e16eb9189742ffe8e0af29c997/projects/nexus-ai-control/evidence/native-agent-fix-cf1ff88-2026-12-12/README.md). This grants no full accessibility, independent or production acceptance.
 
 ## Current bounded observations — 12 December 2026
