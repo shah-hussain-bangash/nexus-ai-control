@@ -475,6 +475,14 @@ body {
 :root[data-appearance="light"] .ops-dialog > header .icon-btn:hover {
   background: #edf3fa;
 }
+:root[data-appearance="light"] .dialog .unknown-card {
+  background: #fff4d6;
+  border-color: #b5892f;
+  color: #684600;
+}
+:root[data-appearance="light"] .dialog .unknown-card :is(strong, p) {
+  color: #684600;
+}
 :root[data-appearance="light"] .ops-dialog button:disabled {
   color: #5a7085;
   background: #e7edf5;
