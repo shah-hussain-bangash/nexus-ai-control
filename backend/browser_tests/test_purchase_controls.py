@@ -24,6 +24,22 @@ def navigate(page, name):
     page.get_by_role('link',name=name,exact=isinstance(name,str)).click()
 
 
+def guidance_contrast(region):
+    return region.evaluate(r"""el => {
+        const rgb = value => value.match(/[\d.]+/g).map(Number);
+        const luminance = value => {
+            const c=rgb(value).slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+            return c[0]*.2126+c[1]*.7152+c[2]*.0722;
+        };
+        return ['h3','p'].map(tag=>{
+            const node=el.querySelector(tag);let background=node;
+            while(background.parentElement && (rgb(getComputedStyle(background).backgroundColor)[3]??1)<1) background=background.parentElement;
+            const fg=luminance(getComputedStyle(node).color),bg=luminance(getComputedStyle(background).backgroundColor);
+            return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);
+        });
+    }""")
+
+
 @pytest.mark.parametrize('width',[390,1440])
 @pytest.mark.parametrize('scenario',['rejected','expired','reviewer_revoked'])
 @pytest.mark.parametrize('theme',['light','dark'])
@@ -66,6 +82,13 @@ def test_negative_purchase_outcome(workspace,width,scenario,theme,record_testsui
         if scenario=='expired':
             expect(reviewer.get_by_role('button',name='Approve action',exact=True)).to_be_disabled()
             expect(reviewer.get_by_role('button',name='Reject',exact=True)).to_be_disabled()
+            expect(reviewer.locator('.review-controls')).to_contain_text('This approval has expired and can no longer be decided.')
+            expect(reviewer.locator('.review-controls')).to_contain_text('If the purchase is still needed, the requester must submit a new governed request for independent review.')
+            expect(reviewer.get_by_label('Decision note',exact=True)).to_be_disabled()
+            review_contrast=guidance_contrast(reviewer.locator('.review-controls'))
+            assert min(review_contrast)>=4.5
+            record_testsuite_property('expired_review_contrast.'+prefix,json.dumps(review_contrast))
+            assert reviewer.evaluate('document.documentElement.scrollWidth <= innerWidth')
             reviewer.locator('.review-controls').scroll_into_view_if_needed()
             capture_evidence(reviewer,prefix+'-review.png')
             reviewer.get_by_role('button',name='Close dialog',exact=True).click()
@@ -99,6 +122,13 @@ def test_negative_purchase_outcome(workspace,width,scenario,theme,record_testsui
         event={'rejected':'approval.rejected','expired':'approval.expired','reviewer_revoked':'execution.blocked'}[scenario]
         expect(owner.get_by_text(event.replace('.',' ').title(),exact=True)).to_be_visible()
         expect(owner.locator('.timeline-event.evidence-verified')).to_have_count(0)
+        if scenario=='expired':
+            explanation=owner.get_by_role('region',name='Approval expired',exact=True)
+            expect(explanation).to_contain_text('This approval has expired and can no longer be decided.')
+            expect(explanation).to_contain_text('If the purchase is still needed, the requester must submit a new governed request for independent review.')
+            evidence_contrast=guidance_contrast(explanation)
+            assert min(evidence_contrast)>=4.5
+            record_testsuite_property('expired_evidence_contrast.'+prefix,json.dumps(evidence_contrast))
         if scenario=='reviewer_revoked':
             explanation=owner.get_by_role('region',name='Dispatch stopped',exact=True)
             expect(explanation).to_contain_text('Dispatch stopped before the business call')

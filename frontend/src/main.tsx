@@ -2428,10 +2428,15 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 </section>
                 <section className="review-controls">
                   <ShieldCheck size={28} />
-                  <h3>Independent review</h3>
+                  <h3>
+                    {modal.row.status === "expired"
+                      ? "Approval expired"
+                      : "Independent review"}
+                  </h3>
                   <p>
-                    Approval applies only to this exact payload, policy version
-                    and expiry. Execution is a separate step.
+                    {modal.row.status === "expired"
+                      ? "This approval has expired and can no longer be decided. If the purchase is still needed, the requester must submit a new governed request for independent review."
+                      : "Approval applies only to this exact payload, policy version and expiry. Execution is a separate step."}
                   </p>
                   {modal.row.self_review && (
                     <div className="error">
@@ -2471,6 +2476,7 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                     <Field label="Decision note">
                       <textarea
                         name="comment"
+                        disabled={modal.row.status !== "pending"}
                         minLength={5}
                         maxLength={500}
                         required
@@ -2539,6 +2545,19 @@ function App({ intentKeys }: { intentKeys: IntentKeyRegistry }) {
                 </div>
                 <Badge value={modal.row.status} />
               </div>
+              {modal.row.status === "expired" && (
+                <section
+                  className="dispatch-blocked"
+                  aria-label="Approval expired"
+                >
+                  <h3>Approval expired</h3>
+                  <p>
+                    This approval has expired and can no longer be decided. If
+                    the purchase is still needed, the requester must submit a
+                    new governed request for independent review.
+                  </p>
+                </section>
+              )}
               {modal.row.status === "blocked" && (
                 <section className="dispatch-blocked" aria-label="Dispatch stopped">
                   <h3>Dispatch stopped before the business call</h3>
