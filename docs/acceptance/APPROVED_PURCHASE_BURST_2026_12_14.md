@@ -1,0 +1,32 @@
+# Current-source bounded approved-purchase observations
+
+Assessed product source **e15a012bf47a52e615ccb10ca7828acea7be7f2e**, tree **58af09b5228540b5180465598ab1415ca08c9097**, schema 12 / console 0.16.2, from documentation checkout **dc9c8ae7a1e64df7b9e997d30f6d867a1953963e**. **2 passed / 0 failures / 0 errors / 0 skips**, one existing installed Starlette/httpx TestClient deprecation warning retained. Suite 3.34 seconds; runner 4.214 seconds. No product or dependency change.
+
+[Frozen probe](https://github.com/shah-hussain-bangash/ai-security-governance/blob/3dcdac8dd3c6a8a8489e12d137ae8b25d88275c3/projects/nexus-ai-control/evidence/approved-purchase-burst-e15a012-2026-12-14/probe.py) · [sanitized JUnit](https://github.com/shah-hussain-bangash/ai-security-governance/blob/3dcdac8dd3c6a8a8489e12d137ae8b25d88275c3/projects/nexus-ai-control/evidence/approved-purchase-burst-e15a012-2026-12-14/verified.xml) · [per-call metrics, receiver and operator facts](https://github.com/shah-hussain-bangash/ai-security-governance/blob/3dcdac8dd3c6a8a8489e12d137ae8b25d88275c3/projects/nexus-ai-control/evidence/approved-purchase-burst-e15a012-2026-12-14/observed-facts.json) · [source/environment binding](https://github.com/shah-hussain-bangash/ai-security-governance/blob/3dcdac8dd3c6a8a8489e12d137ae8b25d88275c3/projects/nexus-ai-control/evidence/approved-purchase-burst-e15a012-2026-12-14/validation.json) · [cleanup](https://github.com/shah-hussain-bangash/ai-security-governance/blob/3dcdac8dd3c6a8a8489e12d137ae8b25d88275c3/projects/nexus-ai-control/evidence/approved-purchase-burst-e15a012-2026-12-14/cleanup.json).
+
+## Verified effects and recovery
+
+Eight USD 12,500 purchases use two synchronous worker threads; sixteen use four. All 24 distinct synthetic requests authenticate, require policy evaluation and independent exact-request approval, and are fully queued before worker threads start. One rejected self-review per batch is asserted. Initial receiver counts are zero. Every action has one claim attempt and one purchase POST; exact stored tenant/organization/action ID, supplier/amount/currency/purpose, unique external references and receipts are asserted against the separately persisted reference receiver tables. Per-action approval/execution audit sequences are asserted separately in the control-plane audit table.
+
+One purchase POST per batch commits and loses its response. Before reconciliation, the control plane reports 7/15 verified and one outcome_unknown while the receiver already stores 8/16 purchases. Three idle worker calls do not resend. One authorized authoritative GET per batch verifies the original uncertain action; final verified/receiver operation/purchase counts are 8/16, with exactly 8/16 POSTs plus one GET in each batch. There is no blind retry or extra purchase POST. Observed thread claim distributions are 4/4 and 4/3/5/4; equal allocation is not assumed.
+
+Runtime-operation API signals match the stored queue, uncertain and final states. **recent_execution_failures remains zero while one outcome is unknown.** Zero failure counters, zero expired claims and API readiness therefore do not establish healthy completion, effect absence or worker liveness. No independent heartbeat, alert delivery or production supervision acceptance is claimed.
+
+## Measured scope
+
+| Actions / threads | Serial admission/review s | Approved-queue worker phase s | Consumed actions / worker-phase s | Reconcile API ms |
+| --- | ---: | ---: | ---: | ---: |
+| 8 / 2 | 0.261779 | 0.187449 | 42.678 | 20.191 |
+| 16 / 4 | 0.52324 | 0.610979 | 26.187 | 31.716 |
+
+One observation per size on a shared Windows 11 build 10.0.26300 host, Python 3.14.8 / SQLite 3.50.4, existing test dependencies. Selected installed package versions are recorded in validation.json. The probe bytes and preselected 8/2, 16/4 parameters are identical to the corrected historical final probe; no tuning or best-of selection. The historical failed preparation remains in its original packet and was not rerun or counted as a current failure.
+
+Serial admission/review includes approval-list retrieval and one denied self-review; per-endpoint submit/decision measurements remain separate. Login/setup and human think time are excluded. The worker phase begins after approvals and ends with one unknown outcome, so its consumption rate is **not final verified throughput**. Reconciliation is separately timed. Nearest-rank p95 over 8/16 samples equals the observed maximum and does not establish tail latency or an SLO. The larger batch has lower consumed-actions rate in this observation; no scalability rule, optimal worker count, safe capacity or speedup over historical runs is inferred.
+
+HTTPBusiness uses MockTransport into a separately persisted synthetic ASGI reference receiver; the fixture forbids real HTTP transport. HTTPS-shaped URLs are not network/TLS evidence. This is authenticated in-process API plus synchronous worker-thread concurrency, not the production-built five-checkpoint UI, OS-worker restart, real network/IdP/managed secret, multi-host deployment, concurrent user arrival, sustained load, soak, overload/backpressure, CPU/RSS sizing, representative capacity or production acceptance. Exact receiver-table assertions are stronger than response-only checks but do not establish universal exactly-once execution.
+
+## Release boundaries
+
+Owned fixture state was removed after successful API, thread-pool and receiver context teardown. Existing services, primary databases/settings and credentials are unchanged. No new install/build, CI/image/model/native review, backup or restart run; no merge, primary schema upgrade, paid resource or deployment. Current CI and images retain their own exact source/date/digests and report scope; these two local cases do not increase hosted counts. Both images remain HOLD and all findings OPEN, with no suppression, VEX/risk waiver or invented acceptance. Independent English–Arabic reference/answer review remains pending by user decision, along with qualified security/native provenance, full accessibility and authorized external/production acceptance.
+
+[Current source, CI and image map](../RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md) · [Historical 12 December run](APPROVED_PURCHASE_BURST_2026_12_12.md) · [Incident runbook](../operations/governed-execution-incident-runbook.md). Testing stays archived with its NEXUS proposal in app docs; Cloud/MLOps and System Design drafts stay local.

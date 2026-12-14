@@ -1,5 +1,7 @@
 # NEXUS procurement documentation
 
+[Current-source approved-purchase bursts](acceptance/APPROVED_PURCHASE_BURST_2026_12_14.md): two frozen component cases with 24 receiver effects, GET-only reconciliation and scoped timings; not production capacity.
+
 [Same-state local service restart](acceptance/SAME_STATE_SERVICE_RESTART_2026_12_14.md): two bounded owned-launcher cases preserve purchase/approval state; no production acceptance.
 
 Assessed product source **e15a012bf47a52e615ccb10ca7828acea7be7f2e**, schema 12 / console 0.16.2. [Release evidence map](RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md) binds the case study, CI, screenshots, dependencies and both image identities to this source. Later documentation commits are not new product tests, images or scans.
