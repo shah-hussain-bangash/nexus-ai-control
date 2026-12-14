@@ -37,3 +37,7 @@ Required decisions remain supported image remediation and qualified security/nat
 ## Fresh installation check
 
 [A separate fresh Windows setup](../acceptance/FRESH_LOCAL_SETUP_2026_12_14.md) passes at e15a012: eight setup stages, new dependency install/build/schema-12 init, denied self-approval, independent review, one in-process synthetic dispatch and audit continuity. Pip check passes; npm audit reports zero findings in its dated frontend/dev/build scope. The 14 frontend assets match the previous build; full UI cases were not rerun under the new backend installation. Generated state and caches were removed. This adds local setup evidence, not independent/native/production acceptance or a new image scan.
+
+## Current-source recovery repeat
+
+[Three encrypted SQLite purchase-copy cases](../acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md) pass at e15a012. The receiver stays outside the snapshot: an approved queue dispatches once after recovery, a revoked reviewer blocks with no receiver calls, and a committed unknown outcome uses GET only with original receiver rows unchanged. Exact receiver arguments/receipt and audit continuity are asserted alongside wrong-key/no-overwrite guards. This is a quiesced API/MockTransport/synchronous-worker drill using existing host dependencies, not OS restart, live key custody/cutover, arbitrary older-snapshot safety or production RPO/RTO. Older recovery and unchanged model/load records retain their original scopes.

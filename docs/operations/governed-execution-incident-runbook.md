@@ -2,6 +2,8 @@
 
 **Current assessed product:** `e15a012bf47a52e615ccb10ca7828acea7be7f2e`, schema 12 / console 0.16.2. [Current source-bound CI/images and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md) · [Fresh local setup and its limits](../acceptance/FRESH_LOCAL_SETUP_2026_12_14.md). Earlier operational measurements below retain their executed revisions/dates/environments; a fresh setup smoke is not an OS-worker restart or production recovery. Both image holds and independent/external acceptance remain pending.
 
+**Current local recovery observations:** [Three e15a012 encrypted-copy cases](../acceptance/PROCUREMENT_RECOVERY_ACCEPTANCE.md) verify stored receiver rows/receipt and original audit continuity. Recovered committed-unknown work performs GET only; revoked reviewer state blocks with no adapter call. This is not authority to activate an arbitrary older snapshot or restart the primary service. Establish matched-version receiver state, recovery authority and key custody first. A worker claim count is not a remote purchase count.
+
 Scope: local synthetic rehearsal. Follow the access and recovery authority applicable to the affected workspace. This document does not appoint an incident commander, authorize a production restore or accept image risk. Never use a synthetic receipt as permission to change actual-account data.
 
 ## Current approved-action observations — 12 December 2026
