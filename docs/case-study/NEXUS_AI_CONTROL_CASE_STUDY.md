@@ -53,3 +53,7 @@ Required decisions remain supported image remediation and qualified security/nat
 ## Coupled local supervision and fixture topology
 
 [Two owned-worker exit tests](../acceptance/WORKER_EXIT_SUPERVISION_2026_12_14.md) pass after a verified supplier read: injected worker exit 0/23 triggers the actual local launcher diagnostic, API shutdown and exit 1, with no held survivors or changed completed action/audit. An observation-only wrapper records the worker identity before a held-handle fault; the supervisor itself is unmodified. Unlike the separately started production-UI fixture, the coupled local launcher does not deliberately leave the API serving without its child worker. These stub-frontend observations are not an instantaneous admission fence, distributed heartbeat, in-flight purchase recovery or production SLO.
+
+## Same-state local service restart — 14 December
+
+[Two same-state local service restart cases](../acceptance/SAME_STATE_SERVICE_RESTART_2026_12_14.md) pass at e15a012: a completed purchase keeps its result and audit IDs without redispatch; a pending approval retains its identity/hash/audit and still requires an independent reviewer. Both end verified with one attempt and one stored MockBusiness call. Four owned launcher lifetimes exit 130 with closed ports and no held survivors. Stub frontend and API purchase, existing test dependencies; no in-flight/uncertain external purchase, backup restore, production cutover or SLO acceptance. No new product/CI/image/model changes; both image holds and independent review gates remain.

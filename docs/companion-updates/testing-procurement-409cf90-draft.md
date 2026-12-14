@@ -95,3 +95,7 @@ Two final local cases pass at unchanged assessed source `1d4543386d4da6818c2dd55
 ## SQLite path follow-up — 12 December 2026
 
 [SQLite path review](../acceptance/SQLITE_PATH_REVIEW_2026_12_12.md) binds three existing High matches to fresh official vendor rows and unchanged assessed source `cf1ff882b316232a6066233a75f8246ba6114fcc`. Two benign host observations pass on SQLite 3.50.4; the image uses 3.46.1 and Docker permission denial blocks exact-image tracing. Static source inventory/negative host indicators are not native unreachability, supported remediation or VEX/risk acceptance. All three matches remain OPEN; both image holds remain. Initial preflight/test failures and unexecuted/blocked scopes are retained.
+
+## Same-state local service restart — 14 December
+
+[Two same-state local service restart cases](../acceptance/SAME_STATE_SERVICE_RESTART_2026_12_14.md) pass at e15a012: a completed purchase keeps its result and audit IDs without redispatch; a pending approval retains its identity/hash/audit and still requires an independent reviewer. Both end verified with one attempt and one stored MockBusiness call. Four owned launcher lifetimes exit 130 with closed ports and no held survivors. Stub frontend and API purchase, existing test dependencies; no in-flight/uncertain external purchase, backup restore, production cutover or SLO acceptance. No new product/CI/image/model changes; both image holds and independent review gates remain.
