@@ -49,3 +49,7 @@ Required decisions remain supported image remediation and qualified security/nat
 ## Current-source native shutdown check
 
 [Two native Windows console tests](../acceptance/NATIVE_WINDOWS_SHUTDOWN_2026_12_14.md) pass after a verified synthetic supplier read. Normal/inherited-ignore Ctrl+C cases leave no survivors in the new held launcher family and close its loopback port. Identity/console membership checks confine the signal and cleanup to newly owned processes. This uses a stub frontend and existing dependencies; it is not a production-UI purchase test, whole-service restart, distributed supervision or production recovery acceptance.
+
+## Coupled local supervision and fixture topology
+
+[Two owned-worker exit tests](../acceptance/WORKER_EXIT_SUPERVISION_2026_12_14.md) pass after a verified supplier read: injected worker exit 0/23 triggers the actual local launcher diagnostic, API shutdown and exit 1, with no held survivors or changed completed action/audit. An observation-only wrapper records the worker identity before a held-handle fault; the supervisor itself is unmodified. Unlike the separately started production-UI fixture, the coupled local launcher does not deliberately leave the API serving without its child worker. These stub-frontend observations are not an instantaneous admission fence, distributed heartbeat, in-flight purchase recovery or production SLO.

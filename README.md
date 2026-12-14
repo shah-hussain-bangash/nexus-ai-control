@@ -46,6 +46,8 @@ The close icon inherited a pale dark-theme colour on a white dialog: measured 1.
 
 [Two native Windows shutdown cases](docs/acceptance/NATIVE_WINDOWS_SHUTDOWN_2026_12_14.md) pass after a verified supplier read: Ctrl+C stops the new owned launcher/API/worker console family in normal and inherited-ignore cases, with no held survivors and a closed loopback port. Stub frontend, controlled private console and existing dependencies; this is separate from purchase UI, full service restart, in-flight recovery and production acceptance.
 
+[Two worker-exit supervisor checks](docs/acceptance/WORKER_EXIT_SUPERVISION_2026_12_14.md) pass: injected worker exit 0/23 after a verified supplier read makes the real local launcher stop its API, emit a diagnostic and exit 1, with no held survivors and no repeated supplier call. This coupled launcher differs from the earlier UI fixture, which starts API and worker independently and leaves review/queue UI available while its worker is paused. Stub-frontend fault observations do not establish in-flight recovery, instantaneous admission fencing or production supervision.
+
 ## Fresh images remain on hold
 
 Default: **58 High / 14 Low / 68 Medium / 55 Negligible**. Experimental: **6 Low / 187 Medium**. Both were rebuilt and scanned for this source with their own digests, scanner/database versions and dates. No older scan is transferred as proof. Both image paths remain **HOLD**, with no suppression, accepted VEX/risk or finding closure. Qualified supported remediation and native applicability/build-provenance review remain pending. Earlier vendor, SQLite host-path and publisher evidence keeps its original source/date/trust limits. [Current scan evidence](docs/RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md).
