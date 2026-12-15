@@ -13,7 +13,7 @@ Current assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12
 | Earlier e2835ac observations | [Prior map](RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md); operator warning, TLS, fixtures, vendor review keep executed scopes |
 | Earlier operations | [e15a012 ledger](RELEASE_REVIEW_STATUS_2026_12_14.md); not current-source capacity/SLO/RPO/RTO |
 | Actual model outputs | [Six historical outputs](acceptance/AI_REPLAY_ACCEPTANCE_2026_12_12.md) at 1d45433; independent review pending, no new model run |
-| Candidate dependencies | [Prior handoff](RELEASE_REVIEW_HANDOFF_2026_12_14.md); conditional older-PR dispositions, guard preservation, not merge authorization |
+| Review the coherent candidate | [Current handoff](RELEASE_REVIEW_HANDOFF_2026_12_15.md); pinned 6a9e50b manifest, PR preservation, evidence and pending decisions; [historical e2835ac handoff](RELEASE_REVIEW_HANDOFF_2026_12_14.md) retains its scope |
 | Design scope | [Generated roadmap](PRODUCTION_ROADMAP.md);216-function catalogue is not 216 deployed services |
 | Archived-testing proposal | [NEXUS-only prepared update](companion-updates/testing-procurement-409cf90-draft.md); repository remains archived |
 
@@ -24,3 +24,7 @@ Primary state/schema/settings/credentials/services preserved; Cloud/MLOps/System
 [Current-source keyboard campaign](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md) records 14 workflow passes and 4 separate guard controls, initial refresh-assumption failure, and selected focus/AX observations. [Full human/AT gates](acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md) remain pending. No product/image/model change.
 
 [Fresh current-default-image vendor review — 15 December](acceptance/DEFAULT_HIGH_VENDOR_REVIEW_2026_12_15.md): 17 pages/58 frozen High matches, all OPEN, no selected Trixie fixed row. 15 December vendor observations stay separate from 14 December scan/DB; no build/rescan/APT/runtime or acceptance.
+
+## Coherent current review handoff — 15 December
+
+[Current candidate review handoff](RELEASE_REVIEW_HANDOFF_2026_12_15.md) pins 6a9e50b source/tree/schema/dependencies, distinct image/scan identities, fresh PR/CI metadata and 169 retained file hashes. Three stack heads and canonical PR119 guard/test are preserved; existing current Python 3.14 report binds 2 original plus 11 extended revalidation cases. Current/historical CI remain separate; roadmap matches source with production_ready=false. Recommend older-PR supersession only after maintainer preservation/scope review. Both images HOLD and independent/manual/external gates remain; no new runtime/CI/image/model run, merge or adoption.

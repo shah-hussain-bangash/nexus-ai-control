@@ -25,3 +25,7 @@ Both draft reviews and main branches remain unmerged; primary state/schema/setti
 ## Current-image vendor evidence — 15 December
 
 [15 December current-image vendor review](acceptance/DEFAULT_HIGH_VENDOR_REVIEW_2026_12_15.md) fetched/parsed 17 official tables and joined 58 High matches across 21 binary packages/7 source mappings to 6a9e50b default receipt 7ee1d627… and its frozen 14 December scan/SBOM. All matching version strings remain listed vulnerable; no selected Trixie fixed row. Ten explicit sourceVersion rows,48 binary-version fallbacks,4 util-linux source-name fallbacks. Target rows/policy unchanged versus 14 December e2835ac,12 raw HTML hashes changed. APT/new exact-image execution NOT_RUN; native/supported-remediation review PENDING. No new build/scan, experimental vendor review, suppression/risk acceptance or production acceptance; both images HOLD.
+
+## Coherent current review handoff — 15 December
+
+[Current candidate review handoff](RELEASE_REVIEW_HANDOFF_2026_12_15.md) pins 6a9e50b source/tree/schema/dependencies, distinct image/scan identities, fresh PR/CI metadata and 169 retained file hashes. Three stack heads and canonical PR119 guard/test are preserved; existing current Python 3.14 report binds 2 original plus 11 extended revalidation cases. Current/historical CI remain separate; roadmap matches source with production_ready=false. Recommend older-PR supersession only after maintainer preservation/scope review. Both images HOLD and independent/manual/external gates remain; no new runtime/CI/image/model run, merge or adoption.
