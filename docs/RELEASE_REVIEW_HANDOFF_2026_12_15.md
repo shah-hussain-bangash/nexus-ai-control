@@ -55,6 +55,12 @@ Fresh unchanged-protocol replay at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**:
 
 The original unsigned release manifest/catalog remains frozen at its stated audit snapshots and 169 retained hashes. This addendum links a separate nine-hash packet, not an amended scan/catalog or independent attestation. Older source-specific campaigns remain historical; the statement below about no new runtime run describes the original handoff audit, not this fresh replay.
 
+## Current-source encrypted-copy recovery addendum — 15 December
+
+[Three fresh encrypted-copy procurement cases](acceptance/ENCRYPTED_PROCUREMENT_RECOVERY_2026_12_15.md) passed at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, zero failures/errors/skips and one existing TestClient warning. Approved queue resumes to one stored purchase; restored reviewer revocation blocks with zero adapter calls/effects; committed unknown uses GET only with original receiver rows unchanged. Wrong-key/no-destination, no-overwrite, exact receipt/arguments, original audit IDs and source/archive preservation are asserted. Suite **3.929s** / runner **5.484s** includes fixture overhead; per-phase timings are component observations, not downtime/capacity/SLO/RPO/RTO. Disposable encrypted archives, plaintext copies/databases and key state removed. Separate in-process API/MockTransport/synchronous-worker scope, not OS restart, real TLS, arbitrary older-snapshot safety, key custody or customer/production acceptance. No product/dependency/new CI/image/model change; both image holds and independent gates remain.
+
+This separate eight-hash packet supplements the frozen 169-hash handoff catalog; it does not amend that inventory or any image/scan record. The original handoff audit and earlier campaigns retain their dates/source scopes.
+
 ## Remaining gates and historical campaigns
 
 | Gate | Status / required next work |

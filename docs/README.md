@@ -1,5 +1,7 @@
 # NEXUS documentation
 
+[Current-source encrypted procurement recovery](acceptance/ENCRYPTED_PROCUREMENT_RECOVERY_2026_12_15.md): three fresh passes with receiver outside snapshot, stored effects/audit/source preservation and component timings; not production RPO/RTO.
+
 [Current-source local HTTPS recovery replay](acceptance/LOOPBACK_HTTPS_RECOVERY_2026_12_15.md):eight passes; actual receiver effect/audit checks, separate duplicate/conflict and stale-worker protocols; no customer/production acceptance.
 
 Current assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12/console0.16.2. [Source/CI/images](RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md) · [Remaining gates](RELEASE_REVIEW_STATUS_2026_12_14_APPROVAL_EXPIRY.md). All 11 hosted jobs successful; both freshly rebuilt images HOLD. Later docs are not new images.
