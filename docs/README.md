@@ -21,4 +21,6 @@ Primary state/schema/settings/credentials/services preserved; Cloud/MLOps/System
 
 [Corrected blank-panel assessment](acceptance/REVIEW_PANEL_PIXEL_CORRECTION_2026_12_14.md): full panel pixels match; 12 bounded local cases pass and 36 heading observations contain painted text. Prior rendering gate withdrawn as unsupported, no product change or full accessibility acceptance.
 
-[Current-source keyboard campaign](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md) records 14 workflow passes and 4 separate guard controls,initial refresh-assumption failure,and selected focus/AX observations. [Full human/AT gates](acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md) remain pending. No product/image/model change.
+[Current-source keyboard campaign](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md) records 14 workflow passes and 4 separate guard controls, initial refresh-assumption failure, and selected focus/AX observations. [Full human/AT gates](acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md) remain pending. No product/image/model change.
+
+[Fresh current-default-image vendor review — 15 December](acceptance/DEFAULT_HIGH_VENDOR_REVIEW_2026_12_15.md): 17 pages/58 frozen High matches, all OPEN, no selected Trixie fixed row. 15 December vendor observations stay separate from 14 December scan/DB; no build/rescan/APT/runtime or acceptance.
