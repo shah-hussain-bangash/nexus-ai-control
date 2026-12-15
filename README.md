@@ -43,7 +43,7 @@ npm.cmd run setup
 npm.cmd start
 ```
 
-Use the loopback URL and generated password printed by setup. Demo accounts are synthetic, not real organizational IdP/MFA acceptance. Keep the launcher open; Ctrl+C stops its owned API/worker. No paid model key/customer adapter is needed. The fresh-install smoke and separate OS-launcher restart have their own recorded environments; equal frontend assets do not mean the full UI was rerun under the new backend installation. For an uncertain purchase, use operator reconciliation; refresh stale saved history with Latest requests, never resubmit to discover its outcome.
+Use the loopback URL and generated password printed by setup. Demo accounts are synthetic, not real organizational IdP/MFA acceptance. Keep the launcher open; Ctrl+C stops its owned API/worker. No paid model key/customer adapter is needed. The fresh-install smoke and separate OS-launcher restart have their own recorded environments; equal frontend assets do not mean the full UI was rerun under the new backend installation. For an uncertain purchase, use operator reconciliation. Latest requests refreshes saved rows and retains filters; opening a row fetches current detail. Close/reopen already-open details after another actor changes the request. A recovered row can leave Outcome unknown: use All outcomes and its reference. Never resubmit to discover an outcome. [Freshness contract and source-review limits](docs/acceptance/HISTORY_REFRESH_REVIEW_2026_12_15.md).
 
 ## Release decisions
 

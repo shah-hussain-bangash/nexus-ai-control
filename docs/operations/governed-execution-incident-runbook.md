@@ -2,6 +2,8 @@
 
 **Current assessed product:** `6a9e50b14fcffe078f38d75bd3813ed90d6a4b44`, schema 12 / console 0.16.2. [Current handoff](../RELEASE_REVIEW_HANDOFF_2026_12_15.md) · [Current source/CI/images](../RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md). The handoff separates real loopback TLS, encrypted-copy, same-state launcher and bounded-burst protocols. Both images HOLD; findings OPEN. Current local prerequisites are not incident authority, arbitrary older-snapshot safety, qualified security/key custody or production acceptance.
 
+**Execution-ledger freshness:** saved action rows require **Latest requests** to include new/changed outcomes; refresh returns to page one while retaining applied filters. Opening a row fetches current detail with GET; an already-open detail view is a captured response with no live-update guarantee. Close/reopen it after another actor changes the request. If a recovered request leaves Outcome unknown, use All outcomes and its reference. Never resubmit an uncertain purchase to discover its outcome. [Source review and limits](../acceptance/HISTORY_REFRESH_REVIEW_2026_12_15.md) binds five existing browser report cases, not new polling/UI tests or a product fix.
+
 **Historical e2835ac operator observations:** [Warning contrast/operator protocol](../acceptance/OPERATOR_RECONCILIATION_2026_12_14.md) retains ten final local passes and its own CI/browser/source scope. These are not current-source reruns. Older evidence below keeps its executed source/date/protocol.
 
 ## Historical and separately scoped observations
