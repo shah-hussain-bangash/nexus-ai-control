@@ -1,5 +1,7 @@
 # NEXUS documentation
 
+[Current-source same-state local restart](acceptance/SAME_STATE_SERVICE_RESTART_2026_12_15.md): two fresh passes, completed/pending purchase continuity, four owned console lifetimes with no held survivors; not abrupt crash or production recovery.
+
 [Current-source encrypted procurement recovery](acceptance/ENCRYPTED_PROCUREMENT_RECOVERY_2026_12_15.md): three fresh passes with receiver outside snapshot, stored effects/audit/source preservation and component timings; not production RPO/RTO.
 
 [Current-source local HTTPS recovery replay](acceptance/LOOPBACK_HTTPS_RECOVERY_2026_12_15.md):eight passes; actual receiver effect/audit checks, separate duplicate/conflict and stale-worker protocols; no customer/production acceptance.

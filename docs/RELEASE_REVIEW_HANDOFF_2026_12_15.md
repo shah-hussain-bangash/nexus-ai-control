@@ -61,6 +61,12 @@ The original unsigned release manifest/catalog remains frozen at its stated audi
 
 This separate eight-hash packet supplements the frozen 169-hash handoff catalog; it does not amend that inventory or any image/scan record. The original handoff audit and earlier campaigns retain their dates/source scopes.
 
+## Current-source local restart addendum — 15 December
+
+[Two fresh same-state local launcher restart cases](acceptance/SAME_STATE_SERVICE_RESTART_2026_12_15.md) passed at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, zero failures/errors/skips and one existing TestClient warning. A completed purchase retains its exact MockBusiness result and full action audit without redispatch; pending approval retains ID/version/hash/audit and still denies self-approval before independent review yields one purchase. Four hidden owned console lifetimes each hold four process identities, observe zero held survivors/closed ports and launcher exit 130. Suite **21.100s** / runner **21.830s** includes fixtures/polling/teardown, not downtime/capacity/SLO/RPO/RTO. Same disposable SQLite/settings, stub frontend and real loopback HTTP; no backup/restore, abrupt/in-flight crash, independent external receiver, production-built UI or production acceptance. Fixtures removed; no product/dependency/new CI/image/model change. Both image holds and independent gates remain.
+
+This separate eight-hash packet supplements the frozen 169-hash handoff catalog without amending that inventory or image/scan records. Older campaigns and the original handoff audit retain their scopes.
+
 ## Remaining gates and historical campaigns
 
 | Gate | Status / required next work |
