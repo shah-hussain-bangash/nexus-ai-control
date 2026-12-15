@@ -1,5 +1,7 @@
 # NEXUS documentation
 
+[Current-source fresh local setup](acceptance/FRESH_LOCAL_SETUP_2026_12_15.md): eight passing command stages, independent-approval smoke, scoped pip/npm checks and 14 asset hashes; new clone/caches removed, no primary upgrade.
+
 [Current-source bounded approved-purchase bursts](acceptance/APPROVED_PURCHASE_BURST_2026_12_15.md): two fresh cases at 8/2 and 16/4 with exact receiver effects/audit and separate reconciliation timing; not production capacity/SLO.
 
 [Current-source same-state local restart](acceptance/SAME_STATE_SERVICE_RESTART_2026_12_15.md): two fresh passes, completed/pending purchase continuity, four owned console lifetimes with no held survivors; not abrupt crash or production recovery.

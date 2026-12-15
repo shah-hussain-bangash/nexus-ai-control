@@ -37,7 +37,7 @@ npm.cmd run setup
 npm.cmd start
 ```
 
-Use the loopback URL and generated password printed by setup. Demo accounts are separate synthetic identities, not real organizational IdP/MFA acceptance. Keep the launcher open; Ctrl+C stops its owned API/worker. No paid model key/customer adapter is needed. [Workflow walkthrough](docs/FLAGSHIP_PURCHASE_WORKFLOW.md). The fresh-install observation remains historical e15a012; these instructions were not freshly installed by this UI change.
+Use the loopback URL and generated password printed by setup. Demo accounts are separate synthetic identities, not real organizational IdP/MFA acceptance. Keep the launcher open; Ctrl+C stops its owned API/worker. No paid model key/customer adapter is needed. [Workflow walkthrough](docs/FLAGSHIP_PURCHASE_WORKFLOW.md). [Fresh current-source setup](docs/acceptance/FRESH_LOCAL_SETUP_2026_12_15.md) passes in a separate local clone with new dependencies/build/schema-12 state and an in-process independent-approval smoke. It does not rerun the full browser journey under that new installation; the separate OS-launcher evidence keeps its own scope.
 
 ## Release decisions
 

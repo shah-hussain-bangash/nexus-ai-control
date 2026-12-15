@@ -73,6 +73,12 @@ This separate eight-hash packet supplements the frozen 169-hash handoff catalog 
 
 This separate eight-hash packet supplements the frozen 169-hash handoff catalog without amending that inventory or image/scan records. Older campaigns and the original handoff audit retain their scopes.
 
+## Current-source fresh local setup addendum — 15 December
+
+[Fresh current-source local setup](acceptance/FRESH_LOCAL_SETUP_2026_12_15.md) passes eight command stages (zero failed stages, not eight pytest cases; skip count not applicable, warnings not measured) at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**. New local tracked-source clone, new venv/dependency tree, documented npm setup/build/schema-12 init and independent-approval in-process purchase smoke; one attempt/MockBusiness call plus policy/approval/execution audit. Setup **38.861s**, smoke **1.855s**, host observations not SLO. Pip check passes; dated frontend/dev/build npm audit reports zero findings, database version not exposed. Fourteen asset hashes match current receipt. Three new checkout/cache roots including generated credentials/databases removed. Not a GitHub network clone,independent receiver table,full UI/OS-worker rerun,native/security or production acceptance. No source/dependency declaration, CI/image/scan/model,primary upgrade or deployment change; both image holds and independent gates remain.
+
+This separate eleven-hash packet supplements the frozen 169-hash handoff catalog without amending that inventory or image/scan records. Earlier campaigns and the original handoff audit retain their scopes.
+
 ## Remaining gates and historical campaigns
 
 | Gate | Status / required next work |
