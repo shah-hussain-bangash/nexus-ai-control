@@ -67,6 +67,12 @@ This separate eight-hash packet supplements the frozen 169-hash handoff catalog;
 
 This separate eight-hash packet supplements the frozen 169-hash handoff catalog without amending that inventory or image/scan records. Older campaigns and the original handoff audit retain their scopes.
 
+## Current-source bounded burst addendum — 15 December
+
+[Two fresh frozen bounded burst cases](acceptance/APPROVED_PURCHASE_BURST_2026_12_15.md) passed at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, zero failures/errors/skips and one existing TestClient warning. 8 approved requests/2 worker threads and 16/4 yield 24 exact stored synthetic purchases/receipts with one attempt/POST per action and audit assertions. Each batch commits one lost-response purchase and recovers by one GET, without another write. Worker phases **0.170272s / 0.405022s** end with one outcome unknown, not final-verified throughput; separate reconciliation **18.491ms / 34.270ms**. Suite **2.865s** / runner **3.620s** includes fixtures. Serial API admission/review then in-process worker threads/MockTransport, not real network/OS workers, arrival-rate/soak/resource-ceiling, representative capacity/SLO/RPO/RTO or production acceptance. Fixtures removed; no product/dependency/new CI/image/model change. Both image holds and independent gates remain.
+
+This separate eight-hash packet supplements the frozen 169-hash handoff catalog without amending that inventory or image/scan records. Older campaigns and the original handoff audit retain their scopes.
+
 ## Remaining gates and historical campaigns
 
 | Gate | Status / required next work |

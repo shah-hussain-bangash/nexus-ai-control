@@ -1,5 +1,7 @@
 # NEXUS documentation
 
+[Current-source bounded approved-purchase bursts](acceptance/APPROVED_PURCHASE_BURST_2026_12_15.md): two fresh cases at 8/2 and 16/4 with exact receiver effects/audit and separate reconciliation timing; not production capacity/SLO.
+
 [Current-source same-state local restart](acceptance/SAME_STATE_SERVICE_RESTART_2026_12_15.md): two fresh passes, completed/pending purchase continuity, four owned console lifetimes with no held survivors; not abrupt crash or production recovery.
 
 [Current-source encrypted procurement recovery](acceptance/ENCRYPTED_PROCUREMENT_RECOVERY_2026_12_15.md): three fresh passes with receiver outside snapshot, stored effects/audit/source preservation and component timings; not production RPO/RTO.
