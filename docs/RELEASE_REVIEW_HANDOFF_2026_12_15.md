@@ -49,6 +49,12 @@ The unsigned release-manifest.json pins source/tree/schema/console, five subtree
 
 Current default receipt **sha256:7ee1d627749876813ab71bee07cfa3f093acf120b460e706785037712c06ef4b**, findings **58 High /68 Medium /14 Low /55 Negligible**. Experimental receipt **sha256:e28d85bcdb587bc15147fdd7f472dde6a07acf2a9f32de857f60db72c079ab94**,**187 Medium /6 Low**, is a separate experimental candidate. Both **HOLD**, all findings **OPEN**, risk acceptance **null**. Syft 1.57.2/Grype 0.122.1/DB v6.1.10 built 14 December 06:33:18Z and each scan's exact time/checksum are retained. A Critical-only policy pass does not grant adoption. Vendor rows from other suites are not verified supported installed Trixie fixes; configured APT, new exact-image execution and independent native provenance remain unperformed/pending. Experimental vendor findings were not reviewed by the current default-High refresh.
 
+## Current-source local recovery addendum — 15 December
+
+Fresh unchanged-protocol replay at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**: [eight cases passed](acceptance/LOOPBACK_HTTPS_RECOVERY_2026_12_15.md), zero failures/errors/skips, one existing TestClient warning. Governed authenticated real loopback HTTPS purchase commits then loses its response; reconciliation uses POST1/GET1 and preserves one stored receiver effect, original receipt, fingerprint and audit IDs. Separate receiver-key protocol intentionally sends POST3/GET1; six separate in-process stale-worker cases force a disposable lease expiry and fence late success/timeout/rejection. Suite **5.744s** / runner **7.802s** includes fixtures/teardown, not wire latency, capacity/SLO or a performance comparison. Ephemeral keys/state removed. No product/dependency change, new CI/image/scan/model/OS restart or customer/production acceptance; both image holds and independent gates remain.
+
+The original unsigned release manifest/catalog remains frozen at its stated audit snapshots and 169 retained hashes. This addendum links a separate nine-hash packet, not an amended scan/catalog or independent attestation. Older source-specific campaigns remain historical; the statement below about no new runtime run describes the original handoff audit, not this fresh replay.
+
 ## Remaining gates and historical campaigns
 
 | Gate | Status / required next work |
