@@ -1,5 +1,7 @@
 # NEXUS procurement testing update — prepared draft
 
+**Consolidated reviewer entry:** [One current-source table and open gates](../RELEASE_REVIEW_HANDOFF_2026_12_15.md) with [213 selected retained file hashes](https://github.com/shah-hussain-bangash/ai-security-governance/tree/c26e36c39bea1a2261492db83cdd22b5a55fef12/projects/nexus-ai-control/evidence/review-entrypoints-6a9e50b-2026-12-15). Nine current-source packet scopes and one historical handoff remain distinct. This is documentation/source/hash consolidation only, not new runtime/model/CI/build/scan evidence or acceptance. Original records remain unchanged.
+
 **Current assessed product:** `e2835acc22cedd68d0dd5addcfc11785fc08da57`, schema 12/console 0.16.2. [Current source/CI/rebuilt images and gates](../RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md) · [Warning contrast/operator protocol](../acceptance/OPERATOR_RECONCILIATION_2026_12_14.md). All 11 hosted jobs succeed; 10 final local passes,86 hosted browser passes. Both images HOLD and findings OPEN. Earlier e15a012/cf1/1d records below retain original source/date/protocol scopes; no operational/model/scan acceptance is transferred. Independent bilingual/security/native/full accessibility and authorized external/production gates remain pending.
 
 ## Historical and separately scoped observations

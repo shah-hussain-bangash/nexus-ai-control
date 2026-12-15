@@ -1,5 +1,7 @@
 # NEXUS AI Control: governed procurement case study
 
+**Consolidated reviewer entry:** [One current-source table and open gates](../RELEASE_REVIEW_HANDOFF_2026_12_15.md) with [213 selected retained file hashes](https://github.com/shah-hussain-bangash/ai-security-governance/tree/c26e36c39bea1a2261492db83cdd22b5a55fef12/projects/nexus-ai-control/evidence/review-entrypoints-6a9e50b-2026-12-15). Nine current-source packet scopes and one historical handoff remain distinct. This is documentation/source/hash consolidation only, not new runtime/model/CI/build/scan evidence or acceptance. Original records remain unchanged.
+
 Shah Hussain Bangash · [Draft app review](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120)
 
 The problem is preserving decision authority while executing a purchase and recovering an uncertain remote effect. Product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12/console0.16.2 demonstrates one governed workflow; model output neither approves purchases nor automatically binds a cited document into a purchase fingerprint. [Exact source/CI/images](../RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md) · [Review gates](../RELEASE_REVIEW_STATUS_2026_12_14_APPROVAL_EXPIRY.md).

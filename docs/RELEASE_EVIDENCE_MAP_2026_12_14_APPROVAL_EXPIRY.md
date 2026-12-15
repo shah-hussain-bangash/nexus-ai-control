@@ -1,5 +1,7 @@
 # Current candidate source, CI and rebuilt image evidence
 
+**Consolidated reviewer entry:** [One current-source table and open gates](RELEASE_REVIEW_HANDOFF_2026_12_15.md) with [213 selected retained file hashes](https://github.com/shah-hussain-bangash/ai-security-governance/tree/c26e36c39bea1a2261492db83cdd22b5a55fef12/projects/nexus-ai-control/evidence/review-entrypoints-6a9e50b-2026-12-15). Nine current-source packet scopes and one historical handoff remain distinct. This is documentation/source/hash consolidation only, not new runtime/model/CI/build/scan evidence or acceptance. Original records remain unchanged.
+
 Assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, full tree **64aa045abbedf0624efa37441db7382c0135002f**, schema **12**, console **0.16.2**. Actual hosted checkout **16869acc6e3b329f461dc1aab02c24a7fb3d3795** has that same tree. The [release manifest](https://github.com/shah-hussain-bangash/ai-security-governance/tree/2174a7d205e8a1e2a6d36fabd35467a2657d7eb4/projects/nexus-ai-control/evidence/expiry-guidance-6a9e50b-2026-12-14/release-manifest.json) pins runtime requirements, Node package/lock hashes, subtrees and both image receipts. Unsigned consistency evidence, not a release signature or adoption.
 
 ## Expired approval guidance

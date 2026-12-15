@@ -1,5 +1,7 @@
 # Current procurement candidate review status
 
+**Consolidated reviewer entry:** [One current-source table and open gates](RELEASE_REVIEW_HANDOFF_2026_12_15.md) with [213 selected retained file hashes](https://github.com/shah-hussain-bangash/ai-security-governance/tree/c26e36c39bea1a2261492db83cdd22b5a55fef12/projects/nexus-ai-control/evidence/review-entrypoints-6a9e50b-2026-12-15). Nine current-source packet scopes and one historical handoff remain distinct. This is documentation/source/hash consolidation only, not new runtime/model/CI/build/scan evidence or acceptance. Original records remain unchanged.
+
 Assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, tree **64aa045abbedf0624efa37441db7382c0135002f**, schema 12/console0.16.2. [Source/CI/images](RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md) · [Expiry UI acceptance scope](acceptance/EXPIRED_APPROVAL_GUIDANCE_2026_12_14.md) · [Prior e2835ac ledger](RELEASE_REVIEW_STATUS_2026_12_14_OPERATOR_WARNING.md).
 
 All 11 hosted jobs succeed; exact raw report counts/skips, source guards and 7 archive hashes are in the map. Four final-source local expiry cases and one overlapping capture repeat pass;219 frontend/build pass. Initial missing-copy regression 1 failed; intermediate 12 passes are separate from final-source results. Expired requests have 0 attempts/calls and 1 expiry audit. Guidance/disabled-note defect is fixed under this scope; full usability/accessibility acceptance is not closed.

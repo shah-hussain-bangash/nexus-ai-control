@@ -1,16 +1,6 @@
 # NEXUS documentation
 
-[Current-source fresh local setup](acceptance/FRESH_LOCAL_SETUP_2026_12_15.md): eight passing command stages, independent-approval smoke, scoped pip/npm checks and 14 asset hashes; new clone/caches removed, no primary upgrade.
-
-[Current-source bounded approved-purchase bursts](acceptance/APPROVED_PURCHASE_BURST_2026_12_15.md): two fresh cases at 8/2 and 16/4 with exact receiver effects/audit and separate reconciliation timing; not production capacity/SLO.
-
-[Current-source same-state local restart](acceptance/SAME_STATE_SERVICE_RESTART_2026_12_15.md): two fresh passes, completed/pending purchase continuity, four owned console lifetimes with no held survivors; not abrupt crash or production recovery.
-
-[Current-source encrypted procurement recovery](acceptance/ENCRYPTED_PROCUREMENT_RECOVERY_2026_12_15.md): three fresh passes with receiver outside snapshot, stored effects/audit/source preservation and component timings; not production RPO/RTO.
-
-[Current-source local HTTPS recovery replay](acceptance/LOOPBACK_HTTPS_RECOVERY_2026_12_15.md):eight passes; actual receiver effect/audit checks, separate duplicate/conflict and stale-worker protocols; no customer/production acceptance.
-
-Current assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12/console0.16.2. [Source/CI/images](RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md) · [Remaining gates](RELEASE_REVIEW_STATUS_2026_12_14_APPROVAL_EXPIRY.md). All 11 hosted jobs successful; both freshly rebuilt images HOLD. Later docs are not new images.
+Current assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12/console0.16.2. [Source/CI/images](RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md) · [Remaining gates](RELEASE_REVIEW_STATUS_2026_12_14_APPROVAL_EXPIRY.md). All 11 hosted jobs successful; both 14 December rebuilt images HOLD. Later docs are not new images.
 
 | Need | Record |
 | --- | --- |
