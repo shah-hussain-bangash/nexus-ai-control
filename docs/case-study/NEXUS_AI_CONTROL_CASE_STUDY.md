@@ -41,7 +41,7 @@ The most recent product fix addresses an actual PostgreSQL race:reviewer revocat
 
 ## Evidence a reviewer can inspect
 
-Source-bound CI has 11 successful jobs and retains exact matrix passes/skips, source guards and archive receipts. Fourteen production-built keyboard cases cover requester/reviewer/operator routes; four supplemental controlled stale cancellations require explicit refresh/review and leave zero purchase effects. Initial HTTP409/private-probe failures stay recorded; the original 409 cause remains unassigned. Eight source/asset-bound screenshots were previously inspected, not recaptured by this consolidation.
+Source-bound CI has 11 successful jobs and retains exact matrix passes/skips, source guards and archive receipts. Fourteen production-built keyboard cases cover requester/reviewer/operator routes; four supplemental controlled stale cancellations require explicit refresh/review and leave zero purchase effects. Initial HTTP 409/private-probe failures stay recorded; the original 409 cause remains unassigned. Eight source/asset-bound screenshots were previously inspected, not recaptured by this consolidation.
 
 ![Recovered synthetic purchase with one execution attempt](../evidence/dispatch-cutoff-803f7fd-captures-2026-12-16/keyboard-operator-1440-light-recovered.png)
 
@@ -51,7 +51,7 @@ Six actual installed-local-model outputs and six separate canned fixture dispatc
 
 ## Review package and open decisions
 
-The [offline inventory](https://github.com/shah-hussain-bangash/ai-security-governance/blob/107b11e2009350eed0a0218ca1614b1931a583e5/projects/nexus-ai-control/evidence/review-entrypoints-803f7fd-2026-12-16/README.md) checks 213 payload-file hashes across four immutable current-source packets, four original manifest hashes, source/root build inputs, schema/release constants, stack ancestry and original PR119 test preservation. These are file consistency checks, not 213 tests or independent sign-off. No runtime, model, scan or CI campaign was rerun for this documentation work. [Earlier publication layout](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/d1c74bc22c27c1e1190585ef4f8a22d643fd8be8/docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) remains preserved.
+The [offline inventory](https://github.com/shah-hussain-bangash/ai-security-governance/blob/107b11e2009350eed0a0218ca1614b1931a583e5/projects/nexus-ai-control/evidence/review-entrypoints-803f7fd-2026-12-16/README.md) checks 213 payload-file hashes across four immutable current-source packets, four original manifest hashes, source/root build inputs, schema/release constants, stack ancestry and original PR #119 test preservation. These are file consistency checks, not 213 tests or independent sign-off. No runtime, model, scan or CI campaign was rerun for this documentation work. [Earlier publication layout](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/d1c74bc22c27c1e1190585ef4f8a22d643fd8be8/docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) remains preserved.
 
 Both default and experimental images remain HOLD, all findings OPEN. The default retains 58 High and 2 Unknown findings; the experimental 184 Medium is not an accepted remediation verdict. Native provenance/applicability, supported fixes, full human accessibility, independent bilingual judgments, representative operations/key custody and authorized customer/real-IdP/managed-secret/cloud/production acceptance remain open. The 216-function catalogue is design scope, not 216 delivered services.
 

@@ -19,14 +19,14 @@ A real PostgreSQL test exposed reviewer revocation committing after eligibility 
 | Evidence at 803f7fd | Observed | Boundary |
 | --- | --- | --- |
 | Hosted CI |11 successful jobs; Python 3.12/3.14 each 2768 passed/22 skipped; browser 86; frontend 219 each |Exact source/skip/receipt records; suites overlap |
-| Dispatch authority |Fixed PostgreSQL 3 and SQLite 25 pass; old-source 1 pass / 1 failure retained |Current eligibility fenced through dispatch commit; same-workspace contention trade-off |
+| Dispatch authority |3 fixed PostgreSQL cases and 25 SQLite cases pass; old-source 1 pass / 1 failure retained |Current eligibility fenced through dispatch commit; same-workspace contention trade-off |
 | Production-built UI |14 keyboard cases plus 4 supplemental stale-command cases; eight original inspected captures |Controlled schedules and retained failures; full human accessibility pending |
 | Receiver and worker recovery |TLS 8, one abrupt worker-loss case and one recorded-unknown graceful restart case |Separate scopes; actual POST 1 / GET 1 and one effect in abrupt-loss case, not universal exactly-once |
 | Bounded operations |Encrypted recovery 3, restart 2, approved burst 2, fresh setup 8 command stages |Synthetic/quiesced/in-process scopes and measured limits remain explicit |
-| Fresh source-bound images |Default 58 High/68 Medium/14 Low/55 Negligible/2 Unknown; experimental 184 Medium/6 Low |Both HOLD, all findings OPEN; original scanner/DB/date/native limits preserved |
+| Recorded source-bound images |Default 58 High/68 Medium/14 Low/55 Negligible/2 Unknown; experimental 184 Medium/6 Low |Both HOLD, all findings OPEN; original scanner/DB/date/native limits preserved |
 | Document-backed AI |6 actual calls/36 pipeline controls; separate 6 canned dispatches/35 controls |Source/ACL/abstention controls, not independent semantic quality acceptance |
 
-[Complete reports, retained failures, warnings, skips and measurement scope](docs/acceptance/DISPATCH_CUTOFF_2026_12_16.md) bind the same product source. New images are rebuilt/scanned; old scan results are historical. The earlier blank-panel interpretation remains withdrawn after pixel comparison; no rendering fix is claimed. The 216-function catalogue is design scope, not 216 delivered services.
+[Complete reports, retained failures, warnings, skips and measurement scope](docs/acceptance/DISPATCH_CUTOFF_2026_12_16.md) bind the same product source. The images were rebuilt/scanned for the assessed source; this consolidation does not rebuild them. Older-source scans remain historical. The earlier blank-panel interpretation remains withdrawn after pixel comparison; no rendering fix is claimed. The 216-function catalogue is design scope, not 216 delivered services.
 
 ## Document-backed AI boundary
 
