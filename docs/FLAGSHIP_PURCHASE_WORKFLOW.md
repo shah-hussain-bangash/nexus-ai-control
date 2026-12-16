@@ -1,5 +1,7 @@
 # Governed procurement workflow — current candidate
 
+**Current source is803f7fd:** [16 December source-bound release and acceptance](RELEASE_CANDIDATE_2026_12_16.md). This document below retains historical observations at their explicitly executed revisions; older current/assessed wording is not a current-source claim. New dispatch fix, CI/images, UI/operations and six actual model outputs have their own fresh evidence. Both images HOLD and independent review pending.
+
 Assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, schema 12 / console 0.16.2. [Review status and exact protocol scopes](RELEASE_REVIEW_STATUS_2026_12_14_APPROVAL_EXPIRY.md) · [CI, image and dependency evidence](RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md). Both images remain HOLD. This is a synthetic portfolio workflow, not customer or production acceptance. [Unmodified prior guide and historical assessments](FLAGSHIP_PURCHASE_WORKFLOW_HISTORY_2026_12_14.md) retain their original revisions, dates and meanings of current.
 
 **Execution-ledger freshness:** saved action rows require **Latest requests** to include new/changed outcomes; refresh returns to page one while retaining applied filters. Opening a row fetches current detail with GET; an already-open detail view is a captured response with no live-update guarantee. Close/reopen it after another actor changes the request. If a recovered request leaves Outcome unknown, use All outcomes and its reference. Never resubmit an uncertain purchase to discover its outcome. [Source review and limits](acceptance/HISTORY_REFRESH_REVIEW_2026_12_15.md) binds five existing browser report cases, not new polling/UI tests or a product fix.
@@ -64,4 +66,4 @@ An expired approval cannot be decided. If still needed, the requester must submi
 
 ## Reading current execution history
 
-In **Execution ledger**, use **Latest requests** to refresh the saved history when following worker progress. A displayed Executing row can be older than the stored outcome. Tab to that control and press Enter;then inspect the current row. Never resubmit an uncertain purchase to refresh its status. [Current keyboard routes and exact observed scope](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md).
+In **Execution ledger**, use **Latest requests** to refresh the saved history when following worker progress. A displayed Executing row can be older than the stored outcome. Tab to that control and press Enter; then inspect the current row. Never resubmit an uncertain purchase to refresh its status. [Current keyboard routes and exact observed scope](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md).
