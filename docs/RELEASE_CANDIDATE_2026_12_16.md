@@ -12,6 +12,10 @@ CI 49787108199: 11 successful jobs, 11 agreeing source guards and 7 verified art
 
 New-source local checks: integrity 3, components 18, native restart 3, abrupt in-flight loss 1, keyboard 14, controlled stale-command UI 4 and unmatched-lookup UI 4 pass, with zero failures/errors/skips in their separate scopes. The three failing pre-fix cases remain retained. Fresh local-clone/setup completes 8 stages; 18 AI storage/fault tests pass. Existing TestClient deprecation and >500kB build-chunk warnings remain recorded. All owned temporary state, private keys, generated credentials and task caches were removed.
 
+## Reconciliation admission supplement
+
+[Two new controlled SQLite cases](acceptance/RECONCILIATION_ADMISSION_2026_12_16.md) pass with zero failures/errors/skips and the existing TestClient warning. During an artificially held authoritative lookup, concurrent request admission waited 332–334 ms while a read-only API completed in about 9 ms. Both final stores retain one original purchase/claim and a follower awaiting independent approval with zero claims. Matching receipt and unavailable-lookup/explicit-GET recovery are separate outcomes. This confirms the documented transaction trade-off; it does not establish capacity, PostgreSQL behavior or an accepted latency target. Runtime/source, original CI/images and all 14 unaccepted gates remain unchanged.
+
 ## Fresh image, AI and evidence boundaries
 
 Fresh default receipt `sha256:7ca8abcd79c6d7b9cba810f29f420a8ffcebcec3acdc002823bccca1d684c9b7` and experimental `sha256:d12aadbcc075a41fa5ecbc6fb97b69aa80467f5eb63506bcb32b46f399c00108` remain HOLD, with all findings OPEN. Default 59 High/68 Medium/14 Low/55 Negligible/6 Unknown; experimental 190 Medium/6 Low. Each 21 governed-image checks is separate from adoption. Scan/SBOM/tool/database/date/native fields belong to the new source checkout; selected finding tuples match the earlier scans, not remediation or full artifact/native provenance. Historical official vendor-page snapshots retain their original date and scope. No suppression, waiver, VEX or invented acceptance.

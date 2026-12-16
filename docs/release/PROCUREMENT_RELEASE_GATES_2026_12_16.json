@@ -47,7 +47,7 @@
       "id": "candidate-preservation",
       "title": "Coherent release review",
       "status": "PENDING_MAINTAINER_REVIEW",
-      "evidence": "PR115→116→118 ancestry and original PR119 regression preserved;draft PR120/security PR2 remain unmerged.",
+      "evidence": "PR115\u2192116\u2192118 ancestry and original PR119 regression preserved;draft PR120/security PR2 remain unmerged.",
       "required": "Maintainer reviews preserved behavior,scope and conditional supersession of overlapping PRs. No merge/close/retarget is authorized.",
       "links": [
         "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120",
@@ -126,7 +126,7 @@
     },
     {
       "id": "ai-quality",
-      "title": "Independent English–Arabic AI review",
+      "title": "Independent English\u2013Arabic AI review",
       "status": "PENDING_BY_USER_DECISION",
       "evidence": "Six actual local-model calls/36 pipeline controls are separate from six canned dispatches/35 controls. Actual tokens 1063/142; HTTP/body mean/max 0.58382/2.715001s and in-process API 0.682391/2.936368s. Six sequential developer cases, self-reported usage and first-load/cache/fixture effects are not billing, representative capacity/latency/SLO or a causal performance improvement from the worker fix. Independent reference labels, reviewer and grounding/citation/refusal/language scores remain null.",
       "required": "Qualified independent reference and answer review if/when authorized,with qualification/independence and acceptance-owner verification. No reviewer appointed or contacted;no further model sampling implied.",
@@ -156,10 +156,11 @@
       "id": "representative-operations",
       "title": "Representative operations",
       "status": "PENDING_REPRESENTATIVE_ACCEPTANCE",
-      "evidence": "Current local setup,encrypted copies,batches,native restarts and in-flight loss plus hosted PostgreSQL/cutoff tests. Prior additional controlled workspace-admission schedules remain historical;no representative load,fairness,capacity,SLO,RPO/RTO accepted.",
+      "evidence": "Current local setup,encrypted copies,batches,native restarts and in-flight loss plus hosted PostgreSQL/cutoff tests. Prior additional controlled workspace-admission schedules remain historical;no representative load,fairness,capacity,SLO,RPO/RTO accepted. Current supplementary two-case SQLite reconciliation/admission characterization confirms a controlled write wait, one stored purchase/claim per case and zero follower claims; artificial timings are not representative acceptance.",
       "required": "Representative contention/fairness/capacity/load/soak and recovery objectives,supervision/monitoring/response ownership. Artificial schedule timings and bounded batches are not an accepted SLO,RPO or RTO.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/70026ad2090999e0d22b4bc6d8a70bc59c8fc903/projects/nexus-ai-control/evidence/reconciliation-admission-389e63a-2026-12-16/README.md"
       ],
       "accepted": false,
       "reviewer": null,
