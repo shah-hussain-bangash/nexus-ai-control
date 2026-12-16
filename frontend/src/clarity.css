@@ -469,6 +469,11 @@ body {
   color: #214861;
   background: #edf3fa;
 }
+:root[data-appearance="light"]
+  .ops-dialog
+  :is(button, a, input, select, textarea):focus-visible {
+  outline-color: #1d4ed8;
+}
 :root[data-appearance="light"] .ops-dialog > header .icon-btn {
   color: #243f5a;
 }
