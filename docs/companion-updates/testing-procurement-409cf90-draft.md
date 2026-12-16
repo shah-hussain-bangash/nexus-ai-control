@@ -2,9 +2,9 @@
 
 Testing remains archived; this NEXUS-only proposal is versioned with the application for review, not pushed to or used to unarchive testing. Cloud/MLOps and System Design drafts stay local.
 
-Assessed source **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema 12/console 0.16.2. [Current acceptance](../acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Pinned raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/7ef2b2d9a7284309fb566f5ca43a54507c11e3cc/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md).
+Assessed source **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema 12/console 0.16.2. [Current acceptance](../acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Pinned raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/11e8e3875c1cb3d895ae618c0dcfe62dca492d7c/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md).
 
-Record the light focus contrast fix with two retained supported-domain baseline failures and two permanent regressions; initial broad dark unsupported-gradient guards remain measurement limits. Current11-job CI/88 browser, 14 keyboard, 4 stale-command, TLS 8, encrypted 3, service 2, burst 2, unknown 1, in-flight 1 and fresh setup 8 stages pass in separate scopes. Full skip/warning details and baseline failures remain available.12 inspected synthetic screenshots and14 assets bind this source.
+Record the light focus contrast fix with two retained supported-domain baseline failures and two permanent regressions; initial broad dark unsupported-gradient guards remain measurement limits. Current11-job CI/88 browser, 14 keyboard, 4 stale-command, TLS 8, encrypted 3, service 2, burst 2, unknown 1, in-flight 1 and fresh setup 8 stages pass in separate scopes. Full skip/warning details and baseline failures remain available.12 inspected synthetic screenshots and 14 assets bind this source.
 
 Record the new AI attempt as interrupted/integrity failed, not passed:fixture35 controls reported but one response corrupt; zero valid complete actual traces, no accepted usage/latency/semantic metrics, no retry/resampling. Independent English–Arabic review stays pending by user decision. Prior 803 model/scans/runtime records retain original source/date and are not current-source proof.
 

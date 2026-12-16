@@ -2,7 +2,7 @@
 
 **A governed execution control plane for one inspectable procurement workflow.** Authenticated requester → policy → independent approval → durable queue → current-authority dispatch → receiver acknowledgement → audit. An uncertain purchase waits for authoritative lookup of its original operation.
 
-Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2**. [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Offline evidence check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/7ef2b2d9a7284309fb566f5ca43a54507c11e3cc/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md) · [Verified acceptance and exact CI/images](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
+Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2**. [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Offline evidence check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/11e8e3875c1cb3d895ae618c0dcfe62dca492d7c/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md) · [Verified acceptance and exact CI/images](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
 
 ![Independent review of an exact synthetic purchase](docs/evidence/runtime-focus-b1446b7-captures-2026-12-16/keyboard-route-1440-light-business-review.png)
 
@@ -20,13 +20,13 @@ The latest change fixes light runtime-dialog keyboard outlines from 1.4172:1 to 
 
 | Evidence at b1446b7 | Observed | Boundary |
 | --- | --- | --- |
-| Hosted CI |11 successful jobs; 88 browser passes; Python 2768/22 skipped each; frontend219 each |Exact source/skip/receipt records; suites overlap |
+| Hosted CI |11 successful jobs; 88 browser passes; Python 2768/22 skipped each; frontend 219 each |Exact source/skip/receipt records; suites overlap |
 | Production UI |14 keyboard +4 controlled stale-command cases; 12 inspected raw captures |Requester/reviewer/operator at 320/1440 light/dark; human/AT acceptance pending |
 | Recovery and operations |TLS 8, encrypted 3, restart 2, bursts 2, unknown 1, in-flight 1, fresh setup 8 stages |Actual stored effects/audit; abrupt-loss POST 1/GET 1, one effect; bounded synthetic scopes |
 | Fresh images |Default 59 High/6 Unknown; experimental 190 Medium |Both HOLD, all findings OPEN; full severity/tool/date/native/vendor records retained |
 | Document-backed AI |New frozen capture interrupted; artifact integrity failed |Zero valid complete actual traces; usage/latency/quality withheld; earlier 803 run historical |
 
-[Complete reports, baseline failures, warnings, skips and limits](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) bind this product source. The216-function catalogue is design scope, not 216 delivered services. No universal exactly-once execution or production acceptance.
+[Complete reports, baseline failures, warnings, skips and limits](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) bind this product source. The 216-function catalogue is design scope, not 216 delivered services. No universal exactly-once execution or production acceptance.
 
 ## Document-backed AI boundary
 

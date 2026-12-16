@@ -1,6 +1,6 @@
 # NEXUS AI Control: governed procurement case study
 
-Shah Hussain Bangash · Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2** · [Reviewer entry](../RELEASE_CANDIDATE_2026_12_16.md) · [Pinned evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/7ef2b2d9a7284309fb566f5ca43a54507c11e3cc/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md).
+Shah Hussain Bangash · Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2** · [Reviewer entry](../RELEASE_CANDIDATE_2026_12_16.md) · [Pinned evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/11e8e3875c1cb3d895ae618c0dcfe62dca492d7c/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md).
 
 The problem is preserving decision authority while executing a purchase and recovering an uncertain remote effect. One authenticated procurement path joins policy, independent exact-request approval, durable queuing, current-authority dispatch, strict receipts and audit. The UI adds supplier lookup and independent workflow review. Authorized document-backed AI assists questions; it does not approve purchases or bind citations into purchase fingerprints.
 
@@ -39,7 +39,7 @@ The diagram explains the purchase component, not another runtime measurement. SQ
 
 ## What the evidence supports
 
-The latest product change fixes an actual light runtime-dialog keyboard outline contrast defect:1.4172 to 6.7016 against white at 320/1440, with two permanent browser regressions and preserved baseline failures. Dark gradient contrast and full human accessibility remain pending. New exact-source CI has11 successful jobs/88 browser passes. Fourteen production-build keyboard and four controlled stale-command cases pass; 12 inspected raw screenshots bind the same source/assets.
+The latest product change fixes an actual light runtime-dialog keyboard outline contrast defect: 1.4172 to 6.7016 against white at 320/1440, with two permanent browser regressions and preserved baseline failures. Dark gradient contrast and full human accessibility remain pending. New exact-source CI has11 successful jobs/88 browser passes. Fourteen production-build keyboard and four controlled stale-command cases pass; 12 inspected raw screenshots bind the same source/assets.
 
 ![Recovered synthetic purchase with one execution attempt](../evidence/runtime-focus-b1446b7-captures-2026-12-16/keyboard-operator-1440-light-recovered.png)
 
@@ -49,6 +49,6 @@ The new frozen English–Arabic AI capture was interrupted and fails artifact in
 
 ## Review and unresolved decisions
 
-[Exact CI/images, failures, skips, warnings, timings and offline checks](https://github.com/shah-hussain-bangash/ai-security-governance/blob/7ef2b2d9a7284309fb566f5ca43a54507c11e3cc/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md) are reviewable. Default 59 High/6 Unknown and experimental 190 Medium remain OPEN/HOLD; full severities/source/digest/scanner/database/date and24 vendor pages are retained. Supported remediation, native/compiler/header applicability, full human accessibility, representative operations/key custody and authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending. The216-function catalogue is design scope, not 216 delivered services.
+[Exact CI/images, failures, skips, warnings, timings and offline checks](https://github.com/shah-hussain-bangash/ai-security-governance/blob/11e8e3875c1cb3d895ae618c0dcfe62dca492d7c/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md) are reviewable. Default 59 High/6 Unknown and experimental 190 Medium remain OPEN/HOLD; full severities/source/digest/scanner/database/date and24 vendor pages are retained. Supported remediation, native/compiler/header applicability, full human accessibility, representative operations/key custody and authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending. The 216-function catalogue is design scope, not 216 delivered services.
 
-Next decision is maintainer preservation/scope review of draftPR120 with securityPR2 before conditional older-PR supersession. No merge, primary upgrade, paid resource or deployment. Primary workspace/state/services/credentials/settings are preserved. Testing stays archived with its NEXUS proposal in app docs; Cloud/MLOps and System Design stay local. Synthetic evidence is not production acceptance.
+Next decision is maintainer preservation/scope review of draftPR #120 with securityPR #2 before conditional older-PR supersession. No merge, primary upgrade, paid resource or deployment. Primary workspace/state/services/credentials/settings are preserved. Testing stays archived with its NEXUS proposal in app docs; Cloud/MLOps and System Design stay local. Synthetic evidence is not production acceptance.
