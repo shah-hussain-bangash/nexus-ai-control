@@ -2,7 +2,7 @@
 
 **A governed execution control plane for one inspectable procurement workflow.** Authenticated requester → policy → independent approval → durable queue → current-authority dispatch → receiver acknowledgement → audit. An uncertain purchase waits for authoritative lookup of its original operation.
 
-Assessed product **803f7fdd43eeca3b5c345f15d3b7f9fc6a8750be**, schema **12** / console **0.16.2**. [Current release](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Verified acceptance and exact CI/images](docs/acceptance/DISPATCH_CUTOFF_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
+Assessed product **803f7fdd43eeca3b5c345f15d3b7f9fc6a8750be**, schema **12** / console **0.16.2**. [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Offline evidence check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/107b11e2009350eed0a0218ca1614b1931a583e5/projects/nexus-ai-control/evidence/review-entrypoints-803f7fd-2026-12-16/README.md) · [Verified acceptance and exact CI/images](docs/acceptance/DISPATCH_CUTOFF_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
 
 ![Independent review of an exact synthetic purchase](docs/evidence/dispatch-cutoff-803f7fd-captures-2026-12-16/keyboard-route-1440-light-business-review.png)
 
@@ -18,16 +18,13 @@ A real PostgreSQL test exposed reviewer revocation committing after eligibility 
 
 | Evidence at 803f7fd | Observed | Boundary |
 | --- | --- | --- |
-| [Hosted CI](docs/acceptance/DISPATCH_CUTOFF_2026_12_16.md) |11 successful jobs; Python 3.12/3.14 each: 2,768 passed / 22 skipped; browser 86 passed; frontend 219 passed each |Raw skip reasons/source guards preserved; suites overlap |
-| Dispatch cutoff |PostgreSQL: 3 passes; SQLite: 25 passes; old-source 1 pass / 1 failure retained |Authenticated local roles, controlled scheduling, disposable databases |
-| Production-built keyboard UI |14 requester/reviewer/operator cases pass, eight inspected screenshots |Initial 409 and private-probe error retained; full human/accessibility acceptance pending |
-| [Stale cancellation](docs/acceptance/STALE_CANCELLATION_2026_12_16.md) |4 controlled keyboard cases pass;409 then explicit fresh review and200cancel,zero purchase effects |Deliberate stale list delivery;initial private capture-target failure retained,no product fix |
-| TLS recovery |8 pass; committed/lost response recovers one stored effect by GET with original audit/receipt |2 real loopback TLS protocols plus 6 separate stale-worker cases; not universal exactly-once |
-| Local operations |Encrypted recovery 3, restart 2, approved burst 2 and fresh setup 8 command stages pass |Disposable/quiesced/stub/in-process scopes and measured limits remain explicit |
-| [Recorded unknown across restart](docs/acceptance/UNKNOWN_OUTCOME_RESTART_2026_12_16.md) |1 pass; two owned launcher lifetimes, then exact receipt recovery with one attempt/effect |Graceful stop after unknown is recorded; built-in store/stub UI, not an in-flight crash or RTO proof |
-| [Worker loss after receiver commit](docs/acceptance/INFLIGHT_WORKER_CRASH_2026_12_16.md) |1 pass; abrupt owned worker termination, natural lease recovery, actual HTTPS POST 1/GET 1 and one stored purchase |One controlled interleaving; explicit resolver/response-hold fixture, not power loss or universal exactly-once |
-| Fresh images |Default 58 High+2 Unknown; experimental 184 Medium+6 Low |Both HOLD/all findings OPEN; full counts, digests, scanner/database/vendor/native limits retained |
-| Document-backed AI |6 actual local-model calls/36 pipeline controls; separate fixture 6/35 |Source metadata/ACL/abstention verified; independent semantic quality labels/scores pending |
+| Hosted CI |11 successful jobs; Python 3.12/3.14 each 2768 passed/22 skipped; browser 86; frontend 219 each |Exact source/skip/receipt records; suites overlap |
+| Dispatch authority |Fixed PostgreSQL 3 and SQLite 25 pass; old-source 1 pass / 1 failure retained |Current eligibility fenced through dispatch commit; same-workspace contention trade-off |
+| Production-built UI |14 keyboard cases plus 4 supplemental stale-command cases; eight original inspected captures |Controlled schedules and retained failures; full human accessibility pending |
+| Receiver and worker recovery |TLS 8, one abrupt worker-loss case and one recorded-unknown graceful restart case |Separate scopes; actual POST 1 / GET 1 and one effect in abrupt-loss case, not universal exactly-once |
+| Bounded operations |Encrypted recovery 3, restart 2, approved burst 2, fresh setup 8 command stages |Synthetic/quiesced/in-process scopes and measured limits remain explicit |
+| Fresh source-bound images |Default 58 High/68 Medium/14 Low/55 Negligible/2 Unknown; experimental 184 Medium/6 Low |Both HOLD, all findings OPEN; original scanner/DB/date/native limits preserved |
+| Document-backed AI |6 actual calls/36 pipeline controls; separate 6 canned dispatches/35 controls |Source/ACL/abstention controls, not independent semantic quality acceptance |
 
 [Complete reports, retained failures, warnings, skips and measurement scope](docs/acceptance/DISPATCH_CUTOFF_2026_12_16.md) bind the same product source. New images are rebuilt/scanned; old scan results are historical. The earlier blank-panel interpretation remains withdrawn after pixel comparison; no rendering fix is claimed. The 216-function catalogue is design scope, not 216 delivered services.
 

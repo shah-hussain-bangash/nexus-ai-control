@@ -195,3 +195,7 @@ Fresh unchanged-protocol replay at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**:
 ## Current NEXUS-only proposal —803f7fd, 16 December
 
 [New source-bound acceptance](../acceptance/DISPATCH_CUTOFF_2026_12_16.md) adds real PostgreSQL dispatch-cutoff baseline/fix, current CI/images, 14 keyboard cases and retained failures, current TLS/encrypted/restart/burst/setup and6 actual/6 fixture answer traces. No testing-repository push/unarchive; independent bilingual review remains pending. This is a local-in-app companion proposal, not external testing acceptance. Other-project Cloud/MLOps/System Design drafts remain local.
+
+## Consolidated current-source review navigation
+
+[One reviewer entry point](../RELEASE_CANDIDATE_2026_12_16.md) now binds four immutable 803f7fd packets through a read-only offline source/hash verifier. Its 213 payload-file hashes are files,not 213 tests or independent acceptance;original failures/skips/warnings remain visible. This is documentation/consistency work only,no runtime/CI/image/model rerun. Testing remains archived and this NEXUS-only proposal stays in app docs;Cloud/MLOps and System Design drafts stay local. Both image holds and independent gates remain.
