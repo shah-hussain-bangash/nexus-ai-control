@@ -25,6 +25,7 @@ A real PostgreSQL test exposed reviewer revocation committing after eligibility 
 | TLS recovery |8 pass; committed/lost response recovers one stored effect by GET with original audit/receipt |2 real loopback TLS protocols plus 6 separate stale-worker cases; not universal exactly-once |
 | Local operations |Encrypted recovery 3, restart 2, approved burst 2 and fresh setup 8 command stages pass |Disposable/quiesced/stub/in-process scopes and measured limits remain explicit |
 | [Recorded unknown across restart](docs/acceptance/UNKNOWN_OUTCOME_RESTART_2026_12_16.md) |1 pass; two owned launcher lifetimes, then exact receipt recovery with one attempt/effect |Graceful stop after unknown is recorded; built-in store/stub UI, not an in-flight crash or RTO proof |
+| [Worker loss after receiver commit](docs/acceptance/INFLIGHT_WORKER_CRASH_2026_12_16.md) |1 pass; abrupt owned worker termination, natural lease recovery, actual HTTPS POST 1/GET 1 and one stored purchase |One controlled interleaving; explicit resolver/response-hold fixture, not power loss or universal exactly-once |
 | Fresh images |Default 58 High+2 Unknown; experimental 184 Medium+6 Low |Both HOLD/all findings OPEN; full counts, digests, scanner/database/vendor/native limits retained |
 | Document-backed AI |6 actual local-model calls/36 pipeline controls; separate fixture 6/35 |Source metadata/ACL/abstention verified; independent semantic quality labels/scores pending |
 
