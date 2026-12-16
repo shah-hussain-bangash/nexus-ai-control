@@ -1,0 +1,9 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "files_sha256": {
+    ".gitattributes": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320",
+    "protocol.json": "a92917d1b4eeb38e92e6abeb37e0d1bd708eec001926a62c2beba42b3c2abe4f",
+    "README.md": "ad152fcc4ddd1c29ad2c0a12a8b499c63d692fea5226357a147a0d85efc37f73",
+    "test_signed_procurement.py": "c80cd157d001487e8fdc4b97e92b4fbb0d341ff0138b92c1af9b213030d55eed"
+  }
+}

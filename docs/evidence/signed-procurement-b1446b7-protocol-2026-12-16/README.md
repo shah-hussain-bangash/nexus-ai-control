@@ -1,0 +1,9 @@
+# Frozen recovered-procurement signed-metadata check
+
+Product b1446b761433e6b5e4e0bcd75f51127e37aa7c4b, schema12/console0.16.2. Commit and push before executing this one case once. Original synthetic loopback TLS receiver commits a purchase then loses its response;authorized GET later verifies original receipt. Actual stored receiver rows,one claim and original approval/fingerprint/audits are asserted.
+
+Generate a disposable Ed25519 fixture key before API signing. Compute the explicit public trust-anchor bytes from that key,independently of the API overview/envelope. Enable signing only on the disposable API settings,export metadata after recovery and invoke the unchanged standalone verifier with explicit key/workspace/environment. Verify success,tampered-event rejection,wrong-key rejection and wrong-workspace rejection. Repeated snapshot intent must return the same snapshot with no receiver traffic or extra purchase.
+
+This signs bounded audit metadata only,not detail,request fingerprints,arguments or receiver receipt contents. A fixture public key distributed beside its envelope is not an independently trusted organizational key. Signatures do not prove database completeness,pre-export immutability,independent timestamping,current state,retention or production acceptance. No new feature,model/browser run,dependency install,primary schema/state/settings/services/credentials change,merge,paid resource or deployment. Both image holds and all independent/customer/production gates remain.
+
+Publish only public fixture key,signed metadata,filtered reports and selected synthetic effect/audit rows. Never copy private keys,tokens,sessions or whole databases. The owned TLS listener closes in fixture teardown;remove only the exact resolved task fixture directory after collection. Retain failures rather than overwriting or resampling.

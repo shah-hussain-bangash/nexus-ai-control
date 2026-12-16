@@ -1,0 +1,25 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "schema": 12,
+  "console": "0.16.2",
+  "expected_cases": 1,
+  "receiver_schedule": "Original test_business_sandbox real loopback TLS fixture:POST commits then closes socket;later GET returns original receipt.",
+  "signing": "Fresh fixture Ed25519 key generated before API signing;private key only in owned temporary directory. API settings changed only on disposable ctx. Public trust-anchor bytes computed directly from fixture key,not taken on trust from overview or signed envelope.",
+  "invariants": [
+    "Authenticated requester,self-approval403,independent reviewer approves",
+    "One receiver POST/GET/actual stored effect/call/claim;original receipt/hash/approval/audits preserved",
+    "API export disabled before fixture key,then expected key identity;untruncated metadata contains all action event IDs present before export",
+    "Snapshot excludes audit detail,request fingerprint,arguments andreceipt contents;joining action IDs to separate evidence is not a signed full purchase record",
+    "Standalone verifier passed explicit fixture public key/workspace/environment;success plus tampered-event/wrong-key/wrong-scope failures",
+    "Repeated snapshot intent returns original snapshot without receiver traffic or business changes"
+  ],
+  "bounds": {
+    "campaign_seconds": 180,
+    "verifier_seconds_each": 20,
+    "snapshot_limit": 200
+  },
+  "scope": "In-process authenticated API/synchronous unmodified worker,real loopback HTTPS/private CA with process-local localhost:443 mapping to owned ephemeral port;separate synthetic receiver/control SQLite. One bounded metadata snapshot,not independent trust,key custody,completeness,pre-export immutability,independent timestamps,retention,universal exactly-once or production acceptance.",
+  "cleanup": "Only exact owned fixture directory after filtered evidence export. Fixture closes owned TLS listener/thread;no primary process/service/state/settings/credential/schema change. No installs,pulls,model/browser runs,merge,paid resource or deployment.",
+  "freeze": "Commit/push exact protocol/probe before execution. Run once;preserve failures/blockers and original bytes.",
+  "gates": "Both images HOLD/all findings OPEN;independent bilingual review PENDING by user decision;human accessibility,native remediation,representative operations,key custody/off-host/customer/production acceptance pending."
+}
