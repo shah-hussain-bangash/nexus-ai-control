@@ -2,7 +2,7 @@
 
 Testing remains archived; this NEXUS-only proposal is versioned with the application for review, not pushed to or used to unarchive testing. Cloud/MLOps and System Design drafts stay local.
 
-Assessed source **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema 12/console 0.16.2. [Current acceptance](../acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Pinned raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/61adc70047f51f7ab5ac798d7e24399acb27ddfe/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md).
+Assessed source **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema 12/console 0.16.2. [Current acceptance](../acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Pinned raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/36b1c2c97fcab947d07547ca6d106bb6f6c0c629/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md).
 
 [Current bounded AI trace](../acceptance/DURABLE_MODEL_TRACE_2026_12_16.md): separately frozen protocol **ede7f48** supplies six actual local-model calls/36 pipeline controls and six separate canned dispatches/35 controls. 18 storage/fault tests pass; actual 29/29 and fixture 27/27 payload/receipt sets reopen consistently. Earlier interrupted evidence remains failed and unchanged. Independent semantic/bilingual review stays pending; product source, CI and images are unchanged.
 
@@ -19,3 +19,5 @@ Both new image paths HOLD, all findings OPEN. Default 59 High/6 Unknown, experim
 
 
 [Bounded workspace-admission schedules](../acceptance/WORKSPACE_ADMISSION_2026_12_16.md) add six PostgreSQL 16.15 passes: three same-workspace lock/order cases and three different-workspace commits while dispatch is held. One exact synthetic effect/receipt and original approval/audit per case. No representative latency, capacity, fairness or production acceptance; product/runtime inputs unchanged.
+
+[Negative authoritative TLS lookup recovery](../acceptance/TLS_NEGATIVE_LOOKUP_2026_12_16.md): four frozen cases pass with zero failures/errors/skips and one existing TestClient warning. Missing, mismatched, unavailable and wrong-tenant responses preserve unknown until a later valid GET verifies the original receipt. One POST, two GETs, one stored effect and one claim per case; selected actual synthetic receiver/audit records are retained. No product change, browser/restart or production acceptance.
