@@ -21,6 +21,7 @@ A real PostgreSQL test exposed reviewer revocation committing after eligibility 
 | [Hosted CI](docs/acceptance/DISPATCH_CUTOFF_2026_12_16.md) |11 successful jobs; Python 3.12/3.14 each: 2,768 passed / 22 skipped; browser 86 passed; frontend 219 passed each |Raw skip reasons/source guards preserved; suites overlap |
 | Dispatch cutoff |PostgreSQL: 3 passes; SQLite: 25 passes; old-source 1 pass / 1 failure retained |Authenticated local roles, controlled scheduling, disposable databases |
 | Production-built keyboard UI |14 requester/reviewer/operator cases pass, eight inspected screenshots |Initial 409 and private-probe error retained; full human/accessibility acceptance pending |
+| [Stale cancellation](docs/acceptance/STALE_CANCELLATION_2026_12_16.md) |4 controlled keyboard cases pass;409 then explicit fresh review and200cancel,zero purchase effects |Deliberate stale list delivery;initial private capture-target failure retained,no product fix |
 | TLS recovery |8 pass; committed/lost response recovers one stored effect by GET with original audit/receipt |2 real loopback TLS protocols plus 6 separate stale-worker cases; not universal exactly-once |
 | Local operations |Encrypted recovery 3, restart 2, approved burst 2 and fresh setup 8 command stages pass |Disposable/quiesced/stub/in-process scopes and measured limits remain explicit |
 | Fresh images |Default 58 High+2 Unknown; experimental 184 Medium+6 Low |Both HOLD/all findings OPEN; full counts, digests, scanner/database/vendor/native limits retained |
