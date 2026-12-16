@@ -2,7 +2,7 @@
 
 Testing remains archived; this NEXUS-only proposal is versioned with the application for review, not pushed to or used to unarchive testing. Cloud/MLOps and System Design drafts stay local.
 
-Assessed source **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema 12/console 0.16.2. [Current acceptance](../acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Pinned raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/072eac42b048c93bf9199f779a5e7fa65e01647c/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md).
+Assessed source **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema 12/console 0.16.2. [Current acceptance](../acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Pinned raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/61adc70047f51f7ab5ac798d7e24399acb27ddfe/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md).
 
 [Current bounded AI trace](../acceptance/DURABLE_MODEL_TRACE_2026_12_16.md): separately frozen protocol **ede7f48** supplies six actual local-model calls/36 pipeline controls and six separate canned dispatches/35 controls. 18 storage/fault tests pass; actual 29/29 and fixture 27/27 payload/receipt sets reopen consistently. Earlier interrupted evidence remains failed and unchanged. Independent semantic/bilingual review stays pending; product source, CI and images are unchanged.
 
@@ -15,4 +15,7 @@ Record the [separate ede7f48 campaign](../acceptance/DURABLE_MODEL_TRACE_2026_12
 Both new image paths HOLD, all findings OPEN. Default 59 High/6 Unknown, experimental 190 Medium; source/digest/scanner/database/date/vendor/native limits remain linked. Maintainer review, supported remediation/native applicability, human accessibility, qualified semantic AI review, representative operations and authorized customer/IdP/secrets/cloud/production gates remain pending. No merge, primary upgrade, paid resource or deployment. Synthetic evidence is not production acceptance.
 
 
-[Operator runbook/current review reconciliation](../acceptance/OPERATOR_RUNBOOK_REVIEW_2026_12_16.md) checks 411 file entries/four pinned manifests and source/stack/operator AST facts without new runtime tests. Testing remains archived; this proposal remains in app docs only.
+[Operator runbook/current review reconciliation](../acceptance/OPERATOR_RUNBOOK_REVIEW_2026_12_16.md) checks 425 file entries/five pinned manifests and source/stack/operator AST facts without new runtime tests. Testing remains archived; this proposal remains in app docs only.
+
+
+[Bounded workspace-admission schedules](../acceptance/WORKSPACE_ADMISSION_2026_12_16.md) add six PostgreSQL 16.15 passes: three same-workspace lock/order cases and three different-workspace commits while dispatch is held. One exact synthetic effect/receipt and original approval/audit per case. No representative latency, capacity, fairness or production acceptance; product/runtime inputs unchanged.
