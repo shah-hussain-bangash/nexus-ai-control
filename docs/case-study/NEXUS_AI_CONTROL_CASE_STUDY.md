@@ -1,12 +1,14 @@
 # NEXUS AI Control: governed procurement case study
 
-Shah Hussain Bangash · Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2** · [Reviewer entry](../RELEASE_CANDIDATE_2026_12_16.md) · [Pinned evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/36b1c2c97fcab947d07547ca6d106bb6f6c0c629/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md).
+Shah Hussain Bangash · Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2** · [Reviewer entry](../RELEASE_CANDIDATE_2026_12_16.md) · [Pinned evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/b9e7dd5a4fe30333fbea2e78d62687236f6c1b51/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md).
 
 [Current bounded AI trace](../acceptance/DURABLE_MODEL_TRACE_2026_12_16.md): separately frozen protocol **ede7f48** supplies six actual local-model calls/36 pipeline controls and six separate canned dispatches/35 controls. 18 storage/fault tests pass; actual 29/29 and fixture 27/27 payload/receipt sets reopen consistently. Earlier interrupted evidence remains failed and unchanged. Independent semantic/bilingual review stays pending; product source, CI and images are unchanged.
 
 The problem is preserving decision authority while executing a purchase and recovering an uncertain remote effect. One authenticated procurement path joins policy, independent exact-request approval, durable queuing, current-authority dispatch, strict receipts and audit. The UI adds supplier lookup and independent workflow review. Authorized document-backed AI assists questions; it does not approve purchases or bind citations into purchase fingerprints.
 
 [Negative authoritative TLS lookup recovery](../acceptance/TLS_NEGATIVE_LOOKUP_2026_12_16.md) adds four frozen passes: missing, mismatched, unavailable and wrong-tenant replies preserve unknown before a later valid GET verifies the original receipt. One POST/two GETs/one stored effect and claim per case; selected actual synthetic receiver/audit records retained. No product patch or production acceptance.
+
+[Unmatched-lookup operator UI](../acceptance/UNMATCHED_LOOKUP_UI_2026_12_16.md) adds four guarded keyboard passes at 320/1440 in light/dark: HTTP200/matchedfalse retains unknown, warning, uncertain audit tone and enabled reconciliation; a later lookup verifies the original receipt. Explicit API-side synthetic lookup fixture, separate from real TLS. Twelve raw screenshots inspected; no product change or human/AT/production acceptance.
 
 ## Architecture and trade-offs
 
@@ -55,6 +57,6 @@ The [separately frozen local-model campaign](../acceptance/DURABLE_MODEL_TRACE_2
 
 ## Review and unresolved decisions
 
-[Exact CI/images, failures, skips, warnings, timings and offline checks](https://github.com/shah-hussain-bangash/ai-security-governance/blob/36b1c2c97fcab947d07547ca6d106bb6f6c0c629/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md) are reviewable. Default 59 High/6 Unknown and experimental 190 Medium remain OPEN/HOLD; full severities/source/digest/scanner/database/date and24 vendor pages are retained. Supported remediation, native/compiler/header applicability, full human accessibility, representative operations/key custody and authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending. The 216-function catalogue is design scope, not 216 delivered services.
+[Exact CI/images, failures, skips, warnings, timings and offline checks](https://github.com/shah-hussain-bangash/ai-security-governance/blob/b9e7dd5a4fe30333fbea2e78d62687236f6c1b51/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md) are reviewable. Default 59 High/6 Unknown and experimental 190 Medium remain OPEN/HOLD; full severities/source/digest/scanner/database/date and24 vendor pages are retained. Supported remediation, native/compiler/header applicability, full human accessibility, representative operations/key custody and authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending. The 216-function catalogue is design scope, not 216 delivered services.
 
 Next decision is maintainer preservation/scope review of draftPR #120 with securityPR #2 before conditional older-PR supersession. No merge, primary upgrade, paid resource or deployment. Primary workspace/state/services/credentials/settings are preserved. Testing stays archived with its NEXUS proposal in app docs; Cloud/MLOps and System Design stay local. Synthetic evidence is not production acceptance.

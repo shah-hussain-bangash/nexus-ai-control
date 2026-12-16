@@ -2,7 +2,7 @@
 
 **A governed execution control plane for one inspectable procurement workflow.** Authenticated requester → policy → independent approval → durable queue → current-authority dispatch → receiver acknowledgement → audit. An uncertain purchase waits for authoritative lookup of its original operation.
 
-Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2**. [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Offline evidence check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/36b1c2c97fcab947d07547ca6d106bb6f6c0c629/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md) · [Verified acceptance and exact CI/images](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
+Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2**. [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Offline evidence check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/b9e7dd5a4fe30333fbea2e78d62687236f6c1b51/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md) · [Verified acceptance and exact CI/images](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
 
 [Current bounded AI trace](docs/acceptance/DURABLE_MODEL_TRACE_2026_12_16.md): separately frozen protocol **ede7f48** supplies six actual local-model calls/36 pipeline controls and six separate canned dispatches/35 controls. 18 storage/fault tests pass; actual 29/29 and fixture 27/27 payload/receipt sets reopen consistently. Earlier interrupted evidence remains failed and unchanged. Independent semantic/bilingual review stays pending; product source, CI and images are unchanged.
 
@@ -28,6 +28,7 @@ The latest change fixes light runtime-dialog keyboard outlines from 1.4172:1 to 
 | Production UI |14 keyboard +4 controlled stale-command cases; 12 inspected raw captures |Requester/reviewer/operator at 320/1440 light/dark; human/AT acceptance pending |
 | Recovery and operations |TLS 8, encrypted 3, restart 2, bursts 2, unknown 1, in-flight 1, fresh setup 8 stages |Actual stored effects/audit; abrupt-loss POST 1/GET 1, one effect; bounded synthetic scopes |
 | [Negative TLS lookup recovery](docs/acceptance/TLS_NEGATIVE_LOOKUP_2026_12_16.md) |4 passes,0 failures/errors/skips;missing/mismatched/unavailable/wrong-tenant first result |One POST/two GETs/one stored effect per case;unknown until original receipt verifies |
+| [Unmatched-lookup operator UI](docs/acceptance/UNMATCHED_LOOKUP_UI_2026_12_16.md) |4 keyboard passes, 0 failures/errors/skips/warnings; 12 inspected raw captures |Explicit synthetic first lookup; 320/1440 light/dark; human/AT acceptance pending |
 | Fresh images |Default 59 High/6 Unknown; experimental 190 Medium |Both HOLD, all findings OPEN; full severity/tool/date/native/vendor records retained |
 | Document-backed AI |6 actual calls/36 controls; separate 6 canned dispatches/35 controls |Source/ACL/metadata checks and scoped usage/latency; independent semantic/bilingual review pending |
 
