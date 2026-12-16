@@ -1,0 +1,13 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "actual_model_calls_authorized_by_this_protocol": 0,
+  "files_sha256": {
+    ".gitattributes": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320",
+    "artifact_store.py": "ada6488c8f931207551572227de5606cd06a09bb7c7eb6a872976e97b572f39b",
+    "capture_fixture.py": "1c3106c113f7963c16d029194f1e66180ba03546431007fc1addf2d31c1f53d5",
+    "cases.json": "3f0edce828e05cd6fed798fb4292e89a42eb4cd2ce43d198e269caa72639521c",
+    "protocol.json": "dc3922c812ece52f72c5d3b9499ed72a6bd7c1d99ce565533ead83093d7a09f2",
+    "README.md": "d0ebb9285d520a06de5a62051f4ba1cc7749a35cc03323d628ba8892a916e39f",
+    "test_artifact_store.py": "9f56b09cc063fa2107254c026ec712c02fcab0d31b55bbdf979982bf41bb3fe8"
+  }
+}
