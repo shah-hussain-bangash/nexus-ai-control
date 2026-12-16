@@ -1,68 +1,52 @@
-# NEXUS AI Control: governed procurement case study
+# NEXUS AI Control: governed procurement with explicit uncertainty
 
-Shah Hussain Bangash · Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2** · [Reviewer entry](../RELEASE_CANDIDATE_2026_12_16.md) · [Pinned evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/621af67be697d3f630fcdab6eadd3fde49c9652c/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md).
+Assessed product **389e63ae15800f92ec19ced5c36a725ebc5514cb**, schema **12** / console **0.16.2**. [Current source-bound evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md) · [CI/images](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/ci-completion.json) · [Source/dependency bindings](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/source/binding.json). Documentation publication revisions can differ; all eight product subtrees and selected build inputs must match this assessed source.
 
-[Current bounded AI trace](../acceptance/DURABLE_MODEL_TRACE_2026_12_16.md): separately frozen protocol **ede7f48** supplies six actual local-model calls/36 pipeline controls and six separate canned dispatches/35 controls. 18 storage/fault tests pass; actual 29/29 and fixture 27/27 payload/receipt sets reopen consistently. Earlier interrupted evidence remains failed and unchanged. Independent semantic/bilingual review stays pending; product source, CI and images are unchanged.
+## Problem and delivered scope
 
-The problem is preserving decision authority while executing a purchase and recovering an uncertain remote effect. One authenticated procurement path joins policy, independent exact-request approval, durable queuing, current-authority dispatch, strict receipts and audit. The UI adds supplier lookup and independent workflow review. Authorized document-backed AI assists questions; it does not approve purchases or bind citations into purchase fingerprints.
-
-[Negative authoritative TLS lookup recovery](../acceptance/TLS_NEGATIVE_LOOKUP_2026_12_16.md) adds four frozen passes: missing, mismatched, unavailable and wrong-tenant replies preserve unknown before a later valid GET verifies the original receipt. One POST/two GETs/one stored effect and claim per case; selected actual synthetic receiver/audit records retained. No product patch or production acceptance.
-
-[Unmatched-lookup operator UI](../acceptance/UNMATCHED_LOOKUP_UI_2026_12_16.md) adds four guarded keyboard passes at 320/1440 in light/dark: HTTP200/matchedfalse retains unknown, warning, uncertain audit tone and enabled reconciliation; a later lookup verifies the original receipt. Explicit API-side synthetic lookup fixture, separate from real TLS. Twelve raw screenshots inspected; no product change or human/AT/production acceptance.
-
-[Prepared independent AI review handoff](../evaluation/AI_REVIEW_HANDOFF_2026_12_16.md) supplies reference-only and recorded-answer worksheets for all six existing actual traces,18 pinned file bindings and blank judgment forms. No new model/runtime calls, reviewer appointment, reference labels or quality scores; independent review remains pending by user decision. The derivative aid is separate from measured evidence.
-
-[Recovered procurement signed-metadata check](../acceptance/SIGNED_PROCUREMENT_2026_12_16.md):one frozen case passes with one existing warning,one TLS receiver effect/claim and authorized receipt lookup. Explicit fixture-key offline verification succeeds;tampered/wrong-key/wrong-scope controls reject. Only metadata is signed,not receipt contents/fingerprints;organizational trust,key custody,immutability and production gates remain pending.
-
-## Architecture and trade-offs
-
-A SQL outbox preserves intent, approval, claims and audit without a broker. The worker rechecks current requester/reviewer, policy, permission/tool version, destination, fingerprint and expiry through dispatch commit. Workspace admission serializes authenticated writes through that boundary; external invocation stays outside the transaction. Revocation before cutoff blocks; post-commit revocation cannot undo the authorized call. This resolves the earlier reproduced PostgreSQL ordering defect while trading same-workspace concurrency for a clear authority boundary. Representative contention remains unmeasured.
-
-[Bounded workspace-admission schedules](../acceptance/WORKSPACE_ADMISSION_2026_12_16.md) add six PostgreSQL 16.15 passes: three same-workspace lock/order cases and three different-workspace commits while dispatch is held. One exact synthetic effect/receipt and original approval/audit per case. No representative latency, capacity, fairness or production acceptance; product/runtime inputs unchanged. Receiver idempotency and authoritative lookup are explicit adapter obligations, not universal exactly-once execution.
+A purchase needs a traceable authority chain and a safe response to uncertainty. NEXUS implements one authenticated requester → policy → independent exact-request approval → queue → receiver acknowledgement → audit workflow, with a production-built requester/reviewer/operator UI. A supervised durable run adds supplier lookup and independent workflow review before the exact-purchase approval. Earlier completed steps remain inspectable. The216-function catalogue describes design scope, not 216 delivered services.
 
 ```mermaid
-sequenceDiagram
-    actor Requester
-    actor Reviewer
-    participant API as Control API
-    participant SQL as Intent / approval / audit
-    participant Workers as Dispatch / replacement worker
-    participant Receiver as Business v1 receiver
-    actor Operator
-    Requester->>API: Authenticated purchase request
-    API->>SQL: Policy-bound immutable intent
-    Reviewer->>API: Independent exact-request approval
-    API->>SQL: Approved and queued
-    Workers->>SQL: Current authority check and dispatch commit
-    Workers->>Receiver: POST original operation
-    alt Strict receipt returned
-        Receiver-->>Workers: Original scoped receipt
-        Workers->>SQL: Fenced verified completion
-    else Response lost or worker terminated
-        Note over Workers, SQL: Unknown outcome or natural claim-lease recovery
-        Operator->>API: Reconcile unknown original operation
-        API->>Receiver: GET original operation
-        Receiver-->>API: Original scoped receipt
-        API->>SQL: Verified receipt and reconciliation audit
-    end
+flowchart LR
+  R[Authenticated requester] --> P[Policy and immutable intent]
+  P --> A[Independent exact-request approval]
+  A --> Q[SQL outbox]
+  Q --> W[Current-authority dispatch cutoff]
+  W -->|invalid stored envelope or authority| B[Blocked with audit]
+  W --> X[Scoped business receiver]
+  X -->|matching receipt| V[Verified result and audit]
+  X -->|lost or uncertain response| U[Outcome unknown]
+  U --> G[Authorized original-operation GET]
+  G -->|matching scoped receipt| V
+  G -->|missing or uncertain| U
 ```
 
-The diagram explains the purchase component, not another runtime measurement. SQLite is the bounded local default; PostgreSQL, OPA, real HTTPS and owned Windows process checks keep separate scopes.
+Document-backed answers are optional requester support. Source ACL enforcement precedes retrieval and saved answers are withheld after source deletion. Model text cannot approve purchases or automatically bind cited documents into a purchase fingerprint.
 
-## What the evidence supports
+## Architecture decisions and trade-offs
 
-The latest product change fixes an actual light runtime-dialog keyboard outline contrast defect: 1.4172 to 6.7016 against white at 320/1440, with two permanent browser regressions and preserved baseline failures. [Selected dark-focus pixel observations](../acceptance/DARK_FOCUS_PIXELS_2026_12_16.md) are now recorded; full-gradient/perimeter and human/AT accessibility acceptance remain pending. Two initial measurement-guard failures stay retained, not product defects. New exact-source CI has11 successful jobs/88 browser passes. Fourteen production-build keyboard and four controlled stale-command cases pass; 12 inspected raw screenshots bind the same source/assets.
+The local SQL outbox stores intent, policy/approval identity, claims and audit. The worker shares workspace human-write admission until its authorization commit, rechecking current requester/reviewer eligibility, environment, agent/grant/tool version, policy, destination, fingerprint and expiry. Dispatch connector invocation is outside that transaction. Later revocation cannot undo a committed authorization or external call. Same-workspace write concurrency is traded for an explicit authority boundary; representative contention/fairness are not accepted. Reconciliation itself runs within the authenticated transaction and can hold workspace admission while awaiting a bounded remote lookup.
 
-![Recovered synthetic purchase with one execution attempt](../evidence/runtime-focus-b1446b7-captures-2026-12-16/keyboard-operator-1440-light-recovered.png)
+An availability defect surfaced during focused review: malformed stored JSON was indexed before integrity validation, so an exception rolled back the claim and repeatedly selected the same oldest row. Three frozen baseline failures show both that row and its healthy follower queued with zero effects. Early object/action/hash validation now blocks the malformed record, preserves its original approval/hash/corrupt evidence and permits the next approved request to execute once. This is bounded stored-state fault handling, not an API authentication bypass or arbitrary database recovery. No primary repair or schema upgrade is performed.
 
-One abrupt owned-worker loss after synthetic HTTPS receiver commit recovers by natural 60s claim expiry and authorized original-operation GET. Actual traffic isPOST 1/GET 1, one stored purchase/claim, original approval/hash/version and audit IDs. Separate duplicate/conflicting-key, stale-worker, TLS, encrypted-copy, graceful restart, bounded burst and fresh-install records retain their limits. These are local/hosted synthetic measurements, not power-loss, multi-host/customer, capacity/SLO/RTO or production acceptance.
+Receiver stable operation identity, idempotency/conflict behavior and authoritative scoped lookup remain remote contract obligations. A lost response can follow a committed purchase; recovery looks up that original operation rather than automatically repeating it. SQL durability and these synthetic observations do not establish universal exactly-once execution.
 
-The [separately frozen local-model campaign](../acceptance/DURABLE_MODEL_TRACE_2026_12_16.md) retains six actual outputs/36 pipeline controls and six separate canned outputs/35 controls. Complete provider/API/citation/checkpoint bindings and scoped usage/latency reopen consistently. The earlier interrupted capture remains failed, not repaired or relabeled. These verify authority and source metadata, not independent semantic grounding, citation entailment, refusal or language quality. Qualified reference/answer review remains pending by user decision.
+Optional Ed25519 snapshots authenticate bounded audit metadata, not fingerprints, arguments, detail or receiver receipt contents. Public checksum bundles and fixture keys do not supply organizational trust, pre-export immutability, independent timestamps or complete history. SQLite is the local default; hosted PostgreSQL tests retain their separate scope. Managed secrets, real identity and cloud operations require intended-environment acceptance.
 
-## Review and unresolved decisions
+## Evidence and practical limits
 
-[Exact CI/images, failures, skips, warnings, timings and offline checks](https://github.com/shah-hussain-bangash/ai-security-governance/blob/621af67be697d3f630fcdab6eadd3fde49c9652c/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md) are reviewable. Default 59 High/6 Unknown and experimental 190 Medium remain OPEN/HOLD; full severities/source/digest/scanner/database/date and24 vendor pages are retained. Supported remediation, native/compiler/header applicability, full human accessibility, representative operations/key custody and authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending. The 216-function catalogue is design scope, not 216 delivered services.
+CI 49787108199: 11 successful jobs, 11 agreeing source guards and 7 verified artifact-ZIP digests. Python 3.12/3.14 each 2771 passed/22 skipped; PostgreSQL 2752/17 plus recovery 24/0; browser 88/0; Windows 22/1; Node 22/24 each 219 passes. Final hosted failures/errors are zero; original skip reasons remain in the reports. Suites overlap and are not summed into unique accepted workflows.
 
-Next decision is maintainer preservation/scope review of draftPR #120 with securityPR #2 before conditional older-PR supersession. No merge, primary upgrade, paid resource or deployment. Primary workspace/state/services/credentials/settings are preserved. Testing stays archived with its NEXUS proposal in app docs; Cloud/MLOps and System Design stay local. Synthetic evidence is not production acceptance.
+New-source local checks: integrity 3, components 18, native restart 3, abrupt in-flight loss 1, keyboard 14, controlled stale-command UI 4 and unmatched-lookup UI 4 pass, with zero failures/errors/skips in their separate scopes. The three failing pre-fix cases remain retained. Fresh local-clone/setup completes 8 stages; 18 AI storage/fault tests pass. Existing TestClient deprecation and >500kB build-chunk warnings remain recorded. All owned temporary state, private keys, generated credentials and task caches were removed.
 
-[Current procurement acceptance gates](../PRODUCTION_ACCEPTANCE.md) reconcile production,local-pilot and UI entry points with this source. Fourteen gates remain unaccepted,including both image holds and independent bilingual review by user decision. Generated18-workstream/216-function delivery metadata remains separate from acceptance;historical pages are pinned rather than relabeled. No new runtime/model/browser/CI/build/scan run or signoff.
+Current local protocols assert actual stored synthetic receiver effects and audit continuity. Abrupt in-flight loss kills only an owned worker after real loopback TLS commit; the replacement observes natural 60s lease expiry and lookup verifies one effect/claim. Controlled batches and descriptive timings do not establish representative capacity, SLO, RPO/RTO or fairness. Twelve inspected raw screenshots cover independent review, unknown and recovered views at 320/1440 light/dark with explicit scroll-position limits. Full human/AT accessibility is pending; old selected dark-pixel measurements remain historical, not a new conformance verdict.
+
+Six actual local-model calls/36 pipeline controls are separate from six canned dispatches/35 controls. Actual tokens 1063/142; HTTP/body mean/max 0.58382/2.715001s and in-process API 0.682391/2.936368s. Six sequential developer cases, self-reported usage and first-load/cache/fixture effects are not billing, representative capacity/latency/SLO or a causal performance improvement from the worker fix. Independent reference labels, reviewer and grounding/citation/refusal/language scores remain null. Existing Ollama0.40.21/qwen2.5:3b digest357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b is unchanged before/after. All six actual outputs remain alongside distinct canned fixtures,18 storage/fault tests, receipt/checkpoint bindings and blank independent review forms. The earlier corrupt campaign remains failed and unchanged. Source/citation metadata and keyword/canary controls do not constitute independent semantic quality scores.
+
+Fresh image receipts `sha256:7ca8abcd79c6d7b9cba810f29f420a8ffcebcec3acdc002823bccca1d684c9b7` (default) and `sha256:d12aadbcc075a41fa5ecbc6fb97b69aa80467f5eb63506bcb32b46f399c00108` (experimental) retain source/SBOM/scan/config/manifest/tool/database/date/native records. Default 59 High/6 Unknown and experimental 190 Medium keep both adoption holds and all severities OPEN. Selected finding tuples match prior scans; the worker fix does not remediate dependencies or establish native build provenance. No suppressed findings, waiver, VEX or invented acceptance.
+
+## Release and review boundary
+
+[Current reviewer entry](../RELEASE_CANDIDATE_2026_12_16.md) · [Evidence packet](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md) · [Unaccepted gates](../PRODUCTION_ACCEPTANCE.md) · [Operator runbook](../operations/governed-execution-incident-runbook.md). PR #115/116/118 ancestry and original PR #119 regression remain preserved; maintainer scope review of draft PR #120/security PR #2 is next, with conditional older-PR supersession recommended. Both image adoption holds; supported vendor/native remediation and provenance review; independent semantic/English–Arabic review pending by user decision; human/AT accessibility; representative contention/capacity and recovery objectives; key custody/off-host recovery; authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending. No merge, primary schema upgrade, paid resource or deployment is authorized. Primary workspace/state/settings/credentials/services remain preserved. Testing stays archived with its NEXUS-only proposal in app docs; Cloud/MLOps and System Design drafts remain local. Synthetic local/hosted evidence is not production acceptance.
+
+[Previous case study](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/2522625d36e46f13d63fbbe953eeacae570ba5c4/docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) retains the original source, measurements and wording. A later documentation head is not another full-tree CI run or production signoff.
