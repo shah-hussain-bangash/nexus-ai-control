@@ -1,0 +1,8 @@
+{
+  "files_sha256": {
+    ".gitattributes": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320",
+    "protocol.json": "93b2ade41e8366924ce32f65bac470c9987961ea8914b50a6fafff8023d16743",
+    "README.md": "40433be6f6d234928e9188e9d8be092d8135703c247fd0d0bebf5aec12a7b047",
+    "test_dispatch_envelope_integrity.py": "4f0ffecd6731e97b47613c4c6f27968b45f38178a81807c07ebe2d5891d1718e"
+  }
+}

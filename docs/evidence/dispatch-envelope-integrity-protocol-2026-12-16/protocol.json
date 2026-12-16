@@ -1,0 +1,14 @@
+{
+  "baseline_product": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "expected_cases": 3,
+  "corruptions": [
+    "missing_action",
+    "array",
+    "null"
+  ],
+  "baseline_hypothesis": "Worker indexes persisted envelope action before fingerprint/type validation;invalid JSON shape raises,rolls back claim and leaves oldest queued row blocking later healthy work.",
+  "expected_fixed_behavior": "Block malformed row with authorization-changed audit and zero receiver effects,preserve original approval/hash/corrupted evidence,then execute next independently approved healthy purchase once.",
+  "scope": "Synthetic direct stored-JSON corruption after authenticated independent approval,not a public API authentication bypass. Disposable SQLite baseline/fix;existing hosted PostgreSQL suite should exercise permanent regression on its own disposable schemas. No arbitrary database-byte corruption or production acceptance.",
+  "bounds_seconds": 180,
+  "freeze": "Commit/push before baseline execution;retain failed baseline and exact test bytes. No primary schema/state/settings/services/credentials change,merge,paid resource or deployment."
+}
