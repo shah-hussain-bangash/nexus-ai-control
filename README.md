@@ -4,7 +4,7 @@
 
 Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2**. [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Offline evidence check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/11e8e3875c1cb3d895ae618c0dcfe62dca492d7c/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md) · [Verified acceptance and exact CI/images](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
 
-[Separate fixture-only evidence hardening](docs/acceptance/DURABLE_FIXTURE_CAPTURE_2026_12_16.md) now passes 18 storage/fault cases and six canned dispatches/35 controls, with 27 payloads/27 receipts and six checkpoint bindings validated from disk. Actual model calls **0**. This is a new fixture campaign at frozen protocol 034faf6, not a repair or acceptance of the earlier interrupted actual-model campaign described below. Actual-model, semantic and independent bilingual gates remain pending; product source/CI/images are unchanged.
+[Current bounded AI trace](docs/acceptance/DURABLE_MODEL_TRACE_2026_12_16.md): separately frozen protocol **ede7f48** supplies six actual local-model calls/36 pipeline controls and six separate canned dispatches/35 controls. 18 storage/fault tests pass; actual 29/29 and fixture 27/27 payload/receipt sets reopen consistently. Earlier interrupted evidence remains failed and unchanged. Independent semantic/bilingual review stays pending; product source, CI and images are unchanged.
 
 ![Independent review of an exact synthetic purchase](docs/evidence/runtime-focus-b1446b7-captures-2026-12-16/keyboard-route-1440-light-business-review.png)
 
@@ -26,13 +26,13 @@ The latest change fixes light runtime-dialog keyboard outlines from 1.4172:1 to 
 | Production UI |14 keyboard +4 controlled stale-command cases; 12 inspected raw captures |Requester/reviewer/operator at 320/1440 light/dark; human/AT acceptance pending |
 | Recovery and operations |TLS 8, encrypted 3, restart 2, bursts 2, unknown 1, in-flight 1, fresh setup 8 stages |Actual stored effects/audit; abrupt-loss POST 1/GET 1, one effect; bounded synthetic scopes |
 | Fresh images |Default 59 High/6 Unknown; experimental 190 Medium |Both HOLD, all findings OPEN; full severity/tool/date/native/vendor records retained |
-| Document-backed AI |New frozen capture interrupted; artifact integrity failed |Zero valid complete actual traces; usage/latency/quality withheld; earlier 803 run historical |
+| Document-backed AI |6 actual calls/36 controls; separate 6 canned dispatches/35 controls |Source/ACL/metadata checks and scoped usage/latency; independent semantic/bilingual review pending |
 
 [Complete reports, baseline failures, warnings, skips and limits](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) bind this product source. The 216-function catalogue is design scope, not 216 delivered services. No universal exactly-once execution or production acceptance.
 
 ## Document-backed AI boundary
 
-Authorized retrieval returns document/version/chunk/text metadata and source-linked answers. Missing-source requests stop before inference; deleting a source withholds saved answers/citations. Frozen English–Arabic cases are developer-authored, not independently reviewed references. The earlier actual-model campaign is incomplete and fails byte validation, so its fixture/actual phases are not accepted as intact evidence. No retry/resampling or current-source latency/usage/semantic score is invented. Independent reference/answer review remains pending by user decision. Model output does not approve purchases or automatically bind citations into a purchase fingerprint.
+Authorized retrieval returns source-linked document/version/chunk/text metadata. Missing-source requests stop before inference; deleted sources withhold saved answers/citations. The [separately frozen local campaign](docs/acceptance/DURABLE_MODEL_TRACE_2026_12_16.md) has six intact actual traces and six separate canned traces. Actual provider-reported tokens 1063/142; mean HTTP/body 0.826763s and in-process API 0.949180s, with six-call measurement limits. The earlier interrupted campaign remains failed. Developer cases are not independently reviewed references; grounding, citation correctness, model-refusal and language scores remain unmeasured. Independent reference/answer review stays pending by user decision. Model output does not approve purchases or bind citations into purchase fingerprints.
 
 ## Run in a fresh workspace
 
