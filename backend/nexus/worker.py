@@ -50,6 +50,14 @@ def run_once(factory, settings, connector):
             candidate.status='blocked';candidate.reason='DISPATCH_ENVIRONMENT_ACCESS_CHANGED';candidate.updated=now()
             audit(db,candidate.org_id,'worker','execution.blocked',candidate)
             return True
+        # Corrupted stored JSON must not raise before integrity validation and
+        # roll back this claim forever ahead of otherwise eligible queued work.
+        if (not isinstance(candidate.envelope, dict) or
+                not isinstance(candidate.envelope.get('action'), str) or
+                digest(canonical(candidate.envelope)) != candidate.payload_hash):
+            candidate.status='blocked';candidate.reason='DISPATCH_AUTHORIZATION_CHANGED';candidate.updated=now()
+            audit(db,candidate.org_id,'worker','execution.blocked',candidate)
+            return True
         policy = active_policy(db, candidate.org_id,environment=candidate.env)
         grant = db.scalar(select(Grant).where(Grant.org_id == candidate.org_id, Grant.env == candidate.env,
                      Grant.agent_id == candidate.agent_id, Grant.tool_id == candidate.tool_id,
