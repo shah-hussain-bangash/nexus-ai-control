@@ -1,0 +1,13 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "max_actual_chat_calls": 6,
+  "files_sha256": {
+    ".gitattributes": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320",
+    "artifact_store.py": "fd5ff771df1004c55233a5349989b1717288cb92456201f91445196d7b057e4b",
+    "capture_run.py": "f03416533226806fab2dcbabce59adc75f2b1b5acb1ffb5690e153549c63f417",
+    "cases.json": "3f0edce828e05cd6fed798fb4292e89a42eb4cd2ce43d198e269caa72639521c",
+    "protocol.json": "35de972285daa789b86a34a853d1fdc2b0cd5a74a70b3eb019f978d3226e5d85",
+    "README.md": "f4e5a696debdb37aaf8c8bc9e626eeb1ca9aaac0a81b996a447c10ad5de03686",
+    "test_artifact_store.py": "9f56b09cc063fa2107254c026ec712c02fcab0d31b55bbdf979982bf41bb3fe8"
+  }
+}
