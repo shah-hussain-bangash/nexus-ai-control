@@ -124,3 +124,7 @@ Fresh unchanged-protocol replay at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**:
 ## Dispatch admission cutoff — current candidate 803f7fd
 
 [Real PostgreSQL regression and current acceptance](../acceptance/DISPATCH_CUTOFF_2026_12_16.md):worker and authenticated human mutations share organization admission through authorized dispatch commit. Revocation before claim blocks; revocation arriving while dispatch holds admission waits; after commit it cannot undo the invocation. The connector stays outside the transaction. Same-workspace contention is a trade-off, not a measured SLO. Preserve admission ordering; do not blindly repeat unknown purchases.
+
+## A recorded unknown outcome after local restart
+
+[One same-state Windows launcher case](../acceptance/UNKNOWN_OUTCOME_RESTART_2026_12_16.md) preserves the recorded unknown action, original approval/hash/version, attempt count and audit IDs across graceful stop/start. Inspect that saved state before reconciling through the authorized original-operation lookup; do not requeue the purchase to discover its outcome. The test observes one stored built-in MockBusiness effect and one claim, then one reconciliation audit. Its calls table is committed-effect telemetry, not every possible invocation. This does not prove the in-flight remote-commit/local-persistence crash window, power-loss, independent receiver, key-custody or RTO behaviour.
