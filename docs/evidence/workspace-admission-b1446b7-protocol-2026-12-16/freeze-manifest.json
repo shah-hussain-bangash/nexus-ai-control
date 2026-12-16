@@ -1,0 +1,9 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "files_sha256": {
+    ".gitattributes": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320",
+    "protocol.json": "a59f7b3b9c5bb79e184b53dc93597347cab5008bac1832ffe4f648b4e3838b3c",
+    "README.md": "54d5a17b3dc2cf6ebd237b8c521512612e853a8b77b616401c1428054ccfb140",
+    "test_workspace_admission.py": "dbcccb53dc2da8ef44abb3c2c716c31e8f49a33f11503935a55c22d0e8a5480c"
+  }
+}
