@@ -41,7 +41,7 @@ The diagram explains the purchase component, not another runtime measurement. SQ
 
 ## What the evidence supports
 
-The latest product change fixes an actual light runtime-dialog keyboard outline contrast defect: 1.4172 to 6.7016 against white at 320/1440, with two permanent browser regressions and preserved baseline failures. Dark gradient contrast and full human accessibility remain pending. New exact-source CI has11 successful jobs/88 browser passes. Fourteen production-build keyboard and four controlled stale-command cases pass; 12 inspected raw screenshots bind the same source/assets.
+The latest product change fixes an actual light runtime-dialog keyboard outline contrast defect: 1.4172 to 6.7016 against white at 320/1440, with two permanent browser regressions and preserved baseline failures. [Selected dark-focus pixel observations](../acceptance/DARK_FOCUS_PIXELS_2026_12_16.md) are now recorded; full-gradient/perimeter and human/AT accessibility acceptance remain pending. Two initial measurement-guard failures stay retained, not product defects. New exact-source CI has11 successful jobs/88 browser passes. Fourteen production-build keyboard and four controlled stale-command cases pass; 12 inspected raw screenshots bind the same source/assets.
 
 ![Recovered synthetic purchase with one execution attempt](../evidence/runtime-focus-b1446b7-captures-2026-12-16/keyboard-operator-1440-light-recovered.png)
 

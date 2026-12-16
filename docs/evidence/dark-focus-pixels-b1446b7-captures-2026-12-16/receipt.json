@@ -1,0 +1,28 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "protocol_freeze_commit": "9a835bd2c066a69550effad28a205eb4a981dec8",
+  "production_assets_sha256": {
+    "index.html": "75da6f839a3ba51aeebfb6a7725ca81d438f17c463bfaa9c80b1b0ca3b64b81d",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-B16Wyoo0.js": "d0ed6fa9dbe03ab4a12492e19d39570c8efa3b2ebacf45d3ad61e7ca290f0158",
+    "assets/EnvironmentSetupPanel-B_sUvsIC.js": "302062a39f62e1a129e51a140e3a5c4510bf0c9572301b130cb65b83e5154907",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-B_g9E6V6.js": "74f99903b81193f80e30b98b3709806c122b42407fb35a6cd21557a5125826fa",
+    "assets/index-CO7Vx6if.css": "554cc8c466f8e904d43e18a07af1153297732b8079bd1078b12bb7f67c2b5687",
+    "assets/IntakeQueue-C0-CVSD2.js": "08256b7844d9b27b19d44242eb190dec261fd2cbd74c5d6f25ce852a2afd80ea",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-CLU55g8T.js": "6d398c72e93ddcc6a84a93baf1ec32387379eecc1be71b11a36d10c3d65104d9",
+    "assets/RetrievalQuality-BqabJGzh.js": "6ef9044c28413c0d8374a2ca849bd2b50901a108a2e6f358e1327b5e1534b864",
+    "assets/RuntimeOperations-Diai77Py.js": "2eb23dfaa3c56cf4281ca8f040cf781af298bb46b79b4c5d0004a67a567976a4"
+  },
+  "original_focused_sha256": {
+    "dark-focus-1440-cancel-focused.png": "6e81fb3cd301158e4a573b6d9530b0ccd06446581f011f37b8db5e156a4eee72",
+    "dark-focus-1440-close-focused.png": "8f0bdec21114a5f96a9b1272c6526c1915bcc9941e79cd94e2db581fb8ab2e94",
+    "dark-focus-320-cancel-focused.png": "f43a85faee1d9be8b1100c50f675bc6fbb3f8be3f3e1bb840df75adc0df0f78d",
+    "dark-focus-320-close-focused.png": "45f87fac2bfadf06b6f74bc3c6106493c618b67c6f1a7e20de52fa1d3807bf1c"
+  },
+  "controlled_reference_security_packet": "https://github.com/shah-hussain-bangash/ai-security-governance/blob/3f58e8f72d568e97f7449595f43369d5d306da76/projects/nexus-ai-control/evidence/dark-focus-pixels-b1446b7-2026-12-16/capture-receipt.json",
+  "scope": "Four unedited source-bound original focused dark screenshots,viewed individually. Controlled references and initial failures remain separately labelled in security packet. No WCAG/human acceptance."
+}

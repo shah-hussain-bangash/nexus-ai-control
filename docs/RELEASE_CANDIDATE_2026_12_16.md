@@ -16,6 +16,8 @@ New default image `sha256:9e0113b476d24d5c80ece2a0054340062ee0509cded8d0ca1664d5
 
 The [new separately frozen model campaign](acceptance/DURABLE_MODEL_TRACE_2026_12_16.md) supplies intact six-call actual evidence and six separate canned traces, with measured usage/latency and explicit limits. The earlier 705f301 interruption remains failed/immutable; no repaired bytes or retrospective pass. Independent reference/answer review and grounding/citation/refusal/language judgments remain pending by user decision.
 
+[Selected dark-focus observations](acceptance/DARK_FOCUS_PIXELS_2026_12_16.md): revised 2 browser cases pass at 320/1440, with 16 nominal points/48 comparisons; minimum rendered cue/original-neighbour 10.12:1. Initial 2 pixel/CSS guard failures remain recorded. Four focused originals/four controlled references inspected; Chrome 159.0.8154.59. No whole-gradient/WCAG/human/AT acceptance or product change.
+
 ## PR compatibility and next decision
 
 PR #115 (c0dd930) → PR #116 (4e42cad) → PR #118 (624c410) ancestry remains preserved. Separately based PR #119 (d721c21) is not an ancestor; its canonical regression port remains exact. [Detailed earlier compatibility analysis](RELEASE_REVIEW_HANDOFF_2026_12_15.md) keeps its original scope. PR #118 already records historical 11-job success at 624c410/run 47774681432; that is not this source's CI. Maintainer preservation/scope review of [draft PR #120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) with [security PR #2](https://github.com/shah-hussain-bangash/ai-security-governance/pull/2) is next; recommend conditional older-PR supersession after that review. None merged, closed, retargeted or assigned.

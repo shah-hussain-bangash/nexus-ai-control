@@ -18,7 +18,7 @@ FastAPI enforces workspace/environment/document authority; React/TypeScript pres
 
 A real PostgreSQL test exposed reviewer revocation committing after eligibility validation but before dispatch commit. The worker now shares the workspace admission fence used by authenticated human writes through that commit. Revocation before claim blocks execution; revocation arriving while dispatch holds admission waits; revocation after the committed cutoff cannot undo the authorized invocation. This trades same-workspace write concurrency for an explicit authority boundary; representative contention/capacity remains unmeasured. The connector call stays outside the transaction.
 
-The latest change fixes light runtime-dialog keyboard outlines from 1.4172:1 to 6.7016:1 against white, with two permanent browser regressions. The limited plain-surface method leaves dark gradient contrast and full human accessibility pending.
+The latest change fixes light runtime-dialog keyboard outlines from 1.4172:1 to 6.7016:1 against white, with two permanent browser regressions. [Separate dark-focus observations](docs/acceptance/DARK_FOCUS_PIXELS_2026_12_16.md) now cover 16 selected points with a 10.12:1 minimum rendered cue/original-neighbour ratio; initial 2 measurement-guard failures are retained. Full-gradient/perimeter and human/AT accessibility acceptance remain pending.
 
 | Evidence at b1446b7 | Observed | Boundary |
 | --- | --- | --- |
