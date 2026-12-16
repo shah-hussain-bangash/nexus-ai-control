@@ -57,6 +57,8 @@ Use the loopback URL and generated password printed by setup. Demo accounts are 
 
 ## Release decisions
 
+[Current procurement acceptance gates](docs/PRODUCTION_ACCEPTANCE.md) reconcile production,local-pilot and UI entry points with this source. Fourteen gates remain unaccepted,including both image holds and independent bilingual review by user decision. Generated18-workstream/216-function delivery metadata remains separate from acceptance;historical pages are pinned rather than relabeled. No new runtime/model/browser/CI/build/scan run or signoff.
+
 Maintainer preservation/scope review of [draft PR #120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) with [security PR #2](https://github.com/shah-hussain-bangash/ai-security-governance/pull/2) is next. The [current release](docs/RELEASE_CANDIDATE_2026_12_16.md) records conditional supersession of PR #115/116/118/119; none merged/closed. Both image adoption holds, supported remediation/native provenance, independent bilingual review, full human accessibility, representative operations/key custody and authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending.
 
 Testing remains archived with its NEXUS-only proposal in app docs; Cloud/MLOps and System Design drafts stay local. Primary workspace/schema/state/credentials/settings/services are preserved. No primary upgrade, merge, paid resource or deployment. Synthetic local/hosted evidence is not production acceptance. [Roadmap](docs/PRODUCTION_ROADMAP.md) separates source capabilities from acceptance.

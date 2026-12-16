@@ -77,6 +77,8 @@ Recovery copies were quiesced, encrypted and reopened in isolated disposable sta
 
 ## Close with evidence and unresolved gates
 
+[Current procurement acceptance gates](../PRODUCTION_ACCEPTANCE.md) reconcile production,local-pilot and UI entry points with this source. Fourteen gates remain unaccepted,including both image holds and independent bilingual review by user decision. Generated18-workstream/216-function delivery metadata remains separate from acceptance;historical pages are pinned rather than relabeled. No new runtime/model/browser/CI/build/scan run or signoff.
+
 Record source/tree/schema/image receipt, UTC timeline, original operation/request identity, policy/approval/claim versions, receiver request/effect counts, exact receipt/arguments, audit continuity, expected/observed result, failures/skips and residual uncertainty. Preserve customer-sensitive evidence privately. Local acceptance is synthetic; real customer impact, IdP/MFA, managed secrets, external monitoring, key custody, off-host recovery and production acceptance remain pending. No unsigned checksum bundle supplies independent trust or risk acceptance.
 
 The current review entry binds 474 per-packet file entries with seven original manifests, including separately frozen workspace-admission, negative TLS lookup and unmatched UI supplements; these are overlapping file inventories, not tests. This runbook/source review executes no new application, receiver, model, browser, CI, image build/scan or incident drill. Independent bilingual/semantic review remains pending by user decision; human accessibility and security/native remediation gates remain open. Maintainer preservation/scope review of draft PR #120/security PR #2 is next; none merged/closed/retargeted.

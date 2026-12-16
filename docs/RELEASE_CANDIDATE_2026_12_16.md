@@ -32,6 +32,8 @@ PR #115 (c0dd930) → PR #116 (4e42cad) → PR #118 (624c410) ancestry remains p
 
 ## Remaining gates
 
+[Current procurement acceptance gates](PRODUCTION_ACCEPTANCE.md) reconcile production,local-pilot and UI entry points with this source. Fourteen gates remain unaccepted,including both image holds and independent bilingual review by user decision. Generated18-workstream/216-function delivery metadata remains separate from acceptance;historical pages are pinned rather than relabeled. No new runtime/model/browser/CI/build/scan run or signoff.
+
 Both image adoption holds; supported vendor fixes/qualified native applicability; independent semantic model assessment; independent bilingual labels/answers; complete human keyboard/contrast/spoken-screen-reader acceptance; representative contention/capacity, key custody/off-host recovery; authorized customer sandbox, real IdP, managed secrets, cloud and production acceptance remain pending. No merge, primary schema upgrade, paid resource or deployment is authorized. Testing stays archived with its NEXUS-only draft in app docs; Cloud/MLOps and System Design stay local. Primary workspace/state/credentials/settings/services preserved.
 
 [Prior 803f7fd evidence](https://github.com/shah-hussain-bangash/ai-security-governance/tree/107b11e2009350eed0a0218ca1614b1931a583e5/projects/nexus-ai-control/evidence/review-entrypoints-803f7fd-2026-12-16) preserves original failures, model/scans and measurements at their actual source. It is historical, not substituted current-source proof. The 216-function catalogue is design scope. Synthetic local/hosted evidence is not production acceptance.
