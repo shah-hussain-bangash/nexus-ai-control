@@ -2,7 +2,7 @@
 
 Testing remains archived; this NEXUS-only proposal is versioned with the application for review, not pushed to or used to unarchive testing. Cloud/MLOps and System Design drafts stay local.
 
-Assessed source **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema 12/console 0.16.2. [Current acceptance](../acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Pinned raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/365e4395c33fe6a6495d9734f63764740e8a773e/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md).
+Assessed source **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema 12/console 0.16.2. [Current acceptance](../acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Pinned raw evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/621af67be697d3f630fcdab6eadd3fde49c9652c/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md).
 
 [Current bounded AI trace](../acceptance/DURABLE_MODEL_TRACE_2026_12_16.md): separately frozen protocol **ede7f48** supplies six actual local-model calls/36 pipeline controls and six separate canned dispatches/35 controls. 18 storage/fault tests pass; actual 29/29 and fixture 27/27 payload/receipt sets reopen consistently. Earlier interrupted evidence remains failed and unchanged. Independent semantic/bilingual review stays pending; product source, CI and images are unchanged.
 
@@ -27,3 +27,5 @@ Both new image paths HOLD, all findings OPEN. Default 59 High/6 Unknown, experim
 [Prepared independent AI review handoff](../evaluation/AI_REVIEW_HANDOFF_2026_12_16.md) supplies reference-only and recorded-answer worksheets for all six existing actual traces,18 pinned file bindings and blank judgment forms. No new model/runtime calls, reviewer appointment, reference labels or quality scores; independent review remains pending by user decision. The derivative aid is separate from measured evidence.
 
 [Current procurement acceptance gates](../PRODUCTION_ACCEPTANCE.md) reconcile production,local-pilot and UI entry points with this source. Fourteen gates remain unaccepted,including both image holds and independent bilingual review by user decision. Generated18-workstream/216-function delivery metadata remains separate from acceptance;historical pages are pinned rather than relabeled. No new runtime/model/browser/CI/build/scan run or signoff.
+
+[Recovered procurement signed-metadata check](../acceptance/SIGNED_PROCUREMENT_2026_12_16.md):one frozen case passes with one existing warning,one TLS receiver effect/claim and authorized receipt lookup. Explicit fixture-key offline verification succeeds;tampered/wrong-key/wrong-scope controls reject. Only metadata is signed,not receipt contents/fingerprints;organizational trust,key custody,immutability and production gates remain pending.
