@@ -4,6 +4,8 @@
 
 Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2**. [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Offline evidence check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/11e8e3875c1cb3d895ae618c0dcfe62dca492d7c/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md) · [Verified acceptance and exact CI/images](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
 
+[Separate fixture-only evidence hardening](docs/acceptance/DURABLE_FIXTURE_CAPTURE_2026_12_16.md) now passes 18 storage/fault cases and six canned dispatches/35 controls, with 27 payloads/27 receipts and six checkpoint bindings validated from disk. Actual model calls **0**. This is a new fixture campaign at frozen protocol 034faf6, not a repair or acceptance of the earlier interrupted actual-model campaign described below. Actual-model, semantic and independent bilingual gates remain pending; product source/CI/images are unchanged.
+
 ![Independent review of an exact synthetic purchase](docs/evidence/runtime-focus-b1446b7-captures-2026-12-16/keyboard-route-1440-light-business-review.png)
 
 ## One business workflow
@@ -30,7 +32,7 @@ The latest change fixes light runtime-dialog keyboard outlines from 1.4172:1 to 
 
 ## Document-backed AI boundary
 
-Authorized retrieval returns document/version/chunk/text metadata and source-linked answers. Missing-source requests stop before inference; deleting a source withholds saved answers/citations. Frozen English–Arabic cases are developer-authored, not independently reviewed references. The new capture is incomplete and fails byte validation, so its fixture/actual phases are not accepted as intact evidence. No retry/resampling or current-source latency/usage/semantic score is invented. Independent reference/answer review remains pending by user decision. Model output does not approve purchases or automatically bind citations into a purchase fingerprint.
+Authorized retrieval returns document/version/chunk/text metadata and source-linked answers. Missing-source requests stop before inference; deleting a source withholds saved answers/citations. Frozen English–Arabic cases are developer-authored, not independently reviewed references. The earlier actual-model campaign is incomplete and fails byte validation, so its fixture/actual phases are not accepted as intact evidence. No retry/resampling or current-source latency/usage/semantic score is invented. Independent reference/answer review remains pending by user decision. Model output does not approve purchases or automatically bind citations into a purchase fingerprint.
 
 ## Run in a fresh workspace
 

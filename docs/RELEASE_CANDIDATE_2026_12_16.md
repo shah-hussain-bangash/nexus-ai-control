@@ -2,6 +2,8 @@
 
 Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, full tree **dd1be9dd261075da40a6afb80a95bb00fbb5b287**, schema **12** / console **0.16.2**. [Acceptance](acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Pinned evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/11e8e3875c1cb3d895ae618c0dcfe62dca492d7c/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md) · [Offline verifier](https://github.com/shah-hussain-bangash/ai-security-governance/blob/11e8e3875c1cb3d895ae618c0dcfe62dca492d7c/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/verify.py) · [Case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md).
 
+[Separate fixture-only evidence hardening](acceptance/DURABLE_FIXTURE_CAPTURE_2026_12_16.md) now passes 18 storage/fault cases and six canned dispatches/35 controls, with 27 payloads/27 receipts and six checkpoint bindings validated from disk. Actual model calls **0**. This is a new fixture campaign at frozen protocol 034faf6, not a repair or acceptance of the earlier interrupted actual-model campaign described below. Actual-model, semantic and independent bilingual gates remain pending; product source/CI/images are unchanged.
+
 One authenticated requester → policy evaluation → independent exact-request approval → durable queue → current-authority dispatch → receiver acknowledgement → audit workflow. Production UI adds supplier lookup/independent workflow review. Current requester/reviewer eligibility, fingerprint, policy, permission/tool version, destination and expiry are checked at dispatch. The 803f7fd PostgreSQL admission-fence fix remains unchanged, including its same-workspace contention trade-off. An uncertain purchase waits for authorized original-operation lookup; no blind purchase replay or universal exactly-once claim.
 
 This revision fixes an observed light runtime-dialog focus outline contrast defect: 1.4172→6.7016 against white, Close/Cancel at 320/1440, with two permanent browser regressions. Initial dark measurement guards remain unsupported-gradient observations, not dark contrast failures. Full human accessibility remains pending.
@@ -12,7 +14,7 @@ New production-build 14 keyboard and 4 stale-command cases pass. TLS 8, encrypte
 
 New default image `sha256:9e0113b476d24d5c80ece2a0054340062ee0509cded8d0ca1664d5ebefa3b5e7` has 59 High/6 Unknown; experimental `sha256:b9753a0da3f71893cbbf4ddbe49bf7f41567ac513fff9df939ce11bdbd380597` has 190 Medium. Both HOLD, all severities OPEN. Full counts/date/SBOM/scan/tool/database/native/vendor evidence remain pinned. 24 official pages/65 High+Unknown matches list exact version strings vulnerable; no selected Trixie fixed rows. No suppression, VEX, waiver or risk acceptance.
 
-Current frozen AI campaign is **interrupted and fails artifact integrity**: the fixture report states 35 controls but one response is corrupt; zero valid complete actual traces. No current-source usage/latency/quality metric is accepted. No retry/resampling; prior 803 results remain historical. Independent English–Arabic review stays pending by user decision.
+Earlier actual-model campaign is **interrupted and fails artifact integrity**: the fixture report states 35 controls but one response is corrupt; zero valid complete actual traces. No current-source usage/latency/quality metric is accepted. No retry/resampling; prior 803 results remain historical. Independent English–Arabic review stays pending by user decision.
 
 ## PR compatibility and next decision
 

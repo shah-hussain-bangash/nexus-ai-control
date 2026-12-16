@@ -2,6 +2,8 @@
 
 Shah Hussain Bangash · Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2** · [Reviewer entry](../RELEASE_CANDIDATE_2026_12_16.md) · [Pinned evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/11e8e3875c1cb3d895ae618c0dcfe62dca492d7c/projects/nexus-ai-control/evidence/runtime-focus-b1446b7-2026-12-16/README.md).
 
+[Separate fixture-only evidence hardening](../acceptance/DURABLE_FIXTURE_CAPTURE_2026_12_16.md) now passes 18 storage/fault cases and six canned dispatches/35 controls, with 27 payloads/27 receipts and six checkpoint bindings validated from disk. Actual model calls **0**. This is a new fixture campaign at frozen protocol 034faf6, not a repair or acceptance of the earlier interrupted actual-model campaign described below. Actual-model, semantic and independent bilingual gates remain pending; product source/CI/images are unchanged.
+
 The problem is preserving decision authority while executing a purchase and recovering an uncertain remote effect. One authenticated procurement path joins policy, independent exact-request approval, durable queuing, current-authority dispatch, strict receipts and audit. The UI adds supplier lookup and independent workflow review. Authorized document-backed AI assists questions; it does not approve purchases or bind citations into purchase fingerprints.
 
 ## Architecture and trade-offs
@@ -45,7 +47,7 @@ The latest product change fixes an actual light runtime-dialog keyboard outline 
 
 One abrupt owned-worker loss after synthetic HTTPS receiver commit recovers by natural 60s claim expiry and authorized original-operation GET. Actual traffic isPOST 1/GET 1, one stored purchase/claim, original approval/hash/version and audit IDs. Separate duplicate/conflicting-key, stale-worker, TLS, encrypted-copy, graceful restart, bounded burst and fresh-install records retain their limits. These are local/hosted synthetic measurements, not power-loss, multi-host/customer, capacity/SLO/RTO or production acceptance.
 
-The new frozen English–Arabic AI capture was interrupted and fails artifact integrity. The fixture report states 35 controls, but one response hash fails; zero valid complete current-source actual traces exist. No retry/resampling or current-source usage/latency/semantic score is claimed. Prior 803f7fd actual outputs remain historical. Independent qualified reference/answer review stays pending by user decision; no reviewer or quality score is invented.
+The earlier frozen English–Arabic actual-model capture was interrupted and fails artifact integrity. The fixture report states 35 controls, but one response hash fails; zero valid complete current-source actual traces exist. No retry/resampling or current-source usage/latency/semantic score is claimed. Prior 803f7fd actual outputs remain historical. Independent qualified reference/answer review stays pending by user decision; no reviewer or quality score is invented.
 
 ## Review and unresolved decisions
 
