@@ -1,0 +1,7 @@
+# Frozen English–Arabic trace protocol — 16 December 2026
+
+Assessed runtimeb1446b761433e6b5e4e0bcd75f51127e37aa7c4b, schema12. Exact same six public developer-authored case bytes as the historical1d45433 protocol; developer expectations are not independent labels. One separate canned fixture phase and at most six actual calls to the existing numeric-loopback Ollama service/model/digest. No weights download,service restart/settings change,paid provider,retry or result-driven resampling. Source subtree and installed model digest guards run before inference; unavailable access is a recorded blocker.
+
+Commit and push before execution. Preserve full synthetic request/response/API/citation traces, self-reported usage and separate HTTP/body versus in-process endpoint latency. Verify authorized retrieval, source metadata binding, missing-source no-dispatch and deleted-source withholding. Keyword/canary controls do not establish entailment, semantic citation correctness or injection resistance. Missing/deleted-source application abstention is not a measured model refusal rate. Two unsupported-source cases need qualified judgment. Grounding/refusal/citation/language scores and English–Arabic reference/answer review remain PENDING by user decision. No quality acceptance or independent labels are created.
+
+Use fresh disposable control/business state; retain no credentials/headers/cookies/operator documents. Both images HOLD and all independent/customer/production gates remain separate. No merge,primary upgrade,deployment or production acceptance.
