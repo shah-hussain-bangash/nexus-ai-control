@@ -1,7 +1,7 @@
 """Run separately: python -m nexus.worker. A durable action row is the MVP outbox."""
 import time
 from sqlalchemy import select, update
-from .db import Action, Agent, Tool, Grant, Approval, User, now
+from .db import Action, Agent, Tool, Grant, Approval, User, Organization, now
 from .config import Settings
 from .db import database
 from .mock_connector import UncertainOutcome
@@ -28,6 +28,10 @@ def run_once(factory, settings, connector):
     with factory.begin() as db:
         candidate = db.scalar(select(Action).where(Action.status == 'queued').order_by(Action.created).limit(1))
         if not candidate: return False
+        # Share human-write admission ordering through the dispatch cutoff.
+        # In particular, reviewer revocation cannot commit after validation but
+        # before this transaction commits the authorized external invocation.
+        db.execute(update(Organization).where(Organization.id == candidate.org_id).values(name=Organization.name))
         claimed = db.execute(update(Action).where(Action.id == candidate.id, Action.status == 'queued').values(
             status='executing', lease_until=now() + 60, attempts=Action.attempts + 1, updated=now()))
         if claimed.rowcount != 1: return False
