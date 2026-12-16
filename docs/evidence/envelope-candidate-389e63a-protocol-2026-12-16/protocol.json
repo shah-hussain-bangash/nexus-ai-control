@@ -1,0 +1,145 @@
+{
+  "application_source": "389e63ae15800f92ec19ced5c36a725ebc5514cb",
+  "source_tree": "92046d8ebc0c2a4ab247454fb777a88875e1864f",
+  "baseline_product": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "schema": 12,
+  "console": "0.16.2",
+  "groups": {
+    "components": {
+      "cases": 18,
+      "scope": "TLS2 +negativeTLS4 +encrypted3 +burst2 +signed1 +existing stale-claim6;independent fixture scopes."
+    },
+    "native": {
+      "cases": 3,
+      "scope": "Two same-state owned launcher restarts and one recorded-unknown owned launcher restart;Windows only."
+    },
+    "inflight": {
+      "cases": 1,
+      "scope": "Owned worker abrupt loss after real TLS receiver commit,natural60s lease recovery;not power loss or customer."
+    },
+    "keyboard": {
+      "cases": 14,
+      "scope": "Guarded production-built requester/reviewer/operator keyboard journeys,320/1440 light/dark;not human/AT conformance."
+    },
+    "stale": {
+      "cases": 4,
+      "scope": "Guarded stale-command UI schedules;explicit test timing."
+    },
+    "unmatched": {
+      "cases": 4,
+      "scope": "Guarded unmatched-lookup\u2192original-receipt UI,explicit API-side first lookup None."
+    },
+    "model": {
+      "storage_tests": 18,
+      "fixture_cases": 6,
+      "max_actual_calls": 6,
+      "automatic_retries": 0,
+      "scope": "New separately frozen same developer-case campaign with existing fixed model/digest and immutable store;all outcomes retained,quality/reviewer/independent labels null. No service/weights change or paid provider."
+    }
+  },
+  "provenance": {
+    "components/test_tls.py": {
+      "original_sha256": "fccad9a27e63373ce25a25ede0001aac87da222ff06b786b73e7be6c4a34c3f9",
+      "copied_sha256": "fccad9a27e63373ce25a25ede0001aac87da222ff06b786b73e7be6c4a34c3f9",
+      "adaptation": null
+    },
+    "components/test_negative_tls.py": {
+      "original_sha256": "d6fe9d94115c40b6cdb7c15e2f484f9586795fc5f1e2f9eb25c4bd8fb84b2ee8",
+      "copied_sha256": "d6fe9d94115c40b6cdb7c15e2f484f9586795fc5f1e2f9eb25c4bd8fb84b2ee8",
+      "adaptation": null
+    },
+    "components/test_encrypted.py": {
+      "original_sha256": "41cde572526334d0af5deb2467f3767f530d1184ad2959ad63e4fd86aa39c8b5",
+      "copied_sha256": "41cde572526334d0af5deb2467f3767f530d1184ad2959ad63e4fd86aa39c8b5",
+      "adaptation": null
+    },
+    "components/test_burst.py": {
+      "original_sha256": "02359c33b95ba5b87b79dc383595116278cc5dff78c6c157b4aaf3c311b1d4f7",
+      "copied_sha256": "02359c33b95ba5b87b79dc383595116278cc5dff78c6c157b4aaf3c311b1d4f7",
+      "adaptation": null
+    },
+    "native/test_restart.py": {
+      "original_sha256": "6a443043e9d041b1a121d8bc0f12b38f6c0ee383ba7f51fcd322e4ad81af937b",
+      "copied_sha256": "6a443043e9d041b1a121d8bc0f12b38f6c0ee383ba7f51fcd322e4ad81af937b",
+      "adaptation": null
+    },
+    "native/test_unknown_restart.py": {
+      "original_sha256": "d7a41d2097f3a98d47839744b3a35d27cec20cb7b355eb99d7f501094794c82f",
+      "copied_sha256": "d7a41d2097f3a98d47839744b3a35d27cec20cb7b355eb99d7f501094794c82f",
+      "adaptation": null
+    },
+    "inflight/test_inflight.py": {
+      "original_sha256": "162582e0e375fb1a662e49c408c446630d0220cfec658dceac255d865c89b972",
+      "copied_sha256": "162582e0e375fb1a662e49c408c446630d0220cfec658dceac255d865c89b972",
+      "adaptation": null
+    },
+    "stale/test_stale.py": {
+      "original_sha256": "f4aaf7a79ac4886836b8f42e35789e4c79c3682c44ac09d4f910b78f9ac57091",
+      "copied_sha256": "f4aaf7a79ac4886836b8f42e35789e4c79c3682c44ac09d4f910b78f9ac57091",
+      "adaptation": null
+    },
+    "stale/conftest.py": {
+      "original_sha256": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+      "copied_sha256": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+      "adaptation": null
+    },
+    "keyboard/conftest.py": {
+      "original_sha256": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+      "copied_sha256": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+      "adaptation": null
+    },
+    "keyboard/keyboard_current_complete_narrow.py": {
+      "original_sha256": "7c9a67a54eb5274e1937a831a2023da1d05465238944476032695c6ef0845bcc",
+      "copied_sha256": "7c9a67a54eb5274e1937a831a2023da1d05465238944476032695c6ef0845bcc",
+      "adaptation": null
+    },
+    "keyboard/keyboard_current_complete_wide.py": {
+      "original_sha256": "f778c77d7d4de21fa5f999dfe9060e6633352e0fe6b7568e3f7e3a93240ebbd5",
+      "copied_sha256": "f778c77d7d4de21fa5f999dfe9060e6633352e0fe6b7568e3f7e3a93240ebbd5",
+      "adaptation": null
+    },
+    "keyboard/keyboard_current_stop.py": {
+      "original_sha256": "c0511b5c19e80e5506fe755ca0c982b9be65ef597a6c360a135a39ed2aca3b26",
+      "copied_sha256": "c0511b5c19e80e5506fe755ca0c982b9be65ef597a6c360a135a39ed2aca3b26",
+      "adaptation": null
+    },
+    "keyboard/test_current_keyboard_operator.py": {
+      "original_sha256": "e051fb390ead213b830f343eb136569028dbcb2ba3e17adb36d8eac73e4f388d",
+      "copied_sha256": "e051fb390ead213b830f343eb136569028dbcb2ba3e17adb36d8eac73e4f388d",
+      "adaptation": null
+    },
+    "unmatched/conftest.py": {
+      "original_sha256": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+      "copied_sha256": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+      "adaptation": null
+    },
+    "unmatched/keyboard_helpers.py": {
+      "original_sha256": "1dc6e3569dc515304574b0cd63e415d38f4cb0eca995a309e722f0ae37e44d39",
+      "copied_sha256": "1dc6e3569dc515304574b0cd63e415d38f4cb0eca995a309e722f0ae37e44d39",
+      "adaptation": null
+    },
+    "unmatched/test_unmatched_operator.py": {
+      "original_sha256": "753dd589fe85da98ebe2436085ceea4a0a378780bd769359a66b60e2cefd7abf",
+      "copied_sha256": "753dd589fe85da98ebe2436085ceea4a0a378780bd769359a66b60e2cefd7abf",
+      "adaptation": null
+    },
+    "components/test_signed.py": {
+      "original_sha256": "c80cd157d001487e8fdc4b97e92b4fbb0d341ff0138b92c1af9b213030d55eed",
+      "copied_sha256": "de3cfe55cc3c0a01ef3da3e09397979db205837545a8eef722953daa62ccd848",
+      "adaptation": "Only public_record application_source metadata changes b1446b7\u2192389e63a;test behavior unchanged."
+    }
+  },
+  "production_build": "Fresh npm build on existing dependencies;compare14 asset hashes with unchanged frontend baseline,retain chunk warning. No dependency upgrades.",
+  "fresh_setup": "One new exact-source local clone/new venv/setup governed smoke with disposable state and isolated public-registry caches;no primary setup/upgrade.",
+  "bounds": {
+    "components_seconds": 300,
+    "native_seconds": 420,
+    "inflight_seconds": 150,
+    "keyboard_seconds": 900,
+    "other_ui_seconds": 420,
+    "model_phase_seconds": 180
+  },
+  "freeze": "Commit/push before execution. Preserve failures/unavailable checks;do not resample or repair outputs. CI/images new source-bound;older results not reused as new-source proof.",
+  "cleanup": "Only exact task fixture roots and exact held owned processes/containers;no broad process/port stops/prune. Private keys,credentials and whole DBs never published.",
+  "gates": "Both images HOLD/findings OPEN pending new assessment. Independent bilingual review PENDING by user decision;human accessibility,native remediation,representative operations/key custody/customer/production pending. No merge,primary upgrade,paid resource or deployment."
+}

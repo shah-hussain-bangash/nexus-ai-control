@@ -1,0 +1,7 @@
+# Frozen final-candidate local checks
+
+Product **389e63ae15800f92ec19ced5c36a725ebc5514cb**, schema12/console0.16.2, after the confirmed malformed-envelope queue-progress defect. Preserve the three b1446b7 baseline failures. This plan commits/pushes exact reused probes before new source-bound execution; signed-public-record and model-runner metadata change only to the new source. Existing frozen cases and all prior failed/interrupted records remain unchanged.
+
+Separate component/TLS/receiver/crypto/encrypted/burst/stale-claim,native restart,in-flight crash,keyboard/stale/unmatched UI and bounded model scopes are described in protocol.json. Do not sum overlapping cases into independent workflows or production acceptance. Fresh production build uses existing dependencies;new clone/setup uses only disposable state and isolated caches. New hosted CI/images are assessed separately;older scans never prove the new source.
+
+Model storage tests and canned controls must pass before at most six existing numeric-loopback model calls. Same exact developer English–Arabic case bytes/model digest;no retries,answer selection,service/weight/settings change or paid provider. Keep every result and all semantic/reviewer labels null pending user-decided independent review. Key fixtures do not establish organizational trust. Human/AT,full accessibility,representative load/fairness/RPO/RTO,customer/cloud/production and image adoption remain pending. No merge,primary upgrade,paid resource or deployment. Exact owned fixture/process cleanup only.
