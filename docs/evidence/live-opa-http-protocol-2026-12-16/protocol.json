@@ -1,0 +1,109 @@
+{
+  "application_source": "389e63ae15800f92ec19ced5c36a725ebc5514cb",
+  "source_binding": {
+    "application_source": "389e63ae15800f92ec19ced5c36a725ebc5514cb",
+    "assessed_tree": "92046d8ebc0c2a4ab247454fb777a88875e1864f",
+    "schema": 12,
+    "console": "0.16.2",
+    "baseline_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+    "runtime_subtrees": {
+      "backend": "d979e7c77dd02b03784f8a163b333d5fee98ad6d",
+      "frontend": "c7c2ea844e43cb0eca105adc9e97da195d12e101",
+      "scripts": "495f0535bb7458bb86548f3cc1b3a69356133e05",
+      ".github/workflows": "809b8d89aef764f2c08996f1987e34fed017e965",
+      "infra": "297b2a3e6ac2b5a24e38efffc413aa99be08da64",
+      "contracts": "9761689f2f6fef5e2a3bc62d22b3c4d6d43fe1e5",
+      "policies": "4a39695e321e008da365e05f7fb5951ae95a20aa",
+      "sdk": "dd0f3814f54e5b1f846312722b6159ac6e1daa9a"
+    },
+    "files_sha256_lf": {
+      "frontend/src/clarity.css": "723a7fbcd21acb9885629d14625e1783237375e9800bdb9df1ee33212369ac3e",
+      "backend/browser_tests/test_runtime_focus_contrast.py": "5d86dbcb6608e6f36777c98401e2c1f621d5b6a861d1912650ebe23755b72c50",
+      "backend/requirements.txt": "4dbb299be2c4b6c153e348d6746812b5c08f63667100b051c56b70df1c9e5752",
+      "backend/requirements-dev.txt": "11b0006f4e3d389726c8528c5b6797083f14aeaf1ea854cb961f975ad0ae3b39",
+      "frontend/package-lock.json": "7cd5f93b21b9fc331d9269b34a306107d4ea384a1447a0f8a4581375a4b04708",
+      "package.json": "fb68cc33f1480fb166a6f71391ae56fb1f7e193e49fe24a454b8d341af655906",
+      "Dockerfile": "41d68f500acb7d8c57a14f149b049dfb10f4f38c8416b91e8162bbc2a7385cf8",
+      ".dockerignore": "e0694071a163939c9c20dd4a67e29b08b545e602fded01eb9020c432ec89e5e1",
+      "compose.yaml": "56a9fbbea03b9c06e4f1b24121471a56eb4550900569e20324ec5815f0c4953a",
+      ".env.example": "8e2451632c4518e4ff36f7c58f380fc6c9869e4f1fc5c509751bf19c61dafb41",
+      "backend/nexus/worker.py": "31d372d3b8446200ad39b53b991fb0bfba24522b8e6cb8c353e32845b1415f0d",
+      "backend/tests/test_dispatch_envelope_integrity.py": "4f0ffecd6731e97b47613c4c6f27968b45f38178a81807c07ebe2d5891d1718e"
+    },
+    "changed_product_paths": [
+      "backend/nexus/worker.py",
+      "backend/tests/test_dispatch_envelope_integrity.py"
+    ],
+    "protocol_freezes": {
+      "integrity": {
+        "commit": "7791221e50f3b6f52ebac336a61275234e1f215b",
+        "folder": "docs/evidence/dispatch-envelope-integrity-protocol-2026-12-16"
+      },
+      "final": {
+        "commit": "b27db438b09e444c1c9eb01f3400bbfd11a32ca7",
+        "folder": "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16"
+      }
+    },
+    "preserved_stack_ancestors": [
+      "c0dd93040204119af3904840230f1e43068b8dd3",
+      "4e42cadb8219655db92ef929a462491f11832a0f",
+      "624c4108751a5996d9b862e213bf625ebe1294a1"
+    ],
+    "pr119_regression": {
+      "original_commit": "d721c21f68a4d148bdca31da25226b69a7311c3b",
+      "path": "backend/tests/test_approval_dispatch_membership.py",
+      "canonical_sha256": "1fb9ffcfdf97aa5a5741e8dcb337c15deb3dccefb8e80481f228a5798769d34b"
+    },
+    "scope": "Exact new source/tree/runtime/build-input bindings;later documentation commits may differ only outside these runtime/build inputs. Older source packets are historical,not current scan/AI/UI proof."
+  },
+  "created_at_utc": "2026-12-16T12:54:24.353178+00:00",
+  "expected_cases": 3,
+  "cases": {
+    "5000.00": "allow",
+    "12500.00": "require_approval",
+    "30000.00": "deny"
+  },
+  "original_test_path": "backend/tests/test_opa_integration.py",
+  "original_test_sha256_lf": "13cae614ce69a656c5511abe61d64c0418701a99011563feed8b0361dfe142f7",
+  "binary": {
+    "release_url": "https://github.com/open-policy-agent/opa/releases/tag/v1.0.1",
+    "release_tag": "v1.0.1",
+    "release_published_at": "2025-01-21T20:24:18Z",
+    "asset_url": "https://github.com/open-policy-agent/opa/releases/download/v1.0.1/opa_windows_amd64.exe",
+    "checksum_url": "https://github.com/open-policy-agent/opa/releases/download/v1.0.1/opa_windows_amd64.exe.sha256",
+    "asset_id": 222181034,
+    "asset_size": 98898268,
+    "sha256": "100c670c28844018c8f5ed90e9fed4866f39eb03c79be59426dfd54ad79c9fc3",
+    "vendor_checksum": "100c670c28844018c8f5ed90e9fed4866f39eb03c79be59426dfd54ad79c9fc3",
+    "release_metadata_sha256": "dc79de919dadae0a4b2c673257e31622528bb453d34e021378451d4e8b7fbc0d",
+    "fetched_at_utc": "2026-12-16T12:52:30.624656+00:00",
+    "scope": "Official OPA v1.0.1 Windows amd64 binary matching the version of the existing CI rule-test image,downloaded into disposable task state only. Same-publisher checksum match,not independent signature/build provenance/security approval or supported production-version recommendation. No binary execution yet;no global installation or configuration change."
+  },
+  "bounds": {
+    "process_seconds": 90,
+    "opa_startup_polls": 100,
+    "poll_wait_seconds": 0.05,
+    "health_timeout_seconds": 0.2,
+    "child_exit_seconds": 10,
+    "workers": 0,
+    "model_calls": 0
+  },
+  "fixture_adaptations": [
+    "Existing test function imported unchanged from the assessed source",
+    "Owned loopback OPA child with telemetry disabled and hidden Windows window",
+    "Health requests ignore ambient proxy settings;test application HTTP behavior remains unchanged",
+    "Added teardown assertions for selected persisted intent/approval/audit and zero receiver effects",
+    "Original ctx uses only disposable SQLite and synthetic identities"
+  ],
+  "limitations": [
+    "OPA1.0.1 is the existing CI rule-test version,not a supported-version/adoption/security recommendation",
+    "Same-publisher checksum is not independent signature/native build trust",
+    "No actual organization IdP,TLS/mTLS/productionpolicyaccesscontrol,customerreceiver,worker purchase or load acceptance",
+    "Existing62hosted skip occurrences remain skipped;these3local cases are separate evidence",
+    "No new build,scan,model/UI campaign,dependency/primary settings or runtime source change"
+  ],
+  "references": [
+    "https://www.openpolicyagent.org/docs/rest-api",
+    "https://www.openpolicyagent.org/docs/security"
+  ]
+}
