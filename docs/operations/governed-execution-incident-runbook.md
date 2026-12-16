@@ -116,3 +116,7 @@ Fresh unchanged-protocol replay at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**:
 ## Exact-image handoff scope — 16 December
 
 [Recorded-image availability review and concrete handoff proposal](IMAGE_HANDOFF_REVIEW_2026_12_16.md) verifies all seven returned/cached CI artifact ZIP digests: 18 JSON/XML files,no image-export/layer files. These reports cannot restore absent image layers; a new source build needs its own image/scan/runtime identities. The default image's recorded local identities were not found in the earlier 16 December active-context check; no global/permanent image-loss claim. Opt-in one-image archive,max 512 MiB/24 hours within confirmed existing quota is a documented proposal only. No image pull/import/rebuild,workflow/retention change,paid resource or acceptance. Five-hash review packet separate from selected 213-hash catalog;both images HOLD.
+
+## Lookup/write-admission trade-off
+
+[Source and two local SQLite ordering cases](../acceptance/RECONCILIATION_SERIALIZATION_2026_12_16.md) confirm that reconciliation holds shared workspace write admission through its lookup and commit. A slow lookup can delay writes using that fence. The probe did not measure blocking objectives or exercise revocation/cancellation during lookup, PostgreSQL runtime or cross-workspace contention; no SLO or independent security acceptance follows. The initial overlap hypothesis was withdrawn after two scheduler timeouts and two corrected passes. Do not weaken admission ordering to make a probe overlap.
