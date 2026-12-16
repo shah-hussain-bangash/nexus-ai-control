@@ -2,7 +2,7 @@
 
 **A governed execution control plane for one inspectable procurement workflow.** Authenticated requester → policy → independent approval → durable queue → current-authority dispatch → receiver acknowledgement → audit. An uncertain purchase waits for authoritative lookup of its original operation.
 
-Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2**. [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Offline evidence check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/b9e7dd5a4fe30333fbea2e78d62687236f6c1b51/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md) · [Verified acceptance and exact CI/images](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
+Assessed product **b1446b761433e6b5e4e0bcd75f51127e37aa7c4b**, schema **12** / console **0.16.2**. [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Offline evidence check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/365e4395c33fe6a6495d9734f63764740e8a773e/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md) · [Verified acceptance and exact CI/images](docs/acceptance/RUNTIME_FOCUS_PROCUREMENT_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). Both images HOLD; draft review, no production acceptance.
 
 [Current bounded AI trace](docs/acceptance/DURABLE_MODEL_TRACE_2026_12_16.md): separately frozen protocol **ede7f48** supplies six actual local-model calls/36 pipeline controls and six separate canned dispatches/35 controls. 18 storage/fault tests pass; actual 29/29 and fixture 27/27 payload/receipt sets reopen consistently. Earlier interrupted evidence remains failed and unchanged. Independent semantic/bilingual review stays pending; product source, CI and images are unchanged.
 
@@ -37,6 +37,8 @@ The latest change fixes light runtime-dialog keyboard outlines from 1.4172:1 to 
 ## Document-backed AI boundary
 
 Authorized retrieval returns source-linked document/version/chunk/text metadata. Missing-source requests stop before inference; deleted sources withhold saved answers/citations. The [separately frozen local campaign](docs/acceptance/DURABLE_MODEL_TRACE_2026_12_16.md) has six intact actual traces and six separate canned traces. Actual provider-reported tokens 1063/142; mean HTTP/body 0.826763s and in-process API 0.949180s, with six-call measurement limits. The earlier interrupted campaign remains failed. Developer cases are not independently reviewed references; grounding, citation correctness, model-refusal and language scores remain unmeasured. Independent reference/answer review stays pending by user decision. Model output does not approve purchases or bind citations into purchase fingerprints.
+
+[Prepared independent AI review handoff](docs/evaluation/AI_REVIEW_HANDOFF_2026_12_16.md) supplies reference-only and recorded-answer worksheets for all six existing actual traces,18 pinned file bindings and blank judgment forms. No new model/runtime calls, reviewer appointment, reference labels or quality scores; independent review remains pending by user decision. The derivative aid is separate from measured evidence.
 
 ## Run in a fresh workspace
 
