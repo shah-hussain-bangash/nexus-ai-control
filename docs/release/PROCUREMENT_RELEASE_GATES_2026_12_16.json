@@ -62,11 +62,12 @@
       "id": "source-ci",
       "title": "Source-bound checks",
       "status": "EVIDENCE_AVAILABLE_NOT_SIGNOFF",
-      "evidence": "CI 49787108199: 11 successful jobs, 11 agreeing source guards and 7 verified artifact-ZIP digests. Python 3.12/3.14 each 2771 passed/22 skipped; PostgreSQL 2752/17 plus recovery 24/0; browser 88/0; Windows 22/1; Node 22/24 each 219 passes. Final hosted failures/errors are zero; original skip reasons remain in the reports. Suites overlap and are not summed into unique accepted workflows.",
+      "evidence": "CI 49787108199: 11 successful jobs, 11 agreeing source guards and 7 verified artifact-ZIP digests. Python 3.12/3.14 each 2771 passed/22 skipped; PostgreSQL 2752/17 plus recovery 24/0; browser 88/0; Windows 22/1; Node 22/24 each 219 passes. Final hosted failures/errors are zero; original skip reasons remain in the reports. Suites overlap and are not summed into unique accepted workflows. Cross-report audit preserves62 skipped occurrences/26 names;16 have other-job passes,10 lack a pass in those hosted reports. Three real OPA HTTP cases now pass in a separate local legacy-version compatibility fixture;6 Keycloak/1 OCR remain unexecuted in the reviewed current-source scopes.",
       "required": "Keep exact source/tree/schema/dependency/image bindings and original warnings/skips. Any future product change needs checks appropriate to its changed inputs.",
       "links": [
         "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/ci-completion.json",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/source/binding.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/source/binding.json",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c296dd3b3f87712ac21f02041a6b5f98949c2df4/projects/nexus-ai-control/evidence/live-opa-http-389e63a-2026-12-16/README.md"
       ],
       "accepted": false,
       "reviewer": null,
