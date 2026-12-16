@@ -1,0 +1,37 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "schema": 12,
+  "console": "0.16.2",
+  "expected_cases": 4,
+  "widths": [
+    320,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "lookup_schedule": [
+    "API-side synthetic lookup returns None",
+    "original MockBusiness.lookup returns original stored receipt"
+  ],
+  "invariants": [
+    "Keyboard-only interactions guarded against mouse/direct focus/form helpers",
+    "Requester self-decision disabled,independent reviewer approves",
+    "Natural owned OS worker commits synthetic purchase and records unknown",
+    "First reconciliation HTTP200 matchedfalse,unknown ledger row,toast asks to inspect outcome",
+    "Reopened detail retains do-not-blindly-retry warning,uncertain audit tone,zero verified-tone events and enabled Reconcile",
+    "Later lookup verifies original receipt;original hash/approval/audits and one actual stored effect/call/claim preserved",
+    "Focus restores to originating row after close,no document horizontal overflow"
+  ],
+  "scope": "Production-built browser plus owned API/OS worker and synthetic MockBusiness. Explicit fixture replaces only first API connector lookup return;not real TLS/network lookup or natural receiver fault. No direct DB writes/clock/worker patch,AT/spoken-screen-reader/human accessibility,load,multi-host,customer or production acceptance.",
+  "bounds": {
+    "campaign_seconds": 600,
+    "history_seconds": 35,
+    "tab_traversal": 70
+  },
+  "freeze": "Commit/push before execution. Preserve failures and original bytes;no repeated sampling to select passes.",
+  "environment": "Reuse prepared local Python/Playwright/Chrome and existing production build only after exact14-asset hash comparison. No installs,primary schema/state/credentials/settings/services changes,paid resources,merge or deployment.",
+  "cleanup": "Fixture stops only exact held worker handles and owned API thread/browser;remove only exact resolved host fixture directory after collecting reports/captures.",
+  "gates": "Both image adoption HOLD/findings OPEN. Independent bilingual review PENDING by user decision. Human accessibility,remediation,representative operations and external/production acceptance pending."
+}

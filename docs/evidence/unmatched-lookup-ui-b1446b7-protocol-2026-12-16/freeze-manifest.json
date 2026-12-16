@@ -1,0 +1,11 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "files_sha256": {
+    ".gitattributes": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320",
+    "conftest.py": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+    "keyboard_helpers.py": "1dc6e3569dc515304574b0cd63e415d38f4cb0eca995a309e722f0ae37e44d39",
+    "protocol.json": "ed239b62ee3dd9b6192cb635598d9c148cbc141c82aff1016bae7cfdbe18b65f",
+    "README.md": "e897919c65c92883abf48d0d80071a52050bd02a9c761f87fe4ee493eec93cde",
+    "test_unmatched_operator.py": "753dd589fe85da98ebe2436085ceea4a0a378780bd769359a66b60e2cefd7abf"
+  }
+}
