@@ -1,0 +1,27 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "schema": 12,
+  "console": "0.16.2",
+  "theme": "dark",
+  "widths": [
+    320,
+    1440
+  ],
+  "height": 1000,
+  "device_scale_factor": 1,
+  "controls": [
+    "close",
+    "cancel"
+  ],
+  "samples_per_control": 4,
+  "ratio_threshold": 3,
+  "comparison": "Four nominal cardinal midpoints;record rendered cue RGB separately from CSS RGB. Cue must differ from paired reference. Compare rendered cue/original adjacent,CSS cue/original adjacent,and CSS cue/reference-under-cue. Raw >=3 threshold unchanged;selected observations only.",
+  "freeze": "Commit and push exact probe/protocol/keyboard guard before execution. Fresh local production build must match14 b1446b7 asset hashes. Preserve failures;no product or policy/auth/worker/clock mutation. Explicit reference style fixture only.",
+  "reference_fixture": "After original focused screenshot,temporarily hide outline-color and box-shadow on focused controls only. Focus,rectangle,viewport unchanged;restore original computed snapshot. Reference images are controlled measurements,not unmodified product screenshots.",
+  "scope": "Rendered pixel observations at16 selected points,not full gradient/perimeter/AA/corners/all-control/text/forced-color/clipping/occlusion/spoken-screen-reader or WCAG conformance. No synthetic business action admitted or receiver call. Original broader dark-gradient unsupported guards remain historical,not reclassified as product defects.",
+  "standards": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+  "qualification": "W3C favours CSS/user-agent colours over antialiased screenshot shapes. No strict CSS/pixel-equality assertion;colour mismatch is retained,not treated as conformance or defect. No exact rasterisation cause inferred.",
+  "prior_protocol_commit": "a00efdb1da4738b85cacd7ddfaba5afdf12a3e96",
+  "prior_result": "0pass/2measurement-guard failures,0errors/0skips. Both reached Cancel;320 bottom rendered112,227,252 versus CSS117,233,252;1440 right112,229,252 versus CSS117,233,252. No contrast-threshold failure assigned;no product/AA/root-cause fix claimed.",
+  "protocol_correction": "New frozen measurement protocol,not a product fix. Original2 guard failures retained. Same source,widths,controls,keyboard/state/geometry guards,reference fixture and threshold. Domain explicitly includes nominal rendered pixels with distinct CSS comparisons."
+}
