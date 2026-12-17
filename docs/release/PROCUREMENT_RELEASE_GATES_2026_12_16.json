@@ -265,6 +265,7 @@
     }
   ],
   "previous_assessed_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
-  "current_core_evidence": "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md",
-  "previous_gate_ledger_revision": "1c6fe8b32f3cae8cf354ed34ec9aa8f6cf3238a6"
+  "current_core_evidence": "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+  "previous_gate_ledger_revision": "1c6fe8b32f3cae8cf354ed34ec9aa8f6cf3238a6",
+  "historical_core_evidence": "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md"
 }
