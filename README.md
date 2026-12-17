@@ -23,6 +23,23 @@ Use `npm run pilot:check` for read-only checks and `npm run test:answers:local`
 for the small synthetic English/Arabic Ollama exercise. Automated passes do not
 grant customer or production acceptance.
 
+## Governed procurement execution — production roadmap
+
+**Approved request to verified receipt.** The eight capabilities below connect the procurement workflow to its governance and operating controls. Existing local and synthetic foundations are linked for review; each area still has production acceptance work.
+
+| Capability | Current foundation | Remaining production work |
+| --- | --- | --- |
+| [Authorized procurement connector](docs/PHASE1_BUSINESS_REFERENCE.md) | HTTP Business v1 adapter, scoped synthetic reference gateway and operation receipts. | Customer sandbox mapping and acceptance. |
+| [Independent approval and policy](docs/ENTERPRISE_ARCHITECTURE.md) | Typed requests, explicit grants, independent review bound to the payload and dispatch revalidation. | Target policy and approval acceptance. |
+| [Durable execution and retries](docs/DURABLE_CLAIM_DEADLINES.md) | Persisted steps, bounded claims, idempotency and uncertain-outcome reconciliation. | Customer fault and replay acceptance; ambiguous purchases require reconciliation. |
+| [Identity and tenant isolation](docs/IDENTITY_LIFECYCLE_0_16_0.md) | Scoped workspace/environment membership, session revocation and reviewed SSO bindings. | Live IdP/MFA and isolation acceptance. |
+| [Model and retrieval controls](docs/DOCUMENT_INFERENCE.md) | Model admission/spending limits and authorization-filtered, version-aware retrieval. | Representative bilingual quality and live provider acceptance. |
+| [Audit trail and evidence retention](docs/AUDIT_PAYLOAD_RETENTION.md) | Audit history, optional signed metadata snapshots, explicit retention holds and removal receipts. | Trusted-key custody and immutable off-host archive. |
+| [Monitoring and encrypted recovery](infra/pilot/README.md#staging-verification) | Operational thresholds, opt-in monitoring and encrypted backup/recovery exercises. | Live alerts, scheduled backups and measured RPO/RTO. |
+| [Staged rollout and rollback](docs/acceptance/STAGING_ACCEPTANCE_RECORD.md) | Pilot deployment reference, image checks and staging acceptance procedure. | Target rollout, rollback rehearsal and release sign-off. |
+
+Follow the [eight-capability delivery and acceptance plan](docs/GOVERNED_PROCUREMENT_CAPABILITIES.md) for source/test links, the end-to-end workflow and evidence required for completion. These are roadmap capabilities, not a claim that a customer ERP or production deployment is connected.
+
 ## Running portal
 
 Captured on 26 November 2026 from the authenticated React console, FastAPI API and execution worker at [the source revision under review](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/c89707b7812c9d92ee3de93d2c2863921b1955bd). The run used a disposable local database, demo accounts and the synthetic connector.
