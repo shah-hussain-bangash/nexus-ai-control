@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Release evidence map — 10 December 2026
 
 **Current runtime follow-up — 11 December:** assessed application `b676f65654c2c2e881230622f9043b797e005767` has [all 11 successful jobs](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48721936306), fresh distinct image assessment and [current evidence map](RELEASE_EVIDENCE_MAP_2026_12_11.md). Strict receipt JSON hardening, 62 targeted passes and fresh 24 UI captures are source-bound. Older source/scan/model/load/provenance statements below retain their dated scopes. Adoption HOLD; no external/production acceptance.

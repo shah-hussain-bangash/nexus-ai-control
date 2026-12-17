@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Current release evidence — narrow procurement reflow
 
 **Current assessed candidate:** `cf1ff882b316232a6066233a75f8246ba6114fcc`, schema 12 / console 0.16.2. [Source-bound 11-job CI, 80 browser passes, 16 local cases, 20 captures and image identities](RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md). Native agent default reset is fixed with targeted regressions; full manual/native acceptance and both image adoption paths remain pending. This record retains its original executed revision/date/environment; older OPEN findings, captures, model/recovery/load results and receipts are historical, not relabelled as new runs or whole-candidate acceptance. No primary upgrade, merge, deployment or production acceptance.

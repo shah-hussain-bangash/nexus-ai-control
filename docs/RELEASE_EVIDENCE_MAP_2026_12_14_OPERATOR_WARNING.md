@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Current procurement release evidence — uncertain-purchase warning
 
 Assessed product **e2835acc22cedd68d0dd5addcfc11785fc08da57**, full tree **cb643b5871c9ed2a53bc13d821db45776c39bace**, schema 12 / console 0.16.2. Actual CI checkout **7fba6638e82ddb794257f024bade684b63bbb1bb** has the same tree. [CI 49247258094](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/49247258094) has **11 successful jobs**. [Immutable packet](https://github.com/shah-hussain-bangash/ai-security-governance/blob/5714f9403df9ab403cd1fb74cd4a5f7b018e77cd/projects/nexus-ai-control/evidence/operator-warning-e2835ac-2026-12-14/README.md) retains seven verified archive hashes, all job source guards, raw JUnits, source/environment/local build/capture bindings, fresh SBOMs/scans and native/runtime image records. Later documentation commits are not new images.

@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Current local review package — 10 December 2026
 
 > Publication update: [GitHub review record](GITHUB_PUBLICATION_2026_12_10.md). PR120 and security PR2 are published; earlier local-only statements retain their historical preparation scope. No merge or deployment.

@@ -1,0 +1,144 @@
+{
+  "application_source": "389e63ae15800f92ec19ced5c36a725ebc5514cb",
+  "original_documentation_revision": "f5ba146a9bab1718b2377c6aea6fdee4534bf413",
+  "banner_utf8": "> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of \u201ccurrent\u201d below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.\n\n---\n\n",
+  "documents": [
+    {
+      "path": "docs/CURRENT_REVIEW_2026_12_10.md",
+      "original_git_blob": "c7eb8c02c7c9dbaf2930c1b847ec930b0efe97f6",
+      "original_body_sha256": "eeaa44bdbebeec747f8305a2d350dc15dcc4ca1a61d35ce93cc1efbb3c5c4490"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_10.md",
+      "original_git_blob": "3c03888e2aaf64b32c33bb533d6818c3d6370a4d",
+      "original_body_sha256": "65f2bd2e10ba5cb86a314ed3dd13de97ed59883955aa81d93870305696c920cb"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_11.md",
+      "original_git_blob": "3bd75c3990a1202956e2ad161705427cc2b73d32",
+      "original_body_sha256": "5e0b93dff5085624b47a654365cfe8f72c8597b8a4cfb66e8acd23b484f3fae7"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_11_DISPATCH_EXPLANATION.md",
+      "original_git_blob": "c4eacd8ae877485fe37284f9d82f6ef02e6ffbbd",
+      "original_body_sha256": "fa2b52bd1eedb86f23d9a1e98ec649cc2343c3b5b687e8c7c671c7c4e8760426"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md",
+      "original_git_blob": "481c169229672563ed5987c3302268cc4e7f54d3",
+      "original_body_sha256": "008c0e1ab29f75dd8a2eac1d8e9e35f0c18d9b94af90d7c3cd45a0aa09f0dd13"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_11_REJECTION_EXPLANATION.md",
+      "original_git_blob": "7a11fa65f50faf17b3fd9fca47b2fa28581b7727",
+      "original_body_sha256": "94feedcb60d642585c03daba9b19f4add3c87837a45abc67df4f24a91851eaa7"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_11_SUPPLIER_LAYOUT.md",
+      "original_git_blob": "7093d39a9cea1bc8a2021d30d163d7be02b7ab9f",
+      "original_body_sha256": "e5c00b361d9e09b8fc0c45229b671faa92718a674da9082ec67ff3b41d3ab92e"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_11_TOOL_REGISTRATION.md",
+      "original_git_blob": "832da2dcdd31c206963dff4c80a95eed20fff5d1",
+      "original_body_sha256": "52e998decd9b773f58b03678a989c69037a97105798ee5c1412c7ea4abd97b25"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_12_IMAGE_APPLICABILITY.md",
+      "original_git_blob": "7fa33de94f3fb36ec460e7784263ed1e425f53e4",
+      "original_body_sha256": "532a2ae8bf28ea1783527c1dd28650d3d528805f35b3e3930c949d195b970bfa"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md",
+      "original_git_blob": "d9c658e773983f4c33569768f7d915866c604b8f",
+      "original_body_sha256": "d8c5a2c4a74af1194697d04fa758ad9685d9aa572901a7231d99b136ddfa6a38"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md",
+      "original_git_blob": "20212bf213f84686173881fc7cc71aa24a35b570",
+      "original_body_sha256": "169db321aee4dcdfa3edee5c701b8684cc07cfc88dfd741838cce540d3c7e6ef"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md",
+      "original_git_blob": "cd08b4d52050b7c9e89c0c7e8f5fcf4bdf57bec9",
+      "original_body_sha256": "df1058c10b2987f3d48d4ed79fd241d743cdcf14220ab59f28dc82d3fddde16d"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_14_OPERATOR_WARNING.md",
+      "original_git_blob": "2723efd314b1189638458347a2b9d9303b226f77",
+      "original_body_sha256": "8ac4ed83f2a221cc5b81e4c823e6b8fadc1a572c2db1a77bc302b49f3cb62de1"
+    },
+    {
+      "path": "docs/RELEASE_EVIDENCE_MAP_2026_12_14_RUNTIME_CLOSE.md",
+      "original_git_blob": "eaf41f70f9dc4b3162f522d312b97e7fff67fcee",
+      "original_body_sha256": "bae3b5b53caa8c3177fcfdb11c51348fbbdcc888c3191d1ee2939a576dafbcc2"
+    },
+    {
+      "path": "docs/RELEASE_REVIEW_HANDOFF_2026_12_15.md",
+      "original_git_blob": "89bcbbfa86127364628c74423ef5d7ff5cbda7d1",
+      "original_body_sha256": "24d196c428c42e1c5a6eb77a75a5eb09c47bc29e3808450c90745e0e600c06ae"
+    },
+    {
+      "path": "docs/RELEASE_REVIEW_STATUS_2026_12_14_APPROVAL_EXPIRY.md",
+      "original_git_blob": "21f0fb15f53179daa45f360e5e3f1bbf5eec03fe",
+      "original_body_sha256": "9b4d5f36dc633352326c929bacf1521a511b502e6acae62b6e17ba9eedbf43ee"
+    }
+  ],
+  "source_binding": {
+    "application_source": "389e63ae15800f92ec19ced5c36a725ebc5514cb",
+    "assessed_tree": "92046d8ebc0c2a4ab247454fb777a88875e1864f",
+    "schema": 12,
+    "console": "0.16.2",
+    "baseline_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+    "runtime_subtrees": {
+      "backend": "d979e7c77dd02b03784f8a163b333d5fee98ad6d",
+      "frontend": "c7c2ea844e43cb0eca105adc9e97da195d12e101",
+      "scripts": "495f0535bb7458bb86548f3cc1b3a69356133e05",
+      ".github/workflows": "809b8d89aef764f2c08996f1987e34fed017e965",
+      "infra": "297b2a3e6ac2b5a24e38efffc413aa99be08da64",
+      "contracts": "9761689f2f6fef5e2a3bc62d22b3c4d6d43fe1e5",
+      "policies": "4a39695e321e008da365e05f7fb5951ae95a20aa",
+      "sdk": "dd0f3814f54e5b1f846312722b6159ac6e1daa9a"
+    },
+    "files_sha256_lf": {
+      "frontend/src/clarity.css": "723a7fbcd21acb9885629d14625e1783237375e9800bdb9df1ee33212369ac3e",
+      "backend/browser_tests/test_runtime_focus_contrast.py": "5d86dbcb6608e6f36777c98401e2c1f621d5b6a861d1912650ebe23755b72c50",
+      "backend/requirements.txt": "4dbb299be2c4b6c153e348d6746812b5c08f63667100b051c56b70df1c9e5752",
+      "backend/requirements-dev.txt": "11b0006f4e3d389726c8528c5b6797083f14aeaf1ea854cb961f975ad0ae3b39",
+      "frontend/package-lock.json": "7cd5f93b21b9fc331d9269b34a306107d4ea384a1447a0f8a4581375a4b04708",
+      "package.json": "fb68cc33f1480fb166a6f71391ae56fb1f7e193e49fe24a454b8d341af655906",
+      "Dockerfile": "41d68f500acb7d8c57a14f149b049dfb10f4f38c8416b91e8162bbc2a7385cf8",
+      ".dockerignore": "e0694071a163939c9c20dd4a67e29b08b545e602fded01eb9020c432ec89e5e1",
+      "compose.yaml": "56a9fbbea03b9c06e4f1b24121471a56eb4550900569e20324ec5815f0c4953a",
+      ".env.example": "8e2451632c4518e4ff36f7c58f380fc6c9869e4f1fc5c509751bf19c61dafb41",
+      "backend/nexus/worker.py": "31d372d3b8446200ad39b53b991fb0bfba24522b8e6cb8c353e32845b1415f0d",
+      "backend/tests/test_dispatch_envelope_integrity.py": "4f0ffecd6731e97b47613c4c6f27968b45f38178a81807c07ebe2d5891d1718e"
+    },
+    "changed_product_paths": [
+      "backend/nexus/worker.py",
+      "backend/tests/test_dispatch_envelope_integrity.py"
+    ],
+    "protocol_freezes": {
+      "integrity": {
+        "commit": "7791221e50f3b6f52ebac336a61275234e1f215b",
+        "folder": "docs/evidence/dispatch-envelope-integrity-protocol-2026-12-16"
+      },
+      "final": {
+        "commit": "b27db438b09e444c1c9eb01f3400bbfd11a32ca7",
+        "folder": "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16"
+      }
+    },
+    "preserved_stack_ancestors": [
+      "c0dd93040204119af3904840230f1e43068b8dd3",
+      "4e42cadb8219655db92ef929a462491f11832a0f",
+      "624c4108751a5996d9b862e213bf625ebe1294a1"
+    ],
+    "pr119_regression": {
+      "original_commit": "d721c21f68a4d148bdca31da25226b69a7311c3b",
+      "path": "backend/tests/test_approval_dispatch_membership.py",
+      "canonical_sha256": "1fb9ffcfdf97aa5a5741e8dcb337c15deb3dccefb8e80481f228a5798769d34b"
+    },
+    "scope": "Exact new source/tree/runtime/build-input bindings;later documentation commits may differ only outside these runtime/build inputs. Older source packets are historical,not current scan/AI/UI proof."
+  },
+  "scope": "Prefix annotation only;original tracked historical document bodies preserved verbatim after the banner. Source/build inputs and prior immutable packets unchanged. No new execution or acceptance."
+}

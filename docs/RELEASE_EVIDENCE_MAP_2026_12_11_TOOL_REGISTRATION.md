@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Current release evidence — tool registration dispatch fix
 
 **Current release role superseded:** [76255f28b16475fdd494cb01539d8ca243ada7ce supplier-layout evidence](RELEASE_EVIDENCE_MAP_2026_12_11_SUPPLIER_LAYOUT.md) is current. This page retains the earlier b9570b0 source/image scope.

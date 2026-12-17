@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Current procurement release evidence
 
 [Concise review status, historical AI scope and unresolved release gates](RELEASE_REVIEW_STATUS_2026_12_14.md). This detailed map retains each protocol and its measurement boundary.

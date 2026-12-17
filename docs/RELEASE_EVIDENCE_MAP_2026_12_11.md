@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Release evidence map — 11 December 2026
 
 **Current assessed candidate — tool registration fix:** `b9570b05651f92b33231c5969d42b7cf3a996cdc`, schema 12. [Source-specific CI/images/UI and remaining gates](RELEASE_EVIDENCE_MAP_2026_12_11_TOOL_REGISTRATION.md) supersede the current-release role of earlier b676f65 notices below. Historical records retain their original source/image scope; both image paths HOLD, no production acceptance.

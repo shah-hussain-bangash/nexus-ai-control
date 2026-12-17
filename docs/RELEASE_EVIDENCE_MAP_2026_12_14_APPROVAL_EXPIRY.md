@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Current candidate source, CI and rebuilt image evidence
 
 **Current source is803f7fd:** [16 December source-bound release and acceptance](RELEASE_CANDIDATE_2026_12_16.md). This document below retains historical observations at their explicitly executed revisions; older current/assessed wording is not a current-source claim. New dispatch fix, CI/images, UI/operations and six actual model outputs have their own fresh evidence. Both images HOLD and independent review pending.

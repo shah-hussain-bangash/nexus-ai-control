@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Current release evidence — exact-image applicability facts
 
 Assessed application **1d4543386d4da6818c2dd55799a99fab01c95cd4**, schema 12, console 0.16.2. Hosted checkout **5190326a37d619beea8ed6592749cc75c21dd597**, shared tree **1f02bac1a0eac443b64001c49292604125cc77cc**, equal to this application tree. [All eleven jobs passed](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/48935705744). Later documentation heads are not newly assessed whole images. [Complete source/dependency/image receipt](https://github.com/shah-hussain-bangash/ai-security-governance/blob/d28f2a432c3aeedcb430fe8c536a8928fefe50b2/projects/nexus-ai-control/evidence/image-applicability-1d45433-2026-12-12/ci-completion.json).

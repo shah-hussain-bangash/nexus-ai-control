@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Current release evidence — narrow supplier display
 
 **Historical supplier-layout record:** the current candidate is `45cd82fb84bc89be106fe7d50cce985b7876d763`; [current dispatch-explanation source/CI/image/UI map](RELEASE_EVIDENCE_MAP_2026_12_11_DISPATCH_EXPLANATION.md). This snapshot retains its original 76255f2 source and measurements.

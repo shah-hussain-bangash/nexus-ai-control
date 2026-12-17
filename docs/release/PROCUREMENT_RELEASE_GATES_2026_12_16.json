@@ -47,12 +47,13 @@
       "id": "candidate-preservation",
       "title": "Coherent release review",
       "status": "PENDING_MAINTAINER_REVIEW",
-      "evidence": "PR115\u2192116\u2192118 ancestry and original PR119 regression preserved;draft PR120/security PR2 remain unmerged.",
+      "evidence": "PR115\u2192116\u2192118 ancestry and original PR119 regression preserved;draft PR120/security PR2 remain unmerged. Static pinned-main/product path/blob inventory separates90 code/test/build/contract/config paths from1,431 documentation/evidence paths;16 historical entry bodies preserved after explicit historical banners. Proposed contract scope is exposed for maintainer review,not accepted.",
       "required": "Maintainer reviews preserved behavior,scope and conditional supersession of overlapping PRs. No merge/close/retarget is authorized.",
       "links": [
         "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120",
         "https://github.com/shah-hussain-bangash/ai-security-governance/pull/2",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/source/binding.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/source/binding.json",
+        "https://github.com/shah-hussain-bangash/nexus-ai-control/blob/f5ba146a9bab1718b2377c6aea6fdee4534bf413/docs/RELEASE_CANDIDATE_2026_12_16.md"
       ],
       "accepted": false,
       "reviewer": null,

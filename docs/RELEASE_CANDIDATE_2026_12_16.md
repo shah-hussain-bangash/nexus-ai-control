@@ -4,6 +4,10 @@ Assessed product **389e63ae15800f92ec19ced5c36a725ebc5514cb**, schema **12** / c
 
 [Current evidence and verifier](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md) · [Acceptance](acceptance/DISPATCH_ENVELOPE_INTEGRITY_2026_12_16.md) · [Case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Gate ledger](PRODUCTION_ACCEPTANCE.md) · [Screenshots](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/captures/receipt.json).
 
+## 17 December review navigation
+
+[The maintainer review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md) inventories the exact pinned main→389e63a diff:1,521 paths, including1,309 retained-evidence paths,122 documentation paths and90 code/test/build/contract/config paths. It flags the proposed contract as design-only and annotates16 stale historical entry points while preserving their original bodies. This is a static scope/documentation check, not new runtime, CI, image, model or acceptance evidence.
+
 ## What changed and why
 
 Only backend/nexus/worker.py and the permanent dispatch-envelope integrity regression changed in product trees since b1446b7. Missing-action/array/null stored envelopes previously raised before integrity validation and rolled back their claim, keeping healthy approved work behind the bad row. Three baseline failures are retained at the old source. The same three cases now block the bad row with zero effects and preserve its approval/hash/corrupt evidence; a healthy independently approved follower executes once with an exact stored receipt. This is stored-state corruption after valid admission, not API authentication bypass or arbitrary database-byte recovery. Existing authority, reviewer eligibility, dispatch cutoff and stale-result fences remain intact.

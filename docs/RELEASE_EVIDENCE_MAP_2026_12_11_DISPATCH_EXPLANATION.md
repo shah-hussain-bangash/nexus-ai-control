@@ -1,3 +1,7 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
 # Current release evidence — procurement dispatch explanation
 
 **Historical dispatch-explanation record:** current source is `76494590b6fcb68de83003d1f895b21a9e9e1c8a`; [current durable-cancellation source/CI/image/UI map](RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md). This snapshot retains its 45cd82f source and measurements.
