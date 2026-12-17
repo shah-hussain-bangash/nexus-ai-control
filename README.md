@@ -17,7 +17,7 @@ Current local operational evidence at this product revision:
 
 The four pytest groups retain one existing TestClient warning each and zero failures/errors/skips. These are separate bounded local protocols; their timings do not establish representative capacity, network/full-workflow throughput or accepted SLO/RPO/RTO. All new owned state was removed. Older model/load/native/setup records retain their original sources. Both image holds and all 14 unaccepted release gates remain; synthetic local evidence is not production acceptance.
 
-[Release](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Review scope](docs/PROCUREMENT_REVIEW_7309990_2026_12_17.md) · [Unaccepted gates](docs/PRODUCTION_ACCEPTANCE.md) · [Incident runbook](docs/operations/governed-execution-incident-runbook.md).
+[Documentation index](docs/README.md) · [Release](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Review scope](docs/PROCUREMENT_REVIEW_7309990_2026_12_17.md) · [Unaccepted gates](docs/PRODUCTION_ACCEPTANCE.md) · [Incident runbook](docs/operations/governed-execution-incident-runbook.md).
 
 ![Independent review of an exact synthetic purchase](docs/evidence/forced-surface-7309990-captures-2026-12-17/keyboard-route-1440-light-business-review.png)
 
