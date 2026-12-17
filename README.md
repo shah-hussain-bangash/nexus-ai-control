@@ -37,6 +37,7 @@ Dark runtime dialogs used a gradient without a solid background. Under Chromium 
 | Guarded local UI | 4 forced-colour +14 keyboard passes, 0 failures/errors/skips | Different bounded protocols; not 18 independently accepted workflows |
 | Local receiver/recovery | 9 passes, 0 failures/errors/skips | 2 TLS +4 negative-lookup +3 encrypted-copy cases; existing TestClient warning |
 | [Python advisory queries](https://github.com/shah-hussain-bangash/ai-security-governance/blob/4ba6fa66da4e467e2d8022071a2dc1f8de2f7b50/projects/nexus-ai-control/evidence/python-advisories-7309990-2026-12-17/README.md) | 30 recorded Windows package versions; 0 OSV IDs returned; positive-control query detected | OSV service snapshot only; no native/image clearance or vulnerability-free claim |
+| [Wheel publication check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/79bfdb3c0ee2e148bc874cebf2ee863bb1431e5d/projects/nexus-ai-control/evidence/wheel-publication-7309990-2026-12-17/README.md) | 3 final criteria met, including 2 expected rejections; initial 3 harness import failures retained | Publication attestation only; bundled offline roots and verifier assumptions; no installed NEXUS wheel/native-build acceptance |
 | Final screenshots | 20 inspected raw synthetic captures | 12 normal and 8 forced-colour frames at 320/1440; bounded viewport/scroll |
 
 CI 49985034481 has 11 successful jobs, 11 agreeing source guards and 7 verified artifact-ZIP digests. Baseline failures, earlier CI setup failures, original skips and warnings remain recorded.

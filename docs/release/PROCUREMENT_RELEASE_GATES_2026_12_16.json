@@ -220,12 +220,13 @@
       "id": "independent-security",
       "title": "Independent security acceptance",
       "status": "PENDING_INDEPENDENT_REVIEW",
-      "evidence": "Retained local/hosted authorization,scope,dependency/image and recovery evidence. All image findings remain OPEN. Supplemental recorded Windows runtime PyPI-coordinate OSV queries:30 packages returned no advisory IDs;separate positive control detected. Service snapshot only,not native/image clearance,vulnerability-free certification or independent security acceptance. No package changes.",
+      "evidence": "Retained local/hosted authorization,scope,dependency/image and recovery evidence. All image findings remain OPEN. Supplemental recorded Windows runtime PyPI-coordinate OSV queries:30 packages returned no advisory IDs;separate positive control detected. Service snapshot only,not native/image clearance,vulnerability-free certification or independent security acceptance. No package changes. Supplemental downloaded Windows-wheel publication check:3 final criteria met including2 intended identity/digest rejections;initial3 harness import errors retained. Official CLI/offline bundled roots and verifier bootstrap assumptions documented;not a binding to earlier NEXUS installed wheel,complete native build provenance or independent security acceptance.",
       "required": "Qualified threat/security review and intended-environment penetration/applicability assessment. Test pass or checksum inventory is not independent certification.",
       "links": [
         "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
         "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/4ba6fa66da4e467e2d8022071a2dc1f8de2f7b50/projects/nexus-ai-control/evidence/python-advisories-7309990-2026-12-17/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/4ba6fa66da4e467e2d8022071a2dc1f8de2f7b50/projects/nexus-ai-control/evidence/python-advisories-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/79bfdb3c0ee2e148bc874cebf2ee863bb1431e5d/projects/nexus-ai-control/evidence/wheel-publication-7309990-2026-12-17/README.md"
       ],
       "accepted": false,
       "reviewer": null,
