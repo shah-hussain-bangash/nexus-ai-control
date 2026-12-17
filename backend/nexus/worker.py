@@ -1,13 +1,14 @@
 """Run separately: python -m nexus.worker. A durable action row is the MVP outbox."""
 import time
 from sqlalchemy import select, update
-from .db import Action, Agent, Grant, Approval, User, now
+from .db import Action, Agent, Tool, Grant, Approval, User, now
 from .config import Settings
 from .db import database
 from .mock_connector import UncertainOutcome
 from .business_connector import business_connector, connector_identity
 from .service import active_policy, canonical, audit, verify
 from .security import digest, PERMISSIONS
+from .dispatch_contract import tool_contract_current
 from .runtime_context import environment_user_allowed
 from .durable import run_flow_once
 from .ingestion import run_ingestion_once
@@ -40,6 +41,13 @@ def run_once(factory, settings, connector):
             allowed=allowed and 'operate' in PERMISSIONS.get(requester.role,set())
         if not allowed:
             candidate.status='blocked';candidate.reason='DISPATCH_ENVIRONMENT_ACCESS_CHANGED';candidate.updated=now()
+            audit(db,candidate.org_id,'worker','execution.blocked',candidate)
+            return True
+        tool = db.scalar(select(Tool).where(Tool.id == candidate.tool_id,
+                         Tool.org_id == candidate.org_id, Tool.env == candidate.env).with_for_update())
+        if not tool_contract_current(tool, candidate.envelope, tool_id=candidate.tool_id,
+                                     organization=candidate.org_id, environment=candidate.env):
+            candidate.status='blocked';candidate.reason='DISPATCH_TOOL_CONTRACT_CHANGED';candidate.updated=now()
             audit(db,candidate.org_id,'worker','execution.blocked',candidate)
             return True
         policy = active_policy(db, candidate.org_id,environment=candidate.env)

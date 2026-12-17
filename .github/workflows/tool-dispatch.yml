@@ -1,0 +1,38 @@
+name: Tool dispatch contract
+on:
+  push:
+    paths:
+      - 'backend/nexus/**'
+      - 'backend/tests/test_tool_dispatch_contract.py'
+      - 'backend/tests/conftest.py'
+      - 'backend/requirements*.txt'
+      - 'scripts/tests/test_dispatch_contract.py'
+      - '.github/workflows/tool-dispatch.yml'
+  pull_request:
+    paths:
+      - 'backend/nexus/**'
+      - 'backend/tests/test_tool_dispatch_contract.py'
+      - 'backend/tests/conftest.py'
+      - 'backend/requirements*.txt'
+      - 'scripts/tests/test_dispatch_contract.py'
+      - '.github/workflows/tool-dispatch.yml'
+permissions:
+  contents: read
+jobs:
+  dispatch-regression:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m unittest discover -s scripts/tests -p test_dispatch_contract.py -v
+      - name: Verify worker blocks changed tool contracts before effects
+        run: python -m pytest tests/test_tool_dispatch_contract.py
+        working-directory: backend
