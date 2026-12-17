@@ -13,17 +13,68 @@ The three pytest groups retain one existing TestClient warning each and zero fai
 
 Use a new disposable checkout/state directory. The primary installation, schema, settings, credentials, databases and services remain preserved.
 
+## Guarded disposable rehearsal
+
+Use Windows PowerShell, Git, Python 3.14 and Node 22/24. Run the block below in a **dedicated new PowerShell terminal**, from a parent folder where a **new** demo directory may be created. An existing destination stops before cloning. The isolated child process clears inherited NEXUS/Python/package-tool overrides only in that child, preventing an inherited database URL or secret-file setting from redirecting this rehearsal to primary state. Public-registry configuration and caches live inside the new ignored `.venv`; parent environment/settings are preserved. The launcher reserves an available loopback port with `--port 0`; use the exact printed `http://127.0.0.1:...` URL.
+
 ```powershell
-git clone https://github.com/shah-hussain-bangash/nexus-ai-control.git nexus-procurement-demo
-cd nexus-procurement-demo
-git checkout --detach 7309990cb39bea01586ea3fa5651871504814d56
-py -3.14 -m venv .venv
-npm.cmd run setup
-npm.cmd start
+& {
+    $ErrorActionPreference = 'Stop'
+    $demoDirectory = Join-Path (Get-Location) 'nexus-procurement-demo-7309990'
+    if (Test-Path -LiteralPath $demoDirectory) {
+        throw 'Demo destination already exists. Choose a new empty destination.'
+    }
+    git clone https://github.com/shah-hussain-bangash/nexus-ai-control.git $demoDirectory
+    if ($LASTEXITCODE -ne 0) { throw 'Clone failed; setup stopped.' }
+    Push-Location -LiteralPath $demoDirectory
+    try {
+        git checkout --detach 7309990cb39bea01586ea3fa5651871504814d56
+        if ($LASTEXITCODE -ne 0) { throw 'Checkout failed; setup stopped.' }
+        powershell.exe -NoProfile -Command {
+            $ErrorActionPreference = 'Stop'
+            Get-ChildItem Env: | Where-Object {
+                $_.Name -like 'NEXUS_*' -or $_.Name -like 'PIP_*' -or
+                $_.Name -like 'NPM_CONFIG_*' -or
+                $_.Name -in @('PYTHONPATH', 'PYTHONHOME', 'NODE_OPTIONS')
+            } | ForEach-Object { Remove-Item -LiteralPath ('Env:' + $_.Name) }
+            if ((Test-Path -LiteralPath '.venv') -or
+                (Test-Path -LiteralPath 'backend/.env') -or
+                (Test-Path -LiteralPath 'backend/data')) {
+                throw 'Existing demo environment/state found; setup stopped.'
+            }
+            py -3.14 -m venv .venv
+            if ($LASTEXITCODE -ne 0) { throw 'Virtual environment creation failed.' }
+            $demoCache = Join-Path (Resolve-Path '.venv') 'demo-bootstrap'
+            New-Item -ItemType Directory -Path $demoCache | Out-Null
+            $env:PIP_CONFIG_FILE = 'NUL'
+            $env:PIP_INDEX_URL = 'https://pypi.org/simple'
+            $env:PIP_CACHE_DIR = Join-Path $demoCache 'pip-cache'
+            $env:PIP_DISABLE_PIP_VERSION_CHECK = '1'
+            $env:NPM_CONFIG_CACHE = Join-Path $demoCache 'npm-cache'
+            $env:NPM_CONFIG_USERCONFIG = Join-Path $demoCache 'npm-user.rc'
+            $env:NPM_CONFIG_GLOBALCONFIG = Join-Path $demoCache 'npm-global.rc'
+            $env:NPM_CONFIG_REGISTRY = 'https://registry.npmjs.org'
+            $env:NODE_OPTIONS = '--max-old-space-size=1536'
+            New-Item -ItemType File -Path $env:NPM_CONFIG_USERCONFIG | Out-Null
+            New-Item -ItemType File -Path $env:NPM_CONFIG_GLOBALCONFIG | Out-Null
+            npm.cmd run setup
+            if ($LASTEXITCODE -ne 0) { throw 'Setup failed; launcher not started.' }
+            Push-Location -LiteralPath 'backend'
+            try { & ../.venv/Scripts/python.exe -m nexus.local --port 0 }
+            finally { Pop-Location }
+        }
+    }
+    finally { Pop-Location }
+}
 ```
+
+Setup prints a generated local password. Keep that terminal private and omit sign-in/passwords from recordings. The supplied accounts are `owner@nexus.local`, `reviewer@nexus.local` and `auditor@nexus.local`. Use a dedicated temporary browser profile; tabs share sessions and cookies are not isolated by port. Within that demo profile, **Sign out** before switching accounts, or use genuinely separate browser profiles. Do not reuse a primary browser profile/session for this rehearsal. Keep the launcher terminal open; Ctrl+C there stops its owned API and worker. A failed setup leaves its new directory for private inspection; choose another new destination instead of deleting/reusing primary state.
+
+This revised guarded command is documentation guidance, syntax-checked and exercised only for the existing-destination stop. It is not a new full network-clone/install/launch/browser campaign. The [earlier current-source local-clone setup](https://github.com/shah-hussain-bangash/ai-security-governance/blob/621de83978ef57051ec38cdc80fd72793358930c/projects/nexus-ai-control/evidence/fresh-local-setup-7309990-2026-12-17/README.md) actually completed eight stages and a synthetic API approval smoke; its exact environment, setup commands and cleanup retain that measured scope. Public-registry dependency resolution and generated state can change across later rehearsals. [Portfolio demonstration](PORTFOLIO_DEMO.md) separates an evidence tour from optional manual rehearsal.
+
 
 The current source has fresh hosted dependency installs/builds/images, 4 local forced-colour cases, 14 keyboard journeys and 9 TLS/negative-lookup/encrypted-copy cases. Encrypted recovery uses quiesced same-version fixture state; receiver state remains a separate contract. Current hosted Windows and PostgreSQL/recovery reports retain their own scopes.
 
-The prior fresh local-clone/new-environment eight-stage setup drill, additional native worker crash/restart and bounded load measurements remain at 389e63a. Runtime/setup/dependency component identity is preserved, but that is not a fresh execution or accepted SLO/RPO/RTO. No primary setup, migrate, backup restoration or activation is authorized.
+Earlier 389e63a setup/native/load records remain historical. Separate current-source setup, controlled restart, approved batches and abrupt-worker recovery records are linked above and in the documentation index; each retains its actual scope. Neither this guidance nor a synthetic drill supplies accepted SLO/RPO/RTO. No primary setup, migration, backup restoration or activation is authorized.
 
 Only explicitly owned disposable processes/state were stopped/removed. [Eight-root cleanup](https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/cleanup.json) · [Fresh local/hosted reports](https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md). All 14 release gates remain unaccepted with no reviewers/signoffs. Both image adoption decisions remain HOLD and all findings OPEN. Independent English–Arabic/reference/answer review remains PENDING BY USER DECISION; no reviewer is appointed or contacted. Human/AT accessibility, independent security/native provenance, representative capacity/fairness/recovery objectives, key custody/off-host recovery and separately authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending. No merge, primary upgrade, paid resource or deployment. Testing stays archived with its NEXUS-only proposal in app docs; Cloud/MLOps and System Design drafts stay local. Synthetic local/hosted evidence is not production acceptance.

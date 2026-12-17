@@ -4,7 +4,7 @@ Assessed product **7309990cb39bea01586ea3fa5651871504814d56**, tree **fadf8fcc7a
 
 ## Reviewer route
 
-1. Read the [current documentation index](README.md), [release](RELEASE_CANDIDATE_2026_12_16.md) and [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). The index replaces the stale 6a9e50b entry point and links each current-source supplemental observation at its own immutable publication.
+1. Start with the [portfolio evidence tour](PORTFOLIO_DEMO.md), then read the [current documentation index](README.md), [release](RELEASE_CANDIDATE_2026_12_16.md) and [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md). The index replaces the stale 6a9e50b entry point and links each current-source supplemental observation at its own immutable publication.
 2. Review the 92 product/test/build/configuration paths below, including current dispatch authority, exact-request approval, uncertainty/reconciliation, preserved stack changes and the UI opacity regression. The proposed reviewed-evidence contract is design-only. Evidence availability is not maintainer or independent signoff.
 3. Keep every [release gate](release/PROCUREMENT_RELEASE_GATES_2026_12_16.json) unaccepted until its stated owner/review/access requirement is actually met. The next decision is preservation/scope review and conditional older-PR disposition, not merge, deployment, image adoption or production acceptance. Qualified image/native applicability, human accessibility/security and independent bilingual review remain separate.
 

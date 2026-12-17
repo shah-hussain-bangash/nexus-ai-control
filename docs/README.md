@@ -6,6 +6,7 @@ Assessed product **7309990cb39bea01586ea3fa5651871504814d56**, tree **fadf8fcc7a
 
 | Need | Current record |
 | --- | --- |
+| Present the verified prototype | [Five-minute evidence tour and optional rehearsal](PORTFOLIO_DEMO.md); existing frames, explicit account roles and source-bound limits |
 | Run and understand the workflow | [Project README](../README.md) · [Procurement walkthrough](FLAGSHIP_PURCHASE_WORKFLOW.md) · [Disposable setup and boundaries](LOCAL_PILOT_ACCEPTANCE.md) |
 | Review candidate preservation and scope | [Current 92-path review guide](PROCUREMENT_REVIEW_7309990_2026_12_17.md) · [Release record](RELEASE_CANDIDATE_2026_12_16.md) |
 | Assess architecture and trade-offs | [Case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md); [architecture design](ENTERPRISE_ARCHITECTURE.md) retains its design scope |

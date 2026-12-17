@@ -17,7 +17,7 @@ Current local operational evidence at this product revision:
 
 The four pytest groups retain one existing TestClient warning each and zero failures/errors/skips. These are separate bounded local protocols; their timings do not establish representative capacity, network/full-workflow throughput or accepted SLO/RPO/RTO. All new owned state was removed. Older model/load/native/setup records retain their original sources. Both image holds and all 14 unaccepted release gates remain; synthetic local evidence is not production acceptance.
 
-[Documentation index](docs/README.md) · [Release](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Review scope](docs/PROCUREMENT_REVIEW_7309990_2026_12_17.md) · [Unaccepted gates](docs/PRODUCTION_ACCEPTANCE.md) · [Incident runbook](docs/operations/governed-execution-incident-runbook.md).
+[Portfolio walkthrough](docs/PORTFOLIO_DEMO.md) · [Documentation index](docs/README.md) · [Release](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Review scope](docs/PROCUREMENT_REVIEW_7309990_2026_12_17.md) · [Unaccepted gates](docs/PRODUCTION_ACCEPTANCE.md) · [Incident runbook](docs/operations/governed-execution-incident-runbook.md).
 
 ![Independent review of an exact synthetic purchase](docs/evidence/forced-surface-7309990-captures-2026-12-17/keyboard-route-1440-light-business-review.png)
 
@@ -56,18 +56,9 @@ The last six actual local-model calls/36 controls and separate canned fixtures w
 
 ## Isolated local setup
 
-Use Git, Python 3.14 and Node 22/24 on Windows. Create a new empty destination; never run setup, migrate or restore against the primary installation to reproduce this candidate.
+Use the [guarded disposable setup guide](docs/LOCAL_PILOT_ACCEPTANCE.md#guarded-disposable-rehearsal) for the pinned product revision. It uses a new directory, child-process settings, private local caches and an available loopback port. Keep generated credentials private and use a dedicated demo browser profile. [Five-minute evidence tour and optional manual rehearsal](docs/PORTFOLIO_DEMO.md) cover request, independent review, execution and uncertainty recovery.
 
-```powershell
-git clone https://github.com/shah-hussain-bangash/nexus-ai-control.git nexus-procurement-demo
-cd nexus-procurement-demo
-git checkout --detach 7309990cb39bea01586ea3fa5651871504814d56
-py -3.14 -m venv .venv
-npm.cmd run setup
-npm.cmd start
-```
-
-Use the loopback URL and generated synthetic password printed by setup. Keep the launcher open; Ctrl+C stops its owned API/worker. No paid model key or customer adapter is needed. The setup script/dependencies are unchanged from the earlier isolated setup drill at 389e63a; this increment has fresh CI installs/builds, local production build/UI/TLS/encrypted-copy checks, not another fresh local clone/setup campaign.
+The recorded current-source local-clone setup completed eight stages; it is distinct from the new guarded command's syntax/existing-destination checks. Neither is a GitHub network-clone acceptance claim or primary environment upgrade. No paid model key or customer adapter is required for the synthetic walkthrough.
 
 ## Release decision
 
