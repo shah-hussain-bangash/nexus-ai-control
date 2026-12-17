@@ -60,3 +60,7 @@ The [strict receipt decoder](BUSINESS_RESPONSE_VALIDATION.md) rejects duplicate 
 ## Runnable recovery demonstration
 
 Run the [procurement recovery demo](PROCUREMENT_RECOVERY_DEMO.md) to exercise a committed-response timeout, persistent reference-store reopening and authoritative operation lookup without another purchase POST. This synthetic connector demonstration supports review of the existing recovery foundation; it does not close worker, customer or deployment acceptance.
+
+## Current tool contract at dispatch
+
+The worker now [revalidates the scoped registry tool](DISPATCH_TOOL_CONTRACT.md) before connector I/O. Changed status, version, kind or request/registry identity blocks dispatch with an audit event. Existing grant, policy, payload and independent approval checks still apply. This source change adds no customer acceptance or production sign-off.
