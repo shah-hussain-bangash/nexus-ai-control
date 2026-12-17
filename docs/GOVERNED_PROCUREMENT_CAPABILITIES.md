@@ -48,3 +48,7 @@ Use the existing [external sandbox verification](acceptance/EXTERNAL_SANDBOX_VER
 ## Current release boundary
 
 All eight areas have existing foundations or deployment references. Customer procurement integration, representative AI quality, deployed identity/network controls, immutable evidence custody, measured recovery and target rollout/rollback remain acceptance work. This plan does not activate integrations, change readiness flags or declare production completion.
+
+## Offline evidence record tooling
+
+Use the [procurement acceptance checker](PROCUREMENT_ACCEPTANCE_CHECKER.md) to validate the 24-case operator manifest and its local evidence-file hashes against an expected revision and environment. Pending and failed checks remain incomplete. This tool checks records and file consistency; target-specific tests, identity verification and reviewer sign-off remain separate.

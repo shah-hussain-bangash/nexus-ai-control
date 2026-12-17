@@ -1,0 +1,30 @@
+name: Procurement acceptance checker
+on:
+  push:
+    paths:
+      - 'scripts/check_procurement_acceptance.py'
+      - 'scripts/tests/test_procurement_acceptance.py'
+      - '.github/workflows/procurement-acceptance.yml'
+  pull_request:
+    paths:
+      - 'scripts/check_procurement_acceptance.py'
+      - 'scripts/tests/test_procurement_acceptance.py'
+      - '.github/workflows/procurement-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  offline-checker:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check acceptance record validation with synthetic files
+        run: python -m unittest discover -s scripts/tests -p test_procurement_acceptance.py -v

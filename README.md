@@ -40,6 +40,8 @@ grant customer or production acceptance.
 
 Follow the [eight-capability delivery and acceptance plan](docs/GOVERNED_PROCUREMENT_CAPABILITIES.md) for source/test links, the end-to-end workflow and evidence required for completion. These are roadmap capabilities, not a claim that a customer ERP or production deployment is connected.
 
+**Procurement acceptance tooling:** the [offline record checker](docs/PROCUREMENT_ACCEPTANCE_CHECKER.md) checks 24 operator-recorded cases across these eight areas, with expected revision/environment matching and local evidence-file hashes. It does not grant deployment sign-off.
+
 ## Running portal
 
 Captured on 26 November 2026 from the authenticated React console, FastAPI API and execution worker at [the source revision under review](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/c89707b7812c9d92ee3de93d2c2863921b1955bd). The run used a disposable local database, demo accounts and the synthetic connector.
