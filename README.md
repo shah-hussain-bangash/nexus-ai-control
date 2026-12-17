@@ -95,6 +95,16 @@ npm start
 
 Use the loopback URL and the development password printed by the launcher setup. For an existing install, back up private configuration and the database before upgrading. Check the [schema upgrade notes](docs/PHASE_1_ENVIRONMENT_FOUNDATION.md) first.
 
+### Run the procurement recovery demo
+
+With backend requirements installed, run from the repository root:
+
+```sh
+python scripts/run_procurement_recovery_demo.py
+```
+
+The [recovery walkthrough](docs/PROCUREMENT_RECOVERY_DEMO.md) simulates a committed purchase followed by a lost response, reopens the receipt store and verifies the original result. A successful run records **one synthetic purchase POST and one purchase**, with no replay. It starts no server and does not establish customer or production acceptance.
+
 ## Verification and release scope
 
 | Evidence | Observed result |

@@ -56,3 +56,7 @@ Use the [procurement acceptance checker](PROCUREMENT_ACCEPTANCE_CHECKER.md) to v
 ## Procurement connector response validation
 
 The [strict receipt decoder](BUSINESS_RESPONSE_VALIDATION.md) rejects duplicate JSON keys, non-UTF-8 bodies, nonfinite numbers, excessive nesting and repeated/missing media headers. Invalid receipts preserve uncertain outcomes without automatic replay. This source increment does not close customer connector acceptance.
+
+## Runnable recovery demonstration
+
+Run the [procurement recovery demo](PROCUREMENT_RECOVERY_DEMO.md) to exercise a committed-response timeout, persistent reference-store reopening and authoritative operation lookup without another purchase POST. This synthetic connector demonstration supports review of the existing recovery foundation; it does not close worker, customer or deployment acceptance.
