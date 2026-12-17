@@ -52,3 +52,7 @@ All eight areas have existing foundations or deployment references. Customer pro
 ## Offline evidence record tooling
 
 Use the [procurement acceptance checker](PROCUREMENT_ACCEPTANCE_CHECKER.md) to validate the 24-case operator manifest and its local evidence-file hashes against an expected revision and environment. Pending and failed checks remain incomplete. This tool checks records and file consistency; target-specific tests, identity verification and reviewer sign-off remain separate.
+
+## Procurement connector response validation
+
+The [strict receipt decoder](BUSINESS_RESPONSE_VALIDATION.md) rejects duplicate JSON keys, non-UTF-8 bodies, nonfinite numbers, excessive nesting and repeated/missing media headers. Invalid receipts preserve uncertain outcomes without automatic replay. This source increment does not close customer connector acceptance.
