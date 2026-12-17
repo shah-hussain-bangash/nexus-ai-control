@@ -1,0 +1,42 @@
+{
+  "application_source": "c8f6421c4f2b6ab4fc6e60819e03c1459620c9cf",
+  "source_tree": "b2f439a112884c305f77d819d97ded5e98cce4d0",
+  "prior_test_source": "389e63ae15800f92ec19ced5c36a725ebc5514cb",
+  "probe_files_sha256": {
+    "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16/keyboard/conftest.py": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+    "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16/keyboard/keyboard_current_complete_narrow.py": "7c9a67a54eb5274e1937a831a2023da1d05465238944476032695c6ef0845bcc",
+    "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16/keyboard/keyboard_current_complete_wide.py": "f778c77d7d4de21fa5f999dfe9060e6633352e0fe6b7568e3f7e3a93240ebbd5",
+    "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16/keyboard/keyboard_current_stop.py": "c0511b5c19e80e5506fe755ca0c982b9be65ef597a6c360a135a39ed2aca3b26",
+    "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16/keyboard/test_current_keyboard_operator.py": "e051fb390ead213b830f343eb136569028dbcb2ba3e17adb36d8eac73e4f388d",
+    "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16/components/test_tls.py": "fccad9a27e63373ce25a25ede0001aac87da222ff06b786b73e7be6c4a34c3f9",
+    "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16/components/test_negative_tls.py": "d6fe9d94115c40b6cdb7c15e2f484f9586795fc5f1e2f9eb25c4bd8fb84b2ee8",
+    "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16/components/test_encrypted.py": "41cde572526334d0af5deb2467f3767f530d1184ad2959ad63e4fd86aa39c8b5"
+  },
+  "production_assets_sha256": {
+    "index.html": "796baa457b222c109f4e0291ec7ccece85369bc8c489e379dc40e69720db9a46",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-Dwp43U8P.js": "7bd31ad29ca08ac25ab0280f587fdafa836e11cea4163c3577a94b220865efcf",
+    "assets/EnvironmentSetupPanel-DKqZc3k_.js": "48aa577bb945b867394a3cda0de1a124a09414d54d883a50f9e4f374e55a7290",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-B1I3jQUA.css": "57281a193269f42b2ddc50122c119752626a092e0518e2b5278a5e4d94d8ae3d",
+    "assets/index-CFqvvNTU.js": "bc934b2f676b0bdb62aaec94999860a0d6c0ba4858f784b8b67e34dac31f70ce",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-RVULaz1Z.js": "489adc95250a874fe9d39255e8c139543411ae161f04f3775d40c86ba8905be1",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-CgHE7vlh.js": "8820cba47584ccb6009db47be17241d56fd8ddf8a1725fed42381efc5cc3de42",
+    "assets/RetrievalQuality-DsArsu8I.js": "e02a24b6ef75270fde82e0bc568e6c448699a1cc7dbb921128dfd843149c8a16",
+    "assets/RuntimeOperations-CD8jKwZA.js": "47270223d18f92a0e95be7cca4a9b57751cc600c693c1d56ed32959fb4140f8e"
+  },
+  "groups": {
+    "keyboard": {
+      "expected_cases": 14,
+      "timeout_seconds": 480
+    },
+    "components": {
+      "expected_cases": 9,
+      "timeout_seconds": 180
+    }
+  },
+  "scope": "Fresh bounded checks on new source using exact unchanged earlier probe bytes and current built assets,not reuse of old results. Keyboard GUI includes authentic requester/reviewer/operator and read-only stored mock effects/audit. Components include real loopback TLS commit/lost-response/negative lookup and quiesced same-version encrypted copies. No new model,native worker-crash or representative load campaign. All14 gates remain unaccepted,images HOLD and bilingual review pending. No primary state upgrade,merge,paid resource or deployment."
+}
