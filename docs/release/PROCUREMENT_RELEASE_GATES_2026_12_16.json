@@ -1,14 +1,14 @@
 {
   "format": "nexus-procurement-release-gates-v1",
-  "as_of_date": "2026-12-16",
-  "application_source": "389e63ae15800f92ec19ced5c36a725ebc5514cb",
-  "assessed_tree": "92046d8ebc0c2a4ab247454fb777a88875e1864f",
+  "as_of_date": "2026-12-17",
+  "application_source": "7309990cb39bea01586ea3fa5651871504814d56",
+  "assessed_tree": "fadf8fcc7ac5d3411619328f1faee2bf5fbbb0b9",
   "schema": 12,
   "console": "0.16.2",
   "source_binding": {
     "runtime_subtrees": {
-      "backend": "d979e7c77dd02b03784f8a163b333d5fee98ad6d",
-      "frontend": "c7c2ea844e43cb0eca105adc9e97da195d12e101",
+      "backend": "7e98b2d7891ef2bf92a40676d6b48fb70ed3e104",
+      "frontend": "ed5b5901484923807d67ae0a8f7d7cb8067b441a",
       "scripts": "495f0535bb7458bb86548f3cc1b3a69356133e05",
       ".github/workflows": "809b8d89aef764f2c08996f1987e34fed017e965",
       "infra": "297b2a3e6ac2b5a24e38efffc413aa99be08da64",
@@ -28,7 +28,9 @@
       "compose.yaml": "56a9fbbea03b9c06e4f1b24121471a56eb4550900569e20324ec5815f0c4953a",
       ".env.example": "8e2451632c4518e4ff36f7c58f380fc6c9869e4f1fc5c509751bf19c61dafb41",
       "backend/nexus/worker.py": "31d372d3b8446200ad39b53b991fb0bfba24522b8e6cb8c353e32845b1415f0d",
-      "backend/tests/test_dispatch_envelope_integrity.py": "4f0ffecd6731e97b47613c4c6f27968b45f38178a81807c07ebe2d5891d1718e"
+      "backend/tests/test_dispatch_envelope_integrity.py": "4f0ffecd6731e97b47613c4c6f27968b45f38178a81807c07ebe2d5891d1718e",
+      "frontend/src/operational.css": "ab86bdf61cf9e66ee884e79f63fd97507f2d6bced1e7f9be53841a0e51b315e1",
+      "backend/browser_tests/test_runtime_forced_colors.py": "310ce44c58dea06e8690b154451aaf26f944e8b664a64a03cad6b0da8a3de561"
     }
   },
   "production_acceptance": false,
@@ -47,13 +49,11 @@
       "id": "candidate-preservation",
       "title": "Coherent release review",
       "status": "PENDING_MAINTAINER_REVIEW",
-      "evidence": "PR115\u2192116\u2192118 ancestry and original PR119 regression preserved;draft PR120/security PR2 remain unmerged. Static pinned-main/product path/blob inventory separates90 code/test/build/contract/config paths from1,431 documentation/evidence paths;16 historical entry bodies preserved after explicit historical banners. Proposed contract scope is exposed for maintainer review,not accepted.",
+      "evidence": "Current 92 code/test/build/config paths,prior90 source bytes and PR115\u2192116\u2192118 ancestry/original119 regression preserved. Two-path UI/regression change;proposed contract remains design-only. Maintainer review pending.",
       "required": "Maintainer reviews preserved behavior,scope and conditional supersession of overlapping PRs. No merge/close/retarget is authorized.",
       "links": [
-        "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/pull/2",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/source/binding.json",
-        "https://github.com/shah-hussain-bangash/nexus-ai-control/blob/94027701fa159a1298a7a191002529ae88797274/docs/PROCUREMENT_REVIEW_MAP_2026_12_17.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -63,12 +63,11 @@
       "id": "source-ci",
       "title": "Source-bound checks",
       "status": "EVIDENCE_AVAILABLE_NOT_SIGNOFF",
-      "evidence": "CI 49787108199: 11 successful jobs, 11 agreeing source guards and 7 verified artifact-ZIP digests. Python 3.12/3.14 each 2771 passed/22 skipped; PostgreSQL 2752/17 plus recovery 24/0; browser 88/0; Windows 22/1; Node 22/24 each 219 passes. Final hosted failures/errors are zero; original skip reasons remain in the reports. Suites overlap and are not summed into unique accepted workflows. Cross-report audit preserves62 skipped occurrences/26 names;16 have other-job passes,10 lack a pass in those hosted reports. Three real OPA HTTP cases now pass in a separate local legacy-version compatibility fixture;6 Keycloak/1 OCR remain unexecuted in the reviewed current-source scopes.",
+      "evidence": "Fresh source-bound run49985034481:11 successful jobs/source guards, 7 verified artifact-ZIP digests. backend-tests-3.14/test-results.xml:2771 passed/22 skipped; postgresql-tests/postgresql-ci-results.xml:2752 passed/17 skipped; postgresql-tests/postgresql-recovery-ci-results.xml:24 passed/0 skipped; backend-tests-3.12/test-results.xml:2771 passed/22 skipped; windows-local-tests/windows-local-results.xml:22 passed/1 skipped; browser-tests/browser-results.xml:92 passed/0 skipped. Node22/24 each219 passes;raw skips/warnings retained.",
       "required": "Keep exact source/tree/schema/dependency/image bindings and original warnings/skips. Any future product change needs checks appropriate to its changed inputs.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/ci-completion.json",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/source/binding.json",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c296dd3b3f87712ac21f02041a6b5f98949c2df4/projects/nexus-ai-control/evidence/live-opa-http-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -78,10 +77,11 @@
       "id": "procurement",
       "title": "One governed procurement workflow",
       "status": "SYNTHETIC_EVIDENCE_NOT_CUSTOMER_ACCEPTANCE",
-      "evidence": "Current-source authenticated independent approvals,dispatch/receiver/audit and explicit malformed stored-envelope blocking;actual effects/audit asserted in separate current local/hosted scopes.",
+      "evidence": "Fresh 14 keyboard requester/reviewer/operator cases and current hosted workflow/revalidation suites;actual stored synthetic effects/audit asserted. Not customer acceptance.",
       "required": "An authorized customer must validate its own mapping,reviewer eligibility,policy,expiry/cancellation and business effect contract in an approved isolated environment.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -91,10 +91,11 @@
       "id": "receiver-recovery",
       "title": "Receiver uncertainty and recovery",
       "status": "SYNTHETIC_EVIDENCE_NOT_CUSTOMER_ACCEPTANCE",
-      "evidence": "Fresh real TLS commit/lost response and negative lookups,receiver duplicate/conflict handling,stale claims and owned in-flight loss;one stored effect/claim in each recovery scope. No universal exactly-once guarantee.",
+      "evidence": "Fresh 2 TLS/4 negative-lookup/3 encrypted-copy cases plus current hosted Windows/PG/recovery/image checks. Older additional native-crash/load scopes remain at their original source. No universal exactly-once claim.",
       "required": "Customer receiver must implement and accept stable operation identity,scoped status and idempotency/conflict behavior. Missing or uncertain lookup does not authorize purchase replay;no universal exactly-once guarantee.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -104,10 +105,11 @@
       "id": "default-image",
       "title": "Default image candidate",
       "status": "HOLD",
-      "evidence": "Fresh default receipt sha256:7ca8abcd79c6d7b9cba810f29f420a8ffcebcec3acdc002823bccca1d684c9b7;59H/68M/14L/55N/6Unknown,all findings OPEN;source/tool/database/date/native records retained.",
+      "evidence": "Fresh final-source build receipt sha256:93e1f2cfb9389244341a4957f06f6c4454fc05a6390b09b661f8bcb6b9da8d20; 59 High, 14 Low, 68 Medium, 55 Negligible, 6 Unknown;scan 2026-12-17T05:38:28.360913321Z;all findings OPEN/adoption HOLD. Exact source,config/manifest/SBOM/scanner/database/native records retained.",
       "required": "Supported remediation and qualified applicability/provenance review;fresh assessment for changed source/image. No suppression,waiver or risk acceptance supplied.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/pilot-image-evidence/build-evidence.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -117,10 +119,11 @@
       "id": "experimental-image",
       "title": "Experimental image candidate",
       "status": "HOLD",
-      "evidence": "Separate experimental receipt sha256:d12aadbcc075a41fa5ecbc6fb97b69aa80467f5eb63506bcb32b46f399c00108;190M/6L,all findings OPEN;not adopted as default.",
+      "evidence": "Fresh final-source build receipt sha256:54dfa4e2c83c483858e3a372ef60d41c6daccec7d2c0cf96134dcedf6242436f; 6 Low, 190 Medium;scan 2026-12-17T05:40:25.87557425Z;all findings OPEN/adoption HOLD. Exact source,config/manifest/SBOM/scanner/database/native records retained.",
       "required": "Independent adoption decision after supported remediation,compatibility and native provenance/applicability evidence. An experimental scan does not clear the default.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/candidate-image-evidence/candidate-build-evidence.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -130,12 +133,11 @@
       "id": "ai-quality",
       "title": "Independent English\u2013Arabic AI review",
       "status": "PENDING_BY_USER_DECISION",
-      "evidence": "Six actual local-model calls/36 pipeline controls are separate from six canned dispatches/35 controls. Actual tokens 1063/142; HTTP/body mean/max 0.58382/2.715001s and in-process API 0.682391/2.936368s. Six sequential developer cases, self-reported usage and first-load/cache/fixture effects are not billing, representative capacity/latency/SLO or a causal performance improvement from the worker fix. Independent reference labels, reviewer and grounding/citation/refusal/language scores remain null.",
+      "evidence": "The last six actual local-model calls/36 controls and separate canned fixtures were measured at **389e63ae15800f92ec19ced5c36a725ebc5514cb**. [Original answers,usage/latency and pending forms](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/model/measurement-summary.json). Backend runtime/dependency identity is preserved in the new source bindings;this is not another model run,current-source quality/latency score or independent review. Reference/answer labels,reviewer and semantic scores stay null. No further model sampling was performed. Authorized retrieval/source-withholding remain implemented;model text cannot approve a purchase or automatically bind citations into its fingerprint.",
       "required": "Qualified independent reference and answer review if/when authorized,with qualification/independence and acceptance-owner verification. No reviewer appointed or contacted;no further model sampling implied.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/model/measurement-summary.json",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/model/pending-reference-review.json",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/model/pending-answer-review.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -145,10 +147,11 @@
       "id": "human-accessibility",
       "title": "Human accessibility and devices",
       "status": "PENDING_INDEPENDENT_HUMAN_REVIEW",
-      "evidence": "Current CI browser88,guarded local keyboard14/stale4/unmatched4 and12 inspected raw captures. Light-focus permanent regressions pass;older dark-pixel measurements are historical. No current whole-gradient/human/AT conformance.",
+      "evidence": "Fresh 92 hosted browser cases, 4 final local forced-colour cases, 14 guarded keyboard cases and20 inspected raw final captures. Initial limited checks missed the surface;explicit opacity baseline retains 2 failures. No actual screen-reader/native Windows/full contrast/human conformance acceptance.",
       "required": "Actual screen-reader/spoken feedback,complete human task/contrast/zoom/reflow/forced-color/reduced-motion assessment and intended device/browser coverage. Automated DOM checks are not conformance.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/captures/receipt.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -158,11 +161,11 @@
       "id": "representative-operations",
       "title": "Representative operations",
       "status": "PENDING_REPRESENTATIVE_ACCEPTANCE",
-      "evidence": "Current local setup,encrypted copies,batches,native restarts and in-flight loss plus hosted PostgreSQL/cutoff tests. Prior additional controlled workspace-admission schedules remain historical;no representative load,fairness,capacity,SLO,RPO/RTO accepted. Current supplementary two-case SQLite reconciliation/admission characterization confirms a controlled write wait, one stored purchase/claim per case and zero follower claims; artificial timings are not representative acceptance.",
+      "evidence": "Fresh encrypted fixture copies,current Windows/PG recovery and new-source UI/TLS records. Prior controlled load/native-drill/SQLite contention observations retain their old source;representative capacity/fairness/SLO/RPO/RTO acceptance remains pending.",
       "required": "Representative contention/fairness/capacity/load/soak and recovery objectives,supervision/monitoring/response ownership. Artificial schedule timings and bounded batches are not an accepted SLO,RPO or RTO.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/70026ad2090999e0d22b4bc6d8a70bc59c8fc903/projects/nexus-ai-control/evidence/reconciliation-admission-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -172,10 +175,11 @@
       "id": "custody-recovery",
       "title": "Key custody and off-host recovery",
       "status": "PENDING_OPERATIONAL_ACCEPTANCE",
-      "evidence": "Current encrypted same-version isolated copies and bounded fixture-key metadata signature;neither establishes organizational custody,off-host archive or production recovery.",
+      "evidence": "Fresh same-version disposable encrypted-copy and hosted PG recovery checks;earlier fixture metadata signatures retain their actual source. No organizational key custody,off-host retention or production recovery acceptance.",
       "required": "Approved key/storage custody,scheduled retention,off-host recovery and matched-version isolated restore with measured objectives. Primary restore/migration needs separate authorization.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -188,7 +192,8 @@
       "evidence": "Synthetic independent-role accounts and retained protocol/integration checks;not organizational SSO/MFA/offboarding acceptance.",
       "required": "Authorized real IdP/MFA/session/workload lifecycle acceptance in its intended environment. Provision credentials through approved secret delivery,never chat or source commits.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -201,7 +206,8 @@
       "evidence": "Source/file-input and fixed-destination safeguards are implemented in scoped tests;local loopback TLS is not deployment egress isolation or managed-secret custody.",
       "required": "Authorized managed-secret rotation/custody and deployment-enforced egress/private-network/TLS acceptance. No existing service/settings changes or paid resources authorized.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -214,7 +220,8 @@
       "evidence": "Retained local/hosted authorization,scope,dependency/image and recovery evidence. All image findings remain OPEN.",
       "required": "Qualified threat/security review and intended-environment penetration/applicability assessment. Test pass or checksum inventory is not independent certification.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,
@@ -227,7 +234,8 @@
       "evidence": "No synthetic local or hosted record grants customer/cloud/production acceptance.",
       "required": "Explicit approved environment/scope/owners,passing release gates and deployment/rollback authorization. No merge,primary upgrade,paid resource or deployment is authorized now.",
       "links": [
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
       ],
       "accepted": false,
       "reviewer": null,

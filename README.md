@@ -1,66 +1,66 @@
 # NEXUS AI Control
 
-**One inspectable procurement workflow with current-authority dispatch and conservative recovery.** Requester → policy → independent exact-request approval → durable queue → receiver acknowledgement → audit. Uncertain purchases wait for original-operation lookup.
+**One governed procurement workflow with current-authority dispatch and conservative recovery.** Authenticated requester → policy → independent exact-request approval → durable queue → receiver acknowledgement → audit evidence. Uncertain purchases wait for original-operation lookup.
 
-Assessed product **389e63ae15800f92ec19ced5c36a725ebc5514cb**, schema **12** / console **0.16.2**. [Current source-bound evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md) · [CI/images](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/ci-completion.json) · [Source/dependency bindings](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/source/binding.json). Documentation publication revisions can differ; all eight product subtrees and selected build inputs must match this assessed source.
+Assessed product **7309990cb39bea01586ea3fa5651871504814d56**, tree **fadf8fcc7ac5d3411619328f1faee2bf5fbbb0b9**, schema **12** / console **0.16.2**. [Current source-bound packet](https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md) · [Fresh CI/images](https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json) · [Source/dependency/component bindings](https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/source/binding.json). Later documentation revisions preserve the eight product subtrees and 14 selected inputs; they are not another build or scan.
 
-[Maintainer review map: 90 code/test/build/contract/config paths](docs/PROCUREMENT_REVIEW_MAP_2026_12_17.md) · [Reviewer entry point](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Acceptance gates](docs/PRODUCTION_ACCEPTANCE.md) · [Incident runbook](docs/operations/governed-execution-incident-runbook.md). Both images HOLD; no customer or production acceptance.
+[Release](docs/RELEASE_CANDIDATE_2026_12_16.md) · [Case study](docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) · [Review scope](docs/PROCUREMENT_REVIEW_7309990_2026_12_17.md) · [Unaccepted gates](docs/PRODUCTION_ACCEPTANCE.md) · [Incident runbook](docs/operations/governed-execution-incident-runbook.md).
 
-![Independent review of an exact synthetic purchase](docs/evidence/dispatch-envelope-389e63a-captures-2026-12-16/keyboard-route-1440-light-business-review.png)
+![Independent review of an exact synthetic purchase](docs/evidence/forced-surface-7309990-captures-2026-12-17/keyboard-route-1440-light-business-review.png)
 
-## Verified behavior and latest fix
+## Latest fix and observed checks
 
-The worker rechecks current requester/reviewer eligibility, environment, agent/grant/tool version, policy, request fingerprint, reviewed destination and approval expiry. Workspace write admission stays held through dispatch authorization commit; later revocation cannot undo an already-sent call. Dispatch connector invocation occurs outside the SQL transaction. Post-commit uncertainty is preserved for authoritative lookup instead of automatic purchase replay.
+Dark runtime dialogs used a gradient without a solid background. Under Chromium forced-colour emulation the gradient disappeared and the page showed through behind dialog text. The initial four keyboard/motion checks passed their narrow assertions; inspected screenshots exposed the missing surface. A frozen explicit opacity regression then retained 2 dark failures/2 light passes. A one-line solid fallback now keeps the dialog opaque while allowing browser system-colour adjustment. Four final local cases and all four hosted permanent regressions pass. The first permanent regression assumed a local Chrome path and caused 4 CI setup failures before browser launch at superseded c8f6421; the report is retained. The corrected optional override supports CI’s bundled browser without weakening any opacity/focus/motion assertion. [Regression and limits](docs/acceptance/FORCED_COLOUR_DIALOG_2026_12_17.md).
 
-A focused review found that malformed stored JSON could raise before fingerprint validation, roll back its claim and hold the oldest queue position. Three retained baseline failures cover missing action, array and null shapes after synthetic stored-state corruption. The fix blocks that row before field access, preserves its original approval/hash and corrupt evidence, and lets the next independently approved purchase execute once. This is a stored-state availability fix, not evidence of an API authentication bypass. [Regression and measured scope](docs/acceptance/DISPATCH_ENVELOPE_INTEGRITY_2026_12_16.md).
-
-Existing dispatch-revocation and stale-completion fences remain preserved. Light runtime-dialog focus fixes remain covered by current browser regressions. SQL intent durability does not guarantee universal exactly-once effects in arbitrary external systems; receiver idempotency, conflict handling and scoped status lookup are adapter obligations.
-
-| Evidence at 389e63a | Observed | Boundary |
+| Scope | Observed | Boundary |
 | --- | --- | --- |
-| Fresh hosted CI | 11 successful jobs; current backend/PG suites include all 3 new regression cases | Exact source/tree/artifact identities; skips retained |
-| Procurement and recovery | TLS/negative lookup, encrypted copy, batches, stale claims, native restarts and in-flight loss pass | Actual synthetic stored effects/audit; distinct protocols, not customer acceptance |
-| Production-built UI | 14 keyboard +4 stale-command +4 unmatched-lookup cases; 12 inspected raw captures | 320/1440 light/dark; human/AT/full accessibility pending |
-| Fresh images | Default 59 High/6 Unknown; experimental 190 Medium | Both HOLD; all severities OPEN, tool/database/date/native records retained |
-| Document-backed AI | 6 actual calls/36 controls; separate canned fixtures | Source/ACL/trace controls and scoped usage/latency; independent semantic/bilingual review pending |
+| Python 3.14 | 2771 passed / 22 skipped; 0 failures / 0 errors | Fresh exact-source job/report; overlapping suites are not summed |
+| PostgreSQL | 2752 passed / 17 skipped; 0 failures / 0 errors | Fresh exact-source job/report; overlapping suites are not summed |
+| PostgreSQL recovery | 24 passed / 0 skipped; 0 failures / 0 errors | Fresh exact-source job/report; overlapping suites are not summed |
+| Python 3.12 | 2771 passed / 22 skipped; 0 failures / 0 errors | Fresh exact-source job/report; overlapping suites are not summed |
+| Windows process checks | 22 passed / 1 skipped; 0 failures / 0 errors | Fresh exact-source job/report; overlapping suites are not summed |
+| Hosted browser | 92 passed / 0 skipped; 0 failures / 0 errors | Fresh exact-source job/report; overlapping suites are not summed |
+| Node 22/24 | 219 passes each; 0 failures/skips/cancel/todo | Actual successful npm install/test/build job logs |
+| Guarded local UI | 4 forced-colour +14 keyboard passes, 0 failures/errors/skips | Different bounded protocols; not 18 independently accepted workflows |
+| Local receiver/recovery | 9 passes, 0 failures/errors/skips | 2 TLS +4 negative-lookup +3 encrypted-copy cases; existing TestClient warning |
+| Final screenshots | 20 inspected raw synthetic captures | 12 normal and 8 forced-colour frames at 320/1440; bounded viewport/scroll |
 
-CI 49787108199: 11 successful jobs, 11 agreeing source guards and 7 verified artifact-ZIP digests. Python 3.12/3.14 each 2771 passed/22 skipped; PostgreSQL 2752/17 plus recovery 24/0; browser 88/0; Windows 22/1; Node 22/24 each 219 passes. Final hosted failures/errors are zero; original skip reasons remain in the reports. Suites overlap and are not summed into unique accepted workflows.
+CI 49985034481 has 11 successful jobs, 11 agreeing source guards and 7 verified artifact-ZIP digests. Baseline failures, earlier CI setup failures, original skips and warnings remain recorded.
 
 ## Architecture and trade-offs
 
-FastAPI enforces workspace/environment/document authority. React/TypeScript serves requester, reviewer and operator views. A SQL outbox stores immutable intent, approval, claims and audit; a separate worker fences stale completion. SQLite is the local default; hosted PostgreSQL checks have their own retained scope. One malformed queued row is blocked without rewriting its evidence; arbitrary database-byte corruption is outside that test.
+FastAPI enforces workspace/environment/document authority. React/TypeScript serves requester, reviewer and operator views. A SQL outbox stores exact intent, policy/approval identity, claims and audit; the separate worker fences stale completion. Current requester/reviewer eligibility, environment, agent/grant/tool version, policy, destination, fingerprint and expiry are checked through dispatch authorization commit. Later revocation cannot undo a sent purchase. Dispatch connector invocation is outside SQL; reconciliation can hold authenticated workspace admission while awaiting lookup. SQLite is the local default; fresh hosted PostgreSQL checks retain their separate scope.
 
-Shared workspace admission makes the authority cutoff explicit and trades same-workspace write concurrency for ordering. Reconciliation uses an authenticated transaction and can hold workspace admission while waiting for a bounded lookup; representative contention/fairness remain unaccepted. Optional Ed25519 export signs bounded audit metadata only, not arguments, fingerprints or receiver receipt contents. Fixture-key verification is not organizational trust, database completeness, immutability or independent timestamping.
+Receiver stable operation identity, idempotency/conflict handling and authoritative scoped lookup are adapter obligations. A missing or uncertain lookup does not authorize automatic purchase replay. Actual stored effects/audit are asserted in the synthetic receiver tests; SQL durability alone does not establish universal exactly-once effects. Optional fixture signatures authenticate bounded audit metadata, not arguments, fingerprints, audit detail or receipt contents, and do not establish organizational trust or pre-export immutability.
 
-The **216-function catalogue is design scope**, not 216 delivered services. The [generated roadmap](docs/PRODUCTION_ROADMAP.md) records source capabilities; the [14-gate release ledger](docs/release/PROCUREMENT_RELEASE_GATES_2026_12_16.json) records unaccepted release decisions. Source readiness definitions and runtime readiness records were not changed to imply signoff.
+The 216-function catalogue remains **design scope**. The proposed reviewed-evidence contract has no implemented integration. Generated source-readiness metadata is not release acceptance.
 
-## Document-backed AI boundary
+## Document-backed AI
 
-Authorized retrieval returns source-linked document/version/chunk/text metadata. Missing sources stop before inference; deletion withholds saved source-linked output. Model text does not approve purchases or automatically bind document citations into their fingerprints. Six actual local-model calls/36 pipeline controls are separate from six canned dispatches/35 controls. Actual tokens 1063/142; HTTP/body mean/max 0.58382/2.715001s and in-process API 0.682391/2.936368s. Six sequential developer cases, self-reported usage and first-load/cache/fixture effects are not billing, representative capacity/latency/SLO or a causal performance improvement from the worker fix. Independent reference labels, reviewer and grounding/citation/refusal/language scores remain null.
+The last six actual local-model calls/36 controls and separate canned fixtures were measured at **389e63ae15800f92ec19ced5c36a725ebc5514cb**. [Original answers, usage/latency and pending forms](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/model/measurement-summary.json). Backend runtime/dependency identity is preserved in the new source bindings; this is not another model run, current-source quality/latency score or independent review. Reference/answer labels, reviewer and semantic scores stay null. No further model sampling was performed. Authorized retrieval/source-withholding remain implemented; model text cannot approve a purchase or automatically bind citations into its fingerprint.
 
-[Current saved traces and blank review forms](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/model/measurement-summary.json) · [Reference form](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/model/pending-reference-review.json) · [Answer form](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/model/pending-answer-review.json). All six outputs are retained with no retries or result-driven selection. Earlier b1446b7 and interrupted campaigns remain historical and unchanged. No reviewer is appointed or contacted; independent review remains pending by user decision.
+## Isolated local setup
 
-## Run in a new disposable workspace
-
-Use Git, Python 3.14 and Node 22/24 on Windows; hosted checks also cover Python 3.12. The retained clean-setup report uses a fresh local clone/new environment and synthetic schema 12 state. Choose a new empty destination:
+Use Git, Python 3.14 and Node 22/24 on Windows. Create a new empty destination; never run setup, migrate or restore against the primary installation to reproduce this candidate.
 
 ```powershell
 git clone https://github.com/shah-hussain-bangash/nexus-ai-control.git nexus-procurement-demo
 cd nexus-procurement-demo
-git checkout --detach 389e63ae15800f92ec19ced5c36a725ebc5514cb
+git checkout --detach 7309990cb39bea01586ea3fa5651871504814d56
 py -3.14 -m venv .venv
 npm.cmd run setup
 npm.cmd start
 ```
 
-Use the loopback URL and generated synthetic password printed by setup. Keep the launcher open; Ctrl+C stops its owned API/worker. No paid model key or customer adapter is needed. Never run setup, migrate or restore against the primary workspace to reproduce this candidate. For an uncertain purchase, keep its reference and reconcile; do not resubmit to discover the outcome. Refresh history and reopen existing details after another actor changes state. Recovered rows can leave the unknown filter.
+Use the loopback URL and generated synthetic password printed by setup. Keep the launcher open; Ctrl+C stops its owned API/worker. No paid model key or customer adapter is needed. The setup script/dependencies are unchanged from the earlier isolated setup drill at 389e63a; this increment has fresh CI installs/builds, local production build/UI/TLS/encrypted-copy checks, not another fresh local clone/setup campaign.
 
-## Release decision and evidence
+## Release decision
 
-Default rebuilt receipt `sha256:7ca8abcd79c6d7b9cba810f29f420a8ffcebcec3acdc002823bccca1d684c9b7`; experimental `sha256:d12aadbcc075a41fa5ecbc6fb97b69aa80467f5eb63506bcb32b46f399c00108`. Both remain HOLD. Full config/image/manifest identities and fresh scans belong to hosted checkout `884b3dbebdeb04e1bdc944e72845c0a64cc05cc3`, whose tree matches this assessed source. Critical-only CI success is not adoption or risk acceptance. Artifacts contain reports/SBOMs, not a published reconstructable image release.
+- **default** build receipt **sha256:93e1f2cfb9389244341a4957f06f6c4454fc05a6390b09b661f8bcb6b9da8d20**; 59 High, 14 Low, 68 Medium, 55 Negligible, 6 Unknown. Scan 2026-12-17T05:38:28.360913321Z. **HOLD; all findings OPEN.**
+- **experimental** build receipt **sha256:54dfa4e2c83c483858e3a372ef60d41c6daccec7d2c0cf96134dcedf6242436f**; 6 Low, 190 Medium. Scan 2026-12-17T05:40:25.87557425Z. **HOLD; all findings OPEN.**
 
-Maintainer preservation/scope review of [draft app PR #120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) and [security PR #2](https://github.com/shah-hussain-bangash/ai-security-governance/pull/2) is next; recommend conditional supersession of PR #115/116/118/119 after that review, without merging the older stack first. None merged, closed, retargeted or assigned.
+Full image identities, scanner/database versions/dates and native-build limitations are in the current packet. Earlier scans are not carried forward as new-source proof.
 
-Both image adoption holds; supported vendor/native remediation and provenance review; independent semantic/English–Arabic review pending by user decision; human/AT accessibility; representative contention/capacity and recovery objectives; key custody/off-host recovery; authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending. No merge, primary schema upgrade, paid resource or deployment is authorized. Primary workspace/state/settings/credentials/services remain preserved. Testing stays archived with its NEXUS-only proposal in app docs; Cloud/MLOps and System Design drafts remain local. Synthetic local/hosted evidence is not production acceptance.
+All 14 release gates remain unaccepted with no reviewers/signoffs. Both image adoption decisions remain HOLD and all findings OPEN. Independent English–Arabic/reference/answer review remains PENDING BY USER DECISION; no reviewer is appointed or contacted. Human/AT accessibility, independent security/native provenance, representative capacity/fairness/recovery objectives, key custody/off-host recovery and separately authorized customer/real-IdP/managed-secret/cloud/production acceptance remain pending. No merge, primary upgrade, paid resource or deployment. Testing stays archived with its NEXUS-only proposal in app docs; Cloud/MLOps and System Design drafts stay local. Synthetic local/hosted evidence is not production acceptance.
 
-[Offline current-packet check](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/verify.py) · [Original b1446b7 review entry](https://github.com/shah-hussain-bangash/ai-security-governance/blob/29da6666b655f02b27859f4988be5140915f4c8d/projects/nexus-ai-control/evidence/review-entrypoints-b1446b7-2026-12-16/README.md). Historical checks retain their source/date; they are not substituted proof for this revision.
+Next: maintainer preservation/scope review of [draft app PR #120](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/120) with [security PR #2](https://github.com/shah-hussain-bangash/ai-security-governance/pull/2),then conditional supersession of #115/#116/#118/#119. No closure, retarget, assignment, approval or merge is performed here.

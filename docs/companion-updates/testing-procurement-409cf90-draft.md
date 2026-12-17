@@ -1,3 +1,13 @@
+# Current NEXUS-only testing companion proposal
+
+Assessed product **7309990cb39bea01586ea3fa5651871504814d56**, tree **fadf8fcc7ac5d3411619328f1faee2bf5fbbb0b9**, schema **12** / console **0.16.2**. [Current source-bound packet](https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md) · [Fresh CI/images](https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json) · [Source/dependency/component bindings](https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/source/binding.json). Later documentation revisions preserve the eight product subtrees and 14 selected inputs; they are not another build or scan.
+
+The testing repository remains archived; this proposal stays in application documentation. Current source has 4 forced-colour, 14 keyboard and 9 receiver/recovery local passes plus fresh complete hosted CI/image evidence. The historical opacity baseline retains 2 failures and the superseded CI browser setup retains 4 failures; neither is rewritten as a pass. [Current acceptance record](../acceptance/FORCED_COLOUR_DIALOG_2026_12_17.md). No unarchive/push, unrelated draft publication or testing/security acceptance is performed.
+
+---
+
+## Historical proposal at its prior source
+
 # NEXUS testing update — proposal while repository stays archived
 
 Assessed product **389e63ae15800f92ec19ced5c36a725ebc5514cb**, schema **12** / console **0.16.2**. [Current source-bound evidence](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/README.md) · [CI/images](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/ci-completion.json) · [Source/dependency bindings](https://github.com/shah-hussain-bangash/ai-security-governance/blob/bcfe2ef0d89e34b3ef0b9f251c221181abf0a782/projects/nexus-ai-control/evidence/dispatch-envelope-389e63a-2026-12-16/source/binding.json). Documentation publication revisions can differ; all eight product subtrees and selected build inputs must match this assessed source.

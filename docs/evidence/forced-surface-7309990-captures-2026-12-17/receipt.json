@@ -1,0 +1,240 @@
+{
+  "application_source": "7309990cb39bea01586ea3fa5651871504814d56",
+  "production_assets_sha256": {
+    "index.html": "796baa457b222c109f4e0291ec7ccece85369bc8c489e379dc40e69720db9a46",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-Dwp43U8P.js": "7bd31ad29ca08ac25ab0280f587fdafa836e11cea4163c3577a94b220865efcf",
+    "assets/EnvironmentSetupPanel-DKqZc3k_.js": "48aa577bb945b867394a3cda0de1a124a09414d54d883a50f9e4f374e55a7290",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-B1I3jQUA.css": "57281a193269f42b2ddc50122c119752626a092e0518e2b5278a5e4d94d8ae3d",
+    "assets/index-CFqvvNTU.js": "bc934b2f676b0bdb62aaec94999860a0d6c0ba4858f784b8b67e34dac31f70ce",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-RVULaz1Z.js": "489adc95250a874fe9d39255e8c139543411ae161f04f3775d40c86ba8905be1",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-CgHE7vlh.js": "8820cba47584ccb6009db47be17241d56fd8ddf8a1725fed42381efc5cc3de42",
+    "assets/RetrievalQuality-DsArsu8I.js": "e02a24b6ef75270fde82e0bc568e6c448699a1cc7dbb921128dfd843149c8a16",
+    "assets/RuntimeOperations-CD8jKwZA.js": "47270223d18f92a0e95be7cca4a9b57751cc600c693c1d56ed32959fb4140f8e"
+  },
+  "selected": [
+    {
+      "name": "keyboard-route-320-light-business-review.png",
+      "sha256": "a0c02407f1da2555f7c7fd9d4d34a7036e1c03081e84aa6d761fd65e0f47986c",
+      "width": 320,
+      "height": 800,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-operator-320-light-unknown.png",
+      "sha256": "b5fb4c97e58f0350a4f720c9a65b6fd0d5c7534d382ec88c8fa707f618c5a05f",
+      "width": 320,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-operator-320-light-recovered.png",
+      "sha256": "2fc0b53549982ebd4463d7962cc544bcaede476fab22b980dc8f6d6a0c03f9b7",
+      "width": 320,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "forced-motion-320-light-close.png",
+      "sha256": "b5b6305b7008fee016ef59eb6102c3d4671bed699dfdf0af63e0544515bd85fa",
+      "width": 320,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "forced-motion-320-light-cancel.png",
+      "sha256": "cc828c8b95c3aaee0d9fe7ff9249024c2b73f2317bbf58eee4c54ec08d625c92",
+      "width": 320,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-route-320-dark-business-review.png",
+      "sha256": "0f6d7bea3083823598f3dab8a3764457b8c8901bb7e5d0740e0ceb1382eb8433",
+      "width": 320,
+      "height": 800,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-operator-320-dark-unknown.png",
+      "sha256": "52fcd20916aef716fbe9f4f7442f42e0486fc6af284eb67a16b8a70452a0525a",
+      "width": 320,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-operator-320-dark-recovered.png",
+      "sha256": "f422d0ad1f516f36ebaa6900af011af31ab8e022e31731a68b5fc2e8433d32a0",
+      "width": 320,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "forced-motion-320-dark-close.png",
+      "sha256": "fd50eb42e7b1448cd37e475b99e27ae6f7a7ace8449abad65e6d1e5f7cb5a2ac",
+      "width": 320,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "forced-motion-320-dark-cancel.png",
+      "sha256": "513ccfbc3406972530808e32935a72c3d724c471c26fb19541594f2f901a1743",
+      "width": 320,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-route-1440-light-business-review.png",
+      "sha256": "c24617cebad724d5b2bf011253b8a99a3721de7666710f7f5bb3fbbb9b71d606",
+      "width": 1440,
+      "height": 800,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-operator-1440-light-unknown.png",
+      "sha256": "f411e6c486f2ea8520608b46e1aa817749ff039b9337e118357c7390f2dda7a5",
+      "width": 1440,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-operator-1440-light-recovered.png",
+      "sha256": "c0dbfbdb2503aac58f0ff9dd3061003338a55232bd164b70a327e4607705436d",
+      "width": 1440,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "forced-motion-1440-light-close.png",
+      "sha256": "a98cd16d4e2fda361d445e0952d79616feb7ea61e90de21dc7c8faa2a70d35d2",
+      "width": 1440,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "forced-motion-1440-light-cancel.png",
+      "sha256": "b6ca08b7a94175621b05f2de90122848f828113f3a6236103ebae37418cd2648",
+      "width": 1440,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-route-1440-dark-business-review.png",
+      "sha256": "fdb0c6ef3e15166603638fcd56330d386ef0e8f3e3f3351333dee169b8a8c368",
+      "width": 1440,
+      "height": 800,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-operator-1440-dark-unknown.png",
+      "sha256": "e84082610833bd1ec5ecdb1af1fc53dd971d53b6029013765f4fde9bac8bbd78",
+      "width": 1440,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "keyboard-operator-1440-dark-recovered.png",
+      "sha256": "a5aadc7e7350edf142236e4f759f940a4cc8c3ff7ce57b7cea8f68c45380313c",
+      "width": 1440,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "forced-motion-1440-dark-close.png",
+      "sha256": "83bd1a456d74e5c3155da21081f2a8922dcbe4b908f87215e2a62b55c87b1012",
+      "width": 1440,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    },
+    {
+      "name": "forced-motion-1440-dark-cancel.png",
+      "sha256": "a486a4efdb278ff958f903618c28298fc5bfb827502ad15274be9da25311146a",
+      "width": 1440,
+      "height": 1000,
+      "visually_inspected": true,
+      "scope": "Fresh final-source synthetic screenshot,raw bytes,no editing;bounded viewport/scroll position. Assistant inspection,not independent human/accessibility acceptance."
+    }
+  ],
+  "other_normal_capture_hashes": {
+    "keyboard-route-1440-dark-create.png": "10ac3b159f2038f1eda78aa98d9dc351e962440f8da97ab8dbd92b15df8f97bf",
+    "keyboard-route-1440-dark-final.png": "88e676b6e6e916c45bfec0c482f2f678f58c31d29350967387d12b6d0bfe795d",
+    "keyboard-route-1440-dark-native-slot-0.png": "42e19244ae3518febb87777b9859beef813938e663cededa4698635d2c33ce49",
+    "keyboard-route-1440-dark-native-slot-2.png": "6c45d4405ad2d909c1854d763a7801a9f5f75ff5f83876ee9ad0012a650bc1d5",
+    "keyboard-route-1440-dark-native-slot-4.png": "0715393ee491c5f6623235bce90092878e613b0c1c867f1f1e7efa68cd1a3bb6",
+    "keyboard-route-1440-dark-workflow-review.png": "6d044c51f7f9c5f55f064881516d268c160b22b738a79b31ede26cacb94a7a1b",
+    "keyboard-route-1440-dark-workflow-wait.png": "57b21b0013d0f6605cc8887597138140b7cf5f754d616a81d59dddd022c2f6ee",
+    "keyboard-route-1440-light-create.png": "1414af7b7b64840c36c8284927bbe25f799f03bffaf46419e91846577261a6f2",
+    "keyboard-route-1440-light-final.png": "e17c4e38525386d9c435869c42dba70826a053ca72fa3e609014701ab8cda5bc",
+    "keyboard-route-1440-light-native-slot-0.png": "729e67d6711c2002a1965ec818f998bcce6dcaba03facc2169c3cd17e1bf44ac",
+    "keyboard-route-1440-light-native-slot-2.png": "c647d77948c860b2b62fbe5244bfba890f1c0963be5e7d5bb6e1ffc4844c5602",
+    "keyboard-route-1440-light-native-slot-4.png": "84d3683206ed398284f809e207ad78825458674d91fb1e297150437d7ea4e9f6",
+    "keyboard-route-1440-light-workflow-review.png": "574fad883e5e8e45fa696588e62fafeeed95f90ffb55897a3bd60b50138efd3e",
+    "keyboard-route-1440-light-workflow-wait.png": "484d27a7f14c975f34952c0a774f4f95f88edaabec27700002dff00987e95e15",
+    "keyboard-route-320-dark-create.png": "42ad01e529dca0560dec0dc864dafd00b2c5077f9e2c93daf3b63103771f6a5f",
+    "keyboard-route-320-dark-final.png": "e67be4dfa7929d2f0b8c50762c3c4b17a37893d872b2437881c851dd0a20f53b",
+    "keyboard-route-320-dark-native-slot-0.png": "4d8e56569eadf7163901d6c33c5de82d122eac24e44abbcd8a58d7e5159b1c30",
+    "keyboard-route-320-dark-native-slot-2.png": "0812fb2d22aa9d690367deef4f600073f03cfccd74b0886831224117b4e20741",
+    "keyboard-route-320-dark-native-slot-4.png": "302156ef2f380cf6f9058fda1455cdcb87ca054b87ffb2c549beb71cb24640e9",
+    "keyboard-route-320-dark-workflow-review.png": "2077c2899b75f907d020924688f42ff7ec265ddff1055579d700c426d07b0357",
+    "keyboard-route-320-dark-workflow-wait.png": "392944779a4eea75d2be36eeebc2310a2a1f5898e751db5519b5f342e17215b9",
+    "keyboard-route-320-light-create.png": "b5f8501a627c7594052caec5b21a52035c5ac080ccaa522236c6f180ca3a4955",
+    "keyboard-route-320-light-final.png": "fc3b7a0652b66eeb655555467dd6894fa4ff8fc236d585188eaa66c180f69b80",
+    "keyboard-route-320-light-native-slot-0.png": "0feeb8f3faaeeb9c79e2f818fa1a68b978747103219963fe5b4a22b519ec55b3",
+    "keyboard-route-320-light-native-slot-2.png": "8e3ba3cbf94d57967610b88b615128bebfaabc3b88ddb8ad29522e6ecb763feb",
+    "keyboard-route-320-light-native-slot-4.png": "84d933ae0d832673be255415ea00571edde74277491d4f25f5b98e342df66d39",
+    "keyboard-route-320-light-workflow-review.png": "62393566800c029c66d32ff47ab3364516bdbf6631e4636a847707b98e83e507",
+    "keyboard-route-320-light-workflow-wait.png": "6d5d737f3df0e5e15b95d498eb3358a0451ec181eb3cbb11646f1d74394d2ebb",
+    "keyboard-stop-cancel_pending-320-dark-cancel-review-0.png": "4bfb83338bafc27c8305f15f073d260b800dd81c02390ac73c3891ca323d124a",
+    "keyboard-stop-cancel_pending-320-dark-create.png": "7eac4a59e5c3e0dfa64b6e042cc41d7226596e46206c458bb044f046b93a9a59",
+    "keyboard-stop-cancel_pending-320-dark-final.png": "bc68ef55ac696b61d54a1ef7cdc115a6ce3e00f0453a313f2bcb96f3cd0ab0f9",
+    "keyboard-stop-cancel_pending-320-dark-workflow-review.png": "fd51af2ee11a264e3ae5c58747243de751d7ce841c03ea4e56770da45e7877e5",
+    "keyboard-stop-cancel_pending-320-dark-workflow-wait.png": "6c186c8dcf93aa2380306c0f1041fce5975edb34fd95b274acb7dbedce229024",
+    "keyboard-stop-cancel_pending-320-light-cancel-review-0.png": "7dc0fcfd56e761d652be658dbd00e0a8434027f3495522133adb4767a1854fd9",
+    "keyboard-stop-cancel_pending-320-light-create.png": "6a0e32c6c3814b10f384646660022ccdc6a2b21300779b592448425943d7b680",
+    "keyboard-stop-cancel_pending-320-light-final.png": "9e6e703bfc2743edad4c5af80c0fdb4db34f9ee9b5afce0f5545d11b5763a3af",
+    "keyboard-stop-cancel_pending-320-light-workflow-review.png": "64a4bec0339419df366710956b09502e39c6e06c09d5abb053a45b0edafb5bff",
+    "keyboard-stop-cancel_pending-320-light-workflow-wait.png": "de875d475dcbc48c9de69a94017d863b95d78725ed4743dfb44a929647101258",
+    "keyboard-stop-reject_purchase-320-dark-business-review.png": "41924a3dba054ea480b099e5f0637efe2d42117342f8affe44326d11e879255c",
+    "keyboard-stop-reject_purchase-320-dark-create.png": "53ae83df94df77cdc5b5cecaad2dd09728466f6a43bce7ec38214f54f3369e25",
+    "keyboard-stop-reject_purchase-320-dark-final.png": "e3274288a89f7fa6fd13e52222a342eb81d9e08a634db11f8fe20660ac1e792a",
+    "keyboard-stop-reject_purchase-320-dark-workflow-review.png": "c7d62b8e552892ec37f37100c70510991fc64e29374e16c6f0fe6fdc4950dcf5",
+    "keyboard-stop-reject_purchase-320-dark-workflow-wait.png": "1052a50fade5a68a86109f35b3c4ca0619b3d2a8984ae60f154957b9ad233616",
+    "keyboard-stop-reject_purchase-320-light-business-review.png": "dfd5b64847414d2101c5651a7ba1f7b7483c6f60660720e06c421bc39162d4cd",
+    "keyboard-stop-reject_purchase-320-light-create.png": "6a0e32c6c3814b10f384646660022ccdc6a2b21300779b592448425943d7b680",
+    "keyboard-stop-reject_purchase-320-light-final.png": "a3d08d39893c342dc6e7b65ac7f392ffc317d9d8e5fed65c5f1319cb1b6a6fc4",
+    "keyboard-stop-reject_purchase-320-light-workflow-review.png": "64a4bec0339419df366710956b09502e39c6e06c09d5abb053a45b0edafb5bff",
+    "keyboard-stop-reject_purchase-320-light-workflow-wait.png": "de875d475dcbc48c9de69a94017d863b95d78725ed4743dfb44a929647101258",
+    "keyboard-stop-reject_workflow-320-dark-create.png": "864169c77112e7bd4a8e4b410b6d4915aed8b3f1cec11144c2d47703e9e41ccf",
+    "keyboard-stop-reject_workflow-320-dark-final.png": "32106876786ce46c81a6866fedbf0d6f80715158945ee292ad751f292d6800ef",
+    "keyboard-stop-reject_workflow-320-dark-workflow-review.png": "ddcd4c0163818fcdf8c27f717278c6c5f5c1928beaf34332db6a66dfa8ff1d0a",
+    "keyboard-stop-reject_workflow-320-dark-workflow-wait.png": "1052a50fade5a68a86109f35b3c4ca0619b3d2a8984ae60f154957b9ad233616",
+    "keyboard-stop-reject_workflow-320-light-create.png": "6a0e32c6c3814b10f384646660022ccdc6a2b21300779b592448425943d7b680",
+    "keyboard-stop-reject_workflow-320-light-final.png": "a618d501f0d9e7281c7cea358ad13c1aad3d70de51990edd3c240548da05225a",
+    "keyboard-stop-reject_workflow-320-light-workflow-review.png": "f0a2c6d0ef06f50380697ee5ece13311e60aa73a465a82e955c6a7fd5a6bf071",
+    "keyboard-stop-reject_workflow-320-light-workflow-wait.png": "de875d475dcbc48c9de69a94017d863b95d78725ed4743dfb44a929647101258"
+  },
+  "other_scope": "Other captures have hashes only;no visual-inspection claim. Selected frames do not display the complete payload/audit timeline. Forced colours use one browser-emulated palette with light/dark app appearance,not every user palette or native Windows setting."
+}

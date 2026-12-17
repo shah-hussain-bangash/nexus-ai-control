@@ -1,3 +1,7 @@
+> **Historical 389e63a review snapshot.** Use the [current 7309990 review guide](PROCUREMENT_REVIEW_7309990_2026_12_17.md). The original inventory and strict checker below require their matching older checkout; no result is relabeled for the changed frontend.
+
+---
+
 # Procurement candidate: maintainer review map
 
 Assessed product **389e63ae15800f92ec19ced5c36a725ebc5514cb**, full tree **92046d8ebc0c2a4ab247454fb777a88875e1864f**, schema **12** / console **0.16.2**. The comparison base is pinned main **1497dbc58aa9e571400b753679ba149e14e9ec54**; it is not a moving branch reference. This is a navigation/static scope audit, not semantic signoff, a new test/build/scan/model run or merge authorization.
