@@ -64,3 +64,7 @@ Run the [procurement recovery demo](PROCUREMENT_RECOVERY_DEMO.md) to exercise a 
 ## Current tool contract at dispatch
 
 The worker now [revalidates the scoped registry tool](DISPATCH_TOOL_CONTRACT.md) before connector I/O. Changed status, version, kind or request/registry identity blocks dispatch with an audit event. Existing grant, policy, payload and independent approval checks still apply. This source change adds no customer acceptance or production sign-off.
+
+## Current reviewer access at dispatch
+
+Approval-required work now [rechecks its independent reviewer's current access](DISPATCH_REVIEWER_ACCESS.md), including active account, approval permission, environment membership and approval/request identity binding. Revocation before the dispatch cutoff blocks execution with an audit event and no connector call. Policy-allowed requests retain their existing approval requirements.

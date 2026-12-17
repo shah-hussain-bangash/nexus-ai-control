@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
-from nexus.dispatch_contract import tool_contract_current
+from nexus.dispatch_contract import tool_contract_current, approval_reviewer_current
 
 
 class DispatchContractTests(unittest.TestCase):
@@ -57,6 +57,51 @@ class DispatchContractTests(unittest.TestCase):
     def test_unknown_matching_version_still_requires_supported_contract(self):
         self.tool.version = '2.0'
         self.envelope['tool_version'] = '2.0'
+        self.assertFalse(self.allowed())
+
+
+class ReviewerContractTests(unittest.TestCase):
+    def setUp(self):
+        self.action = SimpleNamespace(id='action-1', org_id='workspace-1', env='staging',
+                                      requester_id='requester-1', policy_version=1, payload_hash='hash-1')
+        self.approval = SimpleNamespace(action_id='action-1', org_id='workspace-1', env='staging',
+                                        requester_id='requester-1', approver_id='reviewer-1',
+                                        policy_version=1, payload_hash='hash-1')
+        self.reviewer = SimpleNamespace(id='reviewer-1', org_id='workspace-1', active=1)
+
+    def allowed(self, can_approve=True, has_access=True):
+        return approval_reviewer_current(self.approval, self.action, self.reviewer,
+                                         can_approve=can_approve, has_access=has_access)
+
+    def test_independent_active_authorized_reviewer_matches(self):
+        self.assertTrue(self.allowed())
+
+    def test_revoked_authority_membership_or_account_blocks(self):
+        self.assertFalse(self.allowed(can_approve=False))
+        self.assertFalse(self.allowed(has_access=False))
+        self.reviewer.active = 0
+        self.assertFalse(self.allowed())
+
+    def test_changed_approval_identity_binding_blocks(self):
+        for field in ['action_id', 'org_id', 'env', 'requester_id', 'approver_id',
+                      'policy_version', 'payload_hash']:
+            original = getattr(self.approval, field)
+            setattr(self.approval, field, 'changed')
+            self.assertFalse(self.allowed(), field)
+            setattr(self.approval, field, original)
+
+    def test_self_review_or_wrong_workspace_blocks(self):
+        self.reviewer.id = self.action.requester_id
+        self.approval.approver_id = self.action.requester_id
+        self.assertFalse(self.allowed())
+        self.reviewer.id = self.approval.approver_id = 'reviewer-1'
+        self.reviewer.org_id = 'other'
+        self.assertFalse(self.allowed())
+
+    def test_absent_reviewer_or_approval_blocks(self):
+        self.reviewer = None
+        self.assertFalse(self.allowed())
+        self.approval = None
         self.assertFalse(self.allowed())
 
 

@@ -128,6 +128,7 @@ The [local pilot runbook](docs/LOCAL_PILOT_ACCEPTANCE.md) has the repeatable che
 <details>
 <summary>Implementation guides and verification references</summary>
 
+- [Current reviewer access revalidation at dispatch](docs/DISPATCH_REVIEWER_ACCESS.md)
 - [Current tool contract revalidation at dispatch](docs/DISPATCH_TOOL_CONTRACT.md)
 - [Implemented source and verification](docs/IMPLEMENTATION_REPORT.md)
 - [Durable run evidence snapshots](docs/DURABLE_RUN_EVIDENCE.md)
