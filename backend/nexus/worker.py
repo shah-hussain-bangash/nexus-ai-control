@@ -8,7 +8,7 @@ from .mock_connector import UncertainOutcome
 from .business_connector import business_connector, connector_identity
 from .service import active_policy, canonical, audit, verify
 from .security import digest, PERMISSIONS
-from .dispatch_contract import tool_contract_current
+from .dispatch_contract import tool_contract_current, approval_reviewer_current
 from .runtime_context import environment_user_allowed
 from .durable import run_flow_once
 from .ingestion import run_ingestion_once
@@ -59,6 +59,16 @@ def run_once(factory, settings, connector):
                  policy.version == candidate.policy_version and candidate.envelope.get('destination')==connector_identity(settings) and digest(canonical(candidate.envelope)) == candidate.payload_hash)
         if candidate.decision == 'require_approval':
             valid = valid and approval and approval.status == 'approved' and approval.expires > now() and approval.payload_hash == candidate.payload_hash
+            if valid:
+                reviewer = db.scalar(select(User).where(User.id == approval.approver_id,
+                                     User.org_id == candidate.org_id).with_for_update())
+                if not approval_reviewer_current(approval, candidate, reviewer,
+                        can_approve=bool(reviewer and 'approve' in PERMISSIONS.get(reviewer.role,set())),
+                        has_access=bool(reviewer and environment_user_allowed(db,reviewer.id,
+                            candidate.org_id,candidate.env,allow_non_staging=settings.mode=='local'))):
+                    candidate.status='blocked';candidate.reason='DISPATCH_REVIEWER_ACCESS_CHANGED';candidate.updated=now()
+                    audit(db,candidate.org_id,'worker','execution.blocked',candidate)
+                    return True
         if not valid:
             candidate.status = 'blocked'; candidate.reason = 'DISPATCH_AUTHORIZATION_CHANGED'
             audit(db, candidate.org_id, 'worker', 'execution.blocked', candidate)
