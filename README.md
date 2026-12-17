@@ -58,7 +58,7 @@ The last six actual local-model calls/36 controls and separate canned fixtures w
 
 Use the [guarded disposable setup guide](docs/LOCAL_PILOT_ACCEPTANCE.md#guarded-disposable-rehearsal) for the pinned product revision. It uses a new directory, child-process settings, private local caches and an available loopback port. Keep generated credentials private and use a dedicated demo browser profile. [Five-minute evidence tour and optional manual rehearsal](docs/PORTFOLIO_DEMO.md) cover request, independent review, execution and uncertainty recovery.
 
-The recorded current-source local-clone setup completed eight stages; it is distinct from the new guarded command's syntax/existing-destination checks. Neither is a GitHub network-clone acceptance claim or primary environment upgrade. No paid model key or customer adapter is required for the synthetic walkthrough.
+The [exact guarded recipe](https://github.com/shah-hussain-bangash/ai-security-governance/blob/adfd1fb02990257d96e74999a74627d309296ae9/projects/nexus-ai-control/evidence/github-recipe-7309990-2026-12-17/README.md) completed a fresh GitHub clone, setup/build, schema-12 launch, independently approved API purchase and owned shutdown in 132.579s. It recorded one stored synthetic result/call, six exited process handles, pip consistency and 14 matching rebuilt assets. The prior eight-stage local-clone record and separate browser rehearsal retain their own scopes; this is not one manual fresh-setup-plus-UI acceptance run. No paid model key or customer adapter is required for the synthetic walkthrough.
 
 ## Release decision
 
