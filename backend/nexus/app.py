@@ -22,7 +22,7 @@ from .db import (database, User, SessionRecord, Agent, Tool, Grant, Policy, Acti
 from .schemas import SupplierArguments, PurchaseArguments, Login, AgentInput, Reason, GrantInput, ConsoleAction, ActionInput, ApprovalDecision, PolicyInput
 from .security import (session_user, issue_session, password_valid, digest, fail, permit,
                        workload_token, authenticate_agent, PERMISSIONS, get_session_context, public_session_context)
-from .service import scoped, submit_action, active_policy, decide, audit, verify
+from .service import scoped, submit_action, active_policy, decide, audit, verify, canonical
 from .policy import evaluate
 from .runtime_context import CURRENT_ENVIRONMENT, runtime_environment, switching_enabled
 from .mock_connector import UncertainOutcome
@@ -292,6 +292,8 @@ def create_app(settings=None):
         with factory.begin() as db:
             u = human(request, db, True, 'operate'); a = scoped(db, Action, id, u.org_id)
             if a.status != 'outcome_unknown': fail(409, 'NOT_UNKNOWN', 'Only unknown outcomes can be reconciled.')
+            if not isinstance(a.envelope, dict) or digest(canonical(a.envelope)) != a.payload_hash:
+                fail(409, 'PAYLOAD_CHANGED', 'Stored request fingerprint does not match. Preserve the unknown outcome and investigate; do not repeat the purchase.')
             if a.envelope.get('destination')!=connector_identity(settings):fail(409,'DESTINATION_CHANGED','Restore the reviewed adapter binding before reconciling this operation.')
             try:result = app.state.connector.lookup(a.id,a.envelope)
             except UncertainOutcome:fail(503,'RECONCILIATION_UNAVAILABLE','Authoritative business lookup is unavailable. The outcome remains unknown.')
