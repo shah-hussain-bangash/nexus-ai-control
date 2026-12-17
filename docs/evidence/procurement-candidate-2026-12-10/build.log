@@ -1,0 +1,5 @@
+
+> nexus-control-console@0.16.2 build
+> tsc -b && vite build --configLoader runner
+
+error TS5033: Could not write file 'C:/Users/Gaming PC i9 3080/Documents/Codex/2026-12-07/ne/outputs/nexus-procurement-candidate/frontend/tsconfig.tsbuildinfo': ENOSPC: no space left on device, write.

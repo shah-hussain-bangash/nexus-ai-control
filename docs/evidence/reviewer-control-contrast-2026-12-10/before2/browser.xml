@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="4" time="14.524" timestamp="2026-12-10T17:00:39.215533+04:00" hostname="LOCAL_TEST_HOST"><properties><property name="approval_controls.light.1440" value="[{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(255, 255, 255)', 'ratio': 1.5776491149883565}, {'label': 'Decision note', 'color': 'rgb(23, 56, 83)', 'background': 'rgb(12, 41, 75)', 'ratio': 1.2039865960502047}]" /><property name="approval_controls.dark.1440" value="[{'label': 'Full request references', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Decision note', 'color': 'rgb(217, 236, 255)', 'background': 'rgb(12, 41, 75)', 'ratio': 12.125230060860819}]" /><property name="approval_controls.light.390" value="[{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(255, 255, 255)', 'ratio': 1.5776491149883565}, {'label': 'Decision note', 'color': 'rgb(23, 56, 83)', 'background': 'rgb(12, 41, 75)', 'ratio': 1.2039865960502047}]" /><property name="approval_controls.dark.390" value="[{'label': 'Full request references', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Decision note', 'color': 'rgb(217, 236, 255)', 'background': 'rgb(12, 41, 75)', 'ratio': 12.125230060860819}]" /></properties><testcase classname="browser_tests.test_approval_control_contrast" name="test_reviewer_decision_label_and_disclosures_have_text_contrast[1440-light]" time="3.455"><failure message="AssertionError: [{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.0168..., {'label': 'Decision note', 'color': 'rgb(23, 56, 83)', 'background': 'rgb(12, 41, 75)', 'ratio': 1.2039865960502047}]&#10;assert 1.2039865960502047 &gt;= 4.5&#10; +  where 1.2039865960502047 = min(&lt;generator object test_reviewer_decision_label_and_disclosures_have_text_contrast.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002C14AB4F030&gt;)">workspace = &lt;disposable browser workspace; credentials redacted&gt;
+appearance = 'light', width = 1440
+record_testsuite_property = &lt;bound method LogXML.add_global_property of &lt;_pytest.junitxml.LogXML object at 0x000002C143EF4C20&gt;&gt;
+
+    @pytest.mark.parametrize('appearance', ['light', 'dark'])
+    @pytest.mark.parametrize('width', [1440, 390])
+    def test_reviewer_decision_label_and_disclosures_have_text_contrast(workspace, appearance, width, record_testsuite_property):
+        origin, password, ledger, stop_worker, _ = workspace
+        stop_worker()
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+            owner = browser.new_page()
+            sign_in(owner, origin, 'owner@nexus.local', password)
+            owner.get_by_role('button', name='Run governed action', exact=True).click()
+            owner.locator('select[name="tool"]').select_option(label='Purchase requests')
+            owner.locator('input[name="amount"]').fill('12500.00')
+            owner.locator('input[name="purpose"]').fill('Synthetic reviewer contrast check')
+            with owner.expect_response(lambda response: response.url.endswith('/v1/console/actions') and response.request.method == 'POST') as submitted:
+                owner.get_by_role('button', name='Submit for policy evaluation', exact=True).click()
+            assert submitted.value.status == 202 and submitted.value.json()['status'] == 'awaiting_approval'
+            reviewer = browser.new_page(viewport={'width': 1440, 'height': 1000})
+            reviewer.add_init_script(f"localStorage.setItem('nexus.appearance', '{appearance}')")
+            sign_in(reviewer, origin, 'reviewer@nexus.local', password)
+            reviewer.get_by_role('link', name=re.compile(r'^Human approvals(?:\s*\d+)?$')).click()
+            reviewer.get_by_role('button', name='Review request', exact=True).click()
+            reviewer.set_viewport_size({'width': width, 'height': 1000})
+            expect(reviewer.get_by_role('textbox', name='Decision note', exact=True)).to_be_enabled()
+            metrics = reviewer.locator('.review-layout').evaluate(r'''layout =&gt; {
+              const channels = color =&gt; color.match(/[\d.]+/g).map(Number);
+              const luminance = color =&gt; {
+                const rgb = channels(color).slice(0, 3).map(v =&gt; v / 255);
+                const linear = rgb.map(v =&gt; v &lt;= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+                return linear[0] * .2126 + linear[1] * .7152 + linear[2] * .0722;
+              };
+              return [...layout.querySelectorAll('.review-controls .field &gt; span, section:first-child &gt; details &gt; summary')].map(el =&gt; {
+                let parent = el, background;
+                while (parent) {
+                  const color = getComputedStyle(parent).backgroundColor;
+                  const values = channels(color);
+                  if (values.length === 3 || values[3] === 1) { background = color; break; }
+                  if (values[3] !== 0) throw Error('Translucent background needs explicit compositing');
+                  parent = parent.parentElement;
+                }
+                if (!background) throw Error('No opaque rendered background');
+                const color = getComputedStyle(el).color;
+                const fg = luminance(color), bg = luminance(background);
+                return {label: el.textContent.trim(), color, background, ratio: (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05)};
+              });
+            }''')
+            assert {m['label'] for m in metrics} == {'Decision note', 'Full request references', 'Inspect canonical action'}
+            record_testsuite_property(f'approval_controls.{appearance}.{width}', str(metrics))
+            capture_evidence(reviewer, f'approval-controls-{appearance}-{width}.png')
+&gt;           assert min(m['ratio'] for m in metrics) &gt;= 4.5, metrics
+E           AssertionError: [{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.0168..., {'label': 'Decision note', 'color': 'rgb(23, 56, 83)', 'background': 'rgb(12, 41, 75)', 'ratio': 1.2039865960502047}]
+E           assert 1.2039865960502047 &gt;= 4.5
+E            +  where 1.2039865960502047 = min(&lt;generator object test_reviewer_decision_label_and_disclosures_have_text_contrast.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002C14AB4F030&gt;)
+
+browser_tests\test_approval_control_contrast.py:57: AssertionError</failure></testcase><testcase classname="browser_tests.test_approval_control_contrast" name="test_reviewer_decision_label_and_disclosures_have_text_contrast[1440-dark]" time="3.418" /><testcase classname="browser_tests.test_approval_control_contrast" name="test_reviewer_decision_label_and_disclosures_have_text_contrast[390-light]" time="3.322"><failure message="AssertionError: [{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.0168..., {'label': 'Decision note', 'color': 'rgb(23, 56, 83)', 'background': 'rgb(12, 41, 75)', 'ratio': 1.2039865960502047}]&#10;assert 1.2039865960502047 &gt;= 4.5&#10; +  where 1.2039865960502047 = min(&lt;generator object test_reviewer_decision_label_and_disclosures_have_text_contrast.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002C14B849BE0&gt;)">workspace = &lt;disposable browser workspace; credentials redacted&gt;
+appearance = 'light', width = 390
+record_testsuite_property = &lt;bound method LogXML.add_global_property of &lt;_pytest.junitxml.LogXML object at 0x000002C143EF4C20&gt;&gt;
+
+    @pytest.mark.parametrize('appearance', ['light', 'dark'])
+    @pytest.mark.parametrize('width', [1440, 390])
+    def test_reviewer_decision_label_and_disclosures_have_text_contrast(workspace, appearance, width, record_testsuite_property):
+        origin, password, ledger, stop_worker, _ = workspace
+        stop_worker()
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+            owner = browser.new_page()
+            sign_in(owner, origin, 'owner@nexus.local', password)
+            owner.get_by_role('button', name='Run governed action', exact=True).click()
+            owner.locator('select[name="tool"]').select_option(label='Purchase requests')
+            owner.locator('input[name="amount"]').fill('12500.00')
+            owner.locator('input[name="purpose"]').fill('Synthetic reviewer contrast check')
+            with owner.expect_response(lambda response: response.url.endswith('/v1/console/actions') and response.request.method == 'POST') as submitted:
+                owner.get_by_role('button', name='Submit for policy evaluation', exact=True).click()
+            assert submitted.value.status == 202 and submitted.value.json()['status'] == 'awaiting_approval'
+            reviewer = browser.new_page(viewport={'width': 1440, 'height': 1000})
+            reviewer.add_init_script(f"localStorage.setItem('nexus.appearance', '{appearance}')")
+            sign_in(reviewer, origin, 'reviewer@nexus.local', password)
+            reviewer.get_by_role('link', name=re.compile(r'^Human approvals(?:\s*\d+)?$')).click()
+            reviewer.get_by_role('button', name='Review request', exact=True).click()
+            reviewer.set_viewport_size({'width': width, 'height': 1000})
+            expect(reviewer.get_by_role('textbox', name='Decision note', exact=True)).to_be_enabled()
+            metrics = reviewer.locator('.review-layout').evaluate(r'''layout =&gt; {
+              const channels = color =&gt; color.match(/[\d.]+/g).map(Number);
+              const luminance = color =&gt; {
+                const rgb = channels(color).slice(0, 3).map(v =&gt; v / 255);
+                const linear = rgb.map(v =&gt; v &lt;= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+                return linear[0] * .2126 + linear[1] * .7152 + linear[2] * .0722;
+              };
+              return [...layout.querySelectorAll('.review-controls .field &gt; span, section:first-child &gt; details &gt; summary')].map(el =&gt; {
+                let parent = el, background;
+                while (parent) {
+                  const color = getComputedStyle(parent).backgroundColor;
+                  const values = channels(color);
+                  if (values.length === 3 || values[3] === 1) { background = color; break; }
+                  if (values[3] !== 0) throw Error('Translucent background needs explicit compositing');
+                  parent = parent.parentElement;
+                }
+                if (!background) throw Error('No opaque rendered background');
+                const color = getComputedStyle(el).color;
+                const fg = luminance(color), bg = luminance(background);
+                return {label: el.textContent.trim(), color, background, ratio: (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05)};
+              });
+            }''')
+            assert {m['label'] for m in metrics} == {'Decision note', 'Full request references', 'Inspect canonical action'}
+            record_testsuite_property(f'approval_controls.{appearance}.{width}', str(metrics))
+            capture_evidence(reviewer, f'approval-controls-{appearance}-{width}.png')
+&gt;           assert min(m['ratio'] for m in metrics) &gt;= 4.5, metrics
+E           AssertionError: [{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.0168..., {'label': 'Decision note', 'color': 'rgb(23, 56, 83)', 'background': 'rgb(12, 41, 75)', 'ratio': 1.2039865960502047}]
+E           assert 1.2039865960502047 &gt;= 4.5
+E            +  where 1.2039865960502047 = min(&lt;generator object test_reviewer_decision_label_and_disclosures_have_text_contrast.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002C14B849BE0&gt;)
+
+browser_tests\test_approval_control_contrast.py:57: AssertionError</failure></testcase><testcase classname="browser_tests.test_approval_control_contrast" name="test_reviewer_decision_label_and_disclosures_have_text_contrast[390-dark]" time="3.559" /></testsuite></testsuites>

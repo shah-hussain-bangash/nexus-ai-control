@@ -1,0 +1,1 @@
+{"passed": false, "source_revision": "1b8ea07dda765fe624620be0d5f3fc0a37369643", "local_image_id": null, "stages": {}, "failure": {"phase": "source", "type": "RuntimeError"}, "matches_by_severity": null, "owned_container_cleanup_verified": false, "owned_image_tag_cleanup_verified": false}

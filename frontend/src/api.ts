@@ -25,12 +25,14 @@ export async function api<T = any>(
   method = "GET",
   body?: unknown,
   key?: string,
+  signal?: AbortSignal,
 ): Promise<T> {
   const snapshot = sessionContext.capture();
   const contextual =
     (path.startsWith("/v1/") || path.split("?")[0] === "/auth/logout") &&
     path.split("?")[0] !== "/v1/me";
   const response = await fetch(path, {
+    signal,
     method,
     credentials: "same-origin",
     headers: {
@@ -42,6 +44,9 @@ export async function api<T = any>(
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const data = await response.json().catch(() => ({}));
+  // A deadline can expire while headers/body are being read. A late response
+  // must not invalidate the current session or be returned to its caller.
+  signal?.throwIfAborted();
   if (!sessionContext.current(snapshot))
     throw new ApiError(
       "This response belongs to an earlier workspace context.",

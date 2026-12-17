@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-10",
+  "base_review_head": "27a992ec97270acbaa4ae50bf3e362afbcad655f",
+  "base_application_source": "ce54d0e0943ecfe4bf817592678c1b62c7cb6f92",
+  "source_state": "Final working CSS/test bytes before commit; canonical hashes bind subsequent committed source. Fresh hosted/image results must be source-specific.",
+  "sources_canonical_lf_sha256": {
+    "frontend/src/clarity.css": "eab5fe0561cf04e39a2bb3304ea40c50a68c1373d3986ca66c18b9af40573f7b",
+    "backend/browser_tests/test_purchase_form_contrast.py": "c9aac830e06c538a76995394be66b01dc64783c9996b7396c392c3c72516ca0a"
+  },
+  "baseline": {
+    "tests": 4,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fixed_full_browser": {
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": "219 passed; production build succeeded; reused dependencies, no clean local installation claim",
+  "metrics": {
+    "before": {
+      "purchase_labels.light.1440": [
+        {
+          "label": "Requesting agent",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Business tool",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Synthetic supplier",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Purchase amount (USD)",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Purchase purpose",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Synthetic failure scenario",
+          "ratio": 1.5776491149883565
+        },
+        {
+          "label": "Connector behaviour",
+          "ratio": 12.159760585686636
+        }
+      ],
+      "purchase_labels.dark.1440": [
+        {
+          "label": "Requesting agent",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Business tool",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Synthetic supplier",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Purchase amount (USD)",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Purchase purpose",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Synthetic failure scenario",
+          "ratio": 13.31094462037903
+        },
+        {
+          "label": "Connector behaviour",
+          "ratio": 17.392523792953085
+        }
+      ],
+      "purchase_labels.light.390": [
+        {
+          "label": "Requesting agent",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Business tool",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Synthetic supplier",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Purchase amount (USD)",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Purchase purpose",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Synthetic failure scenario",
+          "ratio": 1.5776491149883565
+        },
+        {
+          "label": "Connector behaviour",
+          "ratio": 12.159760585686636
+        }
+      ],
+      "purchase_labels.dark.390": [
+        {
+          "label": "Requesting agent",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Business tool",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Synthetic supplier",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Purchase amount (USD)",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Purchase purpose",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Synthetic failure scenario",
+          "ratio": 13.31094462037903
+        },
+        {
+          "label": "Connector behaviour",
+          "ratio": 17.392523792953085
+        }
+      ]
+    },
+    "fixed": {
+      "purchase_labels.light.1440": [
+        {
+          "label": "Requesting agent",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Business tool",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Synthetic supplier",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Purchase amount (USD)",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Purchase purpose",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Synthetic failure scenario",
+          "ratio": 9.016817299569428
+        },
+        {
+          "label": "Connector behaviour",
+          "ratio": 12.159760585686636
+        }
+      ],
+      "purchase_labels.dark.1440": [
+        {
+          "label": "Requesting agent",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Business tool",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Synthetic supplier",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Purchase amount (USD)",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Purchase purpose",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Synthetic failure scenario",
+          "ratio": 13.31094462037903
+        },
+        {
+          "label": "Connector behaviour",
+          "ratio": 17.392523792953085
+        }
+      ],
+      "purchase_labels.light.390": [
+        {
+          "label": "Requesting agent",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Business tool",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Synthetic supplier",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Purchase amount (USD)",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Purchase purpose",
+          "ratio": 12.159760585686636
+        },
+        {
+          "label": "Synthetic failure scenario",
+          "ratio": 9.016817299569428
+        },
+        {
+          "label": "Connector behaviour",
+          "ratio": 12.159760585686636
+        }
+      ],
+      "purchase_labels.dark.390": [
+        {
+          "label": "Requesting agent",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Business tool",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Synthetic supplier",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Purchase amount (USD)",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Purchase purpose",
+          "ratio": 17.392523792953085
+        },
+        {
+          "label": "Synthetic failure scenario",
+          "ratio": 13.31094462037903
+        },
+        {
+          "label": "Connector behaviour",
+          "ratio": 17.392523792953085
+        }
+      ]
+    }
+  },
+  "files": {
+    "before/browser.log": "512c40df85909081932fc68d18035d9318357979e7f109d0eaa471432433cfe5",
+    "before/browser.xml": "c2362a2e73d85a1b061d4d0c6bfd3234a593c38088076219603918dc43c6aa53",
+    "fixed/browser.log": "18395083f2cb1e70edeb9bfc9b39da059cb217359d0fe9eaea01cc89e8d751d4",
+    "fixed/browser.xml": "ee61294bf0b672b0ad7493ec0c0c19526e698750f0a864d6ec3cf48e7b881e9d",
+    "fixed/build.log": "8aa84f339d88530e4891c06b801a32095dc94d504fa464de35579e9ca130e926",
+    "fixed/frontend.log": "3830759d980a10592f9f84076bfb053ec2c4082a55a9bf0f6080c2c09469d20e"
+  },
+  "sanitized_files": [
+    {
+      "path": "before/browser.xml",
+      "raw_local_sha256": "986a84c2c73e25a55a7ea4daeff4e0868acd45be5d203d895cc62330399f58b8",
+      "published_sha256": "c2362a2e73d85a1b061d4d0c6bfd3234a593c38088076219603918dc43c6aa53",
+      "scope": "Local host/workspace labels only."
+    },
+    {
+      "path": "fixed/browser.xml",
+      "raw_local_sha256": "350a0ab7ba291f5d876c2486a3dfb2eda390b1fc1d89d1f75d628b0f8bfb5f54",
+      "published_sha256": "ee61294bf0b672b0ad7493ec0c0c19526e698750f0a864d6ec3cf48e7b881e9d",
+      "scope": "Local host/workspace labels only."
+    }
+  ],
+  "scope": "Two expected light-theme disclosure contrast failures at 1440/390; corrected full 27-case suite passes. Dark theme remains readable. Normal-text 4.5 threshold; bounded computed styles, not complete accessibility or screen-reader/device/RTL/production acceptance. Adoption HOLD; no merge/primary upgrade/deployment."
+}

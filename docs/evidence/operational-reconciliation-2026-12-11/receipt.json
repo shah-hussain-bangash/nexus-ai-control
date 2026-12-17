@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "security_evidence_commit": "2ed4f0dee69c83ae768414aeadac1370c83d0685",
+  "security_manifest_sha256": "b508c7039a3f670356bd406b3ae373da5152c6aaaa2cb5539d6bf792a5c5ea1f",
+  "security_artifact_hashes_checked": 5,
+  "canonical_markdown_sha256": {
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "75c4c02ffa0a10753d8953c0336f2b8ac3918e9248259fcb85543c11aacaf1c6",
+    "docs/CI_POSTGRESQL_RECOVERY.md": "74f8b18403d5125cbe31ef1ad6300ffcbd2a7408bf25c9d5448347c94a060ba9",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11.md": "bacae8191aae17ee5d8fb526a1cafe8194fa56cae6bfbe3f6b4eca89842f0eed",
+    "docs/README.md": "5d4bf241022b1f84e72d182c6590123068fe638c68adcc648c89128e2d2e493b",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "638b824614e79e564c33804b1d5ead519900449f7351d831bba95f351d63eca7"
+  },
+  "markdown_links_checked": 93,
+  "link_check_scope": "Local existence and URL syntax, not blanket HTTP crawl.",
+  "live_staging_checks_still_pending": 6,
+  "new_application_backup_restore_restart_clean_checkout_or_image_runs": 0,
+  "runtime_subtrees_unchanged": 5,
+  "qualified_bilingual_review": "pending_per_user_instruction",
+  "production_acceptance": false,
+  "scope": "Corrects stale current-source label; retained-report reanalysis only. All image/security/native/accessibility/external gates unchanged."
+}

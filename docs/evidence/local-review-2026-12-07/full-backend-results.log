@@ -1,0 +1,93 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+.ssssss..................................................s.............. [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+...............s........................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+s....................................................................... [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+..................s................................................s.... [ 52%]
+..........ssssss........................................................ [ 55%]
+......................................................s................. [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................sss............................. [ 68%]
+........................................................................ [ 71%]
+...........................................................ssssssss..... [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+....s................................................................... [ 92%]
+........................................................................ [ 94%]
+...............s..................................F..................... [ 97%]
+...................................................................      [100%]
+================================== FAILURES ===================================
+____ test_windows_ctrl_c_stops_api_and_worker_after_verified_action[False] ____
+tests\test_windows_local_shutdown.py:155: in test_windows_ctrl_c_stops_api_and_worker_after_verified_action
+    assert not any(alive(k,h) for h in handles),'Owned process survived Ctrl+C'
+E   AssertionError: Owned process survived Ctrl+C
+E   assert not True
+E    +  where True = any(<generator object test_windows_ctrl_c_stops_api_and_worker_after_verified_action.<locals>.<genexpr> at 0x000001D239146200>)
+============================== warnings summary ===============================
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Gaming PC i9 3080\Documents\Codex\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 15 durations =============================
+20.30s call     tests/test_synthetic_suite.py::test_portable_full_suite_from_unrelated_directory_preserves_operator_files
+6.93s call     tests/test_windows_local_shutdown.py::test_windows_ctrl_c_stops_api_and_worker_after_verified_action[False]
+5.98s call     tests/test_knowledge_drill.py::test_combined_report_is_unique_private_and_cleans_databases
+5.57s call     tests/test_recovery_drill.py::test_unique_safe_reports_only_after_plaintext_and_key_cleanup
+4.39s call     tests/test_ingestion_drill.py::test_cli_repeats_without_private_reports_or_leftover_databases
+4.12s call     tests/test_recovery_drill.py::test_recovered_api_preserves_operator_data_key_and_module_views
+3.98s call     tests/test_windows_local_shutdown.py::test_windows_ctrl_c_stops_api_and_worker_after_verified_action[True]
+3.62s call     tests/test_knowledge_drill.py::test_portable_combined_entry_from_unrelated_directory
+3.58s call     tests/test_inference_drill.py::test_cli_unique_reports_have_only_safe_metadata_and_no_databases
+3.37s call     tests/test_recovery_drill.py::test_accidentally_reopening_source_instead_of_copy_is_detected
+3.33s call     tests/test_retrieval_drill.py::test_cli_repeatability_unique_reports_and_database_cleanup
+3.16s call     tests/test_history_query_measurement.py::test_index_experiment_preserves_results_state_cleanup_and_ignores_operator_inputs
+3.07s call     tests/test_recovery_drill.py::test_report_write_failure_cannot_claim_success
+3.07s call     tests/test_knowledge_drill.py::test_combined_drill_uses_real_worker_without_operator_config_or_network
+2.75s call     tests/test_ingestion_drill.py::test_real_parser_drill_ignores_operator_config_and_network
+=========================== short test summary info ===========================
+SKIPPED [6] tests\test_backup_destination.py:39: Creating symlinks requires Windows privileges on this host.
+SKIPPED [1] tests\test_backup_manifest.py:114: Creating symlinks requires Windows privileges on this host.
+SKIPPED [1] tests\test_ci_postgresql_recovery.py:249: Requires the disposable Linux GitHub PostgreSQL service; never selects local operator data.
+SKIPPED [1] tests\test_hybrid.py:105: POSIX process-group deadline assertion; not available on Windows
+SKIPPED [1] tests\test_ingestion.py:146: Tesseract binary required for real OCR acceptance
+SKIPPED [1] tests\test_isolated_recovery_copy.py:61: Creating symlinks requires Windows privileges on this host.
+SKIPPED [1] tests\test_keycloak_integration.py:163: Set NEXUS_KEYCLOAK_HOME to run real Keycloak protocol tests.
+SKIPPED [1] tests\test_keycloak_integration.py:172: Set NEXUS_KEYCLOAK_HOME to run real Keycloak protocol tests.
+SKIPPED [1] tests\test_keycloak_integration.py:180: Set NEXUS_KEYCLOAK_HOME to run real Keycloak protocol tests.
+SKIPPED [1] tests\test_keycloak_integration.py:187: Set NEXUS_KEYCLOAK_HOME to run real Keycloak protocol tests.
+SKIPPED [1] tests\test_keycloak_integration.py:203: Set NEXUS_KEYCLOAK_HOME to run real Keycloak protocol tests.
+SKIPPED [1] tests\test_keycloak_integration.py:209: Set NEXUS_KEYCLOAK_HOME to run real Keycloak protocol tests.
+SKIPPED [1] tests\test_local_runtime.py:64: POSIX process shutdown assertion; Windows wrapper needs native smoke testing
+SKIPPED [3] tests\test_opa_integration.py:32: Set OPA_BIN to run the real OPA HTTP integration.
+SKIPPED [1] tests\test_postgresql_concurrency.py:19: PostgreSQL row-lock evidence requires a live PostgreSQL server.
+SKIPPED [1] tests\test_postgresql_concurrency.py:27: PostgreSQL row-lock evidence requires a live PostgreSQL server.
+SKIPPED [1] tests\test_postgresql_concurrency.py:43: PostgreSQL row-lock evidence requires a live PostgreSQL server.
+SKIPPED [1] tests\test_postgresql_concurrency.py:66: PostgreSQL row-lock evidence requires a live PostgreSQL server.
+SKIPPED [1] tests\test_postgresql_concurrency.py:82: PostgreSQL row-lock evidence requires a live PostgreSQL server.
+SKIPPED [1] tests\test_postgresql_concurrency.py:100: PostgreSQL row-lock evidence requires a live PostgreSQL server.
+SKIPPED [1] tests\test_postgresql_concurrency.py:112: PostgreSQL row-lock evidence requires a live PostgreSQL server.
+SKIPPED [1] tests\test_postgresql_concurrency.py:119: PostgreSQL row-lock evidence requires a live PostgreSQL server.
+SKIPPED [1] tests\test_secret_inputs.py:54: This Windows identity cannot create symlinks.
+SKIPPED [1] tests\test_synthetic_suite.py:212: Creating symlinks requires Windows privileges on this host.
+FAILED tests/test_windows_local_shutdown.py::test_windows_ctrl_c_stops_api_and_worker_after_verified_action[False]

@@ -1,0 +1,14 @@
+{
+  "source_artifact_hashes_verified": 2,
+  "packet_file_hashes_verified": 6,
+  "case_bindings_verified": 4,
+  "all_reference_labels_null": true,
+  "all_candidate_judgments_null": true,
+  "reviewer_attestations_unfilled": true,
+  "quality_and_model_refusal_rates_unmeasured": true,
+  "markdown_links_checked": 65,
+  "new_model_calls": 0,
+  "new_application_tests_or_scans": 0,
+  "assessed_application": "409cf909b45505c3028e57ade63c28e815c6a32c",
+  "scope": "Offline artifact/schema/link integrity verification only. No application/model run, qualified independent review or acceptance."
+}

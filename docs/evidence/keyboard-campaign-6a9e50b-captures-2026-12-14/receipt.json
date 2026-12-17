@@ -1,0 +1,32 @@
+{
+  "application_source": "6a9e50b14fcffe078f38d75bd3813ed90d6a4b44",
+  "source_tree": "64aa045abbedf0624efa37441db7382c0135002f",
+  "production_assets_sha256": {
+    "index.html": "1aae80790020e004e2796274fb8607795bf23baaffa14bf6800c4d0a159b6db9",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-ClE2bjKO.js": "938c973e983902bbabdcc8db8939c903b0591e04772853905fc57a0d8133aca3",
+    "assets/EnvironmentSetupPanel-BH-DWzUS.js": "de90206d2f189876f0fdb4f98462cc12cb9fb75a0581c5765aff79737715d6ae",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-BfsKZEjm.css": "a2daf3756b2497d0cae948d08ff25edb18b2bd3c10e46cb177a7f780e114c39c",
+    "assets/index-CcFTU85c.js": "49ccd73ea516801b1f0c3d87560b697cc9e14c3daaa039061dd19efc849ae990",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-mm9Mgqua.js": "cafeea0f5626212044e9ab271434aa5b22c6a76a7d420f587e90034dceb205dc",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-DuYcBEcQ.js": "71ddf18ed5bda1a56cdb817b6c748f294662bf4ca7fb8b8e533a0146193a26d6",
+    "assets/RetrievalQuality-yE1uVzf0.js": "9afa4fcf9b8bf67d75cee07dcbac2e58dc1e63f4b6a6bb23ee750d95815f2424",
+    "assets/RuntimeOperations-BQtOwNxW.js": "86c7ab5fb4d79cc19913131a42c7810fcd661624934ec5c8fa6165201470d1ed"
+  },
+  "files_sha256": {
+    "keyboard-operator-1440-dark-recovered.png": "0d5f9a5b663afbfc61a8921bd51641aa1e3de14d95dc66cf784e6e4854bac8ea",
+    "keyboard-operator-1440-dark-unknown.png": "bdedb8aa239a5929e619a563743cb677efe222f4b13f92695e1d99f69f9380c8",
+    "keyboard-operator-1440-light-recovered.png": "73bb1727c30a8fdca9c1852264bd714c99e087d902e89766c257ec8208a6bc3a",
+    "keyboard-operator-1440-light-unknown.png": "7453b09910cc3fab31ff1b47a2e7d33e76670d6c00711adbe0ba1917aa8c2588",
+    "keyboard-operator-320-dark-recovered.png": "7c6142ed48d69c709cc81c455112cc0a66f105cb54531caf119db948f9b489d2",
+    "keyboard-operator-320-dark-unknown.png": "6ddf2baa320bfad1cfcb5f02d5da7282296af20dff8e0b3c6547f1642c66541f",
+    "keyboard-operator-320-light-recovered.png": "dd478fac286bf006495935fcee193b85da91e83027265166c99b397a595eebf3",
+    "keyboard-operator-320-light-unknown.png": "d49b89000364d88cf67076f26c35a1611d7edd8c32e84e187e5a8c225459dcfc"
+  },
+  "selected_images_individually_inspected": 8,
+  "scope": "Eight final keyboard operator unknown/recovered images inspected. Unknown view is scrolled by keyboard focus to the warning/Reconcile button;summary/reference and some earlier audit rows are above frame. Recovered views show Verified,original business reference and attempt1;lower unknown/reconciled events may be below frame and are asserted DOM/SQL. No screenshot proof of all events,full focus/contrast,screen-reader or production acceptance. Synthetic IDs/data only."
+}

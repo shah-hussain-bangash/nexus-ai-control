@@ -1,0 +1,25 @@
+{
+  "application_source": "7d9b010ccf1f366c03af475cf9291d08a00dfe60",
+  "executed_documentation_checkout": "290a48efa1db342851cac4fb91e94a4d07f9a1b4",
+  "security_publication": "31889fa68279e1eefeee882f10d999f28ce1ac8d",
+  "security_manifest_path": "projects/nexus-ai-control/evidence/complete-keyboard-route-7d9b010-2026-12-12/manifest.json",
+  "security_manifest_sha256": "8bca93e8120518831574e05a8c3bb17043c70358353c6a652b149cc7eb32bd6b",
+  "packet_hashes": 8,
+  "canonical_markdown_sha256": {
+    "docs/acceptance/COMPLETE_KEYBOARD_ROUTE_2026_12_12.md": "96239e44a7b272c83e9b2eb80fb4348f6db25235ce337fc1898a8b6948b6be4a",
+    "README.md": "c49f6d77a780f8e468af0f4e0df28da56e8c1fe4addaa9ba135f0d9f13f98774",
+    "docs/acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md": "322c5d8073179740e729f380a8b1c9b011c2caa2d380b703b807bf9bae0a785e",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_12_PROCUREMENT_REFLOW.md": "db2bb8e47a36a0c5cf9966629cb8cb5210eee9f3ac9ef1b9c4d026c1ab6c36c8",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "fe3e2fea285b1fe9cc69e98826ab4328e4d34573e7ee3d4441e0dc32d3f78a89",
+    "docs/README.md": "d03d25be42154099bf93a92994a825187d26052fc04308e901a90543a265bc1a"
+  },
+  "local_markdown_links_checked": 122,
+  "link_check_scope": "Local targets and URL syntax, not HTTP responses or anchors/rendered-page crawl.",
+  "final_passed": 2,
+  "final_failed_errors_skipped": 0,
+  "initial_passed": 1,
+  "initial_failed": 1,
+  "new_screenshots": 16,
+  "selected_visual_reviews": 4,
+  "scope": "Additional local keyboard-input completion evidence; product/CI/images unchanged. Earlier receipts keep original publication hashes; no independent/full accessibility or production acceptance."
+}

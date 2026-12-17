@@ -1,0 +1,10 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "files_sha256": {
+    ".gitattributes": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320",
+    "conftest.py": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+    "protocol.json": "82f954baefb798b54b29b0a415b54070d251c584357c9b17d7b9e2d655c927ab",
+    "README.md": "19ecf0e45276782c09e1967e4b5b4403567c29802751505ffcdc118ed58a639e",
+    "test_dark_focus_pixels.py": "9df3c345df73134cd89ea852ab1dfc312d689af97417f6f6b41e1b3dd581a2e8"
+  }
+}

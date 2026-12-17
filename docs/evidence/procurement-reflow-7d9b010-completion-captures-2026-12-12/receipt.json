@@ -1,0 +1,51 @@
+{
+  "application_source": "7d9b010ccf1f366c03af475cf9291d08a00dfe60",
+  "source_tree": "8ee27cecc34df203710a6bf3d8c19bfbb3936122",
+  "production_assets_sha256": {
+    "index.html": "1ac4fe173b15db8a4db637485d3ad4729e007b7407216e808a870d62cbe1c276",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-CKB9-H-7.js": "b1352110ab769efdc1e478e27dc9d2b8cae81bf80af1646517c712e9edadf80a",
+    "assets/EnvironmentSetupPanel-Ba2kyhRi.js": "1cfa43aa22c12cc5c4929e54be3cc223fc28ca5388c12614d21da40231962c0e",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-p2mbGCYJ.css": "2e5cec29ad5fa8751925d5d59a73aad14b8f99cc2637164d57b8b4c40951f515",
+    "assets/index-pGAiwr4Z.js": "e2d8bbfd361d03c21ac90f50f7aef5cf389a3229aca1d0267026f8eff1f0e292",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-D74gkq6q.js": "21953c6ea5941e2e184445dd9db88a7166f9d99ea7caa12f724ffe8b9f4f54ba",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-BklfQDGg.js": "2c7896dee20ef00779a7eb37a3e6ae2ab02409088ff02fa1a6700dbfcdf205b5",
+    "assets/RetrievalQuality-soyW_kGZ.js": "cff447316fc151ebdf5d1c28270bfbf1e6ac4ac2f4535899af3a54169cad5cf8",
+    "assets/RuntimeOperations-BvBlfU1L.js": "78ea0ffd04a3db3489c8b40ae4f9953946ada60fb041129851f2c1f7a24d13e4"
+  },
+  "local_cases": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 4
+  },
+  "files_sha256": {
+    "complete-1440-dark-business-review.png": "01e6778167a78a5d29721f16ca00ddaf4433919cb28ea6773fb2dbf930930101",
+    "complete-1440-dark-create.png": "db58ed6fe192171d110728c8cb0ff34a7e2d7f063f9e7c3cd9f88f57317ae5fe",
+    "complete-1440-dark-final.png": "13f2602f1aab06c46eb1bdeda08e6b4675eaccba323b7c0443e5862f1db339cf",
+    "complete-1440-dark-workflow-review.png": "978fc410c786fb9557c3923ab8633f66deba0ac58dfd82497b226bb178ec5c16",
+    "complete-1440-dark-workflow-wait.png": "8465b9a10671559a82dbfccf0fffae53b611506152d694f6c396e07eb0439676",
+    "complete-1440-light-business-review.png": "16a411ce30784fa026e8fb96f229ced6b16ff7aa13096269c48be8dc3c177bf3",
+    "complete-1440-light-create.png": "531b20cbea94b26712514cadfc29af055e74a0c96b09e3ca847adc3826a66a55",
+    "complete-1440-light-final.png": "837f9a433d8d0f414a98c6631fe7eaa67a5b16005a493d54f63a140b8578382d",
+    "complete-1440-light-workflow-review.png": "3480cbc2220e5682fbf1948f5a75deb3eeaa78f7de0b4ffb804e8e14adcc823a",
+    "complete-1440-light-workflow-wait.png": "d447ca0fb71a74a2a5d941bd4485060f45ae79f975379a04d9dc212b833c14aa",
+    "complete-390-dark-business-review.png": "dc9e8878557667a6e475345351527d3275d008874f65e32d7dda555167e9a6b9",
+    "complete-390-dark-create.png": "efe6d44523968057ddc79b5c61b571f1a30eb699532ae2f02557a6e23c1e073e",
+    "complete-390-dark-final.png": "d570b1f3b6b40028af9432694cc3234b9e2376d820842b285cb826221e094407",
+    "complete-390-dark-workflow-review.png": "542a3f91eb755865f90321b5f3873dfa85b19f5d591e952893c42a32de8fc515",
+    "complete-390-dark-workflow-wait.png": "98cbf4e1bdde18d5e3dffa0c785720e0d92e233db6f64879de3fd3edd77881db",
+    "complete-390-light-business-review.png": "721580e4d3265c278c125d735f955d186f7bae599073574d0d1cab2e54c596e3",
+    "complete-390-light-create.png": "213c67816f528a0d63f3d1b6e277ee294df1eb6906dfcfda7e494a386674e5f3",
+    "complete-390-light-final.png": "40dd9c65668d27ca383cb4e71fa373625c50a609e7f2b1243c428d5c4620b4c7",
+    "complete-390-light-workflow-review.png": "868c2328bef47eca26d3d1fd296318e4e9c341ea8bb2ab1625620316aa843aa7",
+    "complete-390-light-workflow-wait.png": "2a3400021c33d00666891b29f55155015d622f7acb8bb2cc5b076f3a04e8cd3d"
+  },
+  "screenshots": 20,
+  "scope": "Current-source local production-built UI, separate disposable fixtures; not actual zoom/device/screen-reader/full accessibility, image-rendered UI or production acceptance. Source-built CI images are separately assessed."
+}

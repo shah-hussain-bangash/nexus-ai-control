@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "f050b75c01f3334cecb43b5f5f6f71b00777d7d5",
+  "application_tree": "57737bc6f787a77294e7d8f7601dbf0d0708094c",
+  "parent": "0acd839b235deff39c857a8ac1cde0eae5de5461",
+  "source_scope": "All final tests/build and measurements ran before commit, with parent as HEAD and these uncommitted source changes. Raw checkout hashes and normalized committed Git blob hashes bind the tested bytes below. The application commit was not checked out during those runs.",
+  "source_files": {
+    "backend/browser_tests/test_governed_purchase.py": {
+      "checkout_sha256": "55e89743e7d32ad12d6336fa02ca8e6cea5dbeed060f23672b965cc314086927",
+      "git_sha256": "836b5daf897966eda0c3b8157d9c25e51a7ff31b203d6b85c28c133bde6c1d36",
+      "normalized_equal": true
+    },
+    "backend/browser_tests/test_history_reference.py": {
+      "checkout_sha256": "11a1a94d77d6e55c373e263de516b4a1d5c203ad73f0c05009c1ad493dfaeda1",
+      "git_sha256": "11a1a94d77d6e55c373e263de516b4a1d5c203ad73f0c05009c1ad493dfaeda1",
+      "normalized_equal": true
+    },
+    "backend/nexus/action_history.py": {
+      "checkout_sha256": "e683dfd84ffd4c48a58290ece24270fda9317fb9e83c01d0980f54f267472dcb",
+      "git_sha256": "e683dfd84ffd4c48a58290ece24270fda9317fb9e83c01d0980f54f267472dcb",
+      "normalized_equal": true
+    },
+    "backend/nexus/approval_history.py": {
+      "checkout_sha256": "428aa1b5139488cc152d38f107ff5d4395e688a38d0f6a1891af6e64500a918b",
+      "git_sha256": "428aa1b5139488cc152d38f107ff5d4395e688a38d0f6a1891af6e64500a918b",
+      "normalized_equal": true
+    },
+    "backend/nexus/history_reference.py": {
+      "checkout_sha256": "e1e66f823671eb6116c72b65115ded0c93045ddd488607e77416fae786258ba5",
+      "git_sha256": "e1e66f823671eb6116c72b65115ded0c93045ddd488607e77416fae786258ba5",
+      "normalized_equal": true
+    },
+    "backend/tests/test_history_query_measurement.py": {
+      "checkout_sha256": "b56782faa348ed27cb41af23ed1ab61423de51b6ed0e0ad155c698a4dd4f197d",
+      "git_sha256": "b56782faa348ed27cb41af23ed1ab61423de51b6ed0e0ad155c698a4dd4f197d",
+      "normalized_equal": true
+    },
+    "backend/tests/test_history_reference.py": {
+      "checkout_sha256": "6c2cb1c86f3852849bb9736fa476d41ea173a629200728507819ade6128d1677",
+      "git_sha256": "6c2cb1c86f3852849bb9736fa476d41ea173a629200728507819ade6128d1677",
+      "normalized_equal": true
+    },
+    "frontend/src/ActionHistory.tsx": {
+      "checkout_sha256": "e1ac6c2093a66dc0ae4100f3f84fce8c28936d43b67c17c388ec183d2ee0e294",
+      "git_sha256": "e1ac6c2093a66dc0ae4100f3f84fce8c28936d43b67c17c388ec183d2ee0e294",
+      "normalized_equal": true
+    },
+    "frontend/src/actionHistory.css": {
+      "checkout_sha256": "9f759a7686504cca29b8bdcc8bc588f9fbd68aaccb23ebd1da1f5ec0e37482e1",
+      "git_sha256": "9f759a7686504cca29b8bdcc8bc588f9fbd68aaccb23ebd1da1f5ec0e37482e1",
+      "normalized_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "8cd999478d5a2a691c55e7024414fcff68a734f7cd8ba6cd8cb3e8001b505421",
+      "git_sha256": "8cd999478d5a2a691c55e7024414fcff68a734f7cd8ba6cd8cb3e8001b505421",
+      "normalized_equal": true
+    },
+    "scripts/measure_history_queries.py": {
+      "checkout_sha256": "7f4f18e7a6d80a6d4946f2473f3a726ad117944ce4bf2bba004e6ffe337bec77",
+      "git_sha256": "7f4f18e7a6d80a6d4946f2473f3a726ad117944ce4bf2bba004e6ffe337bec77",
+      "normalized_equal": true
+    }
+  },
+  "runtime_files_sha256": {
+    "app.py": "6bf48da4b1d3fd91e5ac62de9645c4fea8d77ce2a3c8b4083cdf37acc51fc0b0",
+    "db.py": "eb5413f0e2dde998c2c425670600f4e590f201a0a570aae4a9c9ea22f19d742b",
+    "action_history.py": "e683dfd84ffd4c48a58290ece24270fda9317fb9e83c01d0980f54f267472dcb",
+    "approval_history.py": "428aa1b5139488cc152d38f107ff5d4395e688a38d0f6a1891af6e64500a918b",
+    "history_reference.py": "e1e66f823671eb6116c72b65115ded0c93045ddd488607e77416fae786258ba5",
+    "runtime_context.py": "15d89a30b9bcd92270f44d1336b20274d814c4cfc2c18aca991bb3607d373172",
+    "security.py": "abea3e28b8ab4c74a5ea1206fbbe3cec2dbffb7c6360e467dfb9c339b6a7db69"
+  },
+  "reports": {
+    "reference-regression-final.xml": {
+      "sha256": "0590fd6a5651aef5aacd7e0db1385cdf5706c65ca23b0f3529d69010574f35e2",
+      "counts": {
+        "tests": 233,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 92.635
+    },
+    "reference-browser-final.xml": {
+      "sha256": "786822d26f89868f086b6dbd7dd529de51ad667df9f78e533c60086e831401d1",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 43.303
+    }
+  },
+  "logs": {
+    "reference-build-confirmation.log": "064c5fbd441ef774aa3c91aef5e0b9d01b825afa8d92971794e709b70b5aee6b",
+    "reference-frontend-confirmation.log": "ba58c87e28388bdf6fcc47539a871e40a1b273a192a3de40cc72dd83581230a0"
+  },
+  "screenshots": {
+    "approval-history-mobile.png": "43998fba53cf35659da7639e583afd7896f82cffdc24415a3069909cf49e6a7d",
+    "approval-history-recovery.png": "7a02abe83f2f10a57812510eac393bd72ec478dde4092c8a1738b545e430cc26",
+    "approval-older-search.png": "77ff016a3793d9dd068d92ab1975a82dc1b0f8ca7285a478a829302ae3c478bb",
+    "approval-page-three.png": "ac8058d1451f6a4f79d173704b13f1a0e6e7d03b8d3a0c91b879562a708d75c9",
+    "approval-recorded-decision.png": "aa6f992b02930b329766cf5d33885a2a0d48f78b2bcbfed5417edc339e65ca23",
+    "approvals-fail_before_commit.png": "4c776ad3a1420ffcbc3c4369a39662079d7254505e72ecc4a96ebc392df11d3f",
+    "approvals-mobile.png": "eecc11de4e0d19375de56b3e5401aaadf255b42731b4baf1f672c2f7fd072ff2",
+    "approvals-normal.png": "a1be7b561b0536d38be8b44dcf588dcb6f6f6bb4bfded2b329d906ca0abc3d80",
+    "approvals-timeout_after_commit.png": "5e963adb565b34d084dc0f8e316a713ec315b395e3dcf15b14b629f54b3654f9",
+    "failed-action.png": "3feaae9870fb0887cc70e530bf941c2f379bdaeb9cd223efce5a5e6a7991092e",
+    "history-mobile.png": "0bac03a5323f48e388a23b7f1674e94f8d9d0a408ec49f82f8c0b0c75c3beefe",
+    "history-older-search.png": "8330c28f8449dd6c09c638f665b7fb37e24e7396fa37551436d867a189308b1d",
+    "history-page-five.png": "ca1b396b6cf2135488135a68415b2678339ac6394e8af4b44ee5ac688733abbb",
+    "history-recovery.png": "e79db953e51879232178e90ce52adee3723f2208e7a498900c2717f050ed2e37",
+    "independent-review.png": "e3428a2daedb0f1598b410d8112599da2d704809b6c6e33afa6e392ad73355b9",
+    "ledger-fail_before_commit.png": "59db87c1fe1ddbd6f23ebdd4f260ac68260ec91f7c0af496195052fd8e8ba9b7",
+    "ledger-normal.png": "750dcc027a986334fc0d3b2aa01349dd74477f94ad13488d6dce416452e20acf",
+    "ledger-timeout_after_commit.png": "e8312480dd0988af9a430105e614ba6b6d29a99ceda87527c17a4af88caa50a9",
+    "overview-fail_before_commit.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+    "overview-normal.png": "362621596f6b7384093ec599f5c12bbb9aac185247e0205fe0064a7f6f94b5d0",
+    "overview-timeout_after_commit.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+    "reference-action-collisions.png": "394808ef8a059eae284ce15403cccc575fcbadd966ba3d211a80082dce07820d",
+    "reference-exact-action.png": "da8441384312e7bd401e3d1941898ca6758bcc769d738d7302633633260b0b9a",
+    "reference-full-action.png": "588a3d8b8785fb5c0be3837f730541dc59b008901e946b51c7433bd289d25b35",
+    "reference-full-review.png": "42cb5fb0a8250c771bc56399368ef5ed36ab469d3e07d4165b24401d25ce16f5",
+    "reference-mobile.png": "596278b8df1b01cca5d945aba2cb97076b6ba1b03745a78f54d0b3bd5e444926",
+    "reference-server-confirmation.png": "324150c93ff0c3335fed04b7bb28efc73fa2a9de2794242bd7c83f2dd3c696bd",
+    "remaining-work.png": "60b8d178ee1b11c0e82970d5c2182450ef27804c15380980ffe17b416ef651aa",
+    "unknown-action.png": "c5697862241d8dd4f7d1cde2a2e2bb0d827b16b29b719355db373d9d7991c6f3",
+    "verified-action-normal.png": "02e459fa4178c30f8bdb36ac3dc19a9f799acf379cdceb0570ae6e7e3b37f9ec",
+    "verified-action-timeout_after_commit.png": "a0f3e420a6cf01a200f52a3f82cb696c8aaf437d692cadfbb04e6bc9db813ec2"
+  },
+  "measurements_sha256": "f890bd8c96439c90b467fdc9292f31c056b419f29ed02991352aadf4299f3203",
+  "frontend": {
+    "passed": 208,
+    "failures": 0,
+    "skipped": 0,
+    "build": "passed"
+  },
+  "experiment": {
+    "datasets": 2,
+    "target_sizes_per_table": [
+      10000,
+      25000
+    ],
+    "cases_per_strategy": 21,
+    "strategies": 2,
+    "samples": 7,
+    "warmups": 2,
+    "measured_requests": 588,
+    "state_hashes_unchanged": true,
+    "semantic_pages_unchanged": true,
+    "downstream_effects": 0,
+    "fixture_root_empty_after_run": true
+  },
+  "browser_scope": "Six disposable loopback scenarios. New lookup scenario uses one API-created proposal plus two direct synthetic storage clones for deliberate short-ID collisions; IDs of the API-created request remain unchanged. A controlled one-response mock omits reference_applied to test older-server handling. New scenario creates zero downstream effects. Other purchase scenarios exercise their own recorded synthetic effects.",
+  "schema": "12 unchanged; no new runtime indexes or migration",
+  "publication": "Local commits and companion drafts only; no push, PR, merge or deployment.",
+  "postgresql": {
+    "status": "not_run",
+    "reason": "Previously observed Docker configuration/engine permission denial; native psql unavailable and no authorized disposable endpoint supplied. No broader-access retry or database started."
+  },
+  "remaining": [
+    "Exact-tree hosted CI",
+    "PostgreSQL verification",
+    "Independent security/native provenance acceptance",
+    "External business sandbox and deployment acceptance"
+  ],
+  "historical_platform_restriction": "Prior unnamed content-restriction checks remain pending/unverified; no bypass or expanded access."
+}

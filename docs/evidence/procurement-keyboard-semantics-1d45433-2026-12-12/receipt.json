@@ -1,0 +1,52 @@
+{
+  "application_source": "1d4543386d4da6818c2dd55799a99fab01c95cd4",
+  "source_tree": "1f02bac1a0eac443b64001c49292604125cc77cc",
+  "documentation_checkout": "1209246276c6a19923c2a50da8ab33e257c543c7",
+  "production_assets_sha256": {
+    "index.html": "c4513e2e402935703b5235e380d7efaf37bba04378ed36f5287840ce8c738200",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-CXJuEDSf.js": "0977a630038904bbdb9a3a729460720f485cd029766f7094306de39f5efda831",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/EnvironmentSetupPanel-D_ZuacLd.js": "1be7f1473a1b8c7efb367457c0e8f5a18bca41ac47b96d4b33db370b971de564",
+    "assets/index-B3I5fNua.css": "c84c077fca29e3cf3796878039977f43ed108bc7d5888e154a2a2cf88b8afddc",
+    "assets/index-CWYlvv8X.js": "09c4f27984e50776de96d60995c02d676cc6f42747cb2e281abc4eda18ba0782",
+    "assets/IntakeQueue-B3inHSyn.js": "739780c309de00971e28e82fdb0b7f24a2d81168e0e56e075b1e0069a630aca3",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-CthBMqLR.js": "aee6163deb625f464e437f8a867ac36d81b8f2af651d52a8b20e000d12e4ade7",
+    "assets/RetrievalQuality-CPGhbDkh.js": "b3543d59a0acf6b773247c21412ae969ccc7769a721bd5a53346ba570a46f0db",
+    "assets/RuntimeOperations-DkzH0Tfw.js": "b133597fcace3bf6f1e2ba7c9fa5a1c707db291a0c63d9d76150575646524c84"
+  },
+  "local_browser": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 4
+  },
+  "screenshots": 20,
+  "files_sha256": {
+    "keyboard-1440-dark-business-review.png": "66dca079a3696eb7c2c341faf877725bbfa936d5e34198eae0bab42f945539b2",
+    "keyboard-1440-dark-create.png": "bdd4e5f8a971d8c59905d4708bf798cca215feb4d74fe801b04b39e43daf6467",
+    "keyboard-1440-dark-final.png": "2f9fa78e038b8b70d075067ed1b0af3f18118c01bc6acc7325c9226874e96ef1",
+    "keyboard-1440-dark-workflow-review.png": "b0bd75e75ab04f28f70e1cf8071a6913bb3fb43c2cdf170fd216b6cef119771c",
+    "keyboard-1440-dark-workflow-wait.png": "ca09ef767c2d4d6d334a2a2610bdc2f0699147dbaac3f9385cd68a9de664f6b4",
+    "keyboard-1440-light-business-review.png": "b59a57b28532f013a6a0150d6b3c7c31730dbfea70f05a5b477e030ced34d3b4",
+    "keyboard-1440-light-create.png": "7fce76a5d9287b6c750c7d3ed8da9ca5672da9fb40c36d06b575fb9d8823df3c",
+    "keyboard-1440-light-final.png": "c474f559fa55ec24b9c95b260dc4d52edcba2bc4de1290b8e51185122e3ff25b",
+    "keyboard-1440-light-workflow-review.png": "364312de9cabfb28cac96406876cc7454a6c5a6b4493d665af4c07f2af1337cc",
+    "keyboard-1440-light-workflow-wait.png": "a74fd233425a0b0938579d12a90ec50ec6c3a303764b10e69a9eaa0757421aff",
+    "keyboard-390-dark-business-review.png": "fb4ae390e72928a11b9e9528384c08572ba0aff02af664956f343c3dbde13822",
+    "keyboard-390-dark-create.png": "9bfb823dc69f37b9f4660d55cae39fb4fe773ee6be85fc2e6deb25407230c4d3",
+    "keyboard-390-dark-final.png": "179baa95bdef67cad4bc8c3a049d6354d4150102f1f34c41f71396e7f0f7e71f",
+    "keyboard-390-dark-workflow-review.png": "cee7c99ca46c3066502f7c16d1873f9e98d4fd579d0c568dd48f81976d921645",
+    "keyboard-390-dark-workflow-wait.png": "5caf231f630bf24fca9052c577d519f76ef42a0e94827587334c1eba64e94050",
+    "keyboard-390-light-business-review.png": "14d82bef2acb95c603663c609de08e9dfc085091dd8b6cd47ea2e4b57d56aa27",
+    "keyboard-390-light-create.png": "1d71f319505e8e85e74fc67e351107df41ff7e1572e2cbec4e398c02f3ca8e16",
+    "keyboard-390-light-final.png": "d025b9147b07c51ab15e5cc42dd523a34ed7a75d29c013a757a8c501c597c4c6",
+    "keyboard-390-light-workflow-review.png": "5f76378fdbb8810105855d5b0a182482446acd97c6716d2537a3f92bc9bc341b",
+    "keyboard-390-light-workflow-wait.png": "7bae26f9f567311cc8675a89d2f5eb8d8a5187276b93c21668c8247ebbfb12ce"
+  },
+  "scope": "Four bounded current-source local cases, production-built UI and separate natural OS worker, with helper sign-in/navigation and programmatic initial trigger focus. Keyboard input/submission and focus checks in creation/workflow/business dialogs plus selected Chromium AX semantics. Not an entirely keyboard-only journey, actual screen-reader, full keyboard/focus/contrast/device/RTL, external receiver or production acceptance."
+}

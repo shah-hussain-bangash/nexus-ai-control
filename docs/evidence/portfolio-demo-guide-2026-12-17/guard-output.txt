@@ -1,0 +1,7 @@
+Demo destination already exists. Choose a new empty destination.
+At LOCAL_WORKSPACE\work\portfolio-demo-setup-example.ps1:5 char:9
++         throw 'Demo destination already exists. Choose a new empty de ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Demo destinatio...ty destination.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Demo destination already exists. Choose a new empty destination.
+ 

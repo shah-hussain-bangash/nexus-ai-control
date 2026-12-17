@@ -1,6 +1,20 @@
 # NEXUS AI Control enterprise architecture
 
-**Baseline** [0.16.2 candidate, schema 11](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/c89707b7812c9d92ee3de93d2c2863921b1955bd). See the [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) for the design rationale and the [generated roadmap](PRODUCTION_ROADMAP.md) for workstream status.
+[Integrated procurement candidate](PROCUREMENT_RELEASE_CANDIDATE_2026_12_10.md) at `1b8ea07` additionally rechecks current reviewer eligibility at the persisted dispatch cutoff. Revocation after that cutoff cannot undo an already sent effect; hosted/database/deployment acceptance remains separate.
+
+[Current consolidated review — 10 December 2026](CURRENT_REVIEW_2026_12_10.md) binds the latest UI and the historical full-backend scope, current package and remaining acceptance gates. This document retains its original milestone scope.
+
+[Overview aggregation follow-up](OVERVIEW_AGGREGATION.md) moves all-history totals and seven UTC chart buckets into SQL, with only six recent action records materialized. Authenticated scope remains explicit and context-bound. It adds no schema/index, expiry writer or worker; aggregate scans and PostgreSQL/load acceptance remain open.
+
+[Explicit reference lookup follow-up](HISTORY_REFERENCE_LOOKUP.md) adds request-ID equality/prefix predicates separately from broad text search, using existing ID indexes with no runtime schema/index migration. Scope and cursor binding still apply; the client requires server confirmation and exposes full references for collisions. New measurements and evidence have their own source scope; historical results below are preserved. PostgreSQL/hosted CI and deployment acceptance remain pending.
+
+[7 December local UI follow-up](WORKSPACE_CLARITY_2026_12_07.md) preserves the runtime and schema boundaries below. The subsequent [action-history milestone](ACTION_HISTORY.md) adds a scoped, read-only server query and keyset pages for the ledger; the overview retains the legacy recent100-action view. Evidence rendering reads persisted event types/status; it cannot convert an uncertain connector effect into verification.
+
+The [approval-history follow-up](APPROVAL_HISTORY.md) adds bounded review pages and shares the existing expiry transition with the legacy list. Deadline-aware filters do not require a prior visit; returned overdue pending reviews are conditionally expired with a version increment and audit event in the page transaction. This GET is not strictly read-only. The console no longer downloads the legacy full approval list, and pending counts use a SQL aggregate. No new table, worker service or connector behavior is introduced.
+
+[Local query-plan evidence](HISTORY_QUERY_EVALUATION.md) separates the cost of ordering a first page from broad substring search. Scope/order indexes improved first-page reads in disposable SQLite fixtures, while broad searches remained costly. Those experimental indexes are not in runtime metadata/migrations. PostgreSQL, write-cost and deployment-load decisions remain open.
+
+**Current local verification:** 0.16.2 candidate, schema 12, tested at `9cecca64a4619d7e176dcd23df4d63d9ac533e90`; [integrated retest](INTEGRATED_RETEST_2026_12_07.md). The recorded combined-review base is PR118 checkout `624c4108751a5996d9b862e213bf625ebe1294a1`; this is not a fresh remote-main, merge or hosted integration-tree claim. The existing-account c89707b/schema 11 workspace is separate and unchanged. The local Windows launcher now owns its worker interpreter handle directly while preserving the venv; API/SQL/worker authority boundaries stay as documented below. PostgreSQL, representative native/security/external/deployment acceptance remain open. See the [purchase workflow](FLAGSHIP_PURCHASE_WORKFLOW.md), [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) and [generated roadmap](PRODUCTION_ROADMAP.md) for their detailed scopes.
 
 ## Runtime and trust boundaries
 
@@ -36,6 +50,8 @@ sequenceDiagram
 ```
 
 If policy denies the request, it never reaches dispatch. If the external effect is ambiguous, the [control plane](../backend/nexus/app.py) preserves the uncertainty for reconciliation. An idempotency key protects repeats of the same intent. End-to-end duplicate prevention also depends on the destination respecting its contract.
+
+The bounded demonstration retrieves a synthetic procurement policy through the document ACL before submission. The requesting person manually enters the purchase; no autonomous model planning or automatic claim that the retrieved text is bound to the action is implied. The Business v1 adapter uses a synthetic reference service for component-reopen/uncertain-outcome tests, and a separate real loopback TLS endpoint tests connection loss after commit. Browser evidence uses the built-in synthetic ledger and a restarted OS worker process. These three evidence scopes are distinct; none is external customer acceptance.
 
 ## Software engineering evidence
 

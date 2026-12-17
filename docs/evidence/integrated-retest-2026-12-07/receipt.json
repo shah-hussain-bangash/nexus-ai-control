@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "source_commit": "9cecca64a4619d7e176dcd23df4d63d9ac533e90",
+  "source_tree": "55d1259f688dd3f135bbadd848d12f321fc373ed",
+  "clean_at_start": true,
+  "clean_at_end": true,
+  "source_files_unchanged": 625,
+  "scope": "Fresh full SQLite backend, frontend/build, browser and roadmap checks ran on this exact clean checked-out revision. All625 tracked non-documentation files remained byte-identical. Subsequent documentation/evidence packaging does not imply another app test run.",
+  "backend": {
+    "tests": 2746,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 31,
+    "passed": 2715,
+    "seconds": 1152.868
+  },
+  "backend_skip_reasons": {
+    "Creating symlinks requires Windows privileges on this host.": 9,
+    "Requires the disposable Linux GitHub PostgreSQL service; never selects local operator data.": 1,
+    "POSIX process-group deadline assertion; not available on Windows": 1,
+    "Tesseract binary required for real OCR acceptance": 1,
+    "Set NEXUS_KEYCLOAK_HOME to run real Keycloak protocol tests.": 6,
+    "POSIX process shutdown assertion; Windows wrapper needs native smoke testing": 1,
+    "Set OPA_BIN to run the real OPA HTTP integration.": 3,
+    "PostgreSQL row-lock evidence requires a live PostgreSQL server.": 8,
+    "This Windows identity cannot create symlinks.": 1
+  },
+  "native_cases_passed": [
+    "test_windows_ctrl_c_stops_api_and_worker_after_verified_action[False]",
+    "test_windows_ctrl_c_stops_api_and_worker_after_verified_action[True]"
+  ],
+  "real_venv_identity_case_passed": true,
+  "native_properties": [
+    {
+      "name": "local_worker.direct_interpreter_handle",
+      "value": "True"
+    },
+    {
+      "name": "local_worker.venv_preserved",
+      "value": "True"
+    },
+    {
+      "name": "local_worker.stopped",
+      "value": "True"
+    },
+    {
+      "name": "windows_console.owned.False",
+      "value": "[{\"pid\": 75820, \"image\": \"python.exe\", \"created\": 134411203121082524}, {\"pid\": 69120, \"image\": \"conhost.exe\", \"created\": 134411203121141495}, {\"pid\": 77828, \"image\": \"python.exe\", \"created\": 134411203121365813}, {\"pid\": 62620, \"image\": \"python.exe\", \"created\": 134411203127525698}]"
+    },
+    {
+      "name": "windows_console.survivors.False",
+      "value": "[]"
+    },
+    {
+      "name": "windows_console.owned.True",
+      "value": "[{\"pid\": 82144, \"image\": \"python.exe\", \"created\": 134411203165445202}, {\"pid\": 57164, \"image\": \"conhost.exe\", \"created\": 134411203165524105}, {\"pid\": 69936, \"image\": \"python.exe\", \"created\": 134411203165768189}, {\"pid\": 80600, \"image\": \"python.exe\", \"created\": 134411203172242069}]"
+    },
+    {
+      "name": "windows_console.survivors.True",
+      "value": "[]"
+    }
+  ],
+  "frontend": {
+    "passed": 213,
+    "failed": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 7,
+    "seconds": 49.912
+  },
+  "roadmap_exit": 0,
+  "files": {
+    "integrated-backend-results.xml": "441a78f2442047e036a424ba53e197f4769d6ffea116a9fcc1ed78868b97038d",
+    "integrated-browser-results.xml": "d6b83a4d4b96c7f1174cf68f2d2e525072f886dd9dc4422e06d3a828df027af3",
+    "integrated-start.json": "4d9170dec2c914859e2bf2996b8b3a849f5ae5e486d298fa5ce993d10f8bd055",
+    "integrated-end.json": "fd5af66bf21638765746dc6ae9be54035341fa63678d8d5e8918f0b3e7748d32",
+    "integrated-evidence-audit.json": "16eccf938fb89b723dfe4e511eddf81d53adee45c90593c8176ab1b1d81d6ac8",
+    "integrated-collection.log": "03a425ef0711b834547b452638309c2e20cd6b4e1d941612ca52140b83e37550",
+    "integrated-backend-results.log": "5a358988c350d84d4574ed34efd3615b986a4eeef44ff919d43350015d969033",
+    "integrated-browser-results.log": "bfce81a920a305e888c2d21f12eb35beb7c515e88d5d692d6df4756a46f89a0e",
+    "integrated-frontend.log": "f40c3ea352e278cd86a06f0b129ced04f817fae10e467eeedc8c7ebf4b80de7b",
+    "integrated-build.log": "1f88bd774297d74cea33d1304c9078b220f7e2c7961680b5d0b2854ce3c26faa",
+    "integrated-roadmap.log": "9241a7eb6e659b973a6f13ca8d3ef6d19234939895dc4af4622c546433f3b01f",
+    "verified-action-normal.png": "21fe753fcc1ff40911238037dc952a4784a4ab78a98baef5877aedca262afd69",
+    "unknown-action.png": "799a77f029eec1c0e1b157f64655a7dd42dbe601213ed92dfbb6b28d7d4ccbfe",
+    "pending-review-shortcut.png": "913ca5fc79724585679f939ca1ee9999b32e93a86e5dca0789294948d704377a",
+    "attention-older-unknown-ledger.png": "9f73f187039ad24378443dd9e3bfcdb4325476efdb5a2edca027a547bc69421c"
+  },
+  "historical_audit": {
+    "receipts_inspected": 13,
+    "historical_source_hash_checks": 61,
+    "artifact_hash_checks": 207,
+    "all_declared_checks_match": true,
+    "receipts_without_supported_hash_fields": [
+      "docs/evidence/focused-2026-12-04/receipt.json"
+    ]
+  },
+  "historical_failure": {
+    "source": "05553abbcf11994e62364fb16ffdb2497534e5d5",
+    "passed": 2699,
+    "skipped": 31,
+    "failed": 1,
+    "cause": "Unconfirmed native child survivor. Current retest passes; no causal fix or erasure of historical failure is claimed."
+  },
+  "review_base": "624c4108751a5996d9b862e213bf625ebe1294a1",
+  "review_base_scope": "Previously recorded PR118 checkout, not a freshly fetched remote-main claim.",
+  "open_gates": [
+    "Exact intended integration-tree hosted CI and other platform/Python3.12 lanes",
+    "Original intermittent Windows failure cause remains unconfirmed; representative native acceptance",
+    "PostgreSQL: prior Docker configuration/engine denial; no native psql/approved endpoint",
+    "Independent security/native provenance",
+    "External business sandbox/deployment/rollback/load acceptance"
+  ],
+  "publication": "Local only; no push/PR/merge/deployment, companion cloud writes or original existing-account workspace/credential/database changes. Testing companion stays archived.",
+  "historical_restriction": "Earlier unnamed restricted checks remain pending/unverified; no expanded-access retry/bypass."
+}

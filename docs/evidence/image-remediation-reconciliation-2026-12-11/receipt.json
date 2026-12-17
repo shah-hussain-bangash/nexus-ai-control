@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "experimental_image": "sha256:b19ba298aea256e395436a5a63499b505331468d5a2c4bebcb18c3b5af4ddfd4",
+  "security_evidence_commit": "6f90a8f6ee4ded490c6bacd37ab8ae671fa4f6b0",
+  "security_manifest_sha256": "24a7b397e4c1d7ac94214f5993023ec7c4556baca952c66b383cd082aa29d4d7",
+  "canonical_markdown_sha256": {
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "d1c89cc56756cb8becedff0682190364d09cd8175f451d5acf22c883f3ddb2d0",
+    "docs/CANDIDATE_IMAGE_CI.md": "af60b66e690326e50d06f57a75b2512875c09e6ec880f2a8c18b8bc3752df63a",
+    "docs/README.md": "4d901b9407a295e067c9d3109617f7523f96e9f591026c7c7a33737db17ab8b6",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "52e5e7a230ea86ba4ad9bd19255f5c8c5e935983b351da34c0c39d7f94b6a742",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11.md": "5d0e660b9c5fa5d5464fdc078cdbfb52528bdc62964d676e89dd25ee543d2bdc",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "8ba4456472bffd46de8ac4414e659e2b8e7832f4cf43e1b2c25342c704e984fb",
+    "README.md": "dde928171b75d1c46d80a7ac57bdfdc635978f9a9cb275f6faa1434312761e8d"
+  },
+  "markdown_links_checked": 151,
+  "link_check_scope": "Local target existence and URL syntax only, not blanket HTTP crawling.",
+  "committed_security_files_hashed": 34,
+  "wheel_file_matches": 66,
+  "publisher_signatures": 4,
+  "publisher_bound_files": 50,
+  "expected_negative_controls": 8,
+  "psycopg_index_only_files": 16,
+  "other_record_objects_excluded": 10,
+  "vendor_pages_http_200": 6,
+  "findings_closed": 0,
+  "suppressions_added": 0,
+  "default_switched": false,
+  "new_container_measurements_application_ci_image_builds_scans": 0,
+  "runtime_dependency_recipe_subtrees_unchanged": true,
+  "independent_bilingual_review": "pending_per_user_instruction",
+  "scope": "Fresh external publisher verification against retained source-specific CI measurements, not new image measurement or compiler/header provenance. Supported upgrade not verified; both images and independent security/native/accessibility/external acceptance HOLD."
+}

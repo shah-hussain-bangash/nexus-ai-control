@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.903" timestamp="2026-12-07T12:28:15.760482+04:00" hostname="DESKTOP-48AI2L6"><testcase classname="browser_tests.test_governed_purchase" name="test_independently_approved_purchase_reaches_verified_execution[normal-Verified]" time="4.211"><failure message="AssertionError: Review queue must reflow without page overflow: []&#10;assert False&#10; +  where False = evaluate('document.documentElement.scrollWidth &lt;= window.innerWidth')&#10; +    where evaluate = &lt;Page url='http://127.0.0.1:52188/#approvals'&gt;.evaluate">browser_tests\test_governed_purchase.py:182: in test_independently_approved_purchase_reaches_verified_execution
+    assert reviewer.evaluate("document.documentElement.scrollWidth &lt;= window.innerWidth"), f"Review queue must reflow without page overflow: {overflow}"
+E   AssertionError: Review queue must reflow without page overflow: []
+E   assert False
+E    +  where False = evaluate('document.documentElement.scrollWidth &lt;= window.innerWidth')
+E    +    where evaluate = &lt;Page url='http://127.0.0.1:52188/#approvals'&gt;.evaluate</failure></testcase></testsuite></testsuites>

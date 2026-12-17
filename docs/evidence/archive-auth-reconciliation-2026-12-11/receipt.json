@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "experimental_image": "sha256:b19ba298aea256e395436a5a63499b505331468d5a2c4bebcb18c3b5af4ddfd4",
+  "security_evidence_commit": "e8e40def7e7e4b209635f1e93452f1722caa0e4b",
+  "security_manifest_sha256": "6852d94ec5f69da542fe8eafcc89d75ed7a5ec4068e96d0fffe2f551bff851b8",
+  "security_artifact_hashes_checked": 23,
+  "canonical_markdown_sha256": {
+    "README.md": "a377083c75051cc21d02bc2c1b8517409c2e17ffdb186724f824fc67188750e7",
+    "docs/README.md": "d9ed58e66cae9b4d8ab1d615b0071a865910106c3430752a69bf76e6c77acb16",
+    "docs/CANDIDATE_IMAGE_CI.md": "2f272bca9250e02f2606d95771b8e64ed1d5bb7743abf2e614fa6a176695fd9d",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11.md": "7cc8385efa2ebe6a35edf09bb04aba05a3a5c9a52db8138ed5692b0cd72e7ea1",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "f0b080cdb46f621ef76d47af28d5005c5899e3a3d515b3b052027c1115c7573d",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "70669bb695445855fc97026c7aef248a1ae5a46f58dd22cb781102729ecb9751",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "413500c336088ef0eee4894e12157688ffcf657bf57f9248bdac9d8cee8f7c7f"
+  },
+  "markdown_links_checked": 170,
+  "link_scope": "Local target existence and URL syntax; not blanket HTTP crawling or rendered anchor verification.",
+  "release_signatures_validated": 3,
+  "signed_indexes_hash_matched": 6,
+  "existing_binary_archives_authenticated": 4,
+  "existing_rust_source_files_authenticated": 3,
+  "negative_controls_rejected": 5,
+  "default_image_proof_transferred": false,
+  "new_application_image_model_runs": 0,
+  "findings_closed": 0,
+  "suppressions_added": 0,
+  "accepted_dispositions": 0,
+  "runtime_subtrees_unchanged": 5,
+  "qualified_bilingual_review": "pending_per_user_instruction",
+  "scope": "Fresh signed repository/previous archive authentication; not source-to-binary build provenance, APT candidate resolution, new image measurement or production acceptance. Both image paths HOLD."
+}

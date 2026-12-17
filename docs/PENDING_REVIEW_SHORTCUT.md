@@ -1,0 +1,23 @@
+# Pending-review attention shortcuts
+
+Local UI milestone, 7 December 2026. Source `5bf016fbad31b540e5c55a008e70df736d2744a5`, tree `783400b9e1a9510f9cc13e555abe8a39ce6361cb`, extends `cc99cb83ac6dbee2663679f02539051524b0df2a`. The [receipt](evidence/pending-review-shortcut-2026-12-07/receipt.json) binds final precommit checks to committed source bytes. No primary workspace/database change or publication/deployment.
+
+The overview **Open review queue** button, pending-approvals attention card and notification bell now open `#approvals?status=pending` with **Pending** selected. Previously those count-based entries opened every review status. The sidebar **Human approvals** link still opens full history, including recorded decisions. Pending remains the server's deadline-aware status filter; this UI change does not add expiry writes, approval authority or dispatch behavior.
+
+Links seed an initial filter. Manual search/reference/status choices remain local and do not rewrite the fragment. Reload/back/forward reapply the entry's initial filter. Duplicate, unsupported or wrong-page statuses default to all; the unknown-outcome shortcut stays separate. Repeating an explicit navigation button on the same fragment now reapplies the entry state through the existing navigation guard, without adding a history entry. This lets the bell restore pending reviews after a reviewer manually changes the status while still at the pending shortcut URL. Automatic polling does not invoke that navigation reset; the prior focus-preservation browser check still passes.
+
+## Observed verification
+
+213 frontend checks and the production build passed. Two new parser tests cover pending/encoded links, page separation, unsupported and duplicate values; earlier route tests were updated for the additive parsed review-status field. Seven disposable browser scenarios passed with zero failures/errors/skips. The extended approval scenario creates 60 API proposals and independently approves one while its owned worker is stopped. It confirms all three pending entries, excludes that approved request from the pending search, preserves access to its decision through the sidebar, verifies authenticated reload/back/forward, and clicks the bell again after manually selecting Approved on the same shortcut URL. Pending pages show 25 records with more available; the approved record is not lost. This scenario records zero downstream effects, zero legacy full-list downloads and no page errors. Existing mobile, contrast, polling-focus, history, unknown-outcome and recovery checks remain in the seven-scenario suite.
+
+An intermediate frontend run had 211 tests: 208 passed and three failed. A default Windows text-decoding error had interrupted the edit after the parser change, before its callers/tests were updated. Completing the edit explicitly as UTF-8 and adding the two new tests produced the final 213-pass run. The failed run log is retained with its partial-source scope; it is not presented as a pass or bound to final test bytes. Final build retains the existing bundle-size warning.
+
+Backend runtime is unchanged from 97f2faa. Its previous 244 backend checks and SQLite timings keep their original source scopes and were not rerun. This milestone adds no new database/index, latency, security or deployment acceptance claim.
+
+![Pending queue after the repeated bell shortcut](evidence/pending-review-shortcut-2026-12-07/pending-review-shortcut.png)
+
+![Recorded independent decision remains accessible](evidence/pending-review-shortcut-2026-12-07/approval-recorded-decision.png)
+
+Reproduce from frontend: `npm.cmd test`, then `npm.cmd run build`. From backend with trusted Chromium and browser dependencies: `python -m pytest browser_tests -q --junitxml=pending-shortcut-browser.xml`. Use fresh disposable fixtures and never existing operator settings/databases. `NEXUS_BROWSER_EVIDENCE_DIR` saves screenshots and `NEXUS_TEST_CHROMIUM` selects an installed trusted browser.
+
+PostgreSQL remains not run under the prior Docker access denial; native psql was unavailable and no authorized disposable endpoint was supplied. No new hosted CI or broader-access retry was attempted. Exact intended integration-tree CI, PostgreSQL, independent security/native provenance, external business sandbox and deployment acceptance remain open. Earlier unnamed restricted checks stay pending/unverified. Companion changes stay local; testing stays archived and unrelated projects/root ordering are preserved. [Unknown shortcut](UNKNOWN_OUTCOME_SHORTCUT.md) and [approval history](APPROVAL_HISTORY.md) retain their original evidence scopes.

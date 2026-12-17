@@ -235,6 +235,26 @@ def test_xml_entities_are_not_processed(tmp_path):
     rejects(write(tmp_path,files),'XML_FORMAT')
 
 
+@pytest.mark.parametrize('encoding',['utf-16-le','utf-16-be'])
+@pytest.mark.parametrize('with_dtd',[False,True])
+def test_nul_containing_junit_is_rejected_before_xml_parser(tmp_path,monkeypatch,encoding,with_dtd):
+    # Invented evidence, rehashed deliberately: verify the supported encoding
+    # boundary rather than a checksum mismatch. No amplification or external IO.
+    files=base_files()
+    declared='UTF-16LE' if encoding=='utf-16-le' else 'UTF-16BE'
+    dtd='<!DOCTYPE testsuites [<!ATTLIST testcase sample CDATA "synthetic">]>' if with_dtd else ''
+    files['restored-application/regression.xml']=(f'<?xml version="1.0" encoding="{declared}"?>'+dtd+XML.decode('utf-8')).encode(encoding)
+    seal(files)
+    calls=[]
+    original=checker.ET.fromstring
+    def observed_parse(*args,**kwargs):
+        calls.append(True)
+        return original(*args,**kwargs)
+    monkeypatch.setattr(checker.ET,'fromstring',observed_parse)
+    rejects(write(tmp_path,files),'XML_FORMAT')
+    assert calls==[]
+
+
 @pytest.mark.parametrize('name',['../outside.json','/absolute.json','C:drive.json','alias\\path.json'])
 def test_unsafe_zip_names_are_rejected_without_extraction(tmp_path,name):
     # Windows ZipInfo normalizes backslashes while writing; preserve the raw

@@ -118,3 +118,38 @@ def test_mismatched_customer_result_remains_uncertain_for_reconciliation(busines
         result={**envelope(business)['arguments'],'external_ref':'EXT','state':'created',**change}
         adapter=HTTPBusiness(business,transport=httpx.MockTransport(lambda request:authoritative(request,business,payload=result)))
         with pytest.raises(UncertainOutcome):adapter.invoke('operation-001',envelope(business))
+
+
+@pytest.mark.parametrize('operation',['invoke','lookup'])
+@pytest.mark.parametrize('malformation',[
+    'duplicate_scope','duplicate_result','utf16','utf32','overflow','deep_ignored_field',
+])
+def test_ambiguous_receipt_json_is_not_authoritative_and_never_retries(business,operation,malformation):
+    value={'operation_id':'operation-001','organization_id':'northstar','tenant_id':'test-tenant',
+           'result':{**envelope(business)['arguments'],'external_ref':'EXT','state':'created'}}
+    raw=json.dumps(value).encode('utf-8')
+    if malformation=='duplicate_scope':raw=b'{"organization_id":"other",'+raw[1:]
+    if malformation=='duplicate_result':
+        raw=raw.replace(b'"amount": "12500.00"',b'"amount":"1.00","amount":"12500.00"')
+    if malformation in ('utf16','utf32'):raw=json.dumps(value).encode(malformation)
+    if malformation=='overflow':raw=b'{"ignored":1e999,'+raw[1:]
+    if malformation=='deep_ignored_field':raw=b'{"ignored":'+b'['*65+b'0'+b']'*65+b','+raw[1:]
+    calls=[]
+    def handler(request):
+        calls.append(request.method)
+        return httpx.Response(200,headers={'Content-Type':'application/json'},content=raw)
+    adapter=HTTPBusiness(business,transport=httpx.MockTransport(handler))
+    with pytest.raises(UncertainOutcome):getattr(adapter,operation)('operation-001',envelope(business))
+    assert calls==['POST' if operation=='invoke' else 'GET']
+
+
+@pytest.mark.parametrize('operation',['invoke','lookup'])
+def test_unambiguous_utf8_receipt_preserves_arabic_and_quoted_brackets(business,operation):
+    e=envelope(business);e['arguments']['purpose']='شراء قطع صيانة'
+    value={'operation_id':'operation-001','organization_id':'northstar','tenant_id':'test-tenant',
+           'result':{**e['arguments'],'external_ref':'EXT','state':'created'},'ignored':'['*100+'\\"'+']'*100}
+    raw=json.dumps(value,ensure_ascii=False).encode('utf-8')
+    adapter=HTTPBusiness(business,transport=httpx.MockTransport(lambda request:httpx.Response(
+        200,headers={'Content-Type':'application/json'},content=raw)))
+    result=getattr(adapter,operation)('operation-001',e)
+    assert result['purpose']==e['arguments']['purpose'] and 'ignored' not in result

@@ -30,6 +30,8 @@ Stop all workers/API before changing configuration, review queued/unknown operat
 
 Successful JSON is wrapped as operation_id, organization_id, tenant_id and result. Amount uses two-decimal string form and USD; supplier references are bounded to 64 safe identifier characters. The control plane still enforces registered tools, workload generation, grants, policy decisions, exact payload review and independent human approval. Customer-side authorization and deduplication need independent sandbox evidence.
 
+Authoritative responses must be UTF-8 JSON with unique object keys at every level, finite numbers and at most 64 nested containers. These rules apply to purchase acknowledgements and operation lookups, including fields omitted from the minimized retained result. Ambiguous or invalid JSON remains an uncertain outcome even when its last repeated field would match the request. After a committed purchase, reconciliation reads the saved operation; it never automatically repeats the purchase.
+
 ## Acceptance sequence
 
 Verify credential scope/TLS, supplier-read isolation, duplicate requests, mismatched key/body rejection, independent purchase approval, timeout-after-commit reconciliation, unavailable lookup, wrong tenant result, oversized response and destination change. Begin with synthetic test records in a customer-approved sandbox. There are no automatic HTTP retries. Unknown outcomes remain unknown until authoritative evidence matches; repeated submission is not a recovery procedure.

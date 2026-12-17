@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="74.760" timestamp="2026-12-10T16:59:29.059281+04:00" hostname="LOCAL_TEST_HOST"><properties><property name="approval_controls.light.1440" value="[{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(255, 255, 255)', 'ratio': 1.5776491149883565}, {'label': 'Decision note', 'color': 'rgb(23, 56, 83)', 'background': 'rgb(12, 41, 75)', 'ratio': 1.2039865960502047}]" /><property name="approval_controls.dark.1440" value="[{'label': 'Full request references', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Decision note', 'color': 'rgb(217, 236, 255)', 'background': 'rgb(12, 41, 75)', 'ratio': 12.125230060860819}]" /></properties><testcase classname="browser_tests.test_approval_control_contrast" name="test_reviewer_decision_label_and_disclosures_have_text_contrast[1440-light]" time="3.498"><failure message="AssertionError: [{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.0168..., {'label': 'Decision note', 'color': 'rgb(23, 56, 83)', 'background': 'rgb(12, 41, 75)', 'ratio': 1.2039865960502047}]&#10;assert 1.2039865960502047 &gt;= 4.5&#10; +  where 1.2039865960502047 = min(&lt;generator object test_reviewer_decision_label_and_disclosures_have_text_contrast.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001D8704D0040&gt;)">workspace = &lt;disposable browser workspace; credentials redacted&gt;
+appearance = 'light', width = 1440
+record_testsuite_property = &lt;bound method LogXML.add_global_property of &lt;_pytest.junitxml.LogXML object at 0x000001D869704C20&gt;&gt;
+
+    @pytest.mark.parametrize('appearance', ['light', 'dark'])
+    @pytest.mark.parametrize('width', [1440, 390])
+    def test_reviewer_decision_label_and_disclosures_have_text_contrast(workspace, appearance, width, record_testsuite_property):
+        origin, password, ledger, stop_worker, _ = workspace
+        stop_worker()
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+            owner = browser.new_page()
+            sign_in(owner, origin, 'owner@nexus.local', password)
+            owner.get_by_role('button', name='Run governed action', exact=True).click()
+            owner.locator('select[name="tool"]').select_option(label='Purchase requests')
+            owner.locator('input[name="amount"]').fill('12500.00')
+            owner.locator('input[name="purpose"]').fill('Synthetic reviewer contrast check')
+            with owner.expect_response(lambda response: response.url.endswith('/v1/console/actions') and response.request.method == 'POST') as submitted:
+                owner.get_by_role('button', name='Submit for policy evaluation', exact=True).click()
+            assert submitted.value.status == 202 and submitted.value.json()['status'] == 'awaiting_approval'
+            reviewer = browser.new_page(viewport={'width': width, 'height': 1000})
+            reviewer.add_init_script(f"localStorage.setItem('nexus.appearance', '{appearance}')")
+            sign_in(reviewer, origin, 'reviewer@nexus.local', password)
+            reviewer.get_by_role('link', name=re.compile(r'^Human approvals(?:\s*\d+)?$')).click()
+            reviewer.get_by_role('button', name='Review request', exact=True).click()
+            expect(reviewer.get_by_role('textbox', name='Decision note', exact=True)).to_be_enabled()
+            metrics = reviewer.locator('.review-layout').evaluate(r'''layout =&gt; {
+              const channels = color =&gt; color.match(/[\d.]+/g).map(Number);
+              const luminance = color =&gt; {
+                const rgb = channels(color).slice(0, 3).map(v =&gt; v / 255);
+                const linear = rgb.map(v =&gt; v &lt;= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+                return linear[0] * .2126 + linear[1] * .7152 + linear[2] * .0722;
+              };
+              return [...layout.querySelectorAll('.review-controls .field &gt; span, section:first-child &gt; details &gt; summary')].map(el =&gt; {
+                let parent = el, background;
+                while (parent) {
+                  const color = getComputedStyle(parent).backgroundColor;
+                  const values = channels(color);
+                  if (values.length === 3 || values[3] === 1) { background = color; break; }
+                  if (values[3] !== 0) throw Error('Translucent background needs explicit compositing');
+                  parent = parent.parentElement;
+                }
+                if (!background) throw Error('No opaque rendered background');
+                const color = getComputedStyle(el).color;
+                const fg = luminance(color), bg = luminance(background);
+                return {label: el.textContent.trim(), color, background, ratio: (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05)};
+              });
+            }''')
+            assert {m['label'] for m in metrics} == {'Decision note', 'Full request references', 'Inspect canonical action'}
+            record_testsuite_property(f'approval_controls.{appearance}.{width}', str(metrics))
+            capture_evidence(reviewer, f'approval-controls-{appearance}-{width}.png')
+&gt;           assert min(m['ratio'] for m in metrics) &gt;= 4.5, metrics
+E           AssertionError: [{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.0168..., {'label': 'Decision note', 'color': 'rgb(23, 56, 83)', 'background': 'rgb(12, 41, 75)', 'ratio': 1.2039865960502047}]
+E           assert 1.2039865960502047 &gt;= 4.5
+E            +  where 1.2039865960502047 = min(&lt;generator object test_reviewer_decision_label_and_disclosures_have_text_contrast.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001D8704D0040&gt;)
+
+browser_tests\test_approval_control_contrast.py:56: AssertionError</failure></testcase><testcase classname="browser_tests.test_approval_control_contrast" name="test_reviewer_decision_label_and_disclosures_have_text_contrast[1440-dark]" time="3.663" /><testcase classname="browser_tests.test_approval_control_contrast" name="test_reviewer_decision_label_and_disclosures_have_text_contrast[390-light]" time="33.253"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;link&quot;, name=re.compile(r&quot;^Human approvals(?:\s*\d+)?$&quot;))&#10;    - locator resolved to &lt;a class=&quot;&quot; href=&quot;#approvals&quot;&gt;…&lt;/a&gt;&#10;  - attempting click action&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - element is outside of the viewport&#10;[+19 more lines; full report in element text]">workspace = &lt;disposable browser workspace; credentials redacted&gt;
+appearance = 'light', width = 390
+record_testsuite_property = &lt;bound method LogXML.add_global_property of &lt;_pytest.junitxml.LogXML object at 0x000001D869704C20&gt;&gt;
+
+    @pytest.mark.parametrize('appearance', ['light', 'dark'])
+    @pytest.mark.parametrize('width', [1440, 390])
+    def test_reviewer_decision_label_and_disclosures_have_text_contrast(workspace, appearance, width, record_testsuite_property):
+        origin, password, ledger, stop_worker, _ = workspace
+        stop_worker()
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+            owner = browser.new_page()
+            sign_in(owner, origin, 'owner@nexus.local', password)
+            owner.get_by_role('button', name='Run governed action', exact=True).click()
+            owner.locator('select[name="tool"]').select_option(label='Purchase requests')
+            owner.locator('input[name="amount"]').fill('12500.00')
+            owner.locator('input[name="purpose"]').fill('Synthetic reviewer contrast check')
+            with owner.expect_response(lambda response: response.url.endswith('/v1/console/actions') and response.request.method == 'POST') as submitted:
+                owner.get_by_role('button', name='Submit for policy evaluation', exact=True).click()
+            assert submitted.value.status == 202 and submitted.value.json()['status'] == 'awaiting_approval'
+            reviewer = browser.new_page(viewport={'width': width, 'height': 1000})
+            reviewer.add_init_script(f"localStorage.setItem('nexus.appearance', '{appearance}')")
+            sign_in(reviewer, origin, 'reviewer@nexus.local', password)
+&gt;           reviewer.get_by_role('link', name=re.compile(r'^Human approvals(?:\s*\d+)?$')).click()
+
+browser_tests\test_approval_control_contrast.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\sync_api\_generated.py:17876: in click
+    self._sync(
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_locator.py:165: in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_frame.py:593: in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl._connection.Connection object at 0x000001D870DDEE90&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x000001D870E6F690&gt;
+is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        parsed_st = _attach_api_call_information(
+            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
+            is_internal,
+            title,
+        )
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_role("link", name=re.compile(r"^Human approvals(?:\s*\d+)?$"))
+E               - locator resolved to &lt;a class="" href="#approvals"&gt;…&lt;/a&gt;
+E             - attempting click action
+E               2 × waiting for element to be visible, enabled and stable
+E                 - element is visible, enabled and stable
+E                 - scrolling into view if needed
+E                 - done scrolling
+E                 - element is outside of the viewport
+E               - retrying click action
+E               - waiting 20ms
+E               2 × waiting for element to be visible, enabled and stable
+E                 - element is visible, enabled and stable
+E                 - scrolling into view if needed
+E                 - done scrolling
+E                 - element is outside of the viewport
+E               - retrying click action
+E                 - waiting 100ms
+E               57 × waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - element is outside of the viewport
+E                - retrying click action
+E                  - waiting 500ms
+E               - waiting for element to be visible, enabled and stable
+E               - element is visible, enabled and stable
+E               - scrolling into view if needed
+
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_connection.py:632: TimeoutError</failure></testcase><testcase classname="browser_tests.test_approval_control_contrast" name="test_reviewer_decision_label_and_disclosures_have_text_contrast[390-dark]" time="33.156"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;link&quot;, name=re.compile(r&quot;^Human approvals(?:\s*\d+)?$&quot;))&#10;    - locator resolved to &lt;a class=&quot;&quot; href=&quot;#approvals&quot;&gt;…&lt;/a&gt;&#10;  - attempting click action&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - element is outside of the viewport&#10;[+16 more lines; full report in element text]">workspace = &lt;disposable browser workspace; credentials redacted&gt;
+appearance = 'dark', width = 390
+record_testsuite_property = &lt;bound method LogXML.add_global_property of &lt;_pytest.junitxml.LogXML object at 0x000001D869704C20&gt;&gt;
+
+    @pytest.mark.parametrize('appearance', ['light', 'dark'])
+    @pytest.mark.parametrize('width', [1440, 390])
+    def test_reviewer_decision_label_and_disclosures_have_text_contrast(workspace, appearance, width, record_testsuite_property):
+        origin, password, ledger, stop_worker, _ = workspace
+        stop_worker()
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+            owner = browser.new_page()
+            sign_in(owner, origin, 'owner@nexus.local', password)
+            owner.get_by_role('button', name='Run governed action', exact=True).click()
+            owner.locator('select[name="tool"]').select_option(label='Purchase requests')
+            owner.locator('input[name="amount"]').fill('12500.00')
+            owner.locator('input[name="purpose"]').fill('Synthetic reviewer contrast check')
+            with owner.expect_response(lambda response: response.url.endswith('/v1/console/actions') and response.request.method == 'POST') as submitted:
+                owner.get_by_role('button', name='Submit for policy evaluation', exact=True).click()
+            assert submitted.value.status == 202 and submitted.value.json()['status'] == 'awaiting_approval'
+            reviewer = browser.new_page(viewport={'width': 1440, 'height': 1000})
+            reviewer.add_init_script(f"localStorage.setItem('nexus.appearance', '{appearance}')")
+            sign_in(reviewer, origin, 'reviewer@nexus.local', password)
+&gt;           reviewer.get_by_role('link', name=re.compile(r'^Human approvals(?:\s*\d+)?$')).click()
+
+browser_tests\test_approval_control_contrast.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\sync_api\_generated.py:17876: in click
+    self._sync(
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_locator.py:165: in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_frame.py:593: in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl._connection.Connection object at 0x000001D8728C83E0&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x000001D8744BCE00&gt;
+is_internal = False, title = None
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        parsed_st = _attach_api_call_information(
+            getattr(task, "__pw_stack__", None) or _capture_stack_trace(),
+            is_internal,
+            title,
+        )
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_role("link", name=re.compile(r"^Human approvals(?:\s*\d+)?$"))
+E               - locator resolved to &lt;a class="" href="#approvals"&gt;…&lt;/a&gt;
+E             - attempting click action
+E               2 × waiting for element to be visible, enabled and stable
+E                 - element is visible, enabled and stable
+E                 - scrolling into view if needed
+E                 - done scrolling
+E                 - element is outside of the viewport
+E               - retrying click action
+E               - waiting 20ms
+E               2 × waiting for element to be visible, enabled and stable
+E                 - element is visible, enabled and stable
+E                 - scrolling into view if needed
+E                 - done scrolling
+E                 - element is outside of the viewport
+E               - retrying click action
+E                 - waiting 100ms
+E               57 × waiting for element to be visible, enabled and stable
+E                  - element is visible, enabled and stable
+E                  - scrolling into view if needed
+E                  - done scrolling
+E                  - element is outside of the viewport
+E                - retrying click action
+E                  - waiting 500ms
+
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\playwright\_impl\_connection.py:632: TimeoutError</failure></testcase></testsuite></testsuites>

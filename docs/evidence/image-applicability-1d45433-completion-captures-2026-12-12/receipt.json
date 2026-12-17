@@ -1,0 +1,51 @@
+{
+  "application_source": "1d4543386d4da6818c2dd55799a99fab01c95cd4",
+  "source_tree": "1f02bac1a0eac443b64001c49292604125cc77cc",
+  "production_assets_sha256": {
+    "index.html": "c4513e2e402935703b5235e380d7efaf37bba04378ed36f5287840ce8c738200",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-CXJuEDSf.js": "0977a630038904bbdb9a3a729460720f485cd029766f7094306de39f5efda831",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/EnvironmentSetupPanel-D_ZuacLd.js": "1be7f1473a1b8c7efb367457c0e8f5a18bca41ac47b96d4b33db370b971de564",
+    "assets/index-B3I5fNua.css": "c84c077fca29e3cf3796878039977f43ed108bc7d5888e154a2a2cf88b8afddc",
+    "assets/index-CWYlvv8X.js": "09c4f27984e50776de96d60995c02d676cc6f42747cb2e281abc4eda18ba0782",
+    "assets/IntakeQueue-B3inHSyn.js": "739780c309de00971e28e82fdb0b7f24a2d81168e0e56e075b1e0069a630aca3",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-CthBMqLR.js": "aee6163deb625f464e437f8a867ac36d81b8f2af651d52a8b20e000d12e4ade7",
+    "assets/RetrievalQuality-CPGhbDkh.js": "b3543d59a0acf6b773247c21412ae969ccc7769a721bd5a53346ba570a46f0db",
+    "assets/RuntimeOperations-DkzH0Tfw.js": "b133597fcace3bf6f1e2ba7c9fa5a1c707db291a0c63d9d76150575646524c84"
+  },
+  "local_browser": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 4
+  },
+  "screenshots": 20,
+  "files_sha256": {
+    "complete-1440-dark-business-review.png": "bd3efe7b8597a87ce65f0c5b20fa6edff4f4f5e7b69c627e9da85ff41c8079d4",
+    "complete-1440-dark-create.png": "7a3c42e590a0f23cf9df2a49b7666c2f73e056109c04de22e50f761703066c99",
+    "complete-1440-dark-final.png": "f673fc8d21b4bf9cb4acc53656199d22ee2ac55aed3f3a44e1bb060dcd6d6c27",
+    "complete-1440-dark-workflow-review.png": "a88fb6fcc4f84d1fec099c5b0d7c904f0e2bdd4fee42085a133ff88713579dca",
+    "complete-1440-dark-workflow-wait.png": "84ee0d5ef39b975b1659a352b8c3d6df217442ba1a7c4a5fdfc548645118f865",
+    "complete-1440-light-business-review.png": "c136c5c20cc1f7fc593eeae883fabc0d1dcd8fd555a3f3165f9b4f7e61f6a966",
+    "complete-1440-light-create.png": "fc4616f8ab19dab26f86618caacf0336725ad3fa90e4d4608409cfc9d582746a",
+    "complete-1440-light-final.png": "e217415d9c02cdb8e342260527bdc9106283a76cbd4c840b1a15a17be6088038",
+    "complete-1440-light-workflow-review.png": "57263701cc20520fd9cbd083a3d4fdf5df177ea58afef64ac0dde647ccc50c61",
+    "complete-1440-light-workflow-wait.png": "6edefc56beb151e27d9f956e820f327cef86f240688605ba59057738d5f7e5a5",
+    "complete-390-dark-business-review.png": "416783d2b2e7b7bed2f5142a25a579d7a4fc2b21ae71f4a081ddc71c75837108",
+    "complete-390-dark-create.png": "7efde7e93309fd75fc72509055cee0c0b6a05da28b72e6588ef436ee1b0b924f",
+    "complete-390-dark-final.png": "c9b04b7e1a8c696c37850deb570f2e48567c26ff21ea9579be6c53069bad7088",
+    "complete-390-dark-workflow-review.png": "fc22756e5879ff3372cbacdaaeb2c46d75a0f4a552020c9b0682d41d9f94f2f4",
+    "complete-390-dark-workflow-wait.png": "3c6fed822c67ad11d59c1a0933d0aa5224fde42c8472d98bc89b52b0de0e55ef",
+    "complete-390-light-business-review.png": "159ce3c82d1cc9f234646434b6a3d30f6b83c31e40a412a601fb3c6c8b55fb81",
+    "complete-390-light-create.png": "4110da55d6cd2de9fbc1fc53deee8ce0dc11db5281ca0b80dd7b05a1e853bb0c",
+    "complete-390-light-final.png": "39ceb21545c8666a0e2f1111d21797da6aa6fbafff3c1bfc3d426435ebcee866",
+    "complete-390-light-workflow-review.png": "beb0baa3c34f3b0607c9e1df30a279e30a6d9f404401856e21081b2ea4d6fb98",
+    "complete-390-light-workflow-wait.png": "2a3400021c33d00666891b29f55155015d622f7acb8bb2cc5b076f3a04e8cd3d"
+  },
+  "scope": "Default five-step UI workflow completion at current CI-collector source, separate workflow/business approvals, separate reviewer, natural OS worker and read-only SQL/stored mock effects/audit. Not customer/external/production acceptance."
+}

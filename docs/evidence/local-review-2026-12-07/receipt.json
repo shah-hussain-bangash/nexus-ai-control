@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "source_commit": "05553abbcf11994e62364fb16ffdb2497534e5d5",
+  "source_tree": "6ec7972623a334a22cb9aeadd770202128afb918",
+  "clean_at_start": true,
+  "source_scope": "Full backend, frontend/build, browser and roadmap checks ran on checked-out05553ab. Full run failed one native Windows shutdown case. Afterward only the native test gained survivor diagnostics; no application runtime changes. Focused runs preceded that test-only commit and bind to its recorded bytes. Later documentation/artifact changes do not imply another application test run.",
+  "unchanged_recorded_source_files": 511,
+  "backend": {
+    "tests": 2731,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 31,
+    "passed": 2699,
+    "elapsed_seconds": 974.362
+  },
+  "backend_skip_reasons": {
+    "Creating symlinks requires Windows privileges on this host.": 9,
+    "Requires the disposable Linux GitHub PostgreSQL service; never selects local operator data.": 1,
+    "POSIX process-group deadline assertion; not available on Windows": 1,
+    "Tesseract binary required for real OCR acceptance": 1,
+    "Set NEXUS_KEYCLOAK_HOME to run real Keycloak protocol tests.": 6,
+    "POSIX process shutdown assertion; Windows wrapper needs native smoke testing": 1,
+    "Set OPA_BIN to run the real OPA HTTP integration.": 3,
+    "PostgreSQL row-lock evidence requires a live PostgreSQL server.": 8,
+    "This Windows identity cannot create symlinks.": 1
+  },
+  "frontend": {
+    "passed": 213,
+    "failures": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 7,
+    "elapsed_seconds": 46.094
+  },
+  "roadmap_check_exit": 0,
+  "backend_pins_matching": 10,
+  "native_followup": {
+    "test_only_commit": "62b8cf60bb9170641c90abdef98e71bcb62ae0bd",
+    "file": "backend/tests/test_windows_local_shutdown.py",
+    "checkout_sha256": "1d8733ff9a328be369544057259619c3f6aa12c0beb1e09f5f619ab70813318e",
+    "git_sha256": "2a8d56f104e3776bee58e65c1ff243b1fca60c413b97ef6268fcf285566ea291",
+    "reports": {
+      "native-shutdown-diagnostic-01.xml": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "elapsed_seconds": 8.982
+      },
+      "native-shutdown-diagnostic-02.xml": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "elapsed_seconds": 9.092
+      },
+      "native-shutdown-diagnostic-03.xml": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "elapsed_seconds": 9.591
+      },
+      "native-shutdown-diagnostic-04.xml": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "elapsed_seconds": 9.274
+      }
+    },
+    "total_passed": 8,
+    "conclusion": "Failure did not reproduce in four focused runs; root cause unconfirmed. Native shutdown gate remains open. No production launcher change or assertion weakening."
+  },
+  "files": {
+    "full-backend-results.xml": "c6b59aab3184dc6716cb208bc8a7416bffc0986702fd66277ad8669bc83c2510",
+    "consolidated-browser-results.xml": "24d49348ecf617ccc6dc110b83d999dd1e57a482b948a817932d96a3bb2dbcc7",
+    "native-shutdown-diagnostic-01.xml": "f0c8da8d5cef5535e4b437f2efb34f00719d6c233818689a10d8d67b2d71c50e",
+    "native-shutdown-diagnostic-02.xml": "f766a6f85aa358e0f46a14e483764910eb5b8e0d1f09fe3d9f2a3d01ea38456a",
+    "native-shutdown-diagnostic-03.xml": "ad0eedf18263db7283fd9815247c8f59032a863f61d3efc4d9cc9c90c126114d",
+    "native-shutdown-diagnostic-04.xml": "435ff28a54369a3f2ba84de8cfde1686e8d544b4c00259a9636f32652758e080",
+    "full-verification-start.json": "8babb2cac16d82f172a7d1ac85a91e1f2c4f0d0300e71fffc3f5c69076b5249b",
+    "full-verification-end.json": "622e54765809f187c6df8f1439a50bf9439fcdf081b0024040e9ea72b7c387da",
+    "full-dependency-comparison.json": "583fb0d07f2bd9c5d147d2ba4df5028ce7b66800b3a8d344a36705305f538707",
+    "full-roadmap-check.log": "9241a7eb6e659b973a6f13ca8d3ef6d19234939895dc4af4622c546433f3b01f",
+    "full-backend-collection.log": "833623e98a4c5ddcb29de6ae3dee1041d7efeb2c68df014e409e495cba9d3f3a",
+    "full-backend-results.log": "fd5be8e6431378ee62f286df5e8297151099cfdf646fe85e40636c3b597a8f92",
+    "consolidated-frontend.log": "7cf9affe76360aa63048e48e72e6be4051d5da5d8e70d8cf35e11ef808ee22c3",
+    "consolidated-build.log": "9a4c514ecd2db8e206f8b4814c85a0e2a91fb73ee02f442317979b30cffe3906",
+    "consolidated-browser-results.log": "bfce81a920a305e888c2d21f12eb35beb7c515e88d5d692d6df4756a46f89a0e",
+    "artifact-repair-result.json": "ec8958914fb128f53275238adc3ad89f37cdd4decb797c2e7faa1be117b1bd42",
+    "consolidated-artifact-audit.json": "a2b051e3fd79956a5d38131be4a3442b4115d993759321ecff4c468241601633",
+    "historical-extra-logs.json": "9c0ec75ca1e9ebb298afffdb2039e80ae08722ddb8c7ccf92b85961611176f54",
+    "native-shutdown-diagnostic-01.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-shutdown-diagnostic-02.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-shutdown-diagnostic-03.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-shutdown-diagnostic-04.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-initial-false.log": "5b89ad8bda67353307c55a792a48001dc69946587318de941a13f833566aa962",
+    "native-initial-true.log": "02a88f7d49708d69b34b9668a173884e7ae41487c4215177238fbcccdfce778a",
+    "verified-action-normal.png": "f1cc0bd9490e005ca16a9e84b78c3398488909694d1ef3db3c9941835e1f1e9f",
+    "unknown-action.png": "d7dc827e02ab6dc30b027603702a66d27063429a7ef046764d5fa762a3b91064",
+    "pending-review-shortcut.png": "c8bbf7ee188aebb3065a0c316d609ed65015f48029788170b30156f42adb1b2e",
+    "attention-older-unknown-ledger.png": "0a6b9b5a5518c4fdfb565d51e3476d2c5c5692d7c7f0ef01e884d2523fd9e143"
+  },
+  "historical_audit": {
+    "receipts_checked": 10,
+    "source_blobs_checked": 53,
+    "artifact_blobs_checked": 108,
+    "all_hashes_match": true
+  },
+  "packaging_correction": {
+    "raw_log_bytes_restored": 9,
+    "raw_measurement_json_bytes_restored": 3,
+    "historical_xml_reports_added": 22,
+    "retained_frontend_logs_added": 5,
+    "original_receipts_rewritten": false,
+    "scope": "Original CRLF artifacts matched receipts but normalized Git payloads did not. Retained originals and attributes now preserve exact bytes. Earlier incremental patch files remain unchanged with that packaging limitation."
+  },
+  "review_base": "624c4108751a5996d9b862e213bf625ebe1294a1",
+  "review_base_scope": "Previously recorded PR118 checkout; not a fresh remote-main assertion.",
+  "open_gates": [
+    "Native Windows Ctrl+C survivor failure: intermittent, unconfirmed cause",
+    "PostgreSQL: prior Docker denial, no native psql/approved disposable endpoint",
+    "Intended integration-tree hosted CI and other platform lanes",
+    "Independent security/native provenance",
+    "External business sandbox, deployment/rollback and representative load acceptance"
+  ],
+  "publication": "Local only; no push/PR/merge/deployment or companion cloud writes. Primary existing-account workspace untouched, running revision unverified; testing companion remains archived.",
+  "historical_restriction": "Earlier unnamed restricted checks remain pending/unverified; no expanded-access retry or bypass."
+}

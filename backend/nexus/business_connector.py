@@ -5,7 +5,6 @@ reconciliation. Customer deployments must enforce their own egress policy and
 implement the documented idempotency/organization-isolation contract.
 """
 import hashlib
-import json
 import re
 import ssl
 from urllib.parse import urlsplit,quote
@@ -13,6 +12,7 @@ from pathlib import Path
 import httpx
 from .mock_connector import MockBusiness, UncertainOutcome
 from .secret_inputs import read_secret,SecretInputError
+from .provider_json import decode as decode_json
 
 CONTRACT='nexus-business-v1'
 
@@ -78,8 +78,9 @@ class HTTPBusiness:
                     if method=='GET' and path.startswith('/operations/') and response.status_code==404:return None
                     if response.status_code not in (200,201):raise UncertainOutcome('Business operation needs authoritative reconciliation.')
                     if response.headers.get('content-type','').split(';')[0].strip().lower()!='application/json':raise UncertainOutcome('Business response is not authoritative JSON.')
-                    def reject(value):raise ValueError('Non-finite value')
-                    result=json.loads(raw,parse_constant=reject)
+                    # A receipt must have one interpretation before scope/effect verification.
+                    # Reuse bounded UTF-8/unique-key/finite-number parsing for POST and lookup.
+                    result=decode_json(raw,code='business_response_invalid')
                     if not isinstance(result,dict):raise ValueError('Object required')
                     # Bind every authoritative result to the immutable local operation and remote/local tenant.
                     if result.get('operation_id')!=intent or result.get('organization_id')!=envelope['org_id'] or result.get('tenant_id')!=self.settings.business_tenant:raise UncertainOutcome('Business result scope did not match.')

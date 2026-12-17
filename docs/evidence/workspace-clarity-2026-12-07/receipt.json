@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_source": "28954c123b204a94393d68bd825a3298d56d738d",
+  "application_tree": "8e1dde323f95e8efa4dc505f3f43474c0214edd8",
+  "baseline": "624c4108751a5996d9b862e213bf625ebe1294a1",
+  "scope": "Local final runs preceded the application commit; normalized committed source equals tested checkout bytes. No new hosted CI, independent security or deployment acceptance.",
+  "sources": {
+    "backend/browser_tests/test_governed_purchase.py": {
+      "checkout_sha256": "a9bec9212d04f45e4fc1baf29f8257b23ae84b3314f462fd4029222809e09adb",
+      "git_sha256": "bb95094652807dca4c36a891e27c16266493c02fa9de02e14154626c868da83b",
+      "normalized_content_equal": true
+    },
+    "frontend/src/FlagshipHub.tsx": {
+      "checkout_sha256": "fef8d23797c67d221c5065af8778e887a01f8c5126ae32c633ac26dfcb36ff0c",
+      "git_sha256": "fef8d23797c67d221c5065af8778e887a01f8c5126ae32c633ac26dfcb36ff0c",
+      "normalized_content_equal": true
+    },
+    "frontend/src/actionHistory.css": {
+      "checkout_sha256": "9a54873d96a2524d97a9482ee923965b38fd18a329ca537e3005653da54ea557",
+      "git_sha256": "9a54873d96a2524d97a9482ee923965b38fd18a329ca537e3005653da54ea557",
+      "normalized_content_equal": true
+    },
+    "frontend/src/actionPresentation.ts": {
+      "checkout_sha256": "5d4f6582bb3d84fdbe248fe543c777e676fb5a2c8a8bd696b6d10912e96fb334",
+      "git_sha256": "5d4f6582bb3d84fdbe248fe543c777e676fb5a2c8a8bd696b6d10912e96fb334",
+      "normalized_content_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "a29213e7d1ef904a941155cc7a067607d5716e4f216b1d4ce18c329ee36d218b",
+      "git_sha256": "a29213e7d1ef904a941155cc7a067607d5716e4f216b1d4ce18c329ee36d218b",
+      "normalized_content_equal": true
+    },
+    "frontend/tests/actionPresentation.test.ts": {
+      "checkout_sha256": "bec4b8c7251074519dad4826067dd4b96024c9c164d7296738ea7eee4fa2b6d1",
+      "git_sha256": "bec4b8c7251074519dad4826067dd4b96024c9c164d7296738ea7eee4fa2b6d1",
+      "normalized_content_equal": true
+    }
+  },
+  "python": "3.14.8",
+  "node": "v24.21.0",
+  "reports": {
+    "baseline-browser.xml": {
+      "sha256": "52c9e86e2f7d5a9a449c514ad833c2cbdb50a3bb37085591bd3b56d69d201b21",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "scope": "Local disposable test state only"
+    },
+    "baseline-overview.xml": {
+      "sha256": "b700d9381768b9d3110dd418534670b1ad7167d8d02945e117e833a3ead4d90a",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "scope": "Local disposable test state only"
+    },
+    "after-browser-01.xml": {
+      "sha256": "ae5b0be1cfa45e697d701a9d5d7f2e5233ee8843cf23bc508d88928164699503",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "scope": "Local disposable test state only"
+    },
+    "browser-final-01.xml": {
+      "sha256": "38267c68306ef907126ea8ca5af59fc8efeba35a08e75f848964bd1ed8d09f7e",
+      "counts": {
+        "tests": 3,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "scope": "Local disposable test state only"
+    },
+    "mobile-check.xml": {
+      "sha256": "e6b526b039e6739a64b60047c73bcd78e8415bb415b6a248a36ec0785fac7668",
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "scope": "Local disposable test state only"
+    },
+    "browser-final-02.xml": {
+      "sha256": "b739fd6848281073ffa1763a449bcb4d45f497ecbf4736f2318ec9a185911b8b",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "scope": "Local disposable test state only"
+    },
+    "backend-final.xml": {
+      "sha256": "628d139a7fdde954e014273788b0658798797edf9e2f71ba88ad211df41ae1e9",
+      "counts": {
+        "tests": 118,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "scope": "Local disposable test state only"
+    }
+  },
+  "screenshots": {
+    "overview-before.png": {
+      "sha256": "cd0d241d6956eb00473061979df617e550ffa199410135123414f01a93676546",
+      "source": "624c4108751a5996d9b862e213bf625ebe1294a1"
+    },
+    "timeline-before.png": {
+      "sha256": "b258051b8e1d812f27a2d5f58404833f7d8a921cb8ba3410333b374fbf6f430e",
+      "source": "624c4108751a5996d9b862e213bf625ebe1294a1"
+    },
+    "overview-after.png": {
+      "sha256": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+      "source": "28954c123b204a94393d68bd825a3298d56d738d"
+    },
+    "timeline-after.png": {
+      "sha256": "6f2d5f45ae58b797b35416abaf89633f31b5154c8e1f352d6aaee9857531505b",
+      "source": "28954c123b204a94393d68bd825a3298d56d738d"
+    },
+    "approvals-mobile.png": {
+      "sha256": "b50bcf6bc6428f78a45b4cc8f5a7cdfd94d73c9d34c49ac3eeaa59c2ea2568a8",
+      "source": "28954c123b204a94393d68bd825a3298d56d738d"
+    },
+    "unknown-action.png": {
+      "sha256": "41254a76d054fc24fa7316701640ecc1294a696476a9e6323ee96ee8f0c351b5",
+      "source": "28954c123b204a94393d68bd825a3298d56d738d"
+    },
+    "failed-action.png": {
+      "sha256": "68224f8f1b130e4f85bf8e107e8797c864bdaba386a3c2b0516e6b291518f73e",
+      "source": "28954c123b204a94393d68bd825a3298d56d738d"
+    },
+    "reconciled-action.png": {
+      "sha256": "879f81875fee5f33271cc405df373df8c01f6e97a27b5a0fca0e4b8e68aee5d4",
+      "source": "28954c123b204a94393d68bd825a3298d56d738d"
+    },
+    "approvals-search.png": {
+      "sha256": "d38d46396d4809f8cc5e05f44f55847554c24fa95a3f171d6b78482a6d0acfce",
+      "source": "28954c123b204a94393d68bd825a3298d56d738d"
+    },
+    "ledger-filter.png": {
+      "sha256": "8165f31835374d9bc8905e1d91997cc9aa355d3ac1a864c2ae654544ecb154d6",
+      "source": "28954c123b204a94393d68bd825a3298d56d738d"
+    }
+  },
+  "frontend_tests": {
+    "passed": 208,
+    "failed": 0,
+    "skipped": 0,
+    "build": "passed with existing chunk-size advisory",
+    "log_sha256": "a0aad6a5b1712503d469fd922d63ed0cbd75d4b703d70e83c7ecaf110bad0d32"
+  },
+  "state": {
+    "primary_source": "c89707b7812c9d92ee3de93d2c2863921b1955bd",
+    "scope": "Read-only schema metadata and unauthenticated loopback readiness; no setup, migration, restart or account access.",
+    "primary_schema": 11,
+    "disposable_schema": 12,
+    "primary_health_error": "URLError",
+    "running_primary_revision": "Not established from a running application."
+  },
+  "failure_history": [
+    "390px initial check: 1px document overflow; 2 pass/1 fail.",
+    "Three diagnostic runs reproduced overflow; one additional diagnostic invocation collected no tests due incorrect cwd.",
+    "Small-screen header stacking fixed overflow; final unchanged strict width assertion passed.",
+    "Initial read-only schema shell snippet failed quoting before opening database; corrected file-based query completed.",
+    "Initial local clone failed Git ownership check; command-scoped safe.directory allowed the read-only clone. No global configuration changed."
+  ],
+  "unperformed": [
+    "New hosted CI/scans",
+    "External sandbox acceptance",
+    "Independent security acceptance",
+    "Production deployment/upgrade/backup/restore",
+    "Full accessibility/device/Arabic-interface/RTL acceptance"
+  ],
+  "historical_platform_restriction": "Affected checks not identified in supplied handover; remain pending/unverified. No content restriction encountered by the local checks in this receipt."
+}

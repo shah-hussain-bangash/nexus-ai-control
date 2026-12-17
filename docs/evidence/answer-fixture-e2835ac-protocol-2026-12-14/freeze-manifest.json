@@ -1,0 +1,12 @@
+{
+  "application_source": "e2835acc22cedd68d0dd5addcfc11785fc08da57",
+  "date": "2026-12-14",
+  "files_sha256": {
+    ".gitattributes": "85e48d232edc7b02f6cecf8fbbf905f3b126c467b594d8dd16c4f8fa283a8320",
+    "capture_run.py": "941544705247e9b5de05ff18b5465a134de3712f65d3edb777c0aac56a649173",
+    "cases.json": "3f0edce828e05cd6fed798fb4292e89a42eb4cd2ce43d198e269caa72639521c",
+    "protocol.json": "52893dd740fa656791f54c5c400ba8476964674e1afebb80ff50235247a1fddc",
+    "README.md": "a5711a4a2b2b70fb37d75233ada8d988ac472f7275c6fbb1c350c5d5d3e1ab45"
+  },
+  "scope": "Pre-execution fixture-only protocol; max actual model calls zero,independent review pending."
+}

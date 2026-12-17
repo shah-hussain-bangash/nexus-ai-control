@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "45cd82fb84bc89be106fe7d50cce985b7876d763",
+  "security_evidence_commit": "9d3e23c0bba86b81507851ab028b461a3389b082",
+  "security_manifest_sha256": "b4c71ec5e561f305fa3c10d3434682566080e8fb336d8ead3fc0aa0fc64f4616",
+  "security_artifacts_hashed": 34,
+  "canonical_markdown_sha256": {
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_DISPATCH_EXPLANATION.md": "e2d91e1608c350882f328526365315647ad5fa001c10ab82f157a1831397a024",
+    "README.md": "6ab41cff076356c7ea6be6b919dbad84230ac896152840dad1f18ee66cee52c0",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "b9b4703cda0e5320dbd4138c309c76e5fc6f75f84356fd95220094be0081f25e",
+    "CURSOR_QUICKSTART.md": "992d97eb0086a0f9a014af2923fc0372a24c2d2b87a2fce8350d219720245627",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "345d954b3d474d23ccc362e0d411a204bdc1d04b54af17ea70867a23dc81d476",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "944b9b34cb4872d510e1ea0b0cf3c2a146ead351ea96ebd5224f211a7c6a041b",
+    "docs/README.md": "d4ed9eec647929c3fd003258d62473e0ef4e8127c15c1fb4e9005afb3c16779f",
+    "docs/CANDIDATE_IMAGE_CI.md": "659a6e6ed90db2ae67c618b23814d6b4bc933144511730a5657828811b27a31e",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "a7417c633cd137e938b003d5fa523bf2ead36aa8cb5c81da6ecf4740067274ce",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "4d7a9e39724ad06a96700536e6f492f78df07dbd2af71a388beeb8044ef238a0",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_SUPPLIER_LAYOUT.md": "e5c00b361d9e09b8fc0c45229b671faa92718a674da9082ec67ff3b41d3ab92e"
+  },
+  "markdown_links_checked": 196,
+  "link_scope": "Local target existence and URL syntax, not blanket HTTP crawling or rendered anchors.",
+  "runtime_subtrees_match_assessed_source": 5,
+  "fresh_captures": 40,
+  "selected_final_images_inspected": 3,
+  "new_browser_cases": 12,
+  "local_final_browser_passes": 15,
+  "hosted_browser_passes": 48,
+  "live_staging_pending": 6,
+  "qualified_bilingual_review": "pending_per_user_instruction",
+  "new_actual_model_runs": 0,
+  "scope": "Later documentation/capture publication, not newly assessed runtime/image. Both images HOLD; historical records retain source/date. No merge, primary upgrade or deployment."
+}

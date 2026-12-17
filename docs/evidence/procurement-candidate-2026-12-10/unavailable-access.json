@@ -1,0 +1,10 @@
+{
+  "scope": "Observed unavailable access and resource outcomes in this task; this is a sanitized observation record, not fabricated raw command output.",
+  "direct_git_fetch": "git fetch origin main and PR115/116/118/119 refs could not connect to github.com:443. Read-only GitHub connector metadata and exact files/patches were used; no broader shell-network retry.",
+  "docker": "docker.exe is installed; config-file read and npipe Docker-engine access were denied. No engine restart, credential change or permission escalation. Frozen-source image gate has no successful stages or image digest.",
+  "fresh_npm_install": "npm ci --offline failed EPERM while opening the existing cache. Matching installed version metadata was checked after reusing dependencies. No fresh installation pass.",
+  "process_cim": "A narrowly filtered Win32_Process CIM query during interrupted-test cleanup returned Access to a CIM resource was not available to the client. No broader process-access retry or unrelated service termination.",
+  "artifact_bytes": "GitHub artifact metadata and a first-party file reference were available for the historical PR118 experimental image archive. Local fetch of that temporary URL failed. Only public metadata digest and fetched job-log summaries are claimed; the signed URL is not saved.",
+  "host_resources": "Disk exhaustion, thread/memory allocation failures and a pytest internal MemoryError affected earlier attempts. Their results remain separate from later resource-bounded passing runs. Earlier fixtures were not deleted by this task; temporary files created in this task were cleaned/shared/compressed as documented.",
+  "prior_platform_restriction": "The earlier This content can't be shown handover does not identify commands/checks. Those checks remain pending/unverified. No bypass, expanded-access retry or inferred clearance."
+}

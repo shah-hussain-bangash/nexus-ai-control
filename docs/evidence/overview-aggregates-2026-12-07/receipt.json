@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "97f2faacfd8ef8ed5dbb975087dbf237a7e64798",
+  "application_tree": "fe9ec2715289b8d66aa7374f07826d801ee8541c",
+  "parent": "80827b65a9920a528adaaeb2811d73a6c5da620a",
+  "source_scope": "All listed tests and measurements ran before commit with parent as HEAD and these uncommitted application/test bytes. Raw checkout and normalized committed Git blob hashes bind the source; the new application commit was not checked out during those runs.",
+  "source_files": {
+    "backend/nexus/app.py": {
+      "checkout_sha256": "bf1ba9d4869c30a6077492ac740451c7c4d5027b1c03df95822c9aca1ce2e661",
+      "git_sha256": "6499a42029ec4417b1d3de6e86b5e803451272c60b31cea7eaae7c95d2f1ec32",
+      "normalized_equal": true
+    },
+    "backend/nexus/overview.py": {
+      "checkout_sha256": "0f0da000582956d73660f0f2cf7c15098e4506073772174d54b1798f81041181",
+      "git_sha256": "0f0da000582956d73660f0f2cf7c15098e4506073772174d54b1798f81041181",
+      "normalized_equal": true
+    },
+    "backend/tests/test_overview_aggregates.py": {
+      "checkout_sha256": "e34ca364c6460fb877247c53f6a15f6f93bb5e7f1f5c185997ac4de409148e25",
+      "git_sha256": "e34ca364c6460fb877247c53f6a15f6f93bb5e7f1f5c185997ac4de409148e25",
+      "normalized_equal": true
+    }
+  },
+  "reports": {
+    "overview-tests-01.xml": {
+      "counts": {
+        "tests": 104,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "8301f7e22200e44f6ccb1f37ab7bd3ecd89ea50f9d7147332ee955eaaef4d2b5"
+    },
+    "overview-regression-final.xml": {
+      "counts": {
+        "tests": 244,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "5cc353d9cc09b7b1803b7abf4df6be14eca9151394e6bbe44647fefcc74f2e52"
+    },
+    "overview-browser-final.xml": {
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "4ae40325756d49e28b849c7af8d9238b1dd70768167c232298ba65b371c74b64"
+    }
+  },
+  "screenshots": {
+    "overview-normal.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+    "overview-fail_before_commit.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1",
+    "overview-timeout_after_commit.png": "9aedf5bce839b32b5361d208004da8dafdc24693a9e0e1c6dbe71c2618da60c1"
+  },
+  "measurements_sha256": "9e5afbba626b2cad9baded9f201ec18e71cb0e77828219a79b7d38c422610241",
+  "measurement_script_sha256": "47f24e3ab696e87c32c275ef45b054d5e75f51c9b1b43725dc5eb5277fb617ba",
+  "benchmark_dependencies_sha256": {
+    "backend/nexus/app.py": "bf1ba9d4869c30a6077492ac740451c7c4d5027b1c03df95822c9aca1ce2e661",
+    "backend/nexus/overview.py": "0f0da000582956d73660f0f2cf7c15098e4506073772174d54b1798f81041181",
+    "scripts/measure_history_queries.py": "7f4f18e7a6d80a6d4946f2473f3a726ad117944ce4bf2bba004e6ffe337bec77"
+  },
+  "frontend": "Unchanged from f050b75; prior208 tests/build are historical, not rerun here. Six browser scenarios exercised the unchanged built frontend against the new API.",
+  "experiment": {
+    "datasets": 2,
+    "target_rows_per_table": [
+      10000,
+      25000
+    ],
+    "extra_hidden_rows_per_table": [
+      2000,
+      5000
+    ],
+    "strategies": 2,
+    "samples": 7,
+    "warmups": 2,
+    "measured_requests": 28,
+    "same_frozen_response_time": true,
+    "same_response_hashes": true,
+    "business_state_unchanged": true,
+    "downstream_effects": 0,
+    "fixture_root_empty": true
+  },
+  "schema": "12 unchanged; no added index/migration",
+  "publication": "Local commits/drafts only; no push/PR/merge/deployment.",
+  "not_run": [
+    "PostgreSQL (prior Docker configuration/engine access denied, native psql unavailable, no authorized disposable endpoint)",
+    "New hosted CI",
+    "Concurrent/network/production-load acceptance",
+    "Independent security/native provenance acceptance",
+    "External business sandbox/deployment acceptance"
+  ],
+  "historical_platform_restriction": "Prior unnamed restricted checks remain pending/unverified. No broader-access retry or bypass."
+}

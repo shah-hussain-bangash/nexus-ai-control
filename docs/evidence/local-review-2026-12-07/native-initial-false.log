@@ -1,0 +1,25 @@
+Starting NEXUS at: http://127.0.0.1:51193
+API and execution worker share this terminal. Press Ctrl+C to stop both.
+INFO:     Started server process [18996]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51195 - "GET /health/ready HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"e73d4a46814e429b9364adfeee8955f8","method":"GET","route":"/health/ready","status":200,"duration_ms":2.962}
+INFO:     127.0.0.1:51195 - "GET /v1/runtime HTTP/1.1" 401 Unauthorized
+{"event":"http.request","request_id":"0f4c2b8d1f244d6b9d057442cf151f3b","method":"GET","route":"/v1/runtime","status":401,"duration_ms":3.122}
+INFO:     127.0.0.1:51195 - "POST /auth/local/login HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"4573471d46b34ae7ab3c678b451ee021","method":"POST","route":"/auth/local/login","status":200,"duration_ms":46.82}
+INFO:     127.0.0.1:51195 - "POST /v1/console/actions HTTP/1.1" 202 Accepted
+{"event":"http.request","request_id":"733e62e8ebfe48ee9ae767e16e324af4","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":18.956}
+INFO:     127.0.0.1:51195 - "GET /v1/actions/d32b5e37-08ba-4098-923c-d2ddf831c733 HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"034a3747ca3e4069999f583fd8630255","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":5.299}
+INFO:     127.0.0.1:51195 - "GET /v1/actions/d32b5e37-08ba-4098-923c-d2ddf831c733 HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"f38b5d5802fe41e8a51de58451cfa6ef","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":4.62}
+NEXUS execution worker started. Waiting for authorized queued actions; keep this terminal open.
+INFO:     127.0.0.1:51195 - "GET /v1/actions/d32b5e37-08ba-4098-923c-d2ddf831c733 HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"8612f2542c654d70995cf824685534db","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":4.136}
+NEXUS execution worker stopped.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [18996]

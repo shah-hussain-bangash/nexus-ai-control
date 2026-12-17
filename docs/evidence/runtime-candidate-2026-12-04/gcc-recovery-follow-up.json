@@ -1,0 +1,547 @@
+{
+  "review_date": "2026-12-04",
+  "application_revision": "c0dd93040204119af3904840230f1e43068b8dd3",
+  "candidate_definition_commit": "371dc21329663477e932f7d63afa99f4e2542f2d",
+  "candidate_image": "sha256:4078a790600339c209c1720113401099d821996b66e01a51ed8b2b054be48f80",
+  "candidate_dockerfile_sha256": "ce1b6f5c2fe23ce6a8260023cf93676cc57b094f65f05b899e1c843cd54abe31",
+  "local_verification_script_sha256": {
+    "select_recovery_networks.py": "09bd78f741b017afb1867aeaa9ccc3efeec5ddbf0f720cf7f40bcec8074d9d9c",
+    "verify_candidate_recovery_explicit_networks.py": "592e7575e234dca4467e4f948852b5a2b2b5600ab44ae5d6ab7fdf3e0b437e44",
+    "verify_gcc_allocation.py": "be5bb55eceae487b8da06af0785d6cb8b56a5f8da5ef5e167dc3f613ce217c67",
+    "inspect_gcc_vendor_patches.py": "2e9c005a9304c8f0b147f4d7b7cfd99284bbc25978fe40b8b1046dcf18d840b4"
+  },
+  "recovery": {
+    "passed": true,
+    "fixture_checks_passed": 24,
+    "runtime_checks_passed": 55,
+    "schema": 12,
+    "elapsed_seconds": 22.327,
+    "fixture_checks": [
+      {
+        "id": "synthetic_source_login",
+        "passed": true
+      },
+      {
+        "id": "synthetic_source_marker_created",
+        "passed": true
+      },
+      {
+        "id": "source_session_logged_out",
+        "passed": true
+      },
+      {
+        "id": "three_disposable_accounts",
+        "passed": true
+      },
+      {
+        "id": "encrypted_quiesced_fixture_created",
+        "passed": true
+      },
+      {
+        "id": "authenticated_backup_and_integrity_pass",
+        "passed": true
+      },
+      {
+        "id": "separate_copy_created",
+        "passed": true
+      },
+      {
+        "id": "copy_alone_does_not_claim_running_app",
+        "passed": true
+      },
+      {
+        "id": "all_control_rows_match_before_probe",
+        "passed": true
+      },
+      {
+        "id": "all_business_rows_match_before_probe",
+        "passed": true
+      },
+      {
+        "id": "recovered_schema_ready_without_migrate_or_seed",
+        "passed": true
+      },
+      {
+        "id": "anonymous_probe_rejected",
+        "passed": true
+      },
+      {
+        "id": "recovered_owner_login",
+        "passed": true
+      },
+      {
+        "id": "known_record_and_config_recovered",
+        "passed": true
+      },
+      {
+        "id": "owner_probe_session_logged_out",
+        "passed": true
+      },
+      {
+        "id": "recovered_auditor_login",
+        "passed": true
+      },
+      {
+        "id": "auditor_probe_read_allowed",
+        "passed": true
+      },
+      {
+        "id": "auditor_write_rejected_with_valid_context",
+        "passed": true
+      },
+      {
+        "id": "auditor_probe_session_logged_out",
+        "passed": true
+      },
+      {
+        "id": "source_rows_and_business_unchanged",
+        "passed": true
+      },
+      {
+        "id": "encrypted_input_unchanged",
+        "passed": true
+      },
+      {
+        "id": "inspection_temporaries_removed",
+        "passed": true
+      },
+      {
+        "id": "probe_added_no_business_dispatch",
+        "passed": true
+      },
+      {
+        "id": "fixture_paths_owned",
+        "passed": true
+      }
+    ],
+    "runtime_checks": [
+      {
+        "id": "docker_context_is_local_socket",
+        "passed": true
+      },
+      {
+        "id": "docker_engine_is_linux",
+        "passed": true
+      },
+      {
+        "id": "local_image_matches_recorded_reference",
+        "passed": true
+      },
+      {
+        "id": "image_revision_label_matches",
+        "passed": true
+      },
+      {
+        "id": "only_api_gateway_and_no_build",
+        "passed": true
+      },
+      {
+        "id": "nonroot_user_matches_owned_fixture",
+        "passed": true
+      },
+      {
+        "id": "candidate_images_and_no_pull",
+        "passed": true
+      },
+      {
+        "id": "single_owned_fixture_mount",
+        "passed": true
+      },
+      {
+        "id": "single_loopback_port",
+        "passed": true
+      },
+      {
+        "id": "api_unpublished_and_internal_only",
+        "passed": true
+      },
+      {
+        "id": "gateway_no_database_or_secret_mount",
+        "passed": true
+      },
+      {
+        "id": "synthetic_reference_inference_disabled",
+        "passed": true
+      },
+      {
+        "id": "explicit_empty_proxy_environment",
+        "passed": true
+      },
+      {
+        "id": "internal_owned_network",
+        "passed": true
+      },
+      {
+        "id": "gateway_access_network_only",
+        "passed": true
+      },
+      {
+        "id": "new_project_has_no_containers",
+        "passed": true
+      },
+      {
+        "id": "test_port_available_before_start",
+        "passed": true
+      },
+      {
+        "id": "two_owned_containers_created",
+        "passed": true
+      },
+      {
+        "id": "owned_api_and_gateway_roles",
+        "passed": true
+      },
+      {
+        "id": "running_container_ownership_and_revision",
+        "passed": true
+      },
+      {
+        "id": "requested_image_reference_preserved",
+        "passed": true
+      },
+      {
+        "id": "gateway_uses_same_image_reference",
+        "passed": true
+      },
+      {
+        "id": "container_nonprivileged_read_only_root",
+        "passed": true
+      },
+      {
+        "id": "actual_container_user_matches_fixture_owner",
+        "passed": true
+      },
+      {
+        "id": "actual_docker_network_is_internal",
+        "passed": true
+      },
+      {
+        "id": "actual_app_has_only_internal_attachment",
+        "passed": true
+      },
+      {
+        "id": "actual_gateway_has_two_expected_networks",
+        "passed": true
+      },
+      {
+        "id": "actual_gateway_access_network_not_internal",
+        "passed": true
+      },
+      {
+        "id": "ready_200",
+        "passed": true
+      },
+      {
+        "id": "current_schema_ready",
+        "passed": true
+      },
+      {
+        "id": "actual_publish_is_loopback_only",
+        "passed": true
+      },
+      {
+        "id": "anonymous_401",
+        "passed": true
+      },
+      {
+        "id": "owner_login_200",
+        "passed": true
+      },
+      {
+        "id": "owner_identity_200",
+        "passed": true
+      },
+      {
+        "id": "owner_staging_identity",
+        "passed": true
+      },
+      {
+        "id": "known_listing_200",
+        "passed": true
+      },
+      {
+        "id": "exact_known_marker_configuration",
+        "passed": true
+      },
+      {
+        "id": "csrf_missing_403",
+        "passed": true
+      },
+      {
+        "id": "auditor_login_200",
+        "passed": true
+      },
+      {
+        "id": "auditor_role_confirmed",
+        "passed": true
+      },
+      {
+        "id": "auditor_read_200",
+        "passed": true
+      },
+      {
+        "id": "auditor_reads_same_recovered_records",
+        "passed": true
+      },
+      {
+        "id": "auditor_valid_context_write_403",
+        "passed": true
+      },
+      {
+        "id": "owner_relogin_200",
+        "passed": true
+      },
+      {
+        "id": "owner_write_201",
+        "passed": true
+      },
+      {
+        "id": "new_record_created",
+        "passed": true
+      },
+      {
+        "id": "restart_ready_200",
+        "passed": true
+      },
+      {
+        "id": "container_process_restarted",
+        "passed": true
+      },
+      {
+        "id": "restart_anonymous_401",
+        "passed": true
+      },
+      {
+        "id": "restart_owner_login_200",
+        "passed": true
+      },
+      {
+        "id": "restart_listing_200",
+        "passed": true
+      },
+      {
+        "id": "exact_records_persisted_after_restart",
+        "passed": true
+      },
+      {
+        "id": "restart_auditor_login_200",
+        "passed": true
+      },
+      {
+        "id": "restart_auditor_role_confirmed",
+        "passed": true
+      },
+      {
+        "id": "restart_auditor_valid_context_write_403",
+        "passed": true
+      }
+    ],
+    "http_statuses": {
+      "ready_200": 200,
+      "anonymous_401": 401,
+      "owner_login_200": 200,
+      "owner_identity_200": 200,
+      "known_listing_200": 200,
+      "csrf_missing_403": 403,
+      "auditor_login_200": 200,
+      "auditor_read_200": 200,
+      "auditor_valid_context_write_403": 403,
+      "owner_relogin_200": 200,
+      "owner_write_201": 201,
+      "restart_ready_200": 200,
+      "restart_anonymous_401": 401,
+      "restart_owner_login_200": 200,
+      "restart_listing_200": 200,
+      "restart_auditor_login_200": 200,
+      "restart_auditor_valid_context_write_403": 403
+    },
+    "source_and_archive_unchanged": true,
+    "owned_container_and_network_removed": true,
+    "test_port_closed": true,
+    "owned_workspace_removed": true,
+    "recovered_data_retained": false,
+    "network_selection": {
+      "docker_networks_observed": 38,
+      "windows_routes_observed": 23,
+      "nonoverlapping_observed_routes_and_subnets": true,
+      "temporary_network_count": 2,
+      "private_ipv4_prefix_length": 28,
+      "default_address_pools_or_existing_networks_changed": false
+    },
+    "change": "Only the owned copy of recovery Compose gained two checked IPAM subnets. Existing runtime safety assertions and source Compose retained.",
+    "boundary": "User-run local Docker SQLite fixture and API/restart exercise only. Local reference policy and synthetic connector; not pilot identity/TLS/OPA, PostgreSQL, production cutover, off-host key custody, measured production RPO/RTO or independent authenticated acceptance."
+  },
+  "gcc": {
+    "allocation_probe": {
+      "review_date": "2026-12-04",
+      "upstream_reference": "https://github.com/gcc-mirror/gcc/commit/59d235ffa5a69231eb42e5290d52dc8c90d28b7a",
+      "cases": {
+        "baseline": {
+          "passed": true,
+          "normal_allocation_and_alignment_verified": true,
+          "allocation_checks": [
+            {
+              "size": 18446744073709552000,
+              "alignment": 32,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 8,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 32,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 1024,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 65536,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 16,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709550000,
+              "alignment": 1024,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709550000,
+              "alignment": 1024,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709486000,
+              "alignment": 65536,
+              "returned_null": true
+            }
+          ],
+          "loaded_libraries": [
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+              "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+            }
+          ],
+          "cxx_headers_present": false,
+          "uid": 10001,
+          "scope": "Direct nonthrowing aligned-allocation regression observations on this Linux amd64 shared library only. No general vendor-patch, all-platform or native-consumer PBDS acceptance.",
+          "image": "sha256:2c4b56434a99e41a919320f4c80a90c5bc59eea5caa4fcba32ff69b5b23d644d",
+          "owned_cleanup_verified": true
+        },
+        "candidate": {
+          "passed": true,
+          "normal_allocation_and_alignment_verified": true,
+          "allocation_checks": [
+            {
+              "size": 18446744073709552000,
+              "alignment": 32,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 8,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 32,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 1024,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 65536,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709552000,
+              "alignment": 16,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709550000,
+              "alignment": 1024,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709550000,
+              "alignment": 1024,
+              "returned_null": true
+            },
+            {
+              "size": 18446744073709486000,
+              "alignment": 65536,
+              "returned_null": true
+            }
+          ],
+          "loaded_libraries": [
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+              "sha256": "5bb0d21308f123b6ad46c6f35b42cedfcb8d6d439a53aa3dae04d880aaffdde3"
+            }
+          ],
+          "cxx_headers_present": false,
+          "uid": 10001,
+          "scope": "Direct nonthrowing aligned-allocation regression observations on this Linux amd64 shared library only. No general vendor-patch, all-platform or native-consumer PBDS acceptance.",
+          "image": "sha256:4078a790600339c209c1720113401099d821996b66e01a51ed8b2b054be48f80",
+          "owned_cleanup_verified": true
+        }
+      },
+      "comparison": "Both measured paths must be reported; a successful candidate check alone cannot be attributed to remediation. Header-only PBDS status remains separate."
+    },
+    "vendor_patch_archive": {
+      "source_package": "gcc-16",
+      "version": "16-20260322-1ubuntu1",
+      "source_url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16-20260322-1ubuntu1.dsc",
+      "dsc_sha256": "64a579a45be2dafef92bf8e0984223dd1c009df061d2890f584fd8c08f41b2f2",
+      "debian_patch_archive": {
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16-20260322-1ubuntu1.debian.tar.xz",
+        "sha256": "d2912b1539846a5bfbe23e22191fb510d70af5d54ec2af5a15edff9b0ab95d9b",
+        "size": 629144,
+        "checksum_matches_vendor_dsc": true
+      },
+      "records_inspected": 163,
+      "relevant_references": [],
+      "scope": "HTTPS vendor source metadata and Debian patch archive inspected; DSC OpenPGP signature not verified. No compiler execution, source extraction or blanket native-wheel affectedness claim. Absence of patch references alone does not prove vulnerable/unaffected.",
+      "decision": "No explicit backport evidence established from this archive; retain separate upstream-path and native-consumer assessment."
+    },
+    "upstream_aligned_new": "https://github.com/gcc-mirror/gcc/commit/59d235ffa5a69231eb42e5290d52dc8c90d28b7a",
+    "upstream_pbds": "https://github.com/gcc-mirror/gcc/commit/aaa8351f4d2e636f9680a1f0a8ebc2f0a60611e6",
+    "decision": {
+      "aligned_allocation": "Nine boundary cases plus normal allocation control pass on BOTH images. Tested Linux amd64 path not reproduced; no claim that migration installed a vendor fix or all paths/platforms are unaffected.",
+      "pbds": "Upstream fix is in a compiler header. Runtime headers absent, but prebuilt native consumers may embed the template. Exact consumer build provenance/source applicability is required; replacing the shared library alone is insufficient evidence.",
+      "backport": "163 vendor patch/rules/changelog records inspected with no explicit matching backport reference. This is not proof that all upstream code lacks a fix. DSC archive checksum verified; OpenPGP signature not checked.",
+      "risk_acceptance": false
+    }
+  },
+  "remaining": {
+    "candidate_adoption": "HOLD",
+    "medium_matches": 290,
+    "native_consumer_pbds": "Unverified; collect wheel/compiler/source provenance before any unaffected or remediation claim.",
+    "full_candidate_regression_and_CI": "Not run; c0 default-image CI is not candidate CI.",
+    "network_recovery": "Previous capacity blocker resolved for this disposable run; repeat subnet collision check before reuse.",
+    "NAWA_agreement": "pending"
+  },
+  "preservation": {
+    "root_Dockerfile_unchanged": true,
+    "application_modules_unchanged": true,
+    "PR115_unchanged": true,
+    "existing_workspace_unchanged": true,
+    "cloud_deployment": false,
+    "merged": false
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "application_source": "7d9b010ccf1f366c03af475cf9291d08a00dfe60",
+  "source_tree": "8ee27cecc34df203710a6bf3d8c19bfbb3936122",
+  "production_assets_sha256": {
+    "index.html": "1ac4fe173b15db8a4db637485d3ad4729e007b7407216e808a870d62cbe1c276",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-CKB9-H-7.js": "b1352110ab769efdc1e478e27dc9d2b8cae81bf80af1646517c712e9edadf80a",
+    "assets/EnvironmentSetupPanel-Ba2kyhRi.js": "1cfa43aa22c12cc5c4929e54be3cc223fc28ca5388c12614d21da40231962c0e",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-p2mbGCYJ.css": "2e5cec29ad5fa8751925d5d59a73aad14b8f99cc2637164d57b8b4c40951f515",
+    "assets/index-pGAiwr4Z.js": "e2d8bbfd361d03c21ac90f50f7aef5cf389a3229aca1d0267026f8eff1f0e292",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-D74gkq6q.js": "21953c6ea5941e2e184445dd9db88a7166f9d99ea7caa12f724ffe8b9f4f54ba",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-BklfQDGg.js": "2c7896dee20ef00779a7eb37a3e6ae2ab02409088ff02fa1a6700dbfcdf205b5",
+    "assets/RetrievalQuality-soyW_kGZ.js": "cff447316fc151ebdf5d1c28270bfbf1e6ac4ac2f4535899af3a54169cad5cf8",
+    "assets/RuntimeOperations-BvBlfU1L.js": "78ea0ffd04a3db3489c8b40ae4f9953946ada60fb041129851f2c1f7a24d13e4"
+  },
+  "local_cases": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 4
+  },
+  "files_sha256": {
+    "reject_purchase-320-dark-business-review.png": "5ac8b3d8ec04025a4b639f2c0ade872c80b1684d956416b8b2361e5cd3d38742",
+    "reject_purchase-320-dark-create.png": "875953c8fb7409e2fc0ac2e7724db9f1af5e7a048de6f0146d5c4665c834cf5b",
+    "reject_purchase-320-dark-final.png": "1d428426ac81fc3910b0524e0e91b96462d36359c95b2a61e484c9d3d219f1ee",
+    "reject_purchase-320-dark-workflow-review.png": "d0318ef83171bb1a2c68062a567d4eb5b8b3a8824b329e90986a23eb0b5d20ce",
+    "reject_purchase-320-dark-workflow-wait.png": "b817a82b4f73730197e08d7be42579d5a07ef9a3e88709a7e641abc8bb97364e",
+    "reject_purchase-320-light-business-review.png": "63a614a4ab34a9d1a1ee70161e77f1f40a62090f6cc6aad6feec682c7d260b1d",
+    "reject_purchase-320-light-create.png": "605fd780d7124fc273714295bcaa9a0c488863720a6f1de7d731a3c78165ddb1",
+    "reject_purchase-320-light-final.png": "4003aa0a49765edd2f3e8ff700bc578ef4f5501dd841b436face685564521ff9",
+    "reject_purchase-320-light-workflow-review.png": "dd64c945ad8df7b20f8940bd7b6404f70001e69d06c4eca1bb2bcbc63ae1a80e",
+    "reject_purchase-320-light-workflow-wait.png": "7a5d3ba1110696e773101fc273daae56f76b63d7825f4766d9ee95b0bc6faaa1",
+    "reject_workflow-320-dark-create.png": "2f7377c08cf72bb7e4bdd47f1cc9d82d6d6095b426bdd36dc21e4029981a77c3",
+    "reject_workflow-320-dark-final.png": "f4195b183504324797d3088c4c43c4b4a06e314150680e1886a432bb6e0985e6",
+    "reject_workflow-320-dark-workflow-review.png": "d406e60e14dc5995cfb591b35f6fdb8422b9f3315ca95fc16853c56cfeea0d10",
+    "reject_workflow-320-dark-workflow-wait.png": "b817a82b4f73730197e08d7be42579d5a07ef9a3e88709a7e641abc8bb97364e",
+    "reject_workflow-320-light-create.png": "eec26dffe55fef5399d01ea2c8fc12f09389e8a3b508999b5b6107c98bd45423",
+    "reject_workflow-320-light-final.png": "e225a9bb7ae6c461a0514a8072f85f6fb63a6d756a16334336069dd5da0c8fc5",
+    "reject_workflow-320-light-workflow-review.png": "314c5912b57553888746a00cd1b48b33297df26284543f29ad9cca6f73fbb7e0",
+    "reject_workflow-320-light-workflow-wait.png": "7a5d3ba1110696e773101fc273daae56f76b63d7825f4766d9ee95b0bc6faaa1"
+  },
+  "screenshots": 18,
+  "scope": "Current-source local production-built UI, separate disposable fixtures; not actual zoom/device/screen-reader/full accessibility, image-rendered UI or production acceptance. Source-built CI images are separately assessed."
+}

@@ -1,0 +1,40 @@
+{
+  "application_source": "76494590b6fcb68de83003d1f895b21a9e9e1c8a",
+  "base_documentation_head": "28b8f30994e55049354acdb10e186aa96957f126",
+  "security_evidence_commit": "79513ff7c7faa782e1daa2fd41bd6b923967d711",
+  "security_manifest_sha256": "39d12478c256f87535e8b33b56a0e65591bfa33f1d6fee714563285e0c86849a",
+  "security_artifact_hashes": 15,
+  "canonical_markdown_sha256": {
+    "README.md": "93693d8bcfd6acfec77884c4d9a566342016b8873f822762613bbd7f137065f2",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "6e620b8b3c655022ce4e416ec0670ccf9210dc0869da39ca2d8cd7d6a8be6771",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md": "008c0e1ab29f75dd8a2eac1d8e9e35f0c18d9b94af90d7c3cd45a0aa09f0dd13",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "6e955017574f691a131cea1eaaaa6a32ee23d120d20c41763f71f74f6b0426a1",
+    "docs/README.md": "e52711ab56962766655b55393847d36a37a54d0c40d9123469fdd82568b86c93",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "4a2186d1fa620c6d3b14a5e728465eeb8344334155710bff08a08347626217ff",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "6baba276f3894d397b3da5f02b763789dc136af68d870f50f1c7e5b2df716e4f"
+  },
+  "markdown_links_checked": 160,
+  "link_scope": "Local target existence/URL syntax; not full HTTP/rendered-anchor crawl.",
+  "runtime_subtrees_unchanged": 5,
+  "local_final_cases": 4,
+  "preparatory_reports": [
+    {
+      "passed": 0,
+      "failed": 1,
+      "unexecuted": 3
+    },
+    {
+      "passed": 3,
+      "failed": 1
+    },
+    {
+      "passed": 3,
+      "failed": 1
+    }
+  ],
+  "existing_hosted_cases": 60,
+  "new_hosted_cases": 0,
+  "captures": 20,
+  "selected_visual_reviews": 2,
+  "scope": "Bounded dialog keyboard evidence and consolidated portfolio introductions on unchanged runtime; initial failures retained. No new CI/image/model assessment or complete accessibility/production acceptance."
+}

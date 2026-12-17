@@ -1,0 +1,11 @@
+# Current-source document answer fixture protocol — 14 December 2026
+
+Assessed product **e2835acc22cedd68d0dd5addcfc11785fc08da57**, schema 12 / console 0.16.2. Reuse the exact six frozen public English–Arabic cases, hash **3f0edce828e05cd6fed798fb4292e89a42eb4cd2ce43d198e269caa72639521c**. Developer expectations are canned fixture answers, not independently reviewed reference labels.
+
+Commit/push this protocol before one fixture-only execution. The helper accepts only --mode fixture. MockTransport provides six predetermined /api/chat bodies; actual HTTPTransport is denied and attempts counted. It does not query a model inventory, contact the existing Ollama service, download weights, restart/change a service or use a paid provider. Local-looking URLs and the model name in serialized fixture requests are not real model/network evidence. Existing provider implementation and all five product/build subtrees must match the assessed source.
+
+Verify actual local authentication, ACL-filtered retrieval, original document/version/chunk/text/citation hashes, no-dispatch missing-source gates and deleted-source answer/citation withholding. Retain complete synthetic request/response/API traces and exact file hashes. Temporary explicit synthetic state is removed. These are in-process control/trace checks, not UI-to-model or automatic purchase approval.
+
+Fixture token counts and latency are artificial and must not be mixed into actual-model measurements. Keyword/canary/script checks over canned answers do not measure model reasoning, grounding, injection resistance, citation entailment, refusal or language quality. Two unsupported-source questions remain ungraded for appropriate model answer/abstention; application withholding is not a model-refusal sample. No quality score or independent labels are created.
+
+Six historical actual Qwen2.5:3b outputs remain at 1d45433 with their own bodies/timing/usage and unfilled review worksheets. Independent English–Arabic reference/answer review remains PENDING by user decision. Both images HOLD; security/native, full accessibility and authorized external/production gates remain pending. No product change, new CI/image/model run, primary schema upgrade, merge, paid resource or deployment. Testing stays archived; other-project drafts stay local. Synthetic fixture verification is not production acceptance.

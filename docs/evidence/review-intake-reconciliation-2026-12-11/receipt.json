@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "security_intake_commit": "f74f111b923e14d7d4a826857de1bffa42b480dc",
+  "pinned_six_case_packet_commit": "133598f22d282058e478d4f81e0a9be163bf5816",
+  "security_manifest_sha256": "eeed738c7cd1eebbc8c305544ff4190f34a29dd035a6a26adfc834bd6fdb1006",
+  "canonical_markdown_sha256": {
+    "docs/BOUNDED_AI_EVALUATION_2026_12_10.md": "c6d339809323164521f9950ec776afa73c7f72c1a4c4ebfe8aeeb0a40a90e506",
+    "docs/README.md": "c2d31793edf0e90785181b292b018a2fc8c66719a743f6497f629deb2bcd6085",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "178f6358035ecb64a0c01b0485c463743bd0791105a9571fd66ff2e75ae7b61d",
+    "README.md": "51452ee5ecd5ec2a7c85c118c5b3857dddd1b8269ec258b716318f684ae99d4c",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11.md": "801ad070272f0bf444d7ea7fee121ceb9f56250ed9f915ec14eb23e8bceb4a2f",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "2e592157949149a268d76565c2609bef6fedec1f7338655d31dd308fd3dbf62b"
+  },
+  "markdown_links_checked": 125,
+  "link_check_scope": "Local target existence and Markdown URL syntax, not blanket HTTP crawling.",
+  "committed_intake_artifacts_hashed": 8,
+  "offline_canned_tests": {
+    "passed": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_reference_and_answer_rows_completed": 0,
+  "actual_template_status": "pending_labels",
+  "actual_template_exit": 2,
+  "quality_accepted": false,
+  "user_direction": "Keep independent review pending",
+  "runtime_subtrees_unchanged": true,
+  "new_model_calls_application_ci_image_builds_scans": 0,
+  "scope": "Offline review structure/binding checks only. Self-reported metadata and complete labels cannot authenticate reviewers or grant quality/release acceptance; remaining security/accessibility/external gates HOLD."
+}

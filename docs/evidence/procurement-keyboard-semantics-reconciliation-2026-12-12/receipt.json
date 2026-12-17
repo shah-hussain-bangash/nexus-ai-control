@@ -1,0 +1,33 @@
+{
+  "application_source": "1d4543386d4da6818c2dd55799a99fab01c95cd4",
+  "previous_documentation_checkout": "1209246276c6a19923c2a50da8ab33e257c543c7",
+  "security_evidence_commit": "3950fb0183d96a454f85ef9c4d5ad8bfebd2d73c",
+  "security_packet_path": "projects/nexus-ai-control/evidence/procurement-keyboard-semantics-1d45433-2026-12-12",
+  "security_manifest_sha256": "bd900f57c112a276f4618db7f4895604cb39e0e4577a76239231990d0403ce31",
+  "security_packet_hashes": 8,
+  "canonical_markdown_sha256": {
+    "README.md": "a7c48949d5fc1cc5fe91082d780256296cc51f4e4ff9e0550ef6341754066241",
+    "docs/README.md": "b3c4a2b5d527627543959b8122cc37ea17edb76ad39322d28fac37ecc9c5f9b0",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "0f16c7c140b23756b2c368861844edb58e7ad91284fd255404bbabd0dd201d98",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "6a6543178180d48a1093c0110b49d6dda7a9b9b59066756b7024a4f5751f82d2",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_12_IMAGE_APPLICABILITY.md": "aa624cb7af3477ced47c26edad3c76f9744129374d1b0882046103b696708ae9",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "b81c7a5d91bd7e436783f23db8ee65971fc86b077f636607552292130aace02e",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "91f683fcedef50241365148f69387c5008416e6ec6ced2e1fc962e911a5095e5",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "26bfe4a641618be4d7b4854a646541dd4a158c20e4c5b358e9129a85fa73254f",
+    "docs/acceptance/PROCUREMENT_ACCESSIBILITY_ACCEPTANCE.md": "a06f6b915c69a0483035a23bede89c050b28260608a9b12a2d94d52f521ff717"
+  },
+  "markdown_links_checked": 208,
+  "link_scope": "Local file targets and URL syntax; not HTTP/anchor/rendered-page crawl.",
+  "current_local_cases": 4,
+  "current_local_failures": 0,
+  "current_local_skips": 0,
+  "dialogs_checked": 12,
+  "tab_observations": 576,
+  "selected_ax_role_name_matches": 56,
+  "required_state_observations": 16,
+  "new_captures": 20,
+  "selected_visual_reviews": 2,
+  "existing_ci_run": 48935705744,
+  "existing_hosted_browser_cases": 68,
+  "scope": "Supplemental local current-source keyboard/browser-semantics evidence; no new runtime/CI/image scan or actual screen-reader/full accessibility/production acceptance. Earlier image packet and8-document reconciliation retain original publication hashes, not reassigned to these edited documents."
+}

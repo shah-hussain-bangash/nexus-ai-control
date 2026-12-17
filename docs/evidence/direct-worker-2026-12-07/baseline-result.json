@@ -1,0 +1,8 @@
+{
+  "popen_pid": 81828,
+  "interpreter_pid": 77456,
+  "same_process": false,
+  "child_alive_after_stop_worker": false,
+  "venv_prefix_preserved": true,
+  "boundary": "Harmless sleeping interpreter, owned hidden subprocess, no app database or worker dispatch."
+}

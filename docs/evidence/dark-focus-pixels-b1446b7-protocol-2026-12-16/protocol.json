@@ -1,0 +1,24 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "schema": 12,
+  "console": "0.16.2",
+  "theme": "dark",
+  "widths": [
+    320,
+    1440
+  ],
+  "height": 1000,
+  "device_scale_factor": 1,
+  "controls": [
+    "close",
+    "cancel"
+  ],
+  "samples_per_control": 4,
+  "ratio_threshold": 3,
+  "comparison": "Raw threshold without rounding;four fully opaque cardinal midpoint cue pixels must equal computed CSS sRGB. Compare original adjacent pixels and controlled reference beneath cue separately.",
+  "freeze": "Commit and push exact probe/protocol/keyboard guard before execution. Fresh local production build must match14 b1446b7 asset hashes. Preserve failures;no product or policy/auth/worker/clock mutation. Explicit reference style fixture only.",
+  "reference_fixture": "After original focused screenshot,temporarily hide outline-color and box-shadow on focused controls only. Focus,rectangle,viewport unchanged;restore original computed snapshot. Reference images are controlled measurements,not unmodified product screenshots.",
+  "scope": "Rendered pixel observations at16 selected points,not full gradient/perimeter/AA/corners/all-control/text/forced-color/clipping/occlusion/spoken-screen-reader or WCAG conformance. No synthetic business action admitted or receiver call. Original broader dark-gradient unsupported guards remain historical,not reclassified as product defects.",
+  "standards": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+  "qualification": "W3C informative guidance favours user-agent/CSS colours over antialiased screenshot elements. This probe requires sampled opaque cue pixels to match computed CSS colour,but still reports bounded illustrative pixel comparisons,not normative full conformance."
+}

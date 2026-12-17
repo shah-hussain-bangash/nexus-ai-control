@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-10",
+  "source_commit": "41d8cc0580d4c5c979affde80019ffb9557bd1b2",
+  "source_tree": "d11b30ee64f3cad2e766535a18df97fea4495c46",
+  "source_manifest_sha256": "9e86af7294c69846ea58baa9e2d2ba9bb29113cb24ca3cf317e59c8e318a4d29",
+  "files": {
+    "purchase-label-before.log": "0211d7817030ecb974b542f099ab78803a5b566b2af4e38cdc0f9539cecef2f4",
+    "purchase-label-before.xml": "7dc85a19b6c5898cfd7d4ae98a4aaa77f81a93d24ce873dcead497e6b9e703db",
+    "purchase-label-focused.log": "9d5a2646cfea101970d3c6e3eb8c2650770734a095b2562b4c25cf9f554c913c",
+    "purchase-label-focused.xml": "78933a4730fba5d83d25d4eb49a71506bea02b12003dacf3cd7831d4ab0e0d50",
+    "purchase-label-frontend.log": "d2104851a67a970b7cb23586528f10bc82b07373546bd682f35c0283dfd49465",
+    "purchase-label-build.log": "28c6647450c1f1403f7bce8cdcd201484cf0c193c7817930d3e2b7b16b999f1b",
+    "purchase-label-browser-full.log": "99afb92fd1dc34b5f443be3336cef93d8411e74063dde213264485b100e2a9c8",
+    "purchase-label-browser-full.xml": "f094a086ca1742e4a3dc46075b8615c37768b8bf9081d396063c6f53b799f5a3",
+    "approval-history-mobile.png": "43998fba53cf35659da7639e583afd7896f82cffdc24415a3069909cf49e6a7d",
+    "approval-history-recovery.png": "30d2cfa699d2033a2728a27a3eeb1df685aeae2c0b58d8b387553e1373dab933",
+    "approval-older-search.png": "9edd621a475b0f150478dc941aeccc524223afe5ee3e5d5409b8da05fc75729f",
+    "approval-page-three.png": "87ca75ac6573f22f8869c619971c14a5d3d0fb050806c14237a9ba868260d1c6",
+    "approval-recorded-decision.png": "02a32839acd509324fc40e33113c39114f10e9fffd2a1cf31bf422cd0ca52986",
+    "approvals-fail_before_commit.png": "003f9e94ca981ce117702f23f703fd6361cb42cfa4c5b65666a64c5f7bd75d89",
+    "approvals-mobile.png": "eecc11de4e0d19375de56b3e5401aaadf255b42731b4baf1f672c2f7fd072ff2",
+    "approvals-normal.png": "c6247ce7f1a4896cd85dbc4a4ac0bc28e72fc74d453f555573cba99085047ab3",
+    "approvals-timeout_after_commit.png": "f5c839d41c4778fa391f4432238431e690e3c2d12d7487b82f049e24b29e3f72",
+    "attention-full-history.png": "9b560052c113d99c705596d639777ac62c822122a308956d9cb9b34f8e7a7a6f",
+    "attention-mobile.png": "2d7dab85be89f9c680197882a4ba8266947f301d8ba9c9ef418a0472b52cc349",
+    "attention-older-unknown-ledger.png": "53cbbe0bfc43784c1d92143d29ff661e66fd8bcdff617742d69c269d3cbdc5e6",
+    "attention-unavailable.png": "e78d4582b0643360e9d17ff8bc7f1c3fc74deac55ba5b744aeb4d9f11c0f1008",
+    "candidate-keyboard-mobile.png": "20a6c4d1d03dce56fb7b8225f132cc358e6c03f1c7060ecca1857ff1157980c1",
+    "configuration-cached.png": "acd24ba677e16dbeebf91ac5aa5d1b76e0bc9abb665b74b3488c9ed90e199f29",
+    "configuration-missing-fields.png": "c1b9db3c7ebd9a38cd70e1a09c74d689f09dbbb1f9f3bc9f7356e92f4062ceb8",
+    "configuration-summary-missing-fields.png": "cefc28f758160c73cfbec09b10c57ac096782881a0c5c1527ad04ef8af49c881",
+    "configuration-summary-unavailable.png": "0661e6d8d37b5f79920a1de99773da40c0497328bdeb22e8b669b83bfd8dfd40",
+    "configuration-unavailable.png": "0c1b2c396856320929a681b1b029978fe74689cff0557053fc46b7ecc1b93185",
+    "dialog-header-dark-1440.png": "9a7dbc2f8ca1214404890c4a0a7e92daa758537b5178706c084c8d7b03114acb",
+    "dialog-header-dark-390.png": "e82318a702e33f13e1721b6cd08ddab11b1ad4def4186e31409c011ea9ec4bd1",
+    "dialog-header-light-1440.png": "6a9341218a888ec1c1f6e1fd95361b120dfedb464208a99e6dcec78e1d25979b",
+    "dialog-header-light-390.png": "0d21b1dc32484dc0c148d5203cd20bca3647ef05719146c13b4ec744378f733b",
+    "failed-action.png": "036922fe7b5a91bc61f6c2fbfeb05b2c13c425dff19b116d77f1a590c3da1df4",
+    "footer-mobile.png": "a85aace3aa3bfcb55233b225e1917d3c11d59625f470ff03eb239e91e4251cb2",
+    "footer-unavailable.png": "8a571a7a02efaef2625d61e2eec4d228fe30c9a9942fb67449ad1f0d38d81cd6",
+    "footer-version-snapshot.png": "4f3d8107bd6d1e627ae134d655028722e145e5a61deae9462499f61bfcf94c71",
+    "history-mobile.png": "ca7b42b8eb77ce8fc9d479addbbfc6ff4a4c20133bca6042a673846448b4038a",
+    "history-older-search.png": "9c1fe9d1f97e22d232f8ab9581d1c95d67dec927994dc55c429cfdd412f324f7",
+    "history-page-five.png": "8660d0268915fa6e399c57cc62868f96b0dc99f180b55b27d17d71ac4aeec567",
+    "history-recovery.png": "c1f101228941fd2451ec82134461dff3c0194161bfe05a396f5d092125dc486c",
+    "independent-review.png": "054ae8de9d9ef48da2773227a5fe3d86ad54f5e49b572141c146b0ba7a66c158",
+    "ledger-fail_before_commit.png": "6b476c02bdaa99483ac1a51ef8ad7868c9b97f9ea728781f5dc298eee5c4c438",
+    "ledger-normal.png": "d69e2085d53444ef51a46b1609390a5453a920e75a2a7ea08bde5edbcea49c69",
+    "ledger-timeout_after_commit.png": "3d5a05f498957aa71da7c92a6e9e5739dbc2a448b44380eb881b35add2149c28",
+    "operations-cached-counts.png": "8b530b0e20c390ed0c924ec6b19e532bb7e27c16bf8fe44a6e340086d3a34f51",
+    "operations-cached.png": "092d2bcea283cbb135730d034336c3fa401e33ac43ba6a42615ed4a8d7d3768b",
+    "overview-fail_before_commit.png": "fb2286b8ad5df4d69fd3348d32a721d542936e98ca878aa77c1b0538dac46ee5",
+    "overview-normal.png": "fb2286b8ad5df4d69fd3348d32a721d542936e98ca878aa77c1b0538dac46ee5",
+    "overview-timeout_after_commit.png": "fb2286b8ad5df4d69fd3348d32a721d542936e98ca878aa77c1b0538dac46ee5",
+    "pending-review-shortcut.png": "c9313c73b30b62abba41575993cdcec4388dfe17fcea549b40c474096080ada6",
+    "purchase-labels-dark-1440.png": "2aa944fdda989d4f3110fa38169f253580ed04a8f2a543066155b7e10bf45133",
+    "purchase-labels-dark-390.png": "4080acaacf834c7d4c14e1180db5559f6a299104410b47c2bdff8b9a2bb1db8c",
+    "purchase-labels-light-1440.png": "ec1ec5da48ab52602c2353d606ddfbfaf10f3f94a54572a22fb4354be7ccf7d6",
+    "purchase-labels-light-390.png": "d54bc9c4b44e3b44c9ff7dba81d2c5e556bfc9e76b983f63c8ec55a54d8017e3",
+    "reference-action-collisions.png": "73f1b0f06e6d4c4b21724615dc020331e89d9de234858183aa47da26de6fb844",
+    "reference-exact-action.png": "88542a1d595bb1be1e62919b2464eb5ee8325870d234ec7a6ee0d5c6f20873d7",
+    "reference-full-action.png": "f6d0997ab8ac030df36af6ebc33ec7ffd47faa2f8a6557f8caf1950a43763653",
+    "reference-full-review.png": "1d92e7406976e4bbca5c2987127012004c4c5dbc7931e9ca427f0e9e448cc260",
+    "reference-mobile.png": "596278b8df1b01cca5d945aba2cb97076b6ba1b03745a78f54d0b3bd5e444926",
+    "reference-server-confirmation.png": "f489f875acab09cacbdf129093b7abb930848dbb0ae686a292f0069fb41b8388",
+    "refresh-cached-agent.png": "3dbf06c8f38da49aa2f7475f28914508f205a22526d8bb561774c2cb493b64f5",
+    "refresh-deadline-recovered.png": "4c0b7e5a68f589be45e3331055413dea582637d0bb0a6ffa29f7861fa4483a19",
+    "refresh-deadline-unavailable.png": "fc1f32dda3b3555bb289e93a62701e8029bc914b7e305343e00603ff829876fe",
+    "refresh-independent-ledger.png": "a467a1972c75463be59eb796c85dbf5aa544fa12e23e332ced2cb8972d472aa5",
+    "refresh-newer-snapshot-wins.png": "a35c11bd09522343f2658b68bcbc5737a950ec58514e1a8fa28efc0356b0f4db",
+    "refresh-overview-stale.png": "a048cbff9fb11d0bce811b869f19a8f54e414068ab91bca575fd66cde5447625",
+    "remaining-work.png": "60b8d178ee1b11c0e82970d5c2182450ef27804c15380980ffe17b416ef651aa",
+    "submission-recovery-1440.png": "35e2c40eacb8c07cbc90688fface41220ba33f99bee4b509b50a0f5f08e84663",
+    "submission-recovery-390.png": "bb2a707f967aca5919749062882223ebab13bf1c182a60b5075cb7967803a2e2",
+    "unknown-action.png": "ba3f028b0e09621a5ba6ad6faa452a3209c8696ef9fd1dca7644caacf5cd8afc",
+    "verified-action-normal.png": "4039eef01f9dc375381be4eed245534ec9b6703f8fa87d74195e12c64fcc7c90",
+    "verified-action-timeout_after_commit.png": "9dd5bf3b1c4c5e3c99852c14779e63a128528bbf502c8c69b17e473c7ac4d1ba"
+  },
+  "browser": {
+    "tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 23
+  },
+  "frontend_passes": 219,
+  "build_exit": 0,
+  "metrics": {
+    "purchase_labels.light.1440": [
+      {
+        "label": "Requesting agent",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Business tool",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Synthetic supplier",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Purchase amount (USD)",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Purchase purpose",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Connector behaviour",
+        "ratio": 12.159760585686636
+      }
+    ],
+    "purchase_labels.dark.1440": [
+      {
+        "label": "Requesting agent",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Business tool",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Synthetic supplier",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Purchase amount (USD)",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Purchase purpose",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Connector behaviour",
+        "ratio": 17.392523792953085
+      }
+    ],
+    "purchase_labels.light.390": [
+      {
+        "label": "Requesting agent",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Business tool",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Synthetic supplier",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Purchase amount (USD)",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Purchase purpose",
+        "ratio": 12.159760585686636
+      },
+      {
+        "label": "Connector behaviour",
+        "ratio": 12.159760585686636
+      }
+    ],
+    "purchase_labels.dark.390": [
+      {
+        "label": "Requesting agent",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Business tool",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Synthetic supplier",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Purchase amount (USD)",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Purchase purpose",
+        "ratio": 17.392523792953085
+      },
+      {
+        "label": "Connector behaviour",
+        "ratio": 17.392523792953085
+      }
+    ]
+  },
+  "schema": 12,
+  "console": "0.16.2",
+  "backend_unchanged_from": "1b8ea07dda765fe624620be0d5f3fc0a37369643",
+  "backend_suite": "Historical 2722 passed/31 skipped; not rerun for UI follow-ups",
+  "image_digest": null,
+  "source_scope": "219 frontend/build and focused4 ran on final working bytes before commit; full23 browser scenarios ran on clean committed source. Manifest binds all non-documentation tracked files. Original baseline2 failures retained. Existing dependency reuse, clean-install limitation and local runtime versions retain integrated candidate scope. No current image/hosted/production acceptance."
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="18.843" timestamp="2026-12-07T13:11:28.923446+04:00" hostname="DESKTOP-48AI2L6"><testcase classname="browser_tests.test_approval_history" name="test_paged_approval_search_keeps_independent_review_and_no_full_list_download" time="18.186"><failure message="AssertionError: Locator expected to be focused&#10;Actual value: inactive &#10;Call log:&#10;  - Expect &quot;to_be_focused&quot; with timeout 5000ms&#10;  - waiting for locator(&quot;.approval-card&quot;).filter(has_text=&quot;APR-1DEED6D1&quot;).get_by_role(&quot;button&quot;, name=&quot;Review request&quot;, exact=True)&#10;    14 × locator resolved to &lt;button class=&quot;btn btn-outline&quot;&gt;…&lt;/button&gt;&#10;       - unexpected value &quot;inactive&quot;&#10;&#10;Aria snapshot:&#10;- button &quot;Review request&quot;:&#10;  - text: Review request&#10;  - img">browser_tests\test_approval_history.py:74: in test_paged_approval_search_keeps_independent_review_and_no_full_list_download
+    expect(review_button).to_be_focused()
+E   AssertionError: Locator expected to be focused
+E   Actual value: inactive 
+E   Call log:
+E     - Expect "to_be_focused" with timeout 5000ms
+E     - waiting for locator(".approval-card").filter(has_text="APR-1DEED6D1").get_by_role("button", name="Review request", exact=True)
+E       14 × locator resolved to &lt;button class="btn btn-outline"&gt;…&lt;/button&gt;
+E          - unexpected value "inactive"
+E   
+E   Aria snapshot:
+E   - button "Review request":
+E     - text: Review request
+E     - img</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,730 @@
+{
+  "format": "nexus-overview-comparison-v1",
+  "passed": true,
+  "baseline_commit": "80827b65a9920a528adaaeb2811d73a6c5da620a",
+  "baseline_app_sha256": "b04635094891bf240d6546a6642632555fff72ac986976ff47696d02b42a0b16",
+  "head_at_run": "80827b65a9920a528adaaeb2811d73a6c5da620a",
+  "source_files_sha256": {
+    "backend/nexus/app.py": "bf1ba9d4869c30a6077492ac740451c7c4d5027b1c03df95822c9aca1ce2e661",
+    "backend/nexus/overview.py": "0f0da000582956d73660f0f2cf7c15098e4506073772174d54b1798f81041181",
+    "scripts/measure_history_queries.py": "7f4f18e7a6d80a6d4946f2473f3a726ad117944ce4bf2bba004e6ffe337bec77"
+  },
+  "reproduction_script_sha256": "47f24e3ab696e87c32c275ef45b054d5e75f51c9b1b43725dc5eb5277fb617ba",
+  "configuration": {
+    "rows": [
+      10000,
+      25000
+    ],
+    "warmups": 2,
+    "samples": 7,
+    "order": "baseline then aggregate on same fixture; no added indexes"
+  },
+  "boundary": "Warm sequential authenticated in-process SQLite requests. Setup, plans, object-load count and hashing excluded from timings. No network, concurrency, PostgreSQL, expiry writes, primary database or production acceptance.",
+  "datasets": [
+    {
+      "target_rows_per_table": 10000,
+      "hidden_rows_per_table": 2000,
+      "strategies": {
+        "baseline": {
+          "samples_ms": [
+            247.6208,
+            207.5068,
+            256.9872,
+            261.8117,
+            172.8631,
+            223.6392,
+            165.8099
+          ],
+          "p50": 223.639,
+          "p95": 261.812,
+          "semantic_response_sha256": "4e20c0f6ec251d6a35dbf5e25dc6f1c4ed9203fa167e43ab57f353a4c9a577d3",
+          "orm_entities_loaded": {
+            "Action": 10000,
+            "Agent": 3,
+            "Approval": 0
+          },
+          "plans": [
+            {
+              "sql": "SELECT agents.name, agents.owner_id, agents.framework, agents.version, agents.status, agents.risk, agents.generation, agents.credential_hash, agents.id, agents.org_id, agents.env, agents.created \nFROM agents \nWHERE agents.org_id = ? AND agents.org_id = ? AND agents.env = ?",
+              "parameters": [
+                "northstar",
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  6,
+                  0,
+                  61,
+                  "SEARCH agents USING INDEX ix_agents_org_id (org_id=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT actions.agent_id, actions.tool_id, actions.requester_id, actions.principal, actions.idem_key, actions.request_digest, actions.envelope, actions.payload_hash, actions.policy_version, actions.generation, actions.decision, actions.reason, actions.status, actions.trace_id, actions.external_ref, actions.verification, actions.attempts, actions.lease_until, actions.updated, actions.id, actions.org_id, actions.env, actions.created \nFROM actions \nWHERE actions.org_id = ? AND actions.org_id = ? AND actions.env = ?",
+              "parameters": [
+                "northstar",
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  6,
+                  0,
+                  61,
+                  "SEARCH actions USING INDEX sqlite_autoindex_actions_2 (org_id=? AND env=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT count(*) AS count_1 \nFROM approvals \nWHERE approvals.org_id = ? AND approvals.status = ? AND approvals.expires > ? AND approvals.org_id = ? AND approvals.env = ?",
+              "parameters": [
+                "northstar",
+                "pending",
+                1796640204.371811,
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  7,
+                  0,
+                  61,
+                  "SEARCH approvals USING INDEX ix_approvals_org_id (org_id=?)"
+                ]
+              ]
+            }
+          ]
+        },
+        "aggregate": {
+          "samples_ms": [
+            45.1247,
+            41.1802,
+            44.6864,
+            43.8288,
+            44.8743,
+            44.7163,
+            48.0868
+          ],
+          "p50": 44.716,
+          "p95": 48.087,
+          "semantic_response_sha256": "4e20c0f6ec251d6a35dbf5e25dc6f1c4ed9203fa167e43ab57f353a4c9a577d3",
+          "orm_entities_loaded": {
+            "Action": 6,
+            "Agent": 0,
+            "Approval": 0
+          },
+          "plans": [
+            {
+              "sql": "SELECT count(*) AS count_1, coalesce(sum(CASE WHEN (agents.status = ?) THEN ? ELSE ? END), ?) AS coalesce_1 \nFROM agents \nWHERE agents.org_id = ? AND agents.env = ? AND agents.org_id = ? AND agents.env = ?",
+              "parameters": [
+                "active",
+                1,
+                0,
+                0,
+                "northstar",
+                "staging",
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  10,
+                  0,
+                  61,
+                  "SEARCH agents USING INDEX ix_agents_org_id (org_id=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT count(*) AS actions, coalesce(sum(CASE WHEN (actions.status = ?) THEN ? ELSE ? END), ?) AS denied, coalesce(sum(CASE WHEN (actions.status = ?) THEN ? ELSE ? END), ?) AS verified, coalesce(sum(CASE WHEN (actions.status = ?) THEN ? ELSE ? END), ?) AS unknown, coalesce(sum(CASE WHEN (actions.attempts > ?) THEN ? ELSE ? END), ?) AS attempted, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_0_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_0_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_0_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_1_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_1_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_1_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_2_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_2_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_2_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_3_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_3_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_3_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_4_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_4_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_4_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_5_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_5_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_5_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_6_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_6_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_6_approval \nFROM actions \nWHERE actions.org_id = ? AND actions.env = ? AND actions.org_id = ? AND actions.env = ?",
+              "parameters": [
+                "denied",
+                1,
+                0,
+                0,
+                "verified",
+                1,
+                0,
+                0,
+                "outcome_unknown",
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1796083200,
+                1796169600,
+                "allow",
+                1,
+                0,
+                0,
+                1796083200,
+                1796169600,
+                "deny",
+                1,
+                0,
+                0,
+                1796083200,
+                1796169600,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796169600,
+                1796256000,
+                "allow",
+                1,
+                0,
+                0,
+                1796169600,
+                1796256000,
+                "deny",
+                1,
+                0,
+                0,
+                1796169600,
+                1796256000,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796256000,
+                1796342400,
+                "allow",
+                1,
+                0,
+                0,
+                1796256000,
+                1796342400,
+                "deny",
+                1,
+                0,
+                0,
+                1796256000,
+                1796342400,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796342400,
+                1796428800,
+                "allow",
+                1,
+                0,
+                0,
+                1796342400,
+                1796428800,
+                "deny",
+                1,
+                0,
+                0,
+                1796342400,
+                1796428800,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796428800,
+                1796515200,
+                "allow",
+                1,
+                0,
+                0,
+                1796428800,
+                1796515200,
+                "deny",
+                1,
+                0,
+                0,
+                1796428800,
+                1796515200,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796515200,
+                1796601600,
+                "allow",
+                1,
+                0,
+                0,
+                1796515200,
+                1796601600,
+                "deny",
+                1,
+                0,
+                0,
+                1796515200,
+                1796601600,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796601600,
+                1796688000,
+                "allow",
+                1,
+                0,
+                0,
+                1796601600,
+                1796688000,
+                "deny",
+                1,
+                0,
+                0,
+                1796601600,
+                1796688000,
+                "require_approval",
+                1,
+                0,
+                0,
+                "northstar",
+                "staging",
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  10,
+                  0,
+                  61,
+                  "SEARCH actions USING INDEX sqlite_autoindex_actions_2 (org_id=? AND env=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT count(*) AS count_1 \nFROM approvals \nWHERE approvals.org_id = ? AND approvals.env = ? AND approvals.status = ? AND approvals.expires > ? AND approvals.org_id = ? AND approvals.env = ?",
+              "parameters": [
+                "northstar",
+                "staging",
+                "pending",
+                1796640204.371811,
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  10,
+                  0,
+                  61,
+                  "SEARCH approvals USING INDEX ix_approvals_org_id (org_id=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT actions.agent_id, actions.tool_id, actions.requester_id, actions.principal, actions.idem_key, actions.request_digest, actions.envelope, actions.payload_hash, actions.policy_version, actions.generation, actions.decision, actions.reason, actions.status, actions.trace_id, actions.external_ref, actions.verification, actions.attempts, actions.lease_until, actions.updated, actions.id, actions.org_id, actions.env, actions.created \nFROM actions \nWHERE actions.org_id = ? AND actions.env = ? AND actions.org_id = ? AND actions.env = ? ORDER BY actions.created DESC, actions.id DESC\n LIMIT ? OFFSET ?",
+              "parameters": [
+                "northstar",
+                "staging",
+                "northstar",
+                "staging",
+                6,
+                0
+              ],
+              "steps": [
+                [
+                  14,
+                  0,
+                  61,
+                  "SEARCH actions USING INDEX sqlite_autoindex_actions_2 (org_id=? AND env=?)"
+                ],
+                [
+                  61,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "business_state_before": {
+        "actions": {
+          "count": 12000,
+          "sha256": "b471c4da62afb6c2b2a994b4d5d4e0aee775097f4b3448a1ca45044bf81d30c0"
+        },
+        "approvals": {
+          "count": 12000,
+          "sha256": "ba65b312d77f3be633bc0d585b330973ea521edeac6efdf640f45f231f32fe9d"
+        },
+        "audit_events": {
+          "count": 2,
+          "sha256": "3d7721fb633290766d89704d396d0ffdd0d45ae1c298a8e75c1135d3ef6c0456"
+        }
+      },
+      "business_state_after": {
+        "actions": {
+          "count": 12000,
+          "sha256": "b471c4da62afb6c2b2a994b4d5d4e0aee775097f4b3448a1ca45044bf81d30c0"
+        },
+        "approvals": {
+          "count": 12000,
+          "sha256": "ba65b312d77f3be633bc0d585b330973ea521edeac6efdf640f45f231f32fe9d"
+        },
+        "audit_events": {
+          "count": 2,
+          "sha256": "3d7721fb633290766d89704d396d0ffdd0d45ae1c298a8e75c1135d3ef6c0456"
+        }
+      },
+      "downstream_effects": 0,
+      "cleanup_passed": true
+    },
+    {
+      "target_rows_per_table": 25000,
+      "hidden_rows_per_table": 5000,
+      "strategies": {
+        "baseline": {
+          "samples_ms": [
+            505.3091,
+            780.2103,
+            497.2709,
+            603.965,
+            635.2254,
+            510.341,
+            614.4296
+          ],
+          "p50": 603.965,
+          "p95": 780.21,
+          "semantic_response_sha256": "91ac0e80918a37be8afc400afab8c221105fb03396c3a5be70abc117296e796b",
+          "orm_entities_loaded": {
+            "Action": 25000,
+            "Agent": 3,
+            "Approval": 0
+          },
+          "plans": [
+            {
+              "sql": "SELECT agents.name, agents.owner_id, agents.framework, agents.version, agents.status, agents.risk, agents.generation, agents.credential_hash, agents.id, agents.org_id, agents.env, agents.created \nFROM agents \nWHERE agents.org_id = ? AND agents.org_id = ? AND agents.env = ?",
+              "parameters": [
+                "northstar",
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  6,
+                  0,
+                  61,
+                  "SEARCH agents USING INDEX ix_agents_org_id (org_id=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT actions.agent_id, actions.tool_id, actions.requester_id, actions.principal, actions.idem_key, actions.request_digest, actions.envelope, actions.payload_hash, actions.policy_version, actions.generation, actions.decision, actions.reason, actions.status, actions.trace_id, actions.external_ref, actions.verification, actions.attempts, actions.lease_until, actions.updated, actions.id, actions.org_id, actions.env, actions.created \nFROM actions \nWHERE actions.org_id = ? AND actions.org_id = ? AND actions.env = ?",
+              "parameters": [
+                "northstar",
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  6,
+                  0,
+                  61,
+                  "SEARCH actions USING INDEX sqlite_autoindex_actions_2 (org_id=? AND env=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT count(*) AS count_1 \nFROM approvals \nWHERE approvals.org_id = ? AND approvals.status = ? AND approvals.expires > ? AND approvals.org_id = ? AND approvals.env = ?",
+              "parameters": [
+                "northstar",
+                "pending",
+                1796640210.9852464,
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  7,
+                  0,
+                  61,
+                  "SEARCH approvals USING INDEX ix_approvals_org_id (org_id=?)"
+                ]
+              ]
+            }
+          ]
+        },
+        "aggregate": {
+          "samples_ms": [
+            91.3152,
+            92.1464,
+            90.6504,
+            87.8382,
+            86.0743,
+            86.1668,
+            105.4786
+          ],
+          "p50": 90.65,
+          "p95": 105.479,
+          "semantic_response_sha256": "91ac0e80918a37be8afc400afab8c221105fb03396c3a5be70abc117296e796b",
+          "orm_entities_loaded": {
+            "Action": 6,
+            "Agent": 0,
+            "Approval": 0
+          },
+          "plans": [
+            {
+              "sql": "SELECT count(*) AS count_1, coalesce(sum(CASE WHEN (agents.status = ?) THEN ? ELSE ? END), ?) AS coalesce_1 \nFROM agents \nWHERE agents.org_id = ? AND agents.env = ? AND agents.org_id = ? AND agents.env = ?",
+              "parameters": [
+                "active",
+                1,
+                0,
+                0,
+                "northstar",
+                "staging",
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  10,
+                  0,
+                  61,
+                  "SEARCH agents USING INDEX ix_agents_org_id (org_id=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT count(*) AS actions, coalesce(sum(CASE WHEN (actions.status = ?) THEN ? ELSE ? END), ?) AS denied, coalesce(sum(CASE WHEN (actions.status = ?) THEN ? ELSE ? END), ?) AS verified, coalesce(sum(CASE WHEN (actions.status = ?) THEN ? ELSE ? END), ?) AS unknown, coalesce(sum(CASE WHEN (actions.attempts > ?) THEN ? ELSE ? END), ?) AS attempted, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_0_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_0_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_0_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_1_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_1_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_1_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_2_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_2_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_2_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_3_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_3_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_3_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_4_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_4_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_4_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_5_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_5_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_5_approval, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_6_allowed, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_6_denied, coalesce(sum(CASE WHEN (actions.created >= ? AND actions.created < ? AND actions.decision = ?) THEN ? ELSE ? END), ?) AS day_6_approval \nFROM actions \nWHERE actions.org_id = ? AND actions.env = ? AND actions.org_id = ? AND actions.env = ?",
+              "parameters": [
+                "denied",
+                1,
+                0,
+                0,
+                "verified",
+                1,
+                0,
+                0,
+                "outcome_unknown",
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1796083200,
+                1796169600,
+                "allow",
+                1,
+                0,
+                0,
+                1796083200,
+                1796169600,
+                "deny",
+                1,
+                0,
+                0,
+                1796083200,
+                1796169600,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796169600,
+                1796256000,
+                "allow",
+                1,
+                0,
+                0,
+                1796169600,
+                1796256000,
+                "deny",
+                1,
+                0,
+                0,
+                1796169600,
+                1796256000,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796256000,
+                1796342400,
+                "allow",
+                1,
+                0,
+                0,
+                1796256000,
+                1796342400,
+                "deny",
+                1,
+                0,
+                0,
+                1796256000,
+                1796342400,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796342400,
+                1796428800,
+                "allow",
+                1,
+                0,
+                0,
+                1796342400,
+                1796428800,
+                "deny",
+                1,
+                0,
+                0,
+                1796342400,
+                1796428800,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796428800,
+                1796515200,
+                "allow",
+                1,
+                0,
+                0,
+                1796428800,
+                1796515200,
+                "deny",
+                1,
+                0,
+                0,
+                1796428800,
+                1796515200,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796515200,
+                1796601600,
+                "allow",
+                1,
+                0,
+                0,
+                1796515200,
+                1796601600,
+                "deny",
+                1,
+                0,
+                0,
+                1796515200,
+                1796601600,
+                "require_approval",
+                1,
+                0,
+                0,
+                1796601600,
+                1796688000,
+                "allow",
+                1,
+                0,
+                0,
+                1796601600,
+                1796688000,
+                "deny",
+                1,
+                0,
+                0,
+                1796601600,
+                1796688000,
+                "require_approval",
+                1,
+                0,
+                0,
+                "northstar",
+                "staging",
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  10,
+                  0,
+                  61,
+                  "SEARCH actions USING INDEX sqlite_autoindex_actions_2 (org_id=? AND env=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT count(*) AS count_1 \nFROM approvals \nWHERE approvals.org_id = ? AND approvals.env = ? AND approvals.status = ? AND approvals.expires > ? AND approvals.org_id = ? AND approvals.env = ?",
+              "parameters": [
+                "northstar",
+                "staging",
+                "pending",
+                1796640210.9852464,
+                "northstar",
+                "staging"
+              ],
+              "steps": [
+                [
+                  10,
+                  0,
+                  61,
+                  "SEARCH approvals USING INDEX ix_approvals_org_id (org_id=?)"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT actions.agent_id, actions.tool_id, actions.requester_id, actions.principal, actions.idem_key, actions.request_digest, actions.envelope, actions.payload_hash, actions.policy_version, actions.generation, actions.decision, actions.reason, actions.status, actions.trace_id, actions.external_ref, actions.verification, actions.attempts, actions.lease_until, actions.updated, actions.id, actions.org_id, actions.env, actions.created \nFROM actions \nWHERE actions.org_id = ? AND actions.env = ? AND actions.org_id = ? AND actions.env = ? ORDER BY actions.created DESC, actions.id DESC\n LIMIT ? OFFSET ?",
+              "parameters": [
+                "northstar",
+                "staging",
+                "northstar",
+                "staging",
+                6,
+                0
+              ],
+              "steps": [
+                [
+                  14,
+                  0,
+                  61,
+                  "SEARCH actions USING INDEX sqlite_autoindex_actions_2 (org_id=? AND env=?)"
+                ],
+                [
+                  61,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "business_state_before": {
+        "actions": {
+          "count": 30000,
+          "sha256": "32fc1b12957365b701b729d54e22c6c4fd162ab0fb9c2cf838d43db5af57ad26"
+        },
+        "approvals": {
+          "count": 30000,
+          "sha256": "4daca439b528ffe80b57b1ab012ded85f20d7c8767d6e7b4fc10791287cc0a14"
+        },
+        "audit_events": {
+          "count": 2,
+          "sha256": "8a9db7759e17a999d7c8362efeb5f3dea31b21fdfef2887c60e2a50a4b4fb249"
+        }
+      },
+      "business_state_after": {
+        "actions": {
+          "count": 30000,
+          "sha256": "32fc1b12957365b701b729d54e22c6c4fd162ab0fb9c2cf838d43db5af57ad26"
+        },
+        "approvals": {
+          "count": 30000,
+          "sha256": "4daca439b528ffe80b57b1ab012ded85f20d7c8767d6e7b4fc10791287cc0a14"
+        },
+        "audit_events": {
+          "count": 2,
+          "sha256": "8a9db7759e17a999d7c8362efeb5f3dea31b21fdfef2887c60e2a50a4b4fb249"
+        }
+      },
+      "downstream_effects": 0,
+      "cleanup_passed": true
+    }
+  ],
+  "fixture_root_empty": true
+}

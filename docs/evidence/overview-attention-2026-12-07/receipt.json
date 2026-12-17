@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "5d901c3cc64c5fd4d7a1653213b698e5084d9977",
+  "application_tree": "28d27014ba21f3726934a416c6fbe8639e4d10ed",
+  "parent": "ee4d41eeeabd0376ddfc9f0c73fd6b04032e632e",
+  "source_scope": "Frontend/build/browser runs preceded commit with parent as HEAD and these uncommitted source/test changes. Raw checkout hashes and normalized committed Git blob hashes bind tested bytes. No run is claimed with this application commit checked out.",
+  "source_files": {
+    "backend/browser_tests/test_overview_attention.py": {
+      "checkout_sha256": "6094a73998f7cd6079b44e4ad2595d8694626f691f6fcbc943420c4846998a24",
+      "git_sha256": "7bc6f5c9248b2fe2db830de7715e5c729e26d2686eee2c4ea6d164365e136b78",
+      "normalized_equal": true
+    },
+    "frontend/src/FlagshipHub.tsx": {
+      "checkout_sha256": "2fdc73488094dbc646a9a611556e965bc73932559e559edc4131ac7559c20d64",
+      "git_sha256": "21a6400537328532f95d98187d3d155323dee6b7049321f68d3f9942d7f17e2a",
+      "normalized_equal": true
+    }
+  },
+  "browser": {
+    "counts": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "13c57cb1a5b289f25633746325ed7bf509c8907d566252af094554d9cfe42d37"
+  },
+  "frontend": {
+    "passed": 208,
+    "failures": 0,
+    "skipped": 0,
+    "build": "passed"
+  },
+  "logs": {
+    "attention-frontend-final.log": "a5faffa392de1f66f5729d0225e9887fe83a3e3f45c73ccbe1018abe6eaebf17",
+    "attention-build-final.log": "f3e84a8f9aec6c2b92a67aba5545dabd11e51da34bf76acf4d077d6b633c1d17"
+  },
+  "screenshots": {
+    "attention-full-history.png": "204dc3154cc32182dd359cec7bbfe85a318d05fcc4ecdfcfb630d9ea0f884804",
+    "attention-mobile.png": "c143cb0329f62a0dc8b75e6d868487c6b8c3d653e8f377511cff3a352d9f1223",
+    "attention-older-unknown-ledger.png": "8fd65fa27ee7aa7eab68d0aaf438b692a3f37b6890a93493bb6a5274f6dff53a",
+    "attention-unavailable.png": "2fde806b6c8f7a899ca37181ed97d1226e3fec5d058d8064de01e575f93a4a97"
+  },
+  "earlier_browser_run": {
+    "counts": {
+      "tests": 7,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "1b40035274e2876cbdd540858da76ea46ffb2e010b044b1f1bc28cd06e8f4ec1",
+    "cause": "Test exact-text locator expected a separate count element. Actual browser snapshot contained the correct count inside the full pending/unknown paragraph. Selector corrected to assert paragraph contents; application unchanged. Earlier test version is not bound to the final test-source hash."
+  },
+  "backend_runtime": "Unchanged from97f2faa. Prior244 backend checks and SQLite measurements remain historical; no new backend suite or performance run in this milestone.",
+  "new_browser_case": "One API-created denied proposal was converted to a storage-only unknown display fixture;110 newer denied storage clones put it outside the legacy100 cap. No claim of worker-produced uncertainty. UI uses real authenticated full-scope overview count, links to the ledger where the existing Outcome filter finds the old record. Controlled mock removes unknown field; final storage-only transition to failed verifies zero. New case downstream effects0.",
+  "publication": "Local commits/companion drafts only; no push/PR/merge/deployment; primary workspace/database untouched.",
+  "remaining": [
+    "PostgreSQL not run under prior Docker access denial; native psql unavailable/no authorized endpoint",
+    "Exact-tree hosted CI",
+    "Independent security/native provenance acceptance",
+    "External business sandbox/deployment acceptance"
+  ],
+  "historical_platform_restriction": "Earlier unnamed restricted checks remain pending/unverified. No expanded-access retry or bypass.",
+  "command_correction": "Initial frontend commands did not start because log redirection named a nonexistent directory. Corrected commands exited0; this is not counted as an application test failure."
+}

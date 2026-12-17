@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Dubai",
+  "application_commit": "b6b4663f12249a5c94ae77315d6173a55057b92e",
+  "application_tree": "ca7c7eca134636f193bfc5a3f06aff048b46f2fc",
+  "parent": "ec42c98af6d43fdcd1a608047d56ccf9ddb21a67",
+  "source_scope": "Working UI bytes passed219 frontend checks/build and full12 browser selection before source commit with ec42c98 as HEAD. Then only the new browser test added three element screenshot captures; a focused1-case rerun passed on its final bytes. UI and other browser scenarios stayed unchanged. The new commit was not checked out during these runs.",
+  "source_files": {
+    "backend/browser_tests/test_configuration_status.py": {
+      "checkout_sha256": "ccff395c44d6876d012db5f4fc35e9dac0ba4926d3c5d04903bd4576d059be46",
+      "git_sha256": "ccff395c44d6876d012db5f4fc35e9dac0ba4926d3c5d04903bd4576d059be46",
+      "normalized_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "2f4c0eb298d6d7e381e02f053d372d57d00222419338393fc85f5c2d91398549",
+      "git_sha256": "0b78f1ec326339a19f6b70e6304c77663c4bd6e40cd7291657587c311e1284da",
+      "normalized_equal": true
+    }
+  },
+  "files": {
+    "configuration-status-browser.xml": "89546a220b240f2b8bb888ea9852e08c0a9878ddeb5e16099c920949a1ae9de4",
+    "configuration-status-browser.log": "4208f92aa778c742c7655af90b8e57da8220901a67e852bb157f327d7f189aa3",
+    "configuration-status-captures.xml": "2baf7bfedcbd9b25f97bdccc6ab5775588122cb125efec5c38710734eda3c375",
+    "configuration-status-captures.log": "914192d0b998765b000418f37d07a01536c2ae674628eb5a10b106f2b50ebb92",
+    "configuration-status-frontend.log": "bacd7f2613a7a8e2bcb33704c1971c0d6deb2a49507890b055323a013678ce6a",
+    "configuration-status-build.log": "fea94124340a45e7e486272ef1fa845b65f5e2e495cfbed831e7d447af24de89",
+    "configuration-cached.png": "3bf3fa067f358f68b11e51a6d267ff671064ee05d4f0cfca44a7db07c6252610",
+    "configuration-missing-fields.png": "e7bc6060da8da60f3a46708b80323b4e29ec1cd3a170edf58ba3efd53daca548",
+    "configuration-summary-missing-fields.png": "cefc28f758160c73cfbec09b10c57ac096782881a0c5c1527ad04ef8af49c881",
+    "configuration-summary-unavailable.png": "eb4e2d030b7e52b9637f327d0160c2cebbecf2fbf589829453cf7b064d50867a",
+    "configuration-unavailable.png": "0c1b2c396856320929a681b1b029978fe74689cff0557053fc46b7ecc1b93185",
+    "operations-cached-counts.png": "8b530b0e20c390ed0c924ec6b19e532bb7e27c16bf8fe44a6e340086d3a34f51",
+    "operations-cached.png": "22a412eee221f9b0784c892fc1b04321f4e947693dcc589d67a2ecf2756a3486"
+  },
+  "frontend": {
+    "passed": 219,
+    "failed": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser_reports": {
+    "configuration-status-browser": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "configuration-status-captures": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "unique_browser_scenarios": 12,
+  "observed": "Controlled503 for settings/operations/overview: no invented settings dl or maintenance counts; unread approval count has unavailable accessible label. Real settings loaded and schema/SSO checked against captured real API values. Subsequent503 retains labelled cached values. Controlled operations counts7/9 stay cached; optional settings fields omitted from a200 response render Unavailable. Retry clears warnings. New case asserts no browser page errors and zero downstream effects.",
+  "limits": [
+    "Configuration availability is not live enforcement health or security/deployment acceptance",
+    "Cached data may be stale; optional-field guards do not implement full response schemas",
+    "Independent account and runtime panels keep their own data/error handling",
+    "Eight-second deadlines cover ten summary reads only; timer/event-loop and best-effort cancellation limitations unchanged",
+    "No backend runtime change or full backend rerun; historical2715 passes/31 skips at9cecca6 retains its scope",
+    "Original native failure cause unconfirmed; hosted CI/platforms, PostgreSQL, independent security/native provenance, external sandbox/deployment/load acceptance open",
+    "Earlier unnamed restricted checks remain pending/unverified; no bypass or broader-access retry"
+  ],
+  "publication": "Local only; no push/PR/merge/deployment/cloud write, primary data/schema/credential change; testing stays archived"
+}

@@ -1,0 +1,33 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+__________________ test_pillow_rendering_library_is_measured __________________
+tests\test_native_artifact_evidence.py:102: in test_pillow_rendering_library_is_measured
+    assert package is not None, 'The native renderer must not be absent from the selected inventory'
+E   AssertionError: The native renderer must not be absent from the selected inventory
+E   assert None is not None
+____________ test_changed_pillow_bytes_cannot_keep_inventory_pass _____________
+tests\test_native_artifact_evidence.py:113: in test_changed_pillow_bytes_cannot_keep_inventory_pass
+    with pytest.raises(RuntimeError, match='NATIVE_RECORD_HASH_MISMATCH'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RuntimeError
+_____________ test_empty_pillow_record_cannot_keep_inventory_pass _____________
+tests\test_native_artifact_evidence.py:120: in test_empty_pillow_record_cannot_keep_inventory_pass
+    with pytest.raises(RuntimeError, match='NATIVE_FILES_MISSING:Pillow'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RuntimeError
+_________ test_missing_pillow_distribution_cannot_keep_inventory_pass _________
+tests\test_native_artifact_evidence.py:131: in test_missing_pillow_distribution_cannot_keep_inventory_pass
+    with pytest.raises(metadata.PackageNotFoundError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PackageNotFoundError
+============================== warnings summary ===============================
+..\..\..\..\..\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Gaming PC i9 3080\Documents\Codex\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_native_artifact_evidence.py::test_pillow_rendering_library_is_measured
+FAILED tests/test_native_artifact_evidence.py::test_changed_pillow_bytes_cannot_keep_inventory_pass
+FAILED tests/test_native_artifact_evidence.py::test_empty_pillow_record_cannot_keep_inventory_pass
+FAILED tests/test_native_artifact_evidence.py::test_missing_pillow_distribution_cannot_keep_inventory_pass

@@ -1,0 +1,71 @@
+> **Historical release snapshot.** For the active candidate, use the [current release entry](RELEASE_CANDIDATE_2026_12_16.md) and [review map](PROCUREMENT_REVIEW_MAP_2026_12_17.md). Older uses of “current” below belong to their recorded revision/date. This annotation does not rerun, relabel or replace any earlier result or acceptance decision.
+
+---
+
+# Current procurement candidate review status
+
+**Current source is803f7fd:** [16 December source-bound release and acceptance](RELEASE_CANDIDATE_2026_12_16.md). This document below retains historical observations at their explicitly executed revisions; older current/assessed wording is not a current-source claim. New dispatch fix, CI/images, UI/operations and six actual model outputs have their own fresh evidence. Both images HOLD and independent review pending.
+
+**Consolidated reviewer entry:** [One current-source table and open gates](RELEASE_REVIEW_HANDOFF_2026_12_15.md) with [213 selected retained file hashes](https://github.com/shah-hussain-bangash/ai-security-governance/tree/c26e36c39bea1a2261492db83cdd22b5a55fef12/projects/nexus-ai-control/evidence/review-entrypoints-6a9e50b-2026-12-15). Nine current-source packet scopes and one historical handoff remain distinct. This is documentation/source/hash consolidation only, not new runtime/model/CI/build/scan evidence or acceptance. Original records remain unchanged.
+
+Assessed product **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, tree **64aa045abbedf0624efa37441db7382c0135002f**, schema 12/console 0.16.2. [Source/CI/images](RELEASE_EVIDENCE_MAP_2026_12_14_APPROVAL_EXPIRY.md) · [Expiry UI acceptance scope](acceptance/EXPIRED_APPROVAL_GUIDANCE_2026_12_14.md) · [Prior e2835ac ledger](RELEASE_REVIEW_STATUS_2026_12_14_OPERATOR_WARNING.md).
+
+All 11 hosted jobs succeed; exact raw report counts/skips, source guards and 7 archive hashes are in the map. Four final-source local expiry cases and one overlapping capture repeat pass; 219 frontend/build pass. Initial missing-copy regression 1 failed; intermediate 12 passes are separate from final-source results. Expired requests have 0 attempts/calls and 1 expiry audit. Guidance/disabled-note defect is fixed under this scope; full usability/accessibility acceptance is not closed.
+
+| Gate | Status |
+| --- | --- |
+| Coherent candidate review | PENDING: review PR #120 before conditional older-PR supersession; no merge/close |
+| Default image | HOLD: {"High": 58, "Low": 14, "Medium": 68, "Negligible": 55}; all findings OPEN |
+| Experimental image | HOLD: {"Low": 6, "Medium": 187}; separate candidate, not accepted replacement |
+| Supported fixes/native provenance | PENDING: [16 December vendor/access review](acceptance/DEFAULT_HIGH_VENDOR_REVIEW_2026_12_16.md): no selected Trixie fixed row; Docker reachable, recorded default identities not found in active context; configured APT/exact-image execution NOT_RUN; independent source/compiler/header/applicability pending |
+| Prior blank-panel report | WITHDRAWN AS UNSUPPORTED: saved full panel pixels match accepted counterparts exactly; [correction](acceptance/REVIEW_PANEL_PIXEL_CORRECTION_2026_12_14.md). No product defect/wait fix demonstrated; full accessibility still pending |
+| Full accessibility | PENDING:actual screen-reader/full keyboard/focus/device/RTL/zoom and full contrast review; targeted text checks are bounded |
+| Independent English–Arabic review | PENDING by user decision; historical actual outputs stay at 1d45433, no new calls/labels/quality scores |
+| Representative operations | PENDING:old e15a012 setup/backup/restart/bursts retain source/scopes; not new representative capacity/SLO/RPO/RTO |
+| Customer/real IdP/managed-secret/cloud/production | PENDING / NOT_PERFORMED:separate access and authorization required |
+
+Both draft reviews and main branches remain unmerged; primary state/schema/settings/credentials/services preserved. Testing stays archived with NEXUS-only local proposal; other-project drafts remain local. The 216-function catalogue is design scope. No suppression/risk acceptance, primary upgrade, paid resource or deployment. Synthetic local/hosted acceptance is not production acceptance.
+
+## Current-source keyboard campaign — 14 December
+
+[Current-source keyboard workflow and recovery](acceptance/KEYBOARD_WORKFLOW_2026_12_14.md): 14 workflow cases and 4 separate helper controls passed, zero final failures/errors/skips/warnings. Four complete five-checkpoint journeys, six workflow/purchase rejection or pending-cancellation routes, and four separate direct-action operator recovery cases. App-managed focus plus page.keyboard input, static/runtime helper guards, 12 modal checks/12 selected AX snapshots/28 empty datetime focus samples; not human/screen-reader/full accessibility acceptance. Initial 1 pass/1failure retained:use Latest requests by keyboard to refresh saved execution history. No product/build/CI/image/model change; both images HOLD.
+
+## Current-image vendor evidence — 15 December
+
+[15 December current-image vendor review](acceptance/DEFAULT_HIGH_VENDOR_REVIEW_2026_12_15.md) fetched/parsed 17 official tables and joined 58 High matches across 21 binary packages/7 source mappings to 6a9e50b default receipt 7ee1d627… and its frozen 14 December scan/SBOM. All matching version strings remain listed vulnerable; no selected Trixie fixed row. Ten explicit sourceVersion rows, 48 binary-version fallbacks, 4 util-linux source-name fallbacks. Target rows/policy unchanged versus 14 December e2835ac, 12 raw HTML hashes changed. APT/new exact-image execution NOT_RUN; native/supported-remediation review PENDING. No new build/scan, experimental vendor review, suppression/risk acceptance or production acceptance; both images HOLD.
+
+## Coherent current review handoff — 15 December
+
+[Current candidate review handoff](RELEASE_REVIEW_HANDOFF_2026_12_15.md) pins 6a9e50b source/tree/schema/dependencies, distinct image/scan identities, fresh PR/CI metadata and 169 retained file hashes. Three stack heads and canonical PR #119 guard/test are preserved; existing current Python 3.14 report binds 2 original plus 11 extended revalidation cases. Current/historical CI remain separate; roadmap matches source with production_ready=false. Recommend older-PR supersession only after maintainer preservation/scope review. Both images HOLD and independent/manual/external gates remain; no new runtime/CI/image/model run, merge or adoption.
+
+## Current-source HTTPS recovery replay — 15 December
+
+Fresh unchanged-protocol replay at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**: [eight cases passed](acceptance/LOOPBACK_HTTPS_RECOVERY_2026_12_15.md), zero failures/errors/skips, one existing TestClient warning. Governed authenticated real loopback HTTPS purchase commits then loses its response; reconciliation uses POST1/GET1 and preserves one stored receiver effect, original receipt, fingerprint and audit IDs. Separate receiver-key protocol intentionally sends POST3/GET1; six separate in-process stale-worker cases force a disposable lease expiry and fence late success/timeout/rejection. Suite **5.744s** / runner **7.802s** includes fixtures/teardown, not wire latency, capacity/SLO or a performance comparison. Ephemeral keys/state removed. No product/dependency change, new CI/image/scan/model/OS restart or customer/production acceptance; both image holds and independent gates remain.
+
+## Current-source encrypted-copy recovery — 15 December
+
+[Three fresh encrypted-copy procurement cases](acceptance/ENCRYPTED_PROCUREMENT_RECOVERY_2026_12_15.md) passed at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, zero failures/errors/skips and one existing TestClient warning. Approved queue resumes to one stored purchase; restored reviewer revocation blocks with zero adapter calls/effects; committed unknown uses GET only with original receiver rows unchanged. Wrong-key/no-destination, no-overwrite, exact receipt/arguments, original audit IDs and source/archive preservation are asserted. Suite **3.929s** / runner **5.484s** includes fixture overhead; per-phase timings are component observations, not downtime/capacity/SLO/RPO/RTO. Disposable encrypted archives, plaintext copies/databases and key state removed. Separate in-process API/MockTransport/synchronous-worker scope, not OS restart, real TLS, arbitrary older-snapshot safety, key custody or customer/production acceptance. No product/dependency/new CI/image/model change; both image holds and independent gates remain.
+
+## Current-source same-state local restart — 15 December
+
+[Two fresh same-state local launcher restart cases](acceptance/SAME_STATE_SERVICE_RESTART_2026_12_15.md) passed at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, zero failures/errors/skips and one existing TestClient warning. A completed purchase retains its exact MockBusiness result and full action audit without redispatch; pending approval retains ID/version/hash/audit and still denies self-approval before independent review yields one purchase. Four hidden owned console lifetimes each hold four process identities, observe zero held survivors/closed ports and launcher exit 130. Suite **21.100s** / runner **21.830s** includes fixtures/polling/teardown, not downtime/capacity/SLO/RPO/RTO. Same disposable SQLite/settings, stub frontend and real loopback HTTP; no backup/restore, abrupt/in-flight crash, independent external receiver, production-built UI or production acceptance. Fixtures removed; no product/dependency/new CI/image/model change. Both image holds and independent gates remain.
+
+## Current-source bounded approved-purchase burst — 15 December
+
+[Two fresh frozen bounded burst cases](acceptance/APPROVED_PURCHASE_BURST_2026_12_15.md) passed at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**, zero failures/errors/skips and one existing TestClient warning. 8 approved requests/2 worker threads and 16/4 yield 24 exact stored synthetic purchases/receipts with one attempt/POST per action and audit assertions. Each batch commits one lost-response purchase and recovers by one GET, without another write. Worker phases **0.170272s / 0.405022s** end with one outcome unknown, not final-verified throughput; separate reconciliation **18.491ms / 34.270ms**. Suite **2.865s** / runner **3.620s** includes fixtures. Serial API admission/review then in-process worker threads/MockTransport, not real network/OS workers, arrival-rate/soak/resource-ceiling, representative capacity/SLO/RPO/RTO or production acceptance. Fixtures removed; no product/dependency/new CI/image/model change. Both image holds and independent gates remain.
+
+## Current-source fresh local setup — 15 December
+
+[Fresh current-source local setup](acceptance/FRESH_LOCAL_SETUP_2026_12_15.md) passes eight command stages (zero failed stages, not eight pytest cases; skip count not applicable, warnings not measured) at **6a9e50b14fcffe078f38d75bd3813ed90d6a4b44**. New local tracked-source clone, new venv/dependency tree, documented npm setup/build/schema-12 init and independent-approval in-process purchase smoke; one attempt/MockBusiness call plus policy/approval/execution audit. Setup **38.861s**, smoke **1.855s**, host observations not SLO. Pip check passes; dated frontend/dev/build npm audit reports zero findings, database version not exposed. Fourteen asset hashes match current receipt. Three new checkout/cache roots including generated credentials/databases removed. Not a GitHub network clone, independent receiver table, full UI/OS-worker rerun, native/security or production acceptance. No source/dependency declaration, CI/image/scan/model, primary upgrade or deployment change; both image holds and independent gates remain.
+
+## Default High vendor and local image-access review — 16 December
+
+[16 December official default-High review](acceptance/DEFAULT_HIGH_VENDOR_REVIEW_2026_12_16.md) joins 17 parsed HTTP 200 pages to 58 frozen-scan matches; all comparison versions remain listed vulnerable, with zero selected Trixie fixed rows and no target/policy changes versus 15 December. Four raw HTML hashes change. Docker server 29.8.2/linux/x86_64 is reachable through read-only calls outside the restricted shell. Recorded receipt/config/repository-digest lookups each return No such image in the active context; this is not universal image absence. No pull/container/APT/runtime/build/scan/DB refresh. Both images HOLD/all findings OPEN; native/applicability and supported installed-fix review pending. Source remains 6a9e50b; 14 December scan identities retained; no qualified/production acceptance.
+
+## Exact-image handoff scope — 16 December
+
+[Recorded-image availability review and concrete handoff proposal](operations/IMAGE_HANDOFF_REVIEW_2026_12_16.md) verifies all seven returned/cached CI artifact ZIP digests: 18 JSON/XML files, no image-export/layer files. These reports cannot restore absent image layers; a new source build needs its own image/scan/runtime identities. The default image's recorded local identities were not found in the earlier 16 December active-context check; no global/permanent image-loss claim. Opt-in one-image archive, max 512 MiB/24 hours within confirmed existing quota is a documented proposal only. No image pull/import/rebuild, workflow/retention change, paid resource or acceptance. Five-hash review packet separate from selected 213-hash catalog; both images HOLD.
+
+## Reconciliation admission ordering — 16 December
+
+[Two corrected reconciliation-ordering cases](acceptance/RECONCILIATION_SERIALIZATION_2026_12_16.md) pass at 6a9e50b, zero failures/errors/skips and one existing TestClient warning. A second authenticated write is observed at shared workspace admission while the first lookup is held; after release it either returns 409 without a second lookup, or recovers the original receipt after an injected first miss. One stored MockBusiness purchase/attempt and original audit/receipt proof remain. Two initial scheduling TimeoutError failures are retained: the overlap assumption was wrong, not a reproduced stale-overwrite product bug; no product fix made. Disposable SQLite/in-process API and controlled adapter/Event/SQL observer scope, not PostgreSQL/network/OS/load or qualified security acceptance. Fixture roots removed; CI/images/scans/model/source unchanged; both image holds and independent gates remain.

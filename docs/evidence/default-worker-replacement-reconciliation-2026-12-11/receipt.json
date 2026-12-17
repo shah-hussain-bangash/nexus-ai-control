@@ -1,0 +1,25 @@
+{
+  "application_source": "76494590b6fcb68de83003d1f895b21a9e9e1c8a",
+  "base_documentation_head": "a54543484af1c1344f4994f73667d312204f5958",
+  "security_evidence_commit": "139ee44b86b705680faa6397ded147267813aee0",
+  "security_manifest_sha256": "9eea1aa7f07a05a340e1f8269d1f4b114b49d58842cd481d86f03173dc5a6a45",
+  "security_artifact_hashes": 7,
+  "canonical_markdown_sha256": {
+    "README.md": "77281de368f4d60b2e2fd331d107f33b26d21b74a06c9ff8f47fee25ff89d798",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "2294610b94e54e6b72c0fe1153e859ebc7966cea28ada5df31d473c0ce83149c",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md": "14e6ec8de06fbcac972cb411a26fe009c457bf9eccbc738ce9a5a36ede0ac311",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "0c20d2a6a80c1af148c272caaaed38d48e397d9fd696b64a1fd349e2caa555b7",
+    "docs/README.md": "84cc37a7b6e7699d217c9750dd409c7abc2f1983b69b32c23d9ae39206fd63ee",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "a7ad2ba68b9588ccc8273d67a3c79112c6407f62b3108a88f098616a8a41941b",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "c15b2fe9a46634f811530e12e68d4dfe5b1d70db9e023b82635ab6bff83d322d"
+  },
+  "markdown_links_checked": 152,
+  "link_scope": "Local target existence/URL syntax; not full HTTP/rendered-anchor crawl.",
+  "runtime_subtrees_unchanged": 5,
+  "local_cases": 4,
+  "existing_hosted_cases": 60,
+  "new_hosted_cases": 0,
+  "captures": 24,
+  "selected_visual_reviews": 3,
+  "scope": "Additional controlled worker replacement before dispatch on unchanged source; no in-flight crash, uncertain-effect recovery or new hosted/image assessment. Synthetic local verification is not production acceptance."
+}

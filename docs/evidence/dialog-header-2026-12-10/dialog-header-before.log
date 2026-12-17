@@ -1,0 +1,267 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[1440-light] _
+browser_tests\test_dialog_header.py:50: in test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable
+    assert metrics['alpha']==1,'Sticky header must cover the content scrolling beneath it'
+E   AssertionError: Sticky header must cover the content scrolling beneath it
+E   assert 0 == 1
+---------------------------- Captured stderr setup ----------------------------
+{"event":"http.request","request_id":"914660eae930494283e267e5e27a18f6","method":"GET","route":"/health/ready","status":200,"duration_ms":2.755}
+---------------------------- Captured stderr call -----------------------------
+{"event":"http.request","request_id":"6c65e19068024efeafeb564c2523bf51","method":"POST","route":"/auth/local/login","status":200,"duration_ms":57.867}
+{"event":"http.request","request_id":"be4efff843ce488083822268f205524e","method":"GET","route":"/v1/me","status":200,"duration_ms":9.145}
+{"event":"http.request","request_id":"5dcf67a867ed47d69da5e06027f6174a","method":"GET","route":"/v1/agents","status":200,"duration_ms":5.584}
+{"event":"http.request","request_id":"3977c1e61a9641f397e90c485e28f890","method":"GET","route":"/v1/tools","status":200,"duration_ms":8.314}
+{"event":"http.request","request_id":"4a69d6cdd63443ffb9d6ae672e5ded77","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":15.243}
+{"event":"http.request","request_id":"26d819625fbb40e1a7ae744d989d6eb6","method":"GET","route":"/{path:path}","status":200,"duration_ms":55.62}
+{"event":"http.request","request_id":"b6230c00c73245418ca10e993055c7ed","method":"GET","route":"unmatched","status":200,"duration_ms":4.212}
+{"event":"http.request","request_id":"4b719ff71a284b218e9293ae131e36e6","method":"GET","route":"unmatched","status":200,"duration_ms":6.946}
+{"event":"http.request","request_id":"de5aca38462d4313947a8181d683cf84","method":"GET","route":"/v1/me","status":401,"duration_ms":1.864}
+{"event":"http.request","request_id":"34397335cb544949970ae4f6f82a5cfc","method":"GET","route":"/{path:path}","status":404,"duration_ms":1.439}
+{"event":"http.request","request_id":"3c3afe9bce8c4cd1a18dc02f7ca2cc49","method":"GET","route":"/auth/config","status":200,"duration_ms":1.474}
+{"event":"http.request","request_id":"80a5b3f9b14f41ecb9f8c4f6334d5e50","method":"GET","route":"/{path:path}","status":200,"duration_ms":11.492}
+{"event":"http.request","request_id":"1e63e049915c49c0a392a69b2d04f4fa","method":"POST","route":"/auth/local/login","status":200,"duration_ms":46.506}
+{"event":"http.request","request_id":"32961a2cf37e4876be012314ca8c8e87","method":"GET","route":"/v1/me","status":200,"duration_ms":3.863}
+{"event":"http.request","request_id":"9853f6f5e711433c836956f56d57b14c","method":"GET","route":"/v1/me","status":200,"duration_ms":3.587}
+{"event":"http.request","request_id":"36d33928e9b34f9aaf166cdb0b0b1159","method":"GET","route":"/v1/overview","status":200,"duration_ms":34.196}
+{"event":"http.request","request_id":"f1eab1376da94305acf1af784f5cb887","method":"GET","route":"/v1/agents","status":200,"duration_ms":35.751}
+{"event":"http.request","request_id":"4261a78941b44031b6687dc5f4f1e287","method":"GET","route":"/v1/tools","status":200,"duration_ms":36.167}
+{"event":"http.request","request_id":"8a80e7f4f3eb4d5ea8fbb87c6196e33a","method":"GET","route":"/v1/actions","status":200,"duration_ms":40.403}
+{"event":"http.request","request_id":"2cefea373b2f40e49679e158bd4771c7","method":"GET","route":"/v1/policies","status":200,"duration_ms":41.014}
+{"event":"http.request","request_id":"e96c33b663f24a3f81385925353584e0","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":40.628}
+{"event":"http.request","request_id":"cdc49b30312d439b85dc12a869bead8d","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":27.586}
+{"event":"http.request","request_id":"41c549ef2f0c45f09ad8ea95f173d1fe","method":"GET","route":"/v1/incidents","status":200,"duration_ms":25.169}
+{"event":"http.request","request_id":"ccffb7c2792a40d58e1a03ff009c8424","method":"GET","route":"/v1/operations","status":200,"duration_ms":23.32}
+{"event":"http.request","request_id":"3bc36e67add34e48a01d8158178322ed","method":"GET","route":"/v1/settings","status":200,"duration_ms":25.24}
+{"event":"http.request","request_id":"5f09bf942ec84661b0de85432fba24b1","method":"GET","route":"/v1/action-history","status":200,"duration_ms":19.898}
+{"event":"http.request","request_id":"79bfb11abc5a4e39b28e20e8d9b4b3c2","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":7.363}
+------------------------------ Captured log call ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"6c65e19068024efeafeb564c2523bf51","method":"POST","route":"/auth/local/login","status":200,"duration_ms":57.867}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"be4efff843ce488083822268f205524e","method":"GET","route":"/v1/me","status":200,"duration_ms":9.145}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"5dcf67a867ed47d69da5e06027f6174a","method":"GET","route":"/v1/agents","status":200,"duration_ms":5.584}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"3977c1e61a9641f397e90c485e28f890","method":"GET","route":"/v1/tools","status":200,"duration_ms":8.314}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4a69d6cdd63443ffb9d6ae672e5ded77","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":15.243}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"26d819625fbb40e1a7ae744d989d6eb6","method":"GET","route":"/{path:path}","status":200,"duration_ms":55.62}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"b6230c00c73245418ca10e993055c7ed","method":"GET","route":"unmatched","status":200,"duration_ms":4.212}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4b719ff71a284b218e9293ae131e36e6","method":"GET","route":"unmatched","status":200,"duration_ms":6.946}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"de5aca38462d4313947a8181d683cf84","method":"GET","route":"/v1/me","status":401,"duration_ms":1.864}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"34397335cb544949970ae4f6f82a5cfc","method":"GET","route":"/{path:path}","status":404,"duration_ms":1.439}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"3c3afe9bce8c4cd1a18dc02f7ca2cc49","method":"GET","route":"/auth/config","status":200,"duration_ms":1.474}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"80a5b3f9b14f41ecb9f8c4f6334d5e50","method":"GET","route":"/{path:path}","status":200,"duration_ms":11.492}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"1e63e049915c49c0a392a69b2d04f4fa","method":"POST","route":"/auth/local/login","status":200,"duration_ms":46.506}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"32961a2cf37e4876be012314ca8c8e87","method":"GET","route":"/v1/me","status":200,"duration_ms":3.863}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"9853f6f5e711433c836956f56d57b14c","method":"GET","route":"/v1/me","status":200,"duration_ms":3.587}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"36d33928e9b34f9aaf166cdb0b0b1159","method":"GET","route":"/v1/overview","status":200,"duration_ms":34.196}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"f1eab1376da94305acf1af784f5cb887","method":"GET","route":"/v1/agents","status":200,"duration_ms":35.751}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4261a78941b44031b6687dc5f4f1e287","method":"GET","route":"/v1/tools","status":200,"duration_ms":36.167}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"8a80e7f4f3eb4d5ea8fbb87c6196e33a","method":"GET","route":"/v1/actions","status":200,"duration_ms":40.403}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"2cefea373b2f40e49679e158bd4771c7","method":"GET","route":"/v1/policies","status":200,"duration_ms":41.014}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"e96c33b663f24a3f81385925353584e0","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":40.628}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"cdc49b30312d439b85dc12a869bead8d","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":27.586}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"41c549ef2f0c45f09ad8ea95f173d1fe","method":"GET","route":"/v1/incidents","status":200,"duration_ms":25.169}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"ccffb7c2792a40d58e1a03ff009c8424","method":"GET","route":"/v1/operations","status":200,"duration_ms":23.32}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"3bc36e67add34e48a01d8158178322ed","method":"GET","route":"/v1/settings","status":200,"duration_ms":25.24}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"5f09bf942ec84661b0de85432fba24b1","method":"GET","route":"/v1/action-history","status":200,"duration_ms":19.898}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"79bfb11abc5a4e39b28e20e8d9b4b3c2","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":7.363}
+_ test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[1440-dark] _
+browser_tests\test_dialog_header.py:50: in test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable
+    assert metrics['alpha']==1,'Sticky header must cover the content scrolling beneath it'
+E   AssertionError: Sticky header must cover the content scrolling beneath it
+E   assert 0 == 1
+---------------------------- Captured stderr setup ----------------------------
+{"event":"http.request","request_id":"0cbd460ce13b4bfc9633ee18392f3597","method":"GET","route":"/health/ready","status":200,"duration_ms":3.528}
+----------------------------- Captured log setup ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"0cbd460ce13b4bfc9633ee18392f3597","method":"GET","route":"/health/ready","status":200,"duration_ms":3.528}
+---------------------------- Captured stderr call -----------------------------
+{"event":"http.request","request_id":"dcb8c775dadb464eb84717b1afcce344","method":"POST","route":"/auth/local/login","status":200,"duration_ms":65.429}
+{"event":"http.request","request_id":"35e9448ca92e42c5a035c627b23bb239","method":"GET","route":"/v1/me","status":200,"duration_ms":11.818}
+{"event":"http.request","request_id":"5c3e5a4b1b3749c7a7625b14cc7fa546","method":"GET","route":"/v1/agents","status":200,"duration_ms":7.248}
+{"event":"http.request","request_id":"40bb9fd596714361ba44e074e09c0475","method":"GET","route":"/v1/tools","status":200,"duration_ms":8.445}
+{"event":"http.request","request_id":"47a39f3e8b3147a4ab3efd4024fe3657","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":25.036}
+{"event":"http.request","request_id":"be7a3788d5e04aee82e42a3e86660849","method":"GET","route":"/{path:path}","status":200,"duration_ms":5.087}
+{"event":"http.request","request_id":"c7ff7233aecf432f8ec44b0405e9e2ba","method":"GET","route":"unmatched","status":200,"duration_ms":21.552}
+{"event":"http.request","request_id":"785c163200de41519c95ce1d30afa02a","method":"GET","route":"unmatched","status":200,"duration_ms":27.203}
+{"event":"http.request","request_id":"846bbc08c80a4777859bb220e5cfe6bc","method":"GET","route":"/{path:path}","status":404,"duration_ms":4.013}
+{"event":"http.request","request_id":"1c097487ab654298910d22d83b85f8d9","method":"GET","route":"/v1/me","status":401,"duration_ms":4.613}
+{"event":"http.request","request_id":"6a702876944d452891dffbaff715aea4","method":"GET","route":"/auth/config","status":200,"duration_ms":2.646}
+{"event":"http.request","request_id":"356addceeb8b43e3820f496b8c0bda5b","method":"GET","route":"/{path:path}","status":200,"duration_ms":20.565}
+{"event":"http.request","request_id":"4fcfd1c2cf3548388bd89a25e311963a","method":"POST","route":"/auth/local/login","status":200,"duration_ms":65.484}
+{"event":"http.request","request_id":"de9b861651614d0e878ab9229f82966b","method":"GET","route":"/v1/me","status":200,"duration_ms":8.394}
+{"event":"http.request","request_id":"5b7ff13360524e529d1d49321ad1891b","method":"GET","route":"/v1/me","status":200,"duration_ms":11.398}
+{"event":"http.request","request_id":"fb292043c0564053a62126266cb86f80","method":"GET","route":"/v1/overview","status":200,"duration_ms":56.888}
+{"event":"http.request","request_id":"12a8266d99eb406da957fff429170711","method":"GET","route":"/v1/tools","status":200,"duration_ms":71.975}
+{"event":"http.request","request_id":"026fe9aada82474c847b15f6a222b81c","method":"GET","route":"/v1/agents","status":200,"duration_ms":85.362}
+{"event":"http.request","request_id":"ce4181036f684829b636295c1d82ffff","method":"GET","route":"/v1/policies","status":200,"duration_ms":81.686}
+{"event":"http.request","request_id":"1e364ad0a5df4bb3a6cb13af6fd4f9e4","method":"GET","route":"/v1/actions","status":200,"duration_ms":67.286}
+{"event":"http.request","request_id":"f04ca668a17f433ba442f1aaf1073fb6","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":66.496}
+{"event":"http.request","request_id":"41ddff61499245ae82a331e932a04aae","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":36.171}
+{"event":"http.request","request_id":"4ddda4644ba643a5ae4eadf24fa1497e","method":"GET","route":"/v1/settings","status":200,"duration_ms":20.23}
+{"event":"http.request","request_id":"c41c3de679604263b86db48e114a3234","method":"GET","route":"/v1/incidents","status":200,"duration_ms":23.974}
+{"event":"http.request","request_id":"84b288969fd84e2b813be1611f35b2a3","method":"GET","route":"/v1/operations","status":200,"duration_ms":24.2}
+{"event":"http.request","request_id":"9a47ee1acade4dd8b6119c14d6e1c587","method":"GET","route":"/v1/workbench","status":200,"duration_ms":25.308}
+{"event":"http.request","request_id":"0f5d932edf534351a1e6ee5f7ff1ae11","method":"GET","route":"/v1/action-history","status":200,"duration_ms":25.533}
+{"event":"http.request","request_id":"4ae17d9b41c74aec927ded24c2f59c70","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":12.53}
+------------------------------ Captured log call ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"dcb8c775dadb464eb84717b1afcce344","method":"POST","route":"/auth/local/login","status":200,"duration_ms":65.429}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"35e9448ca92e42c5a035c627b23bb239","method":"GET","route":"/v1/me","status":200,"duration_ms":11.818}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"5c3e5a4b1b3749c7a7625b14cc7fa546","method":"GET","route":"/v1/agents","status":200,"duration_ms":7.248}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"40bb9fd596714361ba44e074e09c0475","method":"GET","route":"/v1/tools","status":200,"duration_ms":8.445}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"47a39f3e8b3147a4ab3efd4024fe3657","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":25.036}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"be7a3788d5e04aee82e42a3e86660849","method":"GET","route":"/{path:path}","status":200,"duration_ms":5.087}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"c7ff7233aecf432f8ec44b0405e9e2ba","method":"GET","route":"unmatched","status":200,"duration_ms":21.552}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"785c163200de41519c95ce1d30afa02a","method":"GET","route":"unmatched","status":200,"duration_ms":27.203}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"846bbc08c80a4777859bb220e5cfe6bc","method":"GET","route":"/{path:path}","status":404,"duration_ms":4.013}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"1c097487ab654298910d22d83b85f8d9","method":"GET","route":"/v1/me","status":401,"duration_ms":4.613}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"6a702876944d452891dffbaff715aea4","method":"GET","route":"/auth/config","status":200,"duration_ms":2.646}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"356addceeb8b43e3820f496b8c0bda5b","method":"GET","route":"/{path:path}","status":200,"duration_ms":20.565}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4fcfd1c2cf3548388bd89a25e311963a","method":"POST","route":"/auth/local/login","status":200,"duration_ms":65.484}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"de9b861651614d0e878ab9229f82966b","method":"GET","route":"/v1/me","status":200,"duration_ms":8.394}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"5b7ff13360524e529d1d49321ad1891b","method":"GET","route":"/v1/me","status":200,"duration_ms":11.398}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"fb292043c0564053a62126266cb86f80","method":"GET","route":"/v1/overview","status":200,"duration_ms":56.888}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"12a8266d99eb406da957fff429170711","method":"GET","route":"/v1/tools","status":200,"duration_ms":71.975}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"026fe9aada82474c847b15f6a222b81c","method":"GET","route":"/v1/agents","status":200,"duration_ms":85.362}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"ce4181036f684829b636295c1d82ffff","method":"GET","route":"/v1/policies","status":200,"duration_ms":81.686}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"1e364ad0a5df4bb3a6cb13af6fd4f9e4","method":"GET","route":"/v1/actions","status":200,"duration_ms":67.286}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"f04ca668a17f433ba442f1aaf1073fb6","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":66.496}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"41ddff61499245ae82a331e932a04aae","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":36.171}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4ddda4644ba643a5ae4eadf24fa1497e","method":"GET","route":"/v1/settings","status":200,"duration_ms":20.23}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"c41c3de679604263b86db48e114a3234","method":"GET","route":"/v1/incidents","status":200,"duration_ms":23.974}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"84b288969fd84e2b813be1611f35b2a3","method":"GET","route":"/v1/operations","status":200,"duration_ms":24.2}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"9a47ee1acade4dd8b6119c14d6e1c587","method":"GET","route":"/v1/workbench","status":200,"duration_ms":25.308}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"0f5d932edf534351a1e6ee5f7ff1ae11","method":"GET","route":"/v1/action-history","status":200,"duration_ms":25.533}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4ae17d9b41c74aec927ded24c2f59c70","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":12.53}
+_ test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[390-light] _
+browser_tests\test_dialog_header.py:50: in test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable
+    assert metrics['alpha']==1,'Sticky header must cover the content scrolling beneath it'
+E   AssertionError: Sticky header must cover the content scrolling beneath it
+E   assert 0 == 1
+---------------------------- Captured stderr setup ----------------------------
+{"event":"http.request","request_id":"18ffee430e07421d88ec8c9dcc59381b","method":"GET","route":"/health/ready","status":200,"duration_ms":3.6}
+----------------------------- Captured log setup ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"18ffee430e07421d88ec8c9dcc59381b","method":"GET","route":"/health/ready","status":200,"duration_ms":3.6}
+---------------------------- Captured stderr call -----------------------------
+{"event":"http.request","request_id":"baff73ff19a840548788642e9d778463","method":"POST","route":"/auth/local/login","status":200,"duration_ms":79.254}
+{"event":"http.request","request_id":"a5c9e5f392f54a3986f8d6db2c486569","method":"GET","route":"/v1/me","status":200,"duration_ms":15.246}
+{"event":"http.request","request_id":"0753531d28954fcfada6727e46e920d1","method":"GET","route":"/v1/agents","status":200,"duration_ms":8.568}
+{"event":"http.request","request_id":"90fc8e767e5346d3836f34fa79d2e4ab","method":"GET","route":"/v1/tools","status":200,"duration_ms":9.997}
+{"event":"http.request","request_id":"7e4ffafac9b24bbb987d5ece4a23bdf5","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":35.008}
+{"event":"http.request","request_id":"3dd06cfd5f5847a7981af56ef83ccd90","method":"GET","route":"/{path:path}","status":200,"duration_ms":5.057}
+{"event":"http.request","request_id":"0ee2c4d6cf824c87bc86e7baacf6de55","method":"GET","route":"unmatched","status":200,"duration_ms":8.91}
+{"event":"http.request","request_id":"85812019c8fa4b34aab3cf4a2b6aa22d","method":"GET","route":"unmatched","status":200,"duration_ms":14.583}
+{"event":"http.request","request_id":"4fbafd9946034d5cbd32bef04dcfaafc","method":"GET","route":"/{path:path}","status":404,"duration_ms":5.686}
+{"event":"http.request","request_id":"b091ab909c9b4cce9a32930e61ca8d8e","method":"GET","route":"/v1/me","status":401,"duration_ms":6.313}
+{"event":"http.request","request_id":"4910a6bfe238459f8442a66e747a2564","method":"GET","route":"/auth/config","status":200,"duration_ms":2.842}
+{"event":"http.request","request_id":"fb9a3361665a409490b3781621075989","method":"GET","route":"/{path:path}","status":200,"duration_ms":26.801}
+{"event":"http.request","request_id":"b00d80be11b3409487629fe397f0229e","method":"POST","route":"/auth/local/login","status":200,"duration_ms":75.501}
+{"event":"http.request","request_id":"6ee22d3351204daab4b29d6b729cece3","method":"GET","route":"/v1/me","status":200,"duration_ms":5.486}
+{"event":"http.request","request_id":"ef547beb2b314540851443bc1fa8f40e","method":"GET","route":"/v1/me","status":200,"duration_ms":6.689}
+{"event":"http.request","request_id":"e0266a6817134151a2c127b3d1123644","method":"GET","route":"/v1/overview","status":200,"duration_ms":68.016}
+{"event":"http.request","request_id":"9f8adf1a51e7459990c45850ea6568cb","method":"GET","route":"/v1/agents","status":200,"duration_ms":82.159}
+{"event":"http.request","request_id":"81c62f5657754406b59e727e3388f48c","method":"GET","route":"/v1/policies","status":200,"duration_ms":80.31}
+{"event":"http.request","request_id":"bf624feee7634e6bb8ac6a69ed954819","method":"GET","route":"/v1/tools","status":200,"duration_ms":80.245}
+{"event":"http.request","request_id":"8ff718f347b1410bbf908f9f75429c03","method":"GET","route":"/v1/actions","status":200,"duration_ms":79.251}
+{"event":"http.request","request_id":"37bb6facddfe44bfafd719efd70935eb","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":80.467}
+{"event":"http.request","request_id":"f31f64b1a0d94566a3d98a879b818f81","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":32.811}
+{"event":"http.request","request_id":"7d8f3672e503403695bf8267fa382deb","method":"GET","route":"/v1/incidents","status":200,"duration_ms":39.67}
+{"event":"http.request","request_id":"fc7b6c07dec54dffb9bc95bfbfa01227","method":"GET","route":"/v1/settings","status":200,"duration_ms":39.741}
+{"event":"http.request","request_id":"8c4101b952164644a81062d2c3171e6c","method":"GET","route":"/v1/action-history","status":200,"duration_ms":41.826}
+{"event":"http.request","request_id":"6eb109ad99ef4a9994ef9848107ad319","method":"GET","route":"/v1/operations","status":200,"duration_ms":42.202}
+{"event":"http.request","request_id":"08fba4c82fb94f2393779ed5fa5a843e","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":17.974}
+------------------------------ Captured log call ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"baff73ff19a840548788642e9d778463","method":"POST","route":"/auth/local/login","status":200,"duration_ms":79.254}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"a5c9e5f392f54a3986f8d6db2c486569","method":"GET","route":"/v1/me","status":200,"duration_ms":15.246}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"0753531d28954fcfada6727e46e920d1","method":"GET","route":"/v1/agents","status":200,"duration_ms":8.568}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"90fc8e767e5346d3836f34fa79d2e4ab","method":"GET","route":"/v1/tools","status":200,"duration_ms":9.997}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"7e4ffafac9b24bbb987d5ece4a23bdf5","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":35.008}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"3dd06cfd5f5847a7981af56ef83ccd90","method":"GET","route":"/{path:path}","status":200,"duration_ms":5.057}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"0ee2c4d6cf824c87bc86e7baacf6de55","method":"GET","route":"unmatched","status":200,"duration_ms":8.91}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"85812019c8fa4b34aab3cf4a2b6aa22d","method":"GET","route":"unmatched","status":200,"duration_ms":14.583}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4fbafd9946034d5cbd32bef04dcfaafc","method":"GET","route":"/{path:path}","status":404,"duration_ms":5.686}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"b091ab909c9b4cce9a32930e61ca8d8e","method":"GET","route":"/v1/me","status":401,"duration_ms":6.313}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4910a6bfe238459f8442a66e747a2564","method":"GET","route":"/auth/config","status":200,"duration_ms":2.842}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"fb9a3361665a409490b3781621075989","method":"GET","route":"/{path:path}","status":200,"duration_ms":26.801}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"b00d80be11b3409487629fe397f0229e","method":"POST","route":"/auth/local/login","status":200,"duration_ms":75.501}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"6ee22d3351204daab4b29d6b729cece3","method":"GET","route":"/v1/me","status":200,"duration_ms":5.486}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"ef547beb2b314540851443bc1fa8f40e","method":"GET","route":"/v1/me","status":200,"duration_ms":6.689}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"e0266a6817134151a2c127b3d1123644","method":"GET","route":"/v1/overview","status":200,"duration_ms":68.016}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"9f8adf1a51e7459990c45850ea6568cb","method":"GET","route":"/v1/agents","status":200,"duration_ms":82.159}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"81c62f5657754406b59e727e3388f48c","method":"GET","route":"/v1/policies","status":200,"duration_ms":80.31}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"bf624feee7634e6bb8ac6a69ed954819","method":"GET","route":"/v1/tools","status":200,"duration_ms":80.245}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"8ff718f347b1410bbf908f9f75429c03","method":"GET","route":"/v1/actions","status":200,"duration_ms":79.251}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"37bb6facddfe44bfafd719efd70935eb","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":80.467}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"f31f64b1a0d94566a3d98a879b818f81","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":32.811}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"7d8f3672e503403695bf8267fa382deb","method":"GET","route":"/v1/incidents","status":200,"duration_ms":39.67}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"fc7b6c07dec54dffb9bc95bfbfa01227","method":"GET","route":"/v1/settings","status":200,"duration_ms":39.741}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"8c4101b952164644a81062d2c3171e6c","method":"GET","route":"/v1/action-history","status":200,"duration_ms":41.826}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"6eb109ad99ef4a9994ef9848107ad319","method":"GET","route":"/v1/operations","status":200,"duration_ms":42.202}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"08fba4c82fb94f2393779ed5fa5a843e","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":17.974}
+_ test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[390-dark] _
+browser_tests\test_dialog_header.py:50: in test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable
+    assert metrics['alpha']==1,'Sticky header must cover the content scrolling beneath it'
+E   AssertionError: Sticky header must cover the content scrolling beneath it
+E   assert 0 == 1
+---------------------------- Captured stderr setup ----------------------------
+{"event":"http.request","request_id":"723e5c332fbe4b91ad64337f2b50afa3","method":"GET","route":"/health/ready","status":200,"duration_ms":5.157}
+----------------------------- Captured log setup ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"723e5c332fbe4b91ad64337f2b50afa3","method":"GET","route":"/health/ready","status":200,"duration_ms":5.157}
+---------------------------- Captured stderr call -----------------------------
+{"event":"http.request","request_id":"60e505e0f761472f9384080c08433057","method":"POST","route":"/auth/local/login","status":200,"duration_ms":64.348}
+{"event":"http.request","request_id":"737465a18bf04e8eaf31a420f4d203d4","method":"GET","route":"/v1/me","status":200,"duration_ms":10.813}
+{"event":"http.request","request_id":"4c7d34e57a174074973347a4d05a3b69","method":"GET","route":"/v1/agents","status":200,"duration_ms":7.947}
+{"event":"http.request","request_id":"6ff77d0980af40c2b1968a2b67dedbf8","method":"GET","route":"/v1/tools","status":200,"duration_ms":8.041}
+{"event":"http.request","request_id":"8fa46e37415046e4bbb8939eb77567c6","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":24.854}
+{"event":"http.request","request_id":"a3bbed104a134474a8512dcbf17dd2c9","method":"GET","route":"/{path:path}","status":200,"duration_ms":5.217}
+{"event":"http.request","request_id":"8c4f8952a6654257af05c0eab5abc0d2","method":"GET","route":"unmatched","status":200,"duration_ms":8.546}
+{"event":"http.request","request_id":"9cf392bb02a94542a6fb2093b1f28869","method":"GET","route":"unmatched","status":200,"duration_ms":15.415}
+{"event":"http.request","request_id":"c800f99e279548c8a11a2aa1f19b605b","method":"GET","route":"/{path:path}","status":404,"duration_ms":3.247}
+{"event":"http.request","request_id":"68c7fe7c3b8b4f65b2cf0a90ee8a1c81","method":"GET","route":"/v1/me","status":401,"duration_ms":4.36}
+{"event":"http.request","request_id":"4381a5d09f63467aa8457be2614da4dd","method":"GET","route":"/auth/config","status":200,"duration_ms":2.898}
+{"event":"http.request","request_id":"3b61ac411f7849879a6ddbb9045bd780","method":"GET","route":"/{path:path}","status":200,"duration_ms":20.418}
+{"event":"http.request","request_id":"cbd67ece41fe4103b9d29e12284d7b6e","method":"POST","route":"/auth/local/login","status":200,"duration_ms":75.503}
+{"event":"http.request","request_id":"87b8fd3a6ac1421c97732e442da5ce4f","method":"GET","route":"/v1/me","status":200,"duration_ms":8.482}
+{"event":"http.request","request_id":"e17422279c514c6baff60896c40e38cb","method":"GET","route":"/v1/me","status":200,"duration_ms":7.936}
+{"event":"http.request","request_id":"5338b9dc9e1f4625a59d81b5b8312083","method":"GET","route":"/v1/overview","status":200,"duration_ms":90.207}
+{"event":"http.request","request_id":"aa1d4c1f9e12429fb743c0f077d75aba","method":"GET","route":"/v1/policies","status":200,"duration_ms":82.361}
+{"event":"http.request","request_id":"719b86b891e3465aad01595d0b26ed25","method":"GET","route":"/v1/tools","status":200,"duration_ms":87.054}
+{"event":"http.request","request_id":"021f4c3bddc44625a2d65015afafe0ad","method":"GET","route":"/v1/agents","status":200,"duration_ms":86.588}
+{"event":"http.request","request_id":"e6b8b471a53445108436b39026a52933","method":"GET","route":"/v1/actions","status":200,"duration_ms":86.749}
+{"event":"http.request","request_id":"21ce6d26a5a34931b07e6d43452e0984","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":86.966}
+{"event":"http.request","request_id":"8ee61317d64e4055985b4dd3ec19bc95","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":43.804}
+{"event":"http.request","request_id":"d52bb469349348e59fd740fc3ea6f07c","method":"GET","route":"/v1/incidents","status":200,"duration_ms":41.008}
+{"event":"http.request","request_id":"f8adc5660e164b6784bf696cf9d09701","method":"GET","route":"/v1/operations","status":200,"duration_ms":40.832}
+{"event":"http.request","request_id":"cf65165f41734d59b26bbc047d9b6b36","method":"GET","route":"/v1/settings","status":200,"duration_ms":41.083}
+{"event":"http.request","request_id":"8fb68c3be7b9442e8ff3bfab6daccf6a","method":"GET","route":"/v1/action-history","status":200,"duration_ms":40.319}
+{"event":"http.request","request_id":"061c853c0e5a43b797b813302b4e0be6","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":14.941}
+------------------------------ Captured log call ------------------------------
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"60e505e0f761472f9384080c08433057","method":"POST","route":"/auth/local/login","status":200,"duration_ms":64.348}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"737465a18bf04e8eaf31a420f4d203d4","method":"GET","route":"/v1/me","status":200,"duration_ms":10.813}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4c7d34e57a174074973347a4d05a3b69","method":"GET","route":"/v1/agents","status":200,"duration_ms":7.947}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"6ff77d0980af40c2b1968a2b67dedbf8","method":"GET","route":"/v1/tools","status":200,"duration_ms":8.041}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"8fa46e37415046e4bbb8939eb77567c6","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":24.854}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"a3bbed104a134474a8512dcbf17dd2c9","method":"GET","route":"/{path:path}","status":200,"duration_ms":5.217}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"8c4f8952a6654257af05c0eab5abc0d2","method":"GET","route":"unmatched","status":200,"duration_ms":8.546}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"9cf392bb02a94542a6fb2093b1f28869","method":"GET","route":"unmatched","status":200,"duration_ms":15.415}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"c800f99e279548c8a11a2aa1f19b605b","method":"GET","route":"/{path:path}","status":404,"duration_ms":3.247}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"68c7fe7c3b8b4f65b2cf0a90ee8a1c81","method":"GET","route":"/v1/me","status":401,"duration_ms":4.36}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"4381a5d09f63467aa8457be2614da4dd","method":"GET","route":"/auth/config","status":200,"duration_ms":2.898}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"3b61ac411f7849879a6ddbb9045bd780","method":"GET","route":"/{path:path}","status":200,"duration_ms":20.418}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"cbd67ece41fe4103b9d29e12284d7b6e","method":"POST","route":"/auth/local/login","status":200,"duration_ms":75.503}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"87b8fd3a6ac1421c97732e442da5ce4f","method":"GET","route":"/v1/me","status":200,"duration_ms":8.482}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"e17422279c514c6baff60896c40e38cb","method":"GET","route":"/v1/me","status":200,"duration_ms":7.936}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"5338b9dc9e1f4625a59d81b5b8312083","method":"GET","route":"/v1/overview","status":200,"duration_ms":90.207}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"aa1d4c1f9e12429fb743c0f077d75aba","method":"GET","route":"/v1/policies","status":200,"duration_ms":82.361}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"719b86b891e3465aad01595d0b26ed25","method":"GET","route":"/v1/tools","status":200,"duration_ms":87.054}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"021f4c3bddc44625a2d65015afafe0ad","method":"GET","route":"/v1/agents","status":200,"duration_ms":86.588}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"e6b8b471a53445108436b39026a52933","method":"GET","route":"/v1/actions","status":200,"duration_ms":86.749}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"21ce6d26a5a34931b07e6d43452e0984","method":"GET","route":"/v1/audit-events","status":200,"duration_ms":86.966}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"8ee61317d64e4055985b4dd3ec19bc95","method":"GET","route":"/v1/evaluations","status":200,"duration_ms":43.804}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"d52bb469349348e59fd740fc3ea6f07c","method":"GET","route":"/v1/incidents","status":200,"duration_ms":41.008}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"f8adc5660e164b6784bf696cf9d09701","method":"GET","route":"/v1/operations","status":200,"duration_ms":40.832}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"cf65165f41734d59b26bbc047d9b6b36","method":"GET","route":"/v1/settings","status":200,"duration_ms":41.083}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"8fb68c3be7b9442e8ff3bfab6daccf6a","method":"GET","route":"/v1/action-history","status":200,"duration_ms":40.319}
+INFO     nexus.http:http_controls.py:20 {"event":"http.request","request_id":"061c853c0e5a43b797b813302b4e0be6","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":14.941}
+=========================== short test summary info ===========================
+FAILED browser_tests/test_dialog_header.py::test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[1440-light]
+FAILED browser_tests/test_dialog_header.py::test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[1440-dark]
+FAILED browser_tests/test_dialog_header.py::test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[390-light]
+FAILED browser_tests/test_dialog_header.py::test_scrolled_evidence_header_is_opaque_readable_and_keyboard_closable[390-dark]

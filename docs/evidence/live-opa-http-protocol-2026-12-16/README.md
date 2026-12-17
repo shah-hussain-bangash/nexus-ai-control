@@ -1,0 +1,3 @@
+# Frozen real OPA HTTP supplement
+
+Assessed product `389e63ae15800f92ec19ced5c36a725ebc5514cb`, schema12. Three original optional tests exercise real loopback OPA HTTP allow/require_approval/deny. Protocol and binary identity are frozen before execution. OPA1.0.1 matches the existing CI policy-rule job version;it is a bounded compatibility fixture,not a supported production-version or security adoption recommendation. Only disposable state and direct owned processes are used. The current core CI/image records,all14 unaccepted gates,both image holds and independent bilingual review remain unchanged. No primary upgrade,merge,paid resource or deployment.

@@ -1,0 +1,20 @@
+{
+  "candidate": "ubuntu2604-assessment",
+  "adoption": "HOLD",
+  "scope": "Experimental image verification; no merge, adoption, deployment or risk acceptance.",
+  "verifier_sha256": "e145f9cd341d6624df6a5aa732d7e64d31fee78c8b47a5bea10b1bcbfc917381",
+  "native_collector_sha256": "5bc7446a63a641df30efadf015786d6543f6295ca1eb594a11a0cdec544193d6",
+  "source_revision": "1b8ea07dda765fe624620be0d5f3fc0a37369643",
+  "source_tree": "1aad2bf16df795de9f98509241ca9f14d565f5a3",
+  "candidate_dockerfile_sha256": "628b6c072b1eeaad6f9d038442f6acf31146ec51c372b8cf8d568ef0e44d0ffb",
+  "requirements_sha256": "ced780744847ec56362e773789ba26d25af1c66371e026b2581f9d343d769723",
+  "passed": false,
+  "stages": {},
+  "failure": {
+    "phase": "source",
+    "type": "RuntimeError"
+  },
+  "owned_container_cleanup_verified": false,
+  "owned_image_tag_cleanup_verified": false,
+  "elapsed_seconds": 0.404
+}

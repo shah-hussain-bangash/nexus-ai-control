@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="58.174" timestamp="2026-12-07T14:49:20.552500+04:00" hostname="DESKTOP-48AI2L6"><properties><property name="history.disposable_denied_requests" value="110" /><property name="history.synthetic_business_effects" value="0" /><property name="approval_history.synthetic_requests" value="60" /><property name="approval_history.amount_contrast" value="9.017" /><property name="approval_history.focus_survives_automatic_refresh" value="True" /><property name="approval_history.legacy_full_list_downloads" value="0" /><property name="approval_history.downstream_effects_with_stopped_worker" value="0" /><property name="flagship.browser_effect_count" value="1" /><property name="flagship.worker_replaced" value="different OS PID; stopped before submission, restarted after approval" /><property name="flagship.approval_text_contrast_ratios" value="13.513,11.378" /><property name="flagship.browser_effect_count" value="1" /><property name="flagship.worker_replaced" value="different OS PID; stopped before submission, restarted after approval" /><property name="flagship.approval_text_contrast_ratios" value="13.513,11.378" /><property name="reference.browser_collision_matches" value="2" /><property name="reference.original_request_id_preserved" value="True" /><property name="reference.synthetic_downstream_effects" value="0" /></properties><testcase classname="browser_tests.test_action_history" name="test_full_request_history_search_paging_and_recovery" time="5.462" /><testcase classname="browser_tests.test_approval_history" name="test_paged_approval_search_keeps_independent_review_and_no_full_list_download" time="15.036" /><testcase classname="browser_tests.test_governed_purchase" name="test_independently_approved_purchase_reaches_verified_execution[normal-Verified]" time="7.543" /><testcase classname="browser_tests.test_governed_purchase" name="test_independently_approved_purchase_reaches_verified_execution[timeout_after_commit-Outcome Unknown]" time="7.905" /><testcase classname="browser_tests.test_governed_purchase" name="test_independently_approved_purchase_reaches_verified_execution[fail_before_commit-Failed]" time="8.323" /><testcase classname="browser_tests.test_history_reference" name="test_explicit_reference_filter_and_collision_disambiguation" time="5.481" /><testcase classname="browser_tests.test_overview_attention" name="test_overview_attention_includes_older_unknown_and_missing_count_is_not_zero" time="7.578"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; with timeout 5000ms&#10;  - waiting for get_by_text(&quot;1 unknown outcomes across this workspace and environment.&quot;, exact=True)&#10;&#10;Aria snapshot:&#10;- link &quot;Skip to workspace content&quot;:&#10;  - /url: &quot;#workspace-content&quot;&#10;- complementary:&#10;  - img&#10;  - text: NEXUS AI CONTROL N&#10;  - strong: Northstar Operations&#10;  - text: Governance workspace&#10;  - img&#10;  - text: BUILD &amp; ORCHESTRATE&#10;[+208 more lines; full report in element text]">browser_tests\test_overview_attention.py:45: in test_overview_attention_includes_older_unknown_and_missing_count_is_not_zero
+    expect(page.get_by_text('1 unknown outcomes across this workspace and environment.', exact=True)).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_be_visible" with timeout 5000ms
+E     - waiting for get_by_text("1 unknown outcomes across this workspace and environment.", exact=True)
+E   
+E   Aria snapshot:
+E   - link "Skip to workspace content":
+E     - /url: "#workspace-content"
+E   - complementary:
+E     - img
+E     - text: NEXUS AI CONTROL N
+E     - strong: Northstar Operations
+E     - text: Governance workspace
+E     - img
+E     - text: BUILD &amp; ORCHESTRATE
+E     - navigation:
+E       - link "AI command center":
+E         - /url: "#overview"
+E         - img
+E         - text: AI command center
+E       - link "Product UI walkthrough":
+E         - /url: "#product"
+E         - img
+E         - text: Product UI walkthrough
+E       - link "Platform function map":
+E         - /url: "#scope"
+E         - img
+E         - text: Platform function map
+E       - link "Enterprise design studio":
+E         - /url: "#studio"
+E         - img
+E         - text: Enterprise design studio
+E       - link "Agent registry":
+E         - /url: "#agents"
+E         - img
+E         - text: Agent registry
+E       - link "Agent execution":
+E         - /url: "#agentRuns"
+E         - img
+E         - text: Agent execution
+E       - link "Workflow Studio":
+E         - /url: "#workflows"
+E         - img
+E         - text: Workflow Studio
+E       - link "Prompt registry":
+E         - /url: "#prompts"
+E         - img
+E         - text: Prompt registry
+E       - link "Document library":
+E         - /url: "#documents"
+E         - img
+E         - text: Document library
+E       - link "Knowledge &amp; RAG":
+E         - /url: "#knowledge"
+E         - img
+E         - text: Knowledge &amp; RAG
+E       - link "Model gateway":
+E         - /url: "#models"
+E         - img
+E         - text: Model gateway
+E       - link "Integration catalog":
+E         - /url: "#connectors"
+E         - img
+E         - text: Integration catalog
+E       - text: GOVERN &amp; PROTECT
+E       - link "Tools &amp; grants":
+E         - /url: "#tools"
+E         - img
+E         - text: Tools &amp; grants
+E       - link "Safety workbench":
+E         - /url: "#guardrails"
+E         - img
+E         - text: Safety workbench
+E       - link "Policy engine":
+E         - /url: "#policies"
+E         - img
+E         - text: Policy engine
+E       - link "Human approvals":
+E         - /url: "#approvals"
+E         - img
+E         - text: Human approvals
+E       - text: OPERATE &amp; ASSURE
+E       - link "Execution ledger":
+E         - /url: "#executions"
+E         - img
+E         - text: Execution ledger
+E       - link "Traces &amp; observability":
+E         - /url: "#observability"
+E         - img
+E         - text: Traces &amp; observability
+E       - link "Evaluation lab":
+E         - /url: "#evaluationlab"
+E         - img
+E         - text: Evaluation lab
+E       - link "Policy regression":
+E         - /url: "#evaluations"
+E         - img
+E         - text: Policy regression
+E       - link "AI FinOps":
+E         - /url: "#usage"
+E         - img
+E         - text: AI FinOps
+E       - link "Security center":
+E         - /url: "#incidents"
+E         - img
+E         - text: Security center
+E       - link "Audit explorer":
+E         - /url: "#audit"
+E         - img
+E         - text: Audit explorer
+E       - link "Release readiness":
+E         - /url: "#operations"
+E         - img
+E         - text: Release readiness
+E       - link "Workspace settings":
+E         - /url: "#settings"
+E         - img
+E         - text: Workspace settings
+E     - img
+E     - strong: Governance is active
+E     - text: Reference policy engine AM
+E     - strong: Alex Morgan
+E     - text: Owner
+E     - button "Sign out":
+E       - img
+E   - banner:
+E     - text: Workspace
+E     - img
+E     - strong: AI command center
+E     - button "Aa Text size"
+E     - button "Search workspace navigation":
+E       - img
+E       - text: Jump to a view ⌘ / Ctrl K
+E     - button "Choose runtime environment": staging · Switch
+E     - button "Switch workspace appearance": Light theme
+E     - text: SYNTHETIC DATA
+E     - button "0 pending approvals":
+E       - img
+E     - text: AM
+E   - main:
+E     - text: YOUR GOVERNANCE WORKSPACE
+E     - heading "AI command center" [level=1]
+E     - paragraph: Your agents, actions and decisions. One connected view.
+E     - button "Refresh workspace":
+E       - img
+E     - button "Run governed action":
+E       - img
+E       - text: Run governed action
+E     - text: CURRENT WORKSPACE ACTIVITY
+E     - heading "Review pending work. Track each outcome." [level=2]:
+E       - text: Review pending work.
+E       - emphasis: Track each outcome.
+E     - paragraph: 0 requests awaiting independent review. 1 unknown outcomes across this workspace and environment.
+E     - button "Open review queue":
+E       - img
+E       - text: Open review queue
+E       - img
+E     - button "Inspect outcomes":
+E       - text: Inspect outcomes
+E       - img
+E     - text: Active agents
+E     - img
+E     - strong: "2"
+E     - text: Registered workload identities Governed actions
+E     - img
+E     - strong: "111"
+E     - text: Actual policy decisions Pending approvals
+E     - img
+E     - strong: "0"
+E     - text: Independent human review Verified outcomes
+E     - img
+E     - strong: "0"
+E     - text: Recorded business outcomes Design assets
+E     - img
+E     - strong: "0"
+E     - text: Versioned workspace records Workbench runs
+E     - img
+E     - strong: "0"
+E     - text: Latest 100 recorded previews
+E     - group: Explore capabilities and design workspaces
+E     - heading "Action activity" [level=2]
+E     - paragraph: Policy decisions over the last 7 days
+E     - text: Runtime records Allowed Approval required Denied Tue Wed Thu Fri Sat Sun Mon Counts come from recorded action decisions.
+E     - button "View ledger":
+E       - text: View ledger
+E       - img
+E     - heading "Attention &amp; assurance" [level=2]
+E     - paragraph: Signals that require a human decision
+E     - img
+E     - button "0 approvals pending Review an exact payload before the displayed expiry.":
+E       - img
+E       - strong: 0 approvals pending
+E       - paragraph: Review an exact payload before the displayed expiry.
+E       - img
+E     - button "1 unknown outcomes Reconcile uncertainty before recreating a business effect.":
+E       - img
+E       - strong: 1 unknown outcomes
+E       - paragraph: Reconcile uncertainty before recreating a business effect.
+E       - img
+E     - button "External connections unverified Design contracts are saved; provider access is not activated.":
+E       - img
+E       - strong: External connections unverified
+E       - paragraph: Design contracts are saved; provider access is not activated.
+E       - img
+E     - button "Production readiness gates Inspect identity, telemetry, recovery and release evidence.":
+E       - img
+E       - strong: Production readiness gates
+E       - paragraph: Inspect identity, telemetry, recovery and release evidence.
+E       - img
+E     - heading "Recent workbench evidence" [level=2]
+E     - paragraph: Measured local runs linked to versioned assets
+E     - button "All traces":
+E       - text: All traces
+E       - img
+E     - img
+E     - heading "No runs recorded yet" [level=3]
+E     - paragraph: Run a saved workflow preview, retrieval query or evaluation to generate real local evidence.
+E     - button "Open Workflow Studio":
+E       - text: Open Workflow Studio
+E       - img
+E     - group: Project capabilities and remaining release gates
+E     - img
+E     - text: NEXUS AI Control · Governed actions. Verifiable outcomes. Updated 2:50:13 PM · Engineering workspace v0.16.0</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,31 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "schema": 12,
+  "console": "0.16.2",
+  "workspace_relations": [
+    "same",
+    "different"
+  ],
+  "rounds": [
+    1,
+    2,
+    3
+  ],
+  "expected_cases": 6,
+  "postgres_image_config_id": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab",
+  "database": "New labelled owned PostgreSQL16 container,tmpfs only,random loopback port,existing local image,no pull. Per-case isolated schema with explicit disposable schema-create opt-in;primary database never selected.",
+  "bounds": {
+    "dispatch_held_seconds": 12,
+    "admission_observation_seconds": 5,
+    "worker_result_seconds": 10,
+    "container_memory": "512m",
+    "container_cpus": 1,
+    "container_pids": 128
+  },
+  "expected_effects_per_case": 1,
+  "proof": "Authenticated independent purchase approval and same/different-workspace member revocation. Before_commit timing hook holds real dispatch transaction. Read-only pg_stat_activity/pg_blocking_pids identifies same-workspace lock. Different-workspace revocation must commit before held dispatch release. Assert exact stored MockBusiness effect/receipt,original fingerprint/approval,claim and audit.",
+  "fixture_setup": "Existing ctx seeds two synthetic organizations;probe adds one synthetic other-org reviewer before events. Native authenticated owner/reviewer API sessions. No worker/auth/connector/clock code monkeypatch. Holds are scheduling fixtures.",
+  "measurement_limits": "Timings include deliberate hold/fixture/database/API effects and are not representative latency,load,capacity,tail SLO or fairness. Cross-workspace progress in three schedules is not a global isolation/fairness guarantee. Built-in MockBusiness store,not real TLS/customer/production purchase.",
+  "freeze": "Commit/push exact protocol/probe before execution. No primary schema/workspace/services/settings changes,no paid resource,merge or deployment. Preserve failures/blockers;no SQLite fallback or image pull.",
+  "cleanup": "Only exact held containerID after task-label verification;no broad stop/prune or existing-container changes. Per-case schemas owned by fixture,container data tmpfs. Exact host fixture directory removed after evidence capture."
+}

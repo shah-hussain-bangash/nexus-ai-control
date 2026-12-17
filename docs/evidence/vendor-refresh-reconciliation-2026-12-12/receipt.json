@@ -1,0 +1,30 @@
+{
+  "review_date": "2026-12-12",
+  "review_timezone": "Asia/Dubai",
+  "application_source": "ce645280d3252b027fe0e067264292825175ac88",
+  "previous_documentation_publication": "249a9b4f5757de34e14bb31661ceb825774c920e",
+  "previous_image_assessment_security_publication": "5ef1909389b02c541eccab285a0818db7bacb962",
+  "security_vendor_publication": "45d441ad7a73f141186a35f37aae63159ec387bd",
+  "security_vendor_manifest_sha256": "6906b69564992d40f85bc927631810d9638970c952f9411ff0afa322f38f5c91",
+  "security_vendor_artifact_hashes": 26,
+  "canonical_markdown_sha256": {
+    "README.md": "62595e97d3531f96c2a261335439c28f1733e59dc941fbfaaa588cc61dc277be",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "658d1f9b32fde2591ddbe34dae4d91bacad5e5772d046443265a06f5dd503b97",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_REJECTION_EXPLANATION.md": "94feedcb60d642585c03daba9b19f4add3c87837a45abc67df4f24a91851eaa7",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "a1e23b12d6c400f020415e11527543480dedc9ed5444a06a7a6178680ba0988f",
+    "docs/README.md": "fbbd46dabea254b6771e771b1463b6dca8e14792c808b752fd752a540a415a47",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "5072322eef65d9a329692d1d8c11ad55787a0231dbae34c753de05b636bd410d",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "a43c8006c5206c81c5d863a9727838eaab9c42303a774f8ff0b7415c13b45a36"
+  },
+  "markdown_links_checked": 160,
+  "link_scope": "Local target existence/URL syntax, not full HTTP/rendered-anchor crawl.",
+  "runtime_subtrees_unchanged": 5,
+  "fresh_vendor_pages": 17,
+  "bound_frozen_high_rows": 58,
+  "new_target_release_fixed_rows_reported": 0,
+  "target_row_or_policy_changes": 0,
+  "raw_page_hash_changes": 3,
+  "local_identifiers_not_found": 6,
+  "new_runtime_model_ci_scan_build_or_accepted_findings": 0,
+  "scope": "Dated vendor/availability observations only; previous current-source runtime, CI, scan/database and acceptance scopes remain their original observations. Both image holds and independent/external gates remain open."
+}

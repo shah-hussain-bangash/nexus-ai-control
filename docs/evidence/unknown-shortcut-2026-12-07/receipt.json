@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "4adb5ace7a52b4ed84314e0165aebfdb550e6528",
+  "application_tree": "b412f3606539df29227db196f5ea7277c5350ebc",
+  "parent": "6f924159901cd3be139dd183e0b7591552594c80",
+  "source_scope": "Final frontend/build/browser runs preceded commit with parent as HEAD and these uncommitted source/test bytes. Raw checkout and normalized committed Git blob hashes bind tested bytes; no run is claimed with this new commit checked out.",
+  "source_files": {
+    "backend/browser_tests/test_overview_attention.py": {
+      "checkout_sha256": "741f8c8ae686cf781c61ccd04e681c833379be6e2ab296c7e52672aafe1ebd9e",
+      "git_sha256": "bb13946143a6a2a9c3a340b2df1c659a322b1d8001923e4c309bbdbc12cfff6d",
+      "normalized_equal": true
+    },
+    "frontend/src/ActionHistory.tsx": {
+      "checkout_sha256": "da4f31e3f900fff8407664150d9afaad734332ed4aca9444fca638074d50aba1",
+      "git_sha256": "f245833b2e9d5dd7ee48f794ea98cfd7738b7f76f87301113cb3a7d06bf44698",
+      "normalized_equal": true
+    },
+    "frontend/src/FlagshipHub.tsx": {
+      "checkout_sha256": "8960a1bfeb167272e0dbc62920aca37df8c008ce9509b45d5bc072d201eec7fc",
+      "git_sha256": "e356cba9c5c27eff56b11b2705b0c50a0a7e270a153a2160900e5f337b949d89",
+      "normalized_equal": true
+    },
+    "frontend/src/consoleRoute.ts": {
+      "checkout_sha256": "7d8dff5fe4cbf07869524748ed09d16f1df4a0fed426cbf2125828dd4c36a387",
+      "git_sha256": "7d8dff5fe4cbf07869524748ed09d16f1df4a0fed426cbf2125828dd4c36a387",
+      "normalized_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "d614c6c64c4e837b2bc841979bd34b3cacc94b0071ae66109f7912347e70eccb",
+      "git_sha256": "062e2e060fc42246721b7521e3f1541ebe93876346daaf39c740b240a534c121",
+      "normalized_equal": true
+    },
+    "frontend/tests/consoleRoute.test.ts": {
+      "checkout_sha256": "e647836c736df7e97f39edbeb331a2d994fe840714e9b0e9e570bdb5d8b2e236",
+      "git_sha256": "e647836c736df7e97f39edbeb331a2d994fe840714e9b0e9e570bdb5d8b2e236",
+      "normalized_equal": true
+    }
+  },
+  "frontend": {
+    "passed": 211,
+    "failures": 0,
+    "skipped": 0,
+    "build": "passed"
+  },
+  "browser": {
+    "counts": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "1c352e3bb08078464c708c7232a89ecb97a5192714bfecf06f21d81f34b834f4"
+  },
+  "logs": {
+    "shortcut-frontend-final.log": "44cdf54fae4f94895d111ce461a808ae85b17ccbc26ad94bf3725ae9f4bbe8f4",
+    "shortcut-build-final.log": "58187b6522654cba566e5224d8a787622aeedfd991498ce4a611806d6551f1ff"
+  },
+  "screenshots": {
+    "attention-full-history.png": "2a450f3d8dce5c8018df7c4e8046b34d5b41b6f307d75bdd091f68a5638aebac",
+    "attention-mobile.png": "ce796bf043777cf4445fe963b16d5aab3c1acaa23d6e0b31673254bd375dc866",
+    "attention-older-unknown-ledger.png": "e70c3b998d000bc2a62565a4ef5ce7c8339a36b3f9120ad73ba11235e8f7320a",
+    "attention-unavailable.png": "f03b8217473ae5f3d51ff9ece80b1454b7ca24c436d07f6e02307f8984ceb48e"
+  },
+  "backend_runtime": "Unchanged from97f2faa; prior244 backend checks and SQLite timings remain historical and were not rerun.",
+  "browser_scope": "Seven disposable loopback scenarios. Extended attention case checks real scoped history seeded with an older storage-only unknown fixture outside recent100, automatic filtering via both overview links, authenticated reload, browser back/forward and ordinary ledger all-outcomes entry. Existing missing-count/zero/mobile assertions remain; controlled mock only removes unknown aggregate field. New case has zero downstream effects, not worker-produced uncertainty.",
+  "route_contract": "Only executions?status=outcome_unknown seeds the unknown filter. Other/duplicate values seed all; ordinary links unaffected. Query lives in hash, not a workspace/environment override. Manual filters remain local; reload/back/forward reapply the entry shortcut.",
+  "publication": "Local only; no push/PR/merge/deployment or primary workspace/database change.",
+  "remaining": [
+    "PostgreSQL not run under prior Docker access denial; native psql unavailable/no authorized endpoint",
+    "Exact-tree hosted CI",
+    "Independent security/native provenance acceptance",
+    "External business sandbox/deployment acceptance"
+  ],
+  "historical_restriction": "Earlier unnamed restricted checks remain pending/unverified; no expanded access or bypass."
+}

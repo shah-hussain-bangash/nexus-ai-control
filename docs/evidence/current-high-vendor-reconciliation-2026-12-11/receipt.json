@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "76255f28b16475fdd494cb01539d8ca243ada7ce",
+  "base_documentation_head": "8da27b00466f506402ab5103e76168a6e312df68",
+  "security_evidence_commit": "b0ef912fb56eb0c15344f29fe84a2358d935e426",
+  "security_manifest_sha256": "547e55210fd483026db9b3e35089bdfcf9f81de596be1f4eae9f7b205dae1c30",
+  "security_files_hashed": 6,
+  "canonical_markdown_sha256": {
+    "README.md": "e6ac01a855eb6f3db1c13cdc175ed93788d42bff223c1d73f1fa3bda5814c05b",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_SUPPLIER_LAYOUT.md": "3893866af2e365543ee950bf90027ef6fa017070c7b3a85a90fc477ef5991ed7",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "5edd35b57b52a9980cb956bd04b8e9b224c8f89a85d082fb5da2f02899085d33",
+    "docs/README.md": "f511702b4c98e4868008764505394cecc8d0577a7b8de452d01bf9be570b3027",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "d78d1371b3c03b9723b5644337c16d0bd683344ac2b2503fa6be2c5bd528cef8"
+  },
+  "markdown_links_checked": 134,
+  "link_scope": "Local target existence and URL syntax; no blanket HTTP/anchor crawl.",
+  "runtime_subtrees_unchanged": 5,
+  "current_ci_run_retained": 48755729891,
+  "new_builds_scans_application_tests": 0,
+  "high_matches_reviewed": 58,
+  "advisories_reviewed": 17,
+  "negative_evidence_controls_rejected": 6,
+  "local_identifier_lookups_not_found": 6,
+  "filesystem_applicability_checks": "skipped_no_exact_local_image_resolved",
+  "independent_security_and_bilingual_review": "pending",
+  "scope": "Documentation/evidence follow-up only, not a newly assessed runtime/image or production acceptance. Existing historical reconciliation receipts remain immutable snapshots of their publication heads."
+}

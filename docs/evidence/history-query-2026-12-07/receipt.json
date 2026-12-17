@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "tool_commit": "56dcacd52bee57f1924531e4d7f81626b06eb704",
+  "tool_tree": "6a70d1f27b6427cec4b5dc64f670c2db0c133f1d",
+  "base": "b1326e8a27b0b7402341a10334d73f7b97c7afc8",
+  "application_runtime": "7117bf659c7fecefbe6b5f5b5894c3c081f00692; unchanged in this milestone",
+  "source_scope": "Measurement ran with b1326e8 as HEAD and the new script before commit. Its raw hash equals the committed tool checkout; normalized source/test hashes are bound below. Runtime-file hashes equal current unchanged bytes.",
+  "source_files": {
+    "backend/tests/test_history_query_measurement.py": {
+      "checkout_sha256": "aef05c43af65c0e45bbfccf85386260864f1cf36c4c32b06c616e87f42f19f3f",
+      "git_sha256": "aef05c43af65c0e45bbfccf85386260864f1cf36c4c32b06c616e87f42f19f3f",
+      "normalized_equal": true
+    },
+    "scripts/measure_history_queries.py": {
+      "checkout_sha256": "b894bb937624e764256d326f66aa6e19971c7dd2e9264e8a4e55ffb24adaffb8",
+      "git_sha256": "b894bb937624e764256d326f66aa6e19971c7dd2e9264e8a4e55ffb24adaffb8",
+      "normalized_equal": true
+    }
+  },
+  "runtime_files_sha256": {
+    "app.py": "6bf48da4b1d3fd91e5ac62de9645c4fea8d77ce2a3c8b4083cdf37acc51fc0b0",
+    "db.py": "eb5413f0e2dde998c2c425670600f4e590f201a0a570aae4a9c9ea22f19d742b",
+    "action_history.py": "d624551b56f66a6d9e737b95b188af78d94ffbdd894f2a590a53256c04210946",
+    "approval_history.py": "ba28d5bc83953666cdb8e64beb8e13af558f3344e6e0c390b82ea67072d01a06",
+    "runtime_context.py": "15d89a30b9bcd92270f44d1336b20274d814c4cfc2c18aca991bb3607d373172",
+    "security.py": "abea3e28b8ab4c74a5ea1206fbbe3cec2dbffb7c6360e467dfb9c339b6a7db69"
+  },
+  "measurements_sha256": "672ffea1b5f7dce05d2fff83bb5fe3c7580f8fc9afc228eddbb18e2440355fb2",
+  "reports": {
+    "query-measurement-tests-01.xml": {
+      "sha256": "fe191037fdecc4491e5be7165363c4291bf29ab975027b7254b33e156035c63f",
+      "counts": {
+        "tests": 53,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 17.377
+    },
+    "query-measurement-tests-final.xml": {
+      "sha256": "e7b69cfd1c8a2d898d025b772a8ba75f1302e96593960d57d3521fc632bd34b5",
+      "counts": {
+        "tests": 53,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 17.308
+    }
+  },
+  "fixture_root_empty_after_run": true,
+  "postgresql": {
+    "status": "not_run",
+    "docker_server_version": "unavailable: configuration/engine permission denied",
+    "local_image_inventory": "unavailable: engine permission denied",
+    "native_psql": "not found on PATH",
+    "separately_authorized_database_endpoint": "not supplied",
+    "containers_or_postgresql_schemas_started": false,
+    "broader_access_retry_requested": false,
+    "commands": [
+      "docker version --format {{json .Server}}",
+      "docker image ls --format {{.Repository}}:{{.Tag}} {{.ID}} postgres"
+    ],
+    "individual_docker_exit_codes": "Not captured individually; outcome established by permission-denied stderr. No database verification inferred."
+  },
+  "experiment": {
+    "datasets": 2,
+    "target_sizes_per_table": [
+      10000,
+      25000
+    ],
+    "hidden_rows_per_table": [
+      2000,
+      5000
+    ],
+    "strategies": [
+      "baseline",
+      "temporary_indexes"
+    ],
+    "cases_per_strategy": 14,
+    "measured_requests": 392,
+    "samples_per_case": 7,
+    "business_records_unchanged": true,
+    "semantic_pages_unchanged": true,
+    "downstream_effects": 0,
+    "owned_fixture_cleanup_passed": true,
+    "application_migration_added": false
+  },
+  "unperformed": [
+    "Actual PostgreSQL verification",
+    "New hosted CI",
+    "Application index adoption/migration",
+    "Concurrent/network/browser/deployment performance acceptance",
+    "Expiry-write latency",
+    "Independent security acceptance",
+    "External sandbox or primary database upgrade"
+  ],
+  "historical_platform_restriction": "Prior unnamed content-restriction checks remain pending/unverified. Docker access denial is separately recorded; no override used.",
+  "package_versions_observed_after_measurement": {
+    "fastapi": "0.141.1",
+    "starlette": "1.10.0",
+    "SQLAlchemy": "2.0.57",
+    "httpx": "0.28.1",
+    "PyJWT": "2.15.0",
+    "psycopg": "3.3.9",
+    "pytest": "9.2.0"
+  },
+  "package_installations_in_this_task": false
+}

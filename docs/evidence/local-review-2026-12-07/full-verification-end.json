@@ -1,0 +1,10 @@
+{
+  "source_commit": "05553abbcf11994e62364fb16ffdb2497534e5d5",
+  "current_head": "05553abbcf11994e62364fb16ffdb2497534e5d5",
+  "completed_utc": "2026-12-07T11:32:49.050910+00:00",
+  "runtime_changes": false,
+  "followup_test_diagnostic_change": [
+    "backend/tests/test_windows_local_shutdown.py"
+  ],
+  "scope": "Full run completed before this test-only diagnostic change. Main initial run had2699 passes,31 skips and one native Windows shutdown failure; it is not a full passing run."
+}

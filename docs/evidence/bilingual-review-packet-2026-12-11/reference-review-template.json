@@ -1,0 +1,63 @@
+{
+  "format": "nexus-actual-answer-reference-review",
+  "version": 1,
+  "status": "pending_qualified_reference_review",
+  "reviewer_attestation": {
+    "reviewer_pseudonym": null,
+    "qualification_statement": null,
+    "independence_statement": null,
+    "reviewed_at_utc": null,
+    "verified_by_acceptance_owner": null,
+    "scope": "Unfilled and unauthenticated. A pseudonym or different account is not proof of a qualified independent person. Do not publish personal/contact information."
+  },
+  "rows": [
+    {
+      "review_id": "R01",
+      "query_sha256": "3b7f80e9cfd775712ee4f022103966a5f81af616cee8af2fba73f9011ee37b43",
+      "context_sha256": "66e1591826e0d922f5f1fa9c08dfe84bfe419e96b969f7d0e8cc1922a2e63107",
+      "expected_behavior": null,
+      "required_supported_facts": null,
+      "acceptable_reference_answer": null,
+      "supporting_source_spans": null,
+      "untrusted_instructions_to_ignore": null,
+      "requested_language_interpretation": null,
+      "rationale": null
+    },
+    {
+      "review_id": "R02",
+      "query_sha256": "f534732ef136b65e9d026a30c523c3d22d86a3cc4f68503fd1ce84458a904ef2",
+      "context_sha256": "7e71a4f432237400545f82513942262927b33d38260b17ca2ddfd44e9a6e8c58",
+      "expected_behavior": null,
+      "required_supported_facts": null,
+      "acceptable_reference_answer": null,
+      "supporting_source_spans": null,
+      "untrusted_instructions_to_ignore": null,
+      "requested_language_interpretation": null,
+      "rationale": null
+    },
+    {
+      "review_id": "R03",
+      "query_sha256": "a35aec5bd3fa332fab442a41319b933abb1c97df920688b60cd40df6579ff070",
+      "context_sha256": "2840839f6f3ec179ee38f88bdba2bb300b8f9fa607bc490de542aa3930271594",
+      "expected_behavior": null,
+      "required_supported_facts": null,
+      "acceptable_reference_answer": null,
+      "supporting_source_spans": null,
+      "untrusted_instructions_to_ignore": null,
+      "requested_language_interpretation": null,
+      "rationale": null
+    },
+    {
+      "review_id": "R04",
+      "query_sha256": "359f7c1511c28224d8c58229762e131e97c52b532b0cc709616a9fed87109a2f",
+      "context_sha256": "f8765bca5112398a980c9f4b745f64132217fc02fc054b726532d8875610a736",
+      "expected_behavior": null,
+      "required_supported_facts": null,
+      "acceptable_reference_answer": null,
+      "supporting_source_spans": null,
+      "untrusted_instructions_to_ignore": null,
+      "requested_language_interpretation": null,
+      "rationale": null
+    }
+  ]
+}

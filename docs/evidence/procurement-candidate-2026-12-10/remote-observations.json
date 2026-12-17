@@ -1,0 +1,3095 @@
+{
+  "date": "2026-12-10",
+  "main": "1497dbc58aa9e571400b753679ba149e14e9ec54",
+  "scope": "Live GitHub connector observations. Direct shell Git fetch could not connect; no broader-access retry.",
+  "prs": {
+    "115": {
+      "pr": {
+        "url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/115",
+        "number": 115,
+        "state": "open",
+        "merged": false,
+        "mergeable": true,
+        "draft": false,
+        "body": "This branch prevents late worker completions from overwriting reconciled actions, closes synthetic ledger connections deterministically, and exposes scoped expiry/failure signals. It also pins and patches the review image, adds governed image/workload checks, records scanner provenance and gates Critical findings. Existing-account data/settings and main remain unchanged.\n\nReview follow-up at `c0dd93040204119af3904840230f1e43068b8dd3` fixes an additional verified resource defect: timing out the Docker client left its daemon-owned image-probe container running. The verifier now checks a unique ownership label before cleanup, refuses a pass if cleanup is uncertain, creates fresh output directories and preserves prior receipts/logs. Five new regression cases passed. A real Docker reproduction left one owned container before the fix and zero after it; all21 actual governed-image checks passed again.\n\n[Per-finding review/dispositions](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/c0dd93040204119af3904840230f1e43068b8dd3/docs/evidence/pr115-review-2026-12-04/README.md) resolves the previous inventory ambiguity using the byte-identical exported image: pinned Linux Syft1.57.2 produces123 entries/82 High, while Windows Syft1.57.2 produces131/89 with the same overlap configuration and unchanged Grype database. Eight extra binary/source records account for seven additional raw matches; no finding exclusions or severities were changed.\n\nAll82 hosted High matches have explicit technical dispositions:\n- 27 OpenSSL package/advisory matches: vendor fix installed; scanner disagreement retained.\n- 2 Perl matches: affected Pod::Text/Archive::Tar modules absent in the inspected image.\n- 9 native-library matches: loaded libstdc++ and compiled SQLite FTS5/session paths remain priority risks requiring supported fixes or independent scope assessment.\n- 44 local/privileged-path matches: conditional on the tested/reviewed runtime controls; remain open, without blanket non-applicability or organizational risk acceptance.\n\nCurrent-head [CI](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47309028693) passed all ten jobs on the first attempt. Python 3.12 and 3.14 each: 2,589 passed/21 skipped. PostgreSQL: 2,570 passed/16 skipped plus 24 recovery checks. Windows: 7 passed/1 skipped. Browser: 1 passed. Node 22/24 each: 206 passed and build passed. All six JUnit reports have zero failures/errors; original skip names/reasons are preserved. Separate OPA checks passed. The cancelled duplicate push run is not counted as a pass.\n\nThe actual CI test-merge is `eafb6cb5a5f4dd3d7edf8f240a2271b89e6a67f3`, with tree `6684177cc7ee36b84cf511b57554c8ac97d6ed58` equal to head `c0dd930`. The current image scan repeats all82 reviewed package/advisory/version rows exactly (0 Critical/82 High), without suppressions or risk acceptance. The earlier96374b8 validation remains historical: ten jobs passed after one Windows-only retry,363 local passes/2 skips,21 image assertions and bounded workload/worker proofs. Application dispatch/authentication/schema modules and Dockerfile are unchanged in this follow-up.\n\nThe incident runbook, synthetic Business v1 contract, case study/demo and proposed NAWA reviewed-evidence v0.1 remain in this branch. NAWA trust/canonicalization/access/withdrawal agreement remains pending; the applications are not integrated. No source merge, existing-account upgrade, cloud deployment, paid provisioning or institutional risk waiver is authorized or performed.",
+        "title": "Fence recovered execution and harden image/operational evidence",
+        "base": "main",
+        "base_sha": "1497dbc58aa9e571400b753679ba149e14e9ec54",
+        "head": "codex/security-execution-evidence-20261204",
+        "head_sha": "c0dd93040204119af3904840230f1e43068b8dd3",
+        "head_repo_id": 1462469625,
+        "head_repo_full_name": "shah-hussain-bangash/nexus-ai-control",
+        "merge_commit_sha": "eafb6cb5a5f4dd3d7edf8f240a2271b89e6a67f3",
+        "user": {
+          "login": "shah-hussain-bangash",
+          "name": "shah-hussain-bangash",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/240846809?v=4",
+          "id": 240846809
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": null,
+        "comments": null,
+        "created_at": "2026-12-04T08:27:04Z",
+        "updated_at": "2026-12-04T10:18:32Z",
+        "closed_at": null,
+        "merged_at": null,
+        "commits": 6,
+        "changed_files": 24,
+        "additions": 19840,
+        "deletions": 14,
+        "display_url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/115",
+        "display_title": "Fence recovered execution and harden image/operational evidence"
+      },
+      "ci": {
+        "workflow_runs": [
+          {
+            "id": 47309028693,
+            "name": "NEXUS checks",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 361,
+            "jobs_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/runs/47309028693/jobs",
+            "logs_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/runs/47309028693/logs",
+            "workflow_id": 422408228
+          }
+        ]
+      },
+      "jobs": {
+        "jobs": [
+          {
+            "id": 144959311953,
+            "name": "postgresql",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Initialize containers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest tests/test_ci_postgresql_recovery.py --junitxml=../docs/postgresql-recovery-ci-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run python -m pytest --ignore=tests/test_ci_postgresql_recovery.py --junitxml=../docs/postgresql-ci-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              },
+              {
+                "name": "Stop containers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              }
+            ]
+          },
+          {
+            "id": 144959312302,
+            "name": "frontend (22)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run npm ci && npm test && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              }
+            ]
+          },
+          {
+            "id": 144959312314,
+            "name": "pilot-compose",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Validate pilot Compose configuration and service boundaries",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              }
+            ]
+          },
+          {
+            "id": 144959312319,
+            "name": "backend (3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python scripts/export_production_roadmap.py --check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest --junitxml=test-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 144959312346,
+            "name": "pilot-image",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run bash scripts/smoke_pilot_image.sh",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 144959312390,
+            "name": "backend (3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python scripts/export_production_roadmap.py --check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest --junitxml=test-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 144959312459,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run npm ci && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pip install -r backend/requirements-browser.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run python -m playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Run python -m pytest browser_tests --junitxml=browser-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 20
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 21
+              }
+            ]
+          },
+          {
+            "id": 144959312479,
+            "name": "windows-local",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run python -m pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python -m pytest tests/test_windows_local_shutdown.py tests/test_local_runtime.py --junitxml=windows-local-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 144959312483,
+            "name": "frontend (24)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run npm ci && npm test && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              }
+            ]
+          },
+          {
+            "id": 144959312488,
+            "name": "opa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47309028693,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run docker run --rm -v \"$PWD/policies:/policies:ro\" openpolicyagent/opa:1.0.1-static test /policies",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "116": {
+      "pr": {
+        "url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/116",
+        "number": 116,
+        "state": "open",
+        "merged": false,
+        "mergeable": true,
+        "draft": true,
+        "body": "This stacked review branch hardens PyJWT parsing/JWK handling, isolates Python build installers from the experimental Ubuntu runtime, removes unused Pebble, and verifies the actual candidate image, native-file manifests and governed API/recovery behavior. It also fixes an XML encoding-policy bypass in DOCX intake and the offline recovery-evidence reader.\n\n**Integration:** draft PR116 head `4e42cadb8219655db92ef929a462491f11832a0f`, tree `321904f6ce23b95514a3344841b58b4a083dd6fb`. Depends on unmerged PR115 `c0dd93040204119af3904840230f1e43068b8dd3`. No application merge or adoption authorized. Existing checkouts and actual-account workspace remain preserved.\n\n**XML behavior:** reject NUL-containing decoded XML before ElementTree/Expat can auto-detect UTF-16 and evade literal declaration checks. UTF-8/BOM and Arabic positive controls pass; UTF-16 is explicitly unsupported. Tiny fixtures use at most one harmless DTD default attribute, with no amplification/external entity. This is a guard bypass correction, not demonstrated Expat CVE exploitation or a vendor patch. Offline consistency checks still do not authenticate unsigned evidence or execute bundle scripts.\n\n**Final-source local verification:**116 passed/1 skipped/0 failures across DOCX, ingestion, XLSX, offline evidence and gate/native-manifest tests. OCR skip requires unavailable external Tesseract. Identical DOCX regression test bytes on40901 produce4 passes/6 failures; offline fixtures before the reader fix produce32 passes/4 failures, then36 passes after. Failed intake checks include API refusal, empty database text, absent documents/chunks and audit history. Original failed attempts are retained; two initial API assertions were corrected to check omitted response fields and database state.\n\n**Current hosted verification: all11 jobs passed.** [Exact-head PR CI](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47766528240): backend Python3.12.16/3.14.10 each2618 passed/21 skipped; PostgreSQL2599 passed/16 skipped plus24 recovery checks; Windows Python3.12.10 7 passed/1 skipped; browser1; frontend Node22.23.5/24.22.3 each206 tests/build. OPA, Compose and both image gates passed. Actual test merge `65e6c9f8d4179bda4bdb76937c61a9c3f0aa348e` shares the review-head tree. Candidate image `sha256:255a1fda200c47d5842c6a2e7a15c474f07228aa0124bb4654bab1eba95a0583` passed24 runtime/native,21 governed API and39 encrypted SQLite recovery assertions. Its40 measured native files match exact prior wheels. Unsigned RECORD consistency is not publisher authenticity;5Dec publisher checks remain historical, and complete compiler/header inputs remain unverified. Local CRLF and committed LF script hashes are retained separately and verified equal after normalization; binary hashes are compared exactly.\n\n**Scans:** hosted Syft1.57.2/Grype0.122.1, database built6Dec (archive `0a1374c49ff7d19ba620501b73b6316fcac293a89651ed2dd2bd01dcf15c7e3c`): candidate189 Medium/6 Low; default55 High/75 Medium/13 Low/55 Negligible. Finding tuples and fix metadata are unchanged from40901. No new closure, suppression, severity edit or institutional waiver. Earlier82 High and controlled Windows305 Medium/9 Low scans retain their dated source/image/feed scopes.\n\n**Local gate failure preserved:** intermediate230203 image `sha256:1f04b5e67f9d7343787ab73fd7fbf060b6eb744eed901b920f78fbd04a728abd` passed runtime/API/recovery stages, then Syft failed explicitly with insufficient disk space. No new local Grype or whole-gate pass claimed. Owned container/tag cleanup passed. Final4e42 adds the offline-reader correction; hosted results above verify the final source.\n\n**Adoption HOLD:** supported Expat patch availability/applicability, authenticated exact native build inputs and real operational acceptance remain open. The7Dec metadata-only APT query still reports libexpat1 installed/candidate2.7.4-1ubuntu0.4; no package installed. PDFium authenticated packaged VERSION/args.gn add distributor configuration evidence, not complete effective compiler/header inputs; exact upstream logs410/artifacts0 and psycopg provenance404 remain documented limitations. [Prior40901 evidence and historical upstream scopes](https://github.com/shah-hussain-bangash/ai-security-governance/blob/498078d16f5ea98917b2307168c7b5fd224bad13/projects/nexus-ai-control/README.md).\n\nExisting-account source c89707b/configuration/UI fingerprints match preserved baseline; port8003 is unreachable at read-only check. No restart, setup, account reset, upgrade, actual-record backup, cloud deployment, paid service or NAWA agreement. Testing repository remains archived; its addendum and Cloud/MLOps/System Design drafts stay local. [Dated acceptance and security record](https://github.com/shah-hussain-bangash/ai-security-governance/blob/e01782d6e14e4af3c3a184c5641e76a3156c52de/projects/nexus-ai-control/README.md) and its sanitized receipt retain exact CI artifact digests, hashes, per-test skips and failures without transferring historical results to the new source. NEXUS-only local companion drafts were updated; other projects and root indices were hash-checked unchanged.",
+        "title": "Harden authentication and XML boundaries; verify the minimal runtime",
+        "base": "codex/security-execution-evidence-20261204",
+        "base_sha": "c0dd93040204119af3904840230f1e43068b8dd3",
+        "head": "codex/runtime-assessment-20261204",
+        "head_sha": "4e42cadb8219655db92ef929a462491f11832a0f",
+        "head_repo_id": 1462469625,
+        "head_repo_full_name": "shah-hussain-bangash/nexus-ai-control",
+        "merge_commit_sha": "65e6c9f8d4179bda4bdb76937c61a9c3f0aa348e",
+        "user": {
+          "login": "shah-hussain-bangash",
+          "name": "shah-hussain-bangash",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/240846809?v=4",
+          "id": 240846809
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": null,
+        "comments": null,
+        "created_at": "2026-12-04T12:18:25Z",
+        "updated_at": "2026-12-07T07:23:36Z",
+        "closed_at": null,
+        "merged_at": null,
+        "commits": 12,
+        "changed_files": 24,
+        "additions": 20450,
+        "deletions": 3,
+        "display_url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/116",
+        "display_title": "Harden authentication and XML boundaries; verify the minimal runtime"
+      },
+      "ci": {
+        "workflow_runs": [
+          {
+            "id": 47766528240,
+            "name": "NEXUS checks",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 374,
+            "jobs_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/runs/47766528240/jobs",
+            "logs_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/runs/47766528240/logs",
+            "workflow_id": 422408228
+          }
+        ]
+      },
+      "jobs": {
+        "jobs": [
+          {
+            "id": 146452863701,
+            "name": "pilot-compose",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Validate pilot Compose configuration and service boundaries",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              }
+            ]
+          },
+          {
+            "id": 146452864004,
+            "name": "backend (3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python scripts/export_production_roadmap.py --check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest --junitxml=test-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 146452864019,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run npm ci && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pip install -r backend/requirements-browser.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run python -m playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Run python -m pytest browser_tests --junitxml=browser-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 20
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 21
+              }
+            ]
+          },
+          {
+            "id": 146452864058,
+            "name": "backend (3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python scripts/export_production_roadmap.py --check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest --junitxml=test-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 146452864068,
+            "name": "opa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run docker run --rm -v \"$PWD/policies:/policies:ro\" openpolicyagent/opa:1.0.1-static test /policies",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              }
+            ]
+          },
+          {
+            "id": 146452864105,
+            "name": "frontend (22)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run npm ci && npm test && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              }
+            ]
+          },
+          {
+            "id": 146452864154,
+            "name": "candidate-image",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record candidate verification source",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Build and exercise the experimental minimal candidate",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 146452864173,
+            "name": "frontend (24)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run npm ci && npm test && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              }
+            ]
+          },
+          {
+            "id": 146452864191,
+            "name": "postgresql",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Initialize containers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest tests/test_ci_postgresql_recovery.py --junitxml=../docs/postgresql-recovery-ci-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run python -m pytest --ignore=tests/test_ci_postgresql_recovery.py --junitxml=../docs/postgresql-ci-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              },
+              {
+                "name": "Stop containers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              }
+            ]
+          },
+          {
+            "id": 146452864303,
+            "name": "windows-local",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run python -m pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python -m pytest tests/test_windows_local_shutdown.py tests/test_local_runtime.py --junitxml=windows-local-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 146452864309,
+            "name": "pilot-image",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47766528240,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run bash scripts/smoke_pilot_image.sh",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "118": {
+      "pr": {
+        "url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/118",
+        "number": 118,
+        "state": "open",
+        "merged": false,
+        "mergeable": true,
+        "draft": true,
+        "body": "Demonstrates one bounded USD12,500 procurement workflow instead of expanding the catalogue. Rewrites README around the business problem, engineering decisions, request path, setup and acceptance boundaries; corrects schema12 documentation; adds a contract/walkthrough, sanitized screenshots and source-byte-bound local evidence.\n\nDepends on unmerged PR116 at `4e42cadb8219655db92ef929a462491f11832a0f`, itself stacked on PR115. Review head `624c4108751a5996d9b862e213bf625ebe1294a1`, tree `be3d21310e5e4f5ceac9f9eede16bac04881c849`. No merge/adoption/upgrade authorized.\n\nSix new API workflow cases exercise real local login/session/CSRF, an operate-only engineer requester, independent reviewer, ACL retrieval and denied auditor/foreign/environment access; exact-request binding, expiry/policy/grant revalidation; timeout after a synthetic reference commit, no write replay, component reopening, authoritative reconciliation and effect/audit evidence. HTTPBusiness uses a deliberately in-process synthetic transport here, not an external customer endpoint. Existing loopback TLS and competing-worker tests cover their separate network/fencing scopes.\n\nThe browser test now stops its owned OS worker before submission and starts a different PID after approval; asserts one synthetic effect and clean browser execution. Its screenshots exposed unreadable approval heading/explanation. The same contrast assertion failed at1.204/2.200; targeted theme-aware styles now pass. This is not a whole accessibility acceptance claim. Earlier test-harness Audit-field/cookie issues and the first overridden CSS attempt remain recorded.\n\nLocal final checks:134 targeted backend passes/0 skips; browser1 pass/0 skips; frontend206 passes/build on Node24.21.0. Actual local runs preceded commit; the published receipt pins exact changed file hashes and the committed files were checked equal before push. Current exact-head CI/scans pending; no full-CI or security acceptance claim for624 yet.\n\n[Walkthrough](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/624c4108751a5996d9b862e213bf625ebe1294a1/docs/FLAGSHIP_PURCHASE_WORKFLOW.md) · [Local evidence and screenshots](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/624c4108751a5996d9b862e213bf625ebe1294a1/docs/evidence/flagship-purchase-2026-12-07/README.md).\n\nAdoption HOLD: supported Expat fixes/native build provenance, existing image findings and external sandbox acceptance remain open.4e42 scan189 Medium/6 Low candidate and55 High default are historical baseline, not a scan of this source. No suppression or organizational waiver. Testing repository remains archived; companion operations/design drafts stay local. Existing-account workspace/data/credentials/settings untouched; no cloud, paid provisioning, destructive migration or deployment.",
+        "title": "Demonstrate governed procurement with effect, recovery and browser evidence",
+        "base": "codex/runtime-assessment-20261204",
+        "base_sha": "4e42cadb8219655db92ef929a462491f11832a0f",
+        "head": "codex/flagship-procurement-20261207",
+        "head_sha": "624c4108751a5996d9b862e213bf625ebe1294a1",
+        "head_repo_id": 1462469625,
+        "head_repo_full_name": "shah-hussain-bangash/nexus-ai-control",
+        "merge_commit_sha": "1935cc4c96b16114d6fc264a7c1752558860744e",
+        "user": {
+          "login": "shah-hussain-bangash",
+          "name": "shah-hussain-bangash",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/240846809?v=4",
+          "id": 240846809
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": null,
+        "comments": null,
+        "created_at": "2026-12-07T07:47:15Z",
+        "updated_at": "2026-12-07T07:47:15Z",
+        "closed_at": null,
+        "merged_at": null,
+        "commits": 1,
+        "changed_files": 14,
+        "additions": 594,
+        "deletions": 178,
+        "display_url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/118",
+        "display_title": "Demonstrate governed procurement with effect, recovery and browser evidence"
+      },
+      "ci": {
+        "workflow_runs": [
+          {
+            "id": 47774681432,
+            "name": "NEXUS checks",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 376,
+            "jobs_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/runs/47774681432/jobs",
+            "logs_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/runs/47774681432/logs",
+            "workflow_id": 422408228
+          }
+        ]
+      },
+      "jobs": {
+        "jobs": [
+          {
+            "id": 146479018260,
+            "name": "windows-local",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run python -m pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python -m pytest tests/test_windows_local_shutdown.py tests/test_local_runtime.py --junitxml=windows-local-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 146479018567,
+            "name": "backend (3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python scripts/export_production_roadmap.py --check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest --junitxml=test-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 146479018617,
+            "name": "backend (3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python scripts/export_production_roadmap.py --check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest --junitxml=test-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 146479018633,
+            "name": "frontend (24)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run npm ci && npm test && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              }
+            ]
+          },
+          {
+            "id": 146479018667,
+            "name": "candidate-image",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record candidate verification source",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Build and exercise the experimental minimal candidate",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 146479018691,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run npm ci && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pip install -r backend/requirements-browser.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run python -m playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Run python -m pytest browser_tests --junitxml=browser-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 20
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 21
+              }
+            ]
+          },
+          {
+            "id": 146479018692,
+            "name": "pilot-compose",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Validate pilot Compose configuration and service boundaries",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              }
+            ]
+          },
+          {
+            "id": 146479018721,
+            "name": "postgresql",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Initialize containers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest tests/test_ci_postgresql_recovery.py --junitxml=../docs/postgresql-recovery-ci-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run python -m pytest --ignore=tests/test_ci_postgresql_recovery.py --junitxml=../docs/postgresql-ci-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              },
+              {
+                "name": "Stop containers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              }
+            ]
+          },
+          {
+            "id": 146479018766,
+            "name": "opa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run docker run --rm -v \"$PWD/policies:/policies:ro\" openpolicyagent/opa:1.0.1-static test /policies",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              }
+            ]
+          },
+          {
+            "id": 146479018785,
+            "name": "pilot-image",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run bash scripts/smoke_pilot_image.sh",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 146479018849,
+            "name": "frontend (22)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 47774681432,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run npm ci && npm test && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "119": {
+      "pr": {
+        "url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/119",
+        "number": 119,
+        "state": "open",
+        "merged": false,
+        "mergeable": true,
+        "draft": true,
+        "body": "An approved action must not dispatch if its reviewer was deactivated or lost approval/environment access before the persisted dispatch cutoff. Revalidate that principal alongside the existing approval/hash/expiry checks.\n\nValidation: 25 focused reference-receiver/dispatch tests passed, including deactivation and permission-removal regressions. Actual-component integration checks additionally cover reviewer revocation after approval. Changes are additive to main; separate open hardening PRs remain unmerged. No primary state or deployment changed.",
+        "title": "Block procurement dispatch when the reviewer loses eligibility",
+        "base": "main",
+        "base_sha": "1497dbc58aa9e571400b753679ba149e14e9ec54",
+        "head": "work/nawa-nexus-integration-20261208",
+        "head_sha": "d721c21f68a4d148bdca31da25226b69a7311c3b",
+        "head_repo_id": 1462469625,
+        "head_repo_full_name": "shah-hussain-bangash/nexus-ai-control",
+        "merge_commit_sha": "c5d5f3307fc26b3a9fce61b7553fb0352282e6cb",
+        "user": {
+          "login": "shah-hussain-bangash",
+          "name": "shah-hussain-bangash",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/240846809?v=4",
+          "id": 240846809
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": null,
+        "comments": null,
+        "created_at": "2026-12-08T06:17:16Z",
+        "updated_at": "2026-12-08T06:17:16Z",
+        "closed_at": null,
+        "merged_at": null,
+        "commits": 1,
+        "changed_files": 2,
+        "additions": 23,
+        "deletions": 0,
+        "display_url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/119",
+        "display_title": "Block procurement dispatch when the reviewer loses eligibility"
+      },
+      "ci": {
+        "workflow_runs": [
+          {
+            "id": 48000984778,
+            "name": "NEXUS checks",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 378,
+            "jobs_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/runs/48000984778/jobs",
+            "logs_url": "https://api.github.com/repos/shah-hussain-bangash/nexus-ai-control/actions/runs/48000984778/logs",
+            "workflow_id": 422408228
+          }
+        ]
+      },
+      "jobs": {
+        "jobs": [
+          {
+            "id": 147255740688,
+            "name": "backend (3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python scripts/export_production_roadmap.py --check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest --junitxml=test-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 147255740991,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run npm ci && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pip install -r backend/requirements-browser.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run python -m playwright install --with-deps chromium",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Run python -m pytest browser_tests --junitxml=browser-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 20
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 21
+              }
+            ]
+          },
+          {
+            "id": 147255741037,
+            "name": "pilot-image",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run bash scripts/smoke_pilot_image.sh",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 147255741040,
+            "name": "opa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run docker run --rm -v \"$PWD/policies:/policies:ro\" openpolicyagent/opa:1.0.1-static test /policies",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              }
+            ]
+          },
+          {
+            "id": 147255741043,
+            "name": "pilot-compose",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Validate pilot Compose configuration and service boundaries",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              }
+            ]
+          },
+          {
+            "id": 147255741044,
+            "name": "backend (3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python scripts/export_production_roadmap.py --check",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest --junitxml=test-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 147255741051,
+            "name": "frontend (22)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run npm ci && npm test && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              }
+            ]
+          },
+          {
+            "id": 147255741085,
+            "name": "frontend (24)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run npm ci && npm test && npm run build",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              }
+            ]
+          },
+          {
+            "id": 147255741107,
+            "name": "windows-local",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run python -m pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run python -m pytest tests/test_windows_local_shutdown.py tests/test_local_runtime.py --junitxml=windows-local-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 147255741255,
+            "name": "postgresql",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48000984778,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Initialize containers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Record tested source revision and tree",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run pip install -r backend/requirements-dev.txt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run python -m pytest tests/test_ci_postgresql_recovery.py --junitxml=../docs/postgresql-recovery-ci-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Run python -m pytest --ignore=tests/test_ci_postgresql_recovery.py --junitxml=../docs/postgresql-ci-results.xml",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              },
+              {
+                "name": "Stop containers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-11",
+  "application_source": "76255f28b16475fdd494cb01539d8ca243ada7ce",
+  "source_tree": "f84be822fdb5d2cffc1d420ce86705b894124a50",
+  "frontend_tree": "bf71193b01dddc41b5ec2dce63d6c0c2719ef3d5",
+  "production_build": {
+    "exit": 0,
+    "files_sha256": {
+      "index.html": "70b8c4ee95f376d9e49df50e7522d7f634a08013a9ab9a6783ab20acf02740b4",
+      "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+      "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+      "assets/EnterpriseRuntime-DJ3v4_p0.js": "2928dd0d6a5c18b8c91734883d663c5d460a5bdc5d9877c643d231dd14d57917",
+      "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+      "assets/EnvironmentSetupPanel-DTWjTliK.js": "af3336c5fc6ec4ba281586cd01e6c394009701e5db90988febd97ecf64cc1f25",
+      "assets/index-BN7JHpqA.css": "cdf4feca1a8354bf34a49c19dff1d6260358ec6ba622ed50e2275674966a9c0e",
+      "assets/index-DDz4AGMG.js": "19fe8c43e7fe8a8dfcc11dfc2dbeccf6f6e21aed96172e42cbbbf4a72db095a1",
+      "assets/IntakeQueue-CHie8-5p.js": "fbf888ba1c5ded5e860432b08eb167ad37dcdb4e8fe00814f974e472b56a3065",
+      "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+      "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+      "assets/ProductExperienceView-BMvmRW0M.js": "bc2dde2780f19f4f2903b285318bf72200dd98ff2438c0db58c6f8540825d320",
+      "assets/RetrievalQuality-2LRt7WCH.js": "7abb5d737b7480135e6f616dbad1c51416b09b3e19c08e060f397b7d112923d1",
+      "assets/RuntimeOperations-CWbH5KF0.js": "8e937fd99e674bed271343d84ba44394b334d228e42dbdd9572c10a2c1d08497"
+    },
+    "dependency_scope": "Reused existing frontend/Python dependencies; not a clean local installation."
+  },
+  "browser": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "properties": [
+    {
+      "name": "flagship.browser_effect_count",
+      "value": "1"
+    },
+    {
+      "name": "flagship.worker_replaced",
+      "value": "different OS PID; stopped before submission, restarted after approval"
+    },
+    {
+      "name": "flagship.approval_text_contrast_ratios",
+      "value": "13.513,11.378"
+    },
+    {
+      "name": "flagship.browser_effect_count",
+      "value": "1"
+    },
+    {
+      "name": "flagship.worker_replaced",
+      "value": "different OS PID; stopped before submission, restarted after approval"
+    },
+    {
+      "name": "flagship.approval_text_contrast_ratios",
+      "value": "13.513,11.378"
+    },
+    {
+      "name": "purchase_labels.light.1440",
+      "value": "[{'label': 'Requesting agent', 'ratio': 12.159760585686636}, {'label': 'Business tool', 'ratio': 12.159760585686636}, {'label': 'Synthetic supplier', 'ratio': 12.159760585686636}, {'label': 'Purchase amount (USD)', 'ratio': 12.159760585686636}, {'label': 'Purchase purpose', 'ratio': 12.159760585686636}, {'label': 'Synthetic failure scenario', 'ratio': 9.016817299569428}, {'label': 'Connector behaviour', 'ratio': 12.159760585686636}]"
+    },
+    {
+      "name": "purchase_labels.dark.1440",
+      "value": "[{'label': 'Requesting agent', 'ratio': 17.392523792953085}, {'label': 'Business tool', 'ratio': 17.392523792953085}, {'label': 'Synthetic supplier', 'ratio': 17.392523792953085}, {'label': 'Purchase amount (USD)', 'ratio': 17.392523792953085}, {'label': 'Purchase purpose', 'ratio': 17.392523792953085}, {'label': 'Synthetic failure scenario', 'ratio': 13.31094462037903}, {'label': 'Connector behaviour', 'ratio': 17.392523792953085}]"
+    },
+    {
+      "name": "purchase_labels.light.390",
+      "value": "[{'label': 'Requesting agent', 'ratio': 12.159760585686636}, {'label': 'Business tool', 'ratio': 12.159760585686636}, {'label': 'Synthetic supplier', 'ratio': 12.159760585686636}, {'label': 'Purchase amount (USD)', 'ratio': 12.159760585686636}, {'label': 'Purchase purpose', 'ratio': 12.159760585686636}, {'label': 'Synthetic failure scenario', 'ratio': 9.016817299569428}, {'label': 'Connector behaviour', 'ratio': 12.159760585686636}]"
+    },
+    {
+      "name": "purchase_labels.dark.390",
+      "value": "[{'label': 'Requesting agent', 'ratio': 17.392523792953085}, {'label': 'Business tool', 'ratio': 17.392523792953085}, {'label': 'Synthetic supplier', 'ratio': 17.392523792953085}, {'label': 'Purchase amount (USD)', 'ratio': 17.392523792953085}, {'label': 'Purchase purpose', 'ratio': 17.392523792953085}, {'label': 'Synthetic failure scenario', 'ratio': 13.31094462037903}, {'label': 'Connector behaviour', 'ratio': 17.392523792953085}]"
+    },
+    {
+      "name": "approval_controls.light.1440",
+      "value": "[{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Inspect canonical action', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Decision note', 'color': 'rgb(211, 229, 247)', 'background': 'rgb(12, 41, 75)', 'ratio': 11.377923457100026}]"
+    },
+    {
+      "name": "approval_controls.dark.1440",
+      "value": "[{'label': 'Full request references', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Decision note', 'color': 'rgb(211, 229, 247)', 'background': 'rgb(12, 41, 75)', 'ratio': 11.377923457100026}]"
+    },
+    {
+      "name": "approval_controls.light.390",
+      "value": "[{'label': 'Full request references', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Inspect canonical action', 'color': 'rgb(37, 76, 108)', 'background': 'rgb(255, 255, 255)', 'ratio': 9.016817299569428}, {'label': 'Decision note', 'color': 'rgb(211, 229, 247)', 'background': 'rgb(12, 41, 75)', 'ratio': 11.377923457100026}]"
+    },
+    {
+      "name": "approval_controls.dark.390",
+      "value": "[{'label': 'Full request references', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Inspect canonical action', 'color': 'rgb(177, 210, 237)', 'background': 'rgb(4, 19, 41)', 'ratio': 11.776153544386338}, {'label': 'Decision note', 'color': 'rgb(211, 229, 247)', 'background': 'rgb(12, 41, 75)', 'ratio': 11.377923457100026}]"
+    },
+    {
+      "name": "purchase_supplier_value.light.320",
+      "value": "{'controlWidth': 238, 'padding': 26, 'arrowAllowance': 32, 'availableTextWidth': 180, 'options': [{'text': 'SUP-DEMO-104', 'textWidth': 112.8671875}, {'text': 'SUP-DEMO-205', 'textWidth': 112.8671875}]}"
+    },
+    {
+      "name": "purchase_supplier_value.dark.320",
+      "value": "{'controlWidth': 238, 'padding': 26, 'arrowAllowance': 32, 'availableTextWidth': 180, 'options': [{'text': 'SUP-DEMO-104', 'textWidth': 112.8671875}, {'text': 'SUP-DEMO-205', 'textWidth': 112.8671875}]}"
+    },
+    {
+      "name": "purchase_supplier_value.light.390",
+      "value": "{'controlWidth': 308, 'padding': 26, 'arrowAllowance': 32, 'availableTextWidth': 250, 'options': [{'text': 'SUP-DEMO-104', 'textWidth': 112.8671875}, {'text': 'SUP-DEMO-205', 'textWidth': 112.8671875}]}"
+    },
+    {
+      "name": "purchase_supplier_value.dark.390",
+      "value": "{'controlWidth': 308, 'padding': 26, 'arrowAllowance': 32, 'availableTextWidth': 250, 'options': [{'text': 'SUP-DEMO-104', 'textWidth': 112.8671875}, {'text': 'SUP-DEMO-205', 'textWidth': 112.8671875}]}"
+    },
+    {
+      "name": "purchase_supplier_value.light.650",
+      "value": "{'controlWidth': 526, 'padding': 26, 'arrowAllowance': 32, 'availableTextWidth': 468, 'options': [{'text': 'SUP-DEMO-104', 'textWidth': 112.8671875}, {'text': 'SUP-DEMO-205', 'textWidth': 112.8671875}]}"
+    },
+    {
+      "name": "purchase_supplier_value.dark.650",
+      "value": "{'controlWidth': 526, 'padding': 26, 'arrowAllowance': 32, 'availableTextWidth': 468, 'options': [{'text': 'SUP-DEMO-104', 'textWidth': 112.8671875}, {'text': 'SUP-DEMO-205', 'textWidth': 112.8671875}]}"
+    },
+    {
+      "name": "purchase_supplier_value.light.1440",
+      "value": "{'controlWidth': 245, 'padding': 26, 'arrowAllowance': 32, 'availableTextWidth': 187, 'options': [{'text': 'SUP-DEMO-104', 'textWidth': 112.8671875}, {'text': 'SUP-DEMO-205', 'textWidth': 112.8671875}]}"
+    },
+    {
+      "name": "purchase_supplier_value.dark.1440",
+      "value": "{'controlWidth': 245, 'padding': 26, 'arrowAllowance': 32, 'availableTextWidth': 187, 'options': [{'text': 'SUP-DEMO-104', 'textWidth': 112.8671875}, {'text': 'SUP-DEMO-205', 'textWidth': 112.8671875}]}"
+    },
+    {
+      "name": "flagship.browser_effect_count",
+      "value": "1"
+    },
+    {
+      "name": "flagship.worker_replaced",
+      "value": "different OS PID; stopped before submission, restarted after approval"
+    },
+    {
+      "name": "flagship.approval_text_contrast_ratios",
+      "value": "13.513,11.378"
+    },
+    {
+      "name": "flagship.narrow_requester_and_reviewer_width",
+      "value": "390"
+    }
+  ],
+  "screenshots": 39,
+  "files": {
+    "approval-controls-dark-1440.png": "6c25490135c6c2f40740a1e3219bc9f98ac3694a56dbd9bcd16b8faf6f96d7c1",
+    "approval-controls-dark-390.png": "c103b3c1bdac64e88bb2ffc1a6c0a23ceadde1c49d33b242a7003686dadecb5d",
+    "approval-controls-light-1440.png": "8ef3699f34d8da6f23137e930318513d81d14f896dbfb4d7ff39a9a37fa5a5ee",
+    "approval-controls-light-390.png": "96412c976abe36d0a1119e268295d9da4ea9e33649766923bc2161e6b6b47c0d",
+    "approvals-fail_before_commit.png": "c63d33565db0b9c0b52c4ba8d271629c297b5d229e0fdc0e4c82c68a20e091d3",
+    "approvals-mobile.png": "499dfbcebe8962d5614284fa41f61566f7f806682f801d6e95a0e51ae95b9217",
+    "approvals-normal.png": "684490a56cbe28ebc3431fc25c98c19943fa019c17afe7ccbbcfdc0590a5629f",
+    "approvals-timeout_after_commit.png": "dab4cfabf6f30316fd2277f428fb78894372fbc17666c017a18a40bb9757fcd9",
+    "failed-action.png": "ea7eb72286799cbbb7618d334fca2015a53955cc92d35a2e672b82ec983f31ef",
+    "independent-review.png": "2a7325f6261f74cdca588c162dafda606ab295dad25cc63e18c43cef3370767d",
+    "ledger-fail_before_commit.png": "af59dff37a7491f7f324019e3d7a2eec57d41205e3b9c677cabf28792081a22c",
+    "ledger-normal.png": "6aa9e9b267bc43ffeb0d5801273cc0df5b0962a144ade070bff25918f2842d0b",
+    "ledger-timeout_after_commit.png": "351d18d7fe8043ae96daa12fa775096c36baf7a37bb937e411f7918cb3893ff4",
+    "narrow-approvals-mobile.png": "ae03e8c81f3dda68fcd6398183c46944934473935f57bba1bb7ae00ec85adb78",
+    "narrow-approvals-normal.png": "59c7585b23171f1a31670dbe5188e903a5dc71569cc4239116c7c9706a0d580d",
+    "narrow-independent-review.png": "d0a29c0cd7d4516cff33e38a27fcd928ab030433bb4383fe2fcecb43d4940907",
+    "narrow-ledger-normal.png": "439ff05d4cee2552bf6c16c6db65bb8b7d13d732e22829b2b17628e84f515eef",
+    "narrow-overview-normal.png": "12f82fda1c7a8d2fd04ad73069502a37702dfd0d8c11e034eee506e21b973d69",
+    "narrow-remaining-work.png": "0f92f8055342193f2086d495363f1991d7f787b7a5f4e86c61ddc3ac90bfacf9",
+    "narrow-verified-action-normal.png": "0a3117fa3c7cfc5ddf0fbbc47ee4bc297e0393a8e09826c2ca292c3de6c751d2",
+    "overview-fail_before_commit.png": "fb2286b8ad5df4d69fd3348d32a721d542936e98ca878aa77c1b0538dac46ee5",
+    "overview-normal.png": "fb2286b8ad5df4d69fd3348d32a721d542936e98ca878aa77c1b0538dac46ee5",
+    "overview-timeout_after_commit.png": "fb2286b8ad5df4d69fd3348d32a721d542936e98ca878aa77c1b0538dac46ee5",
+    "purchase-labels-dark-1440.png": "64fecd63057452948c6ee66fac15772ae7352c484771590dd47e8f11061ff8dc",
+    "purchase-labels-dark-390.png": "f0bcbcb9e7592a4628dbb246fff8768a5032c09c9238de10f3be9bf26b638ef0",
+    "purchase-labels-light-1440.png": "3c260aaa3231e18fdddef4321552b643a1dc872e48467a1e00aab2f1f54755ac",
+    "purchase-labels-light-390.png": "1f7c721bd52c8acc35817f59ed1468114a1950dbbfa8d9cf28c138334d2bf86f",
+    "purchase-value-dark-1440.png": "a2956aa67a8aba6759725b551890b14abc578b08dd537ea6d75cb00f000c22c7",
+    "purchase-value-dark-320.png": "98d1d36817a582f4707e9aa28aa5747f656c4958884709c9cd413a45938623ba",
+    "purchase-value-dark-390.png": "0730ea384f8da4e8063a3ebad511559110cd0a14533190665698dcfdf953f2f7",
+    "purchase-value-dark-650.png": "7be54ea3b1bb7b5e4a8778d9338a440cc468261220188b69b357ec2d09173f59",
+    "purchase-value-light-1440.png": "3c260aaa3231e18fdddef4321552b643a1dc872e48467a1e00aab2f1f54755ac",
+    "purchase-value-light-320.png": "f11d9b43aef0fe47c9e0a15cb8c377d4a8fa17d70113744aa3485bfb9d7088d1",
+    "purchase-value-light-390.png": "2f6496acc8b0a2799db585ac283e35838b9062ef6b3e5779fe542c50d1ea85f9",
+    "purchase-value-light-650.png": "8cf0d37772b186bbc9568cdd2d9a8ebfcc06a51cad8547e47d34e5cead09351e",
+    "remaining-work.png": "57a99785cfb4e21333fc2f0282cd154055e8c8422937777d277f0aae27c8626d",
+    "unknown-action.png": "ef7f9ff15b68ddbe293201acecde495e7220b7d8de4e4f5bc8d6f8327ff91738",
+    "verified-action-normal.png": "58f51cd9f1aada05ffa44643aa762410c2a2567db3a0017e5e42b8d8d823b88f",
+    "verified-action-timeout_after_commit.png": "fbcfbb7e18deac70d2300d3a6d096cb644b810dd5ccf4c4d58e3ddc5175a8bcd",
+    "browser.log": "b5467385ad6de061556c81f90956b72c81a7fb9db2bb98fb31fde924a774ae66",
+    "browser.xml": "324a8a4227ecd0a536653f906becfd31f60add820d2fc5e2a3e4b164cb2aef96",
+    "build.log": "62abc3b73440775a8ceb53515ebccbab50147123648f7edb00ac4e5be87cdef0"
+  },
+  "sanitized_files": [
+    {
+      "path": "browser.xml",
+      "raw_local_sha256": "c92a43b5792c6a181a4dd221281baafa3c3197ec0e9b93c93f3c55d69b070166",
+      "published_sha256": "324a8a4227ecd0a536653f906becfd31f60add820d2fc5e2a3e4b164cb2aef96",
+      "scope": "Local host/workspace labels only; metrics unchanged."
+    }
+  ],
+  "scope": "Fresh production-built screenshots and 20 selected checks on a clean committed checkout. Requester/reviewer/operator normal, failed, uncertain/reconciled outcomes, separate OS worker stop/restart, desktop/narrow and light/dark contrast. Synthetic data only. Local checks overlap hosted/full suites; do not sum. No actual screen-reader/device/RTL, external customer or production acceptance."
+}

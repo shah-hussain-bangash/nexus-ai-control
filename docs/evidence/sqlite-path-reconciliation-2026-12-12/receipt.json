@@ -1,0 +1,28 @@
+{
+  "application_source": "cf1ff882b316232a6066233a75f8246ba6114fcc",
+  "executed_documentation_checkout": "9396adf8deb5f008322eefa2080a814020d3dbc4",
+  "security_publication": "bee03a6a16a5ebfa272e71c6bd0bcbf2f83f02c3",
+  "security_manifest_path": "projects/nexus-ai-control/evidence/sqlite-path-cf1ff88-2026-12-12/manifest.json",
+  "security_manifest_sha256": "6c28d885e0f301056f7d9397edc3da6b852b42acfc983d81e1aab0c3fd479f66",
+  "packet_hashes": 11,
+  "canonical_markdown_sha256": {
+    "docs/acceptance/SQLITE_PATH_REVIEW_2026_12_12.md": "7d1c379a467e90814ad59c32ce2579b9fd4175d1a4740750423ad9a583e91597",
+    "README.md": "aad49f82d12dccb100eadb3ce67dde77173842289376811c69978de612c06023",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "055b83ccc15d99300296e310a4594518baf43deaf990c1bf625755cbe41f2dd1",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_12_NATIVE_AGENT_FIX.md": "d151ff93305de1b52dd95bf8604653a4fcd7cfaf9f98d4e5fbc50a106998d8a7",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "622fdb11158c91a8d1c64389e6c72f833848192bc3932eee97831ee62b439103",
+    "docs/operations/governed-execution-incident-runbook.md": "f2a3ca95ab4b5b0894fcf4deab035028183766751890b47a4de8203064170474",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "a88b64a18701daafe7ccd88305791c6c1aa5ecca51eee3a40359a5af66a20ee0"
+  },
+  "local_markdown_links_checked": 137,
+  "link_scope": "Local targets/URL syntax, not HTTP/anchors/rendered-page crawl.",
+  "final_host_cases_passed": 2,
+  "final_failed_errors_skipped": 0,
+  "initial_failed": 1,
+  "initial_unexecuted_not_skipped": 1,
+  "bootstrap_tests_launched": 0,
+  "exact_image_path_checks_blocked": 1,
+  "selected_sqlite_matches_open": 3,
+  "product_changes": 0,
+  "scope": "Bounded source/host SQLite path and factual vendor review, not assessed-image exploitability/unreachability, waiver, new scan/CI or independent/production acceptance."
+}

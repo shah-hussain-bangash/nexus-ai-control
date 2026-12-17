@@ -1,0 +1,39 @@
+{
+  "prepared_at_utc": "2026-12-11T04:59:06.182746+00:00",
+  "source_review_head": "1d6d242bbcc99246d84f946309385ecaf966ece5",
+  "assessed_procurement_application": "409cf909b45505c3028e57ade63c28e815c6a32c",
+  "historical_model_run_source": "1b8ea07dda765fe624620be0d5f3fc0a37369643",
+  "schema": 12,
+  "source_files": {
+    "actual-model-report.json": {
+      "path": "docs/evidence/procurement-candidate-2026-12-10/actual-model-report.json",
+      "sha256": "2602b4b7b213f6bb3ce065a0a4b83c233e00ee0acca5f47e4a169183c52ca04f",
+      "git_blob": "ad86a3f0206fb9bfd54d41390de0f8750aaf50f3"
+    },
+    "frozen-answer-cases.json": {
+      "path": "docs/evidence/procurement-candidate-2026-12-10/frozen-answer-cases.json",
+      "sha256": "fa4a9d9d9eddb458ba514b0321b14d3c64764dcf1fc01995b3ec9bd5d4152e2f",
+      "git_blob": "a8cf881688a8f42a11df0bae80660d3d922262c9"
+    }
+  },
+  "frozen_cases_canonical_sha256": "f37f703f3d0ed35d86ef1e9869615ac3f667dc95a8482b5643deaf1bffef0d19",
+  "actual_cases": 4,
+  "new_model_calls": 0,
+  "new_fixture_tests": 0,
+  "qualified_reference_labels": false,
+  "qualified_candidate_judgments": false,
+  "review_labels_authenticated": false,
+  "model_quality_accepted": false,
+  "production_acceptance": false,
+  "automated_pass_flags_exported": false,
+  "files": {
+    "reference-contexts.json": "3433c03f8ebc3bc2dc3de25742822102124f704f6cc1de791e8e54cf8d48b29a",
+    "candidate-answers.json": "07a22df53f780e4050dfc1168f65fdeab751d6c9750145187277f2f2a20ad97f",
+    "reference-review-template.json": "2c91ccde8daa92f406d1a08889568fc508c95764feecfee89b87a85b2ff1824b",
+    "candidate-review-template.json": "0c8a87e3276e25f584876a6d47b08029d633668c765c0b2d1e34d0e1620f5dba",
+    "measurement-and-case-crosswalk.json": "63b3abd0bf07d2e0e208666061574218bc4da1cb0988f59f4f9f782345e04d5f",
+    "README.md": "18922b26c40e5f6d7dca2a8493ea01affc434f71c31f02f4e9e3e05300b741cb"
+  },
+  "boundary": "Offline review preparation only; original sources/answers retained without new generation or independent judgments. Four historical actual outputs are distinct from eight canned fixtures. Missing-source gates are not model refusal observations; original citation envelopes/provider wire prompts are not reconstructed as if retained. Existing code/images/CI and all release HOLD gates retain their prior scope.",
+  "developer_expected_answer_fields_exported": false
+}

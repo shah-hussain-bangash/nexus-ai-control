@@ -1,0 +1,180 @@
+{
+  "format": "nexus-flagship-purchase-local-evidence",
+  "review_date": "2026-12-07",
+  "baseline": "4e42cadb8219655db92ef929a462491f11832a0f",
+  "source_scope": "Local runs used the isolated baseline plus the following changed file bytes before commit. Hosted final-head CI is separate; see PR and companion acceptance record.",
+  "tested_checkout_files_sha256": {
+    "backend/tests/test_flagship_purchase_workflow.py": "70f1d52f8555597c42b8f4e25fbf48f14d4cb1b10045a645895edac25edbc8d1",
+    "backend/browser_tests/test_governed_purchase.py": "6c6afab1359d7843552e7dd27f8efb6dc0d701b23c846cfb5f40e4a6de0aa679",
+    "frontend/src/styles.css": "3b29157673675636789080366fe26cab4d98f861b637a41028ee54b6f99675e8"
+  },
+  "python": "3.14.8",
+  "node": "v24.21.0",
+  "local_tests": {
+    "report": "regression-final.xml",
+    "sha256": "f7df9addc89fa4a595a33f894ba7aa33fa72d4cf15ff2d1ab88e50e73ff25d35",
+    "counts": {
+      "tests": 134,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "properties": [
+      {
+        "name": "flagship.reference_effect_count",
+        "value": "1"
+      },
+      {
+        "name": "flagship.dispatch_attempts",
+        "value": "1"
+      },
+      {
+        "name": "flagship.reference_transport_methods",
+        "value": "POST,GET"
+      },
+      {
+        "name": "flagship.audit_events",
+        "value": "policy.require_approval,approval.required,approval.approved,execution.started,execution.outcome_unknown,execution.reconciled"
+      },
+      {
+        "name": "flagship.scope",
+        "value": "synthetic reference; component reopen; no external network"
+      }
+    ],
+    "failures": []
+  },
+  "browser": {
+    "report": "browser-04.xml",
+    "sha256": "2e44b1bef6852777134a5735e0c1bfb387e0b6678a414275d1aa65a51fe065dd",
+    "counts": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "properties": [
+      {
+        "name": "flagship.browser_effect_count",
+        "value": "1"
+      },
+      {
+        "name": "flagship.worker_replaced",
+        "value": "different OS PID; stopped before submission, restarted after approval"
+      },
+      {
+        "name": "flagship.approval_text_contrast_ratios",
+        "value": "13.513,11.378"
+      }
+    ],
+    "failures": []
+  },
+  "failure_history": [
+    {
+      "report": "workflow-01.xml",
+      "sha256": "aa54f610b84b62a354ba753623d53661e1a98068b6837629dd930233b46fb94d",
+      "counts": {
+        "tests": 6,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "properties": [],
+      "failures": [
+        "AttributeError: 'Audit' object has no attribute 'actor_id'. Did you mean: 'action_id'?"
+      ]
+    },
+    {
+      "report": "workflow-04.xml",
+      "sha256": "903b9b2f873971d2c42e97e6a87b44f80d1c458b95adfdc280d6dc2e2996d4d2",
+      "counts": {
+        "tests": 6,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "properties": [],
+      "failures": [
+        "KeyError: 'id'"
+      ]
+    },
+    {
+      "report": "workflow-05.xml",
+      "sha256": "2a5f9958f6ccaadf3ee7f8d3793efbf70e71d4f632d2cfda6992efb535f21124",
+      "counts": {
+        "tests": 6,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "properties": [],
+      "failures": [
+        "AssertionError: {'error': {'code': 'NOT_FOUND', 'message': 'Record not found in this workspace.'}}\nassert 404 == 202\n +  where 404 = <Response [404 Not Found]>.status_code"
+      ]
+    },
+    {
+      "report": "browser-contrast-red.xml",
+      "sha256": "625a48af8552589f6b0e2213d62692979e19cb7f78d68cefe704eaef13bcdd82",
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "properties": [],
+      "failures": [
+        "AssertionError: Approval heading/explanation must remain readable.\nassert 1.2039865960502047 >= 4.5\n +  where 1.2039865960502047 = min([1.2039865960502047, 2.200425434154066])"
+      ]
+    },
+    {
+      "report": "browser-02.xml",
+      "sha256": "2ee3b2ad20b3d2f5a91513d2ebeb0634ea3c7981c8291a374db72d0b4ffe40ff",
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "properties": [],
+      "failures": [
+        "AssertionError: Approval heading/explanation must remain readable.\nassert 1.2039865960502047 >= 4.5\n +  where 1.2039865960502047 = min([1.2039865960502047, 2.200425434154066])"
+      ]
+    }
+  ],
+  "failure_interpretation": [
+    "Initial Audit.actor_id assertion used an incorrect test attribute; corrected to Audit.actor, not an application change.",
+    "Mixing manually issued foreign cookies into the real-login client caused the wrong test session; foreign scope now uses its own client. No product isolation failure claimed.",
+    "Approval panel heading/explanation contrast was1.204/2.200 on dark background. First CSS patch lost to higher-specificity light-theme rules. Final theme-aware selectors pass the same browser contrast assertion."
+  ],
+  "frontend_commands": [
+    {
+      "command": "npm ci",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0
+    }
+  ],
+  "frontend_scope": "206 tests pass per npm log; Vite build passes with existing chunk-size advisory. No full accessibility claim.",
+  "synthetic_scopes": {
+    "api": "Business v1 adapter through in-process reference gateway; engineer requester, independent approver, denied auditor/foreign/environment contexts, timeout after one commit and component reopening.",
+    "tls": "Existing real loopback HTTPS test checks untrusted CA and connection closed after commit.",
+    "browser": "Synthetic built-in ledger; real loopback API and different OS worker PID after approval. Separate from reference/HTTPS scenario."
+  },
+  "downstream_effect_count": 1,
+  "dispatch_attempts": 1,
+  "automatic_http_write_retries": 0,
+  "external_sandbox_acceptance": false,
+  "production_ready": false,
+  "security_acceptance": false,
+  "screenshots": {
+    "independent-review.png": "8fb5fd232a8db24060951d01ebeb1219283e38b1523ecb45081b247ac0c7e68b",
+    "verified-action.png": "5df62daf5fd7a59cc78eec5e8f07d03359044231f344776de533b1499bdf0a4e"
+  },
+  "baseline_security_receipt": "https://github.com/shah-hussain-bangash/ai-security-governance/blob/e01782d6e14e4af3c3a184c5641e76a3156c52de/projects/nexus-ai-control/evidence/xml-boundary-2026-12-07.json",
+  "scope": "Unsigned sanitized synthetic evidence. No operator credentials, private configuration, existing database or customer endpoint used."
+}

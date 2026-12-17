@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Dubai",
+  "candidate_commit": "1b8ea07dda765fe624620be0d5f3fc0a37369643",
+  "candidate_tree": "1aad2bf16df795de9f98509241ca9f14d565f5a3",
+  "fresh_main": "1497dbc58aa9e571400b753679ba149e14e9ec54",
+  "schema": 12,
+  "release": "0.16.2",
+  "source_paths_verified": 635,
+  "full_backend": {
+    "tests": 2753,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 31,
+    "passed": 2722,
+    "seconds": 1328.531
+  },
+  "backend_skip_reasons": {
+    "Creating symlinks requires Windows privileges on this host.": 9,
+    "Requires the disposable Linux GitHub PostgreSQL service; never selects local operator data.": 1,
+    "POSIX process-group deadline assertion; not available on Windows": 1,
+    "Tesseract binary required for real OCR acceptance": 1,
+    "Set NEXUS_KEYCLOAK_HOME to run real Keycloak protocol tests.": 6,
+    "POSIX process shutdown assertion; Windows wrapper needs native smoke testing": 1,
+    "Set OPA_BIN to run the real OPA HTTP integration.": 3,
+    "PostgreSQL row-lock evidence requires a live PostgreSQL server.": 8,
+    "This Windows identity cannot create symlinks.": 1
+  },
+  "critical_subset": {
+    "tests": 208,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "passed": 206,
+    "seconds": 75.829
+  },
+  "browser": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 13,
+    "seconds": 76.875
+  },
+  "focused_timeline_capture": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 1,
+    "seconds": 5.892
+  },
+  "browser_scope": "Thirteen unique scenarios; the same timeout/reconciliation case was repeated only to scroll and capture both timeline states. Source/assertions unchanged, not a fourteenth unique scenario.",
+  "frontend": {
+    "passed": 219,
+    "failures": 0,
+    "skipped": 0,
+    "node_test_concurrency": 1,
+    "build_exit": 0,
+    "v8_pool_size": 1,
+    "max_old_space_mb": 512
+  },
+  "native_modes_passed": [
+    "test_windows_ctrl_c_stops_api_and_worker_after_verified_action[False]",
+    "test_windows_ctrl_c_stops_api_and_worker_after_verified_action[True]"
+  ],
+  "model": {
+    "provider": "installed local Ollama",
+    "tag": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "calls": 4,
+    "automated_control_steps": 25,
+    "prompt_tokens": 701,
+    "output_tokens": 117,
+    "client_seconds_mean": 1.1075,
+    "client_seconds_max": 3.8643,
+    "independent_quality_accepted": false
+  },
+  "mock_answer_control_steps": 25,
+  "backup_steps": 34,
+  "recovery_steps": 39,
+  "workload": {
+    "format": "nexus-bounded-workload-v1",
+    "passed": true,
+    "source_revision": "1b8ea07dda765fe624620be0d5f3fc0a37369643",
+    "script_sha256": "44cb4fada7148355588aeea8c1c3a3df3c21118d15164aec44736c0ef4a08d19",
+    "environment": {
+      "os": "Windows",
+      "python": "3.14.8",
+      "cpu_count": 24
+    },
+    "workload": {
+      "actions": 32,
+      "workers": 4,
+      "payload": "synthetic purchase, below approval threshold",
+      "transport": "in-process TestClient, no HTTP network",
+      "database": "disposable SQLite"
+    },
+    "measurement": {
+      "elapsed_seconds": 3.088,
+      "dispatch_seconds": 2.029,
+      "throughput_actions_per_second": 10.361,
+      "dispatch_actions_per_second": 15.768,
+      "submission_ms": {
+        "p50": 42.12,
+        "p95": 800.302,
+        "p99": 905.095
+      },
+      "end_to_end_ms": {
+        "p50": 1634.454,
+        "p95": 2252.36,
+        "p99": 2255.851
+      },
+      "queue_wait_ms": {
+        "p50": 1489.294,
+        "p95": 1958.187,
+        "p99": 1974.863
+      },
+      "max_sampled_queue_age_seconds": 1.96,
+      "process_cpu_seconds": 1.141,
+      "process_cpu_percent_one_core": 36.93,
+      "sampled_peak_process_rss_bytes": 111288320,
+      "sample_count": 49,
+      "action_errors": 0,
+      "action_error_rate": 0,
+      "sampling_errors": [],
+      "worker_claim_counts": [
+        9,
+        9,
+        5,
+        9
+      ]
+    },
+    "fault_probes": {
+      "expected_failures": 2,
+      "timeout_after_effect_reconciled": true,
+      "duplicate_replayed": false,
+      "effects_before_and_after_reconciliation": [
+        33,
+        33
+      ],
+      "expired_claim_detected": true,
+      "expired_claim_moved_to_unknown_without_replay": true,
+      "before_reconciliation": {
+        "actions": {
+          "failed": 2,
+          "outcome_unknown": 1,
+          "verified": 32
+        },
+        "agent_runs": {},
+        "documents": {},
+        "pending_unexpired_approvals": 0,
+        "oldest_queued_action_age_seconds": 0,
+        "oldest_executing_action_age_seconds": 0,
+        "expired_executing_claims": 0,
+        "recent_execution_failures": 2,
+        "recent_late_results_ignored": 0,
+        "recent_failure_window_seconds": 900,
+        "sampled_at": 1796893599.4394944,
+        "schema_version": 12
+      },
+      "expired_claim_signal": {
+        "actions": {
+          "executing": 1,
+          "failed": 2,
+          "verified": 33
+        },
+        "agent_runs": {},
+        "documents": {},
+        "pending_unexpired_approvals": 0,
+        "oldest_queued_action_age_seconds": 0,
+        "oldest_executing_action_age_seconds": 0.03,
+        "expired_executing_claims": 1,
+        "recent_execution_failures": 2,
+        "recent_late_results_ignored": 0,
+        "recent_failure_window_seconds": 900,
+        "sampled_at": 1796893599.5553334,
+        "schema_version": 12
+      },
+      "after": {
+        "actions": {
+          "failed": 2,
+          "outcome_unknown": 1,
+          "verified": 33
+        },
+        "agent_runs": {},
+        "documents": {},
+        "pending_unexpired_approvals": 0,
+        "oldest_queued_action_age_seconds": 0,
+        "oldest_executing_action_age_seconds": 0,
+        "expired_executing_claims": 0,
+        "recent_execution_failures": 2,
+        "recent_late_results_ignored": 0,
+        "recent_failure_window_seconds": 900,
+        "sampled_at": 1796893599.5714207,
+        "schema_version": 12
+      }
+    },
+    "boundary": "Bounded local in-process synthetic workload, not load acceptance, network latency, multi-host scale, exactly-once delivery or real customer acceptance. CPU/RSS cover this process including threads; RSS sampling can miss peaks. Seed/auth setup and fault probes excluded from timed successful workload. Worker shutdown tested separately.",
+    "cleanup_passed": true
+  },
+  "image": {
+    "candidate": "ubuntu2604-assessment",
+    "adoption": "HOLD",
+    "scope": "Experimental image verification; no merge, adoption, deployment or risk acceptance.",
+    "verifier_sha256": "e145f9cd341d6624df6a5aa732d7e64d31fee78c8b47a5bea10b1bcbfc917381",
+    "native_collector_sha256": "5bc7446a63a641df30efadf015786d6543f6295ca1eb594a11a0cdec544193d6",
+    "source_revision": "1b8ea07dda765fe624620be0d5f3fc0a37369643",
+    "source_tree": "1aad2bf16df795de9f98509241ca9f14d565f5a3",
+    "candidate_dockerfile_sha256": "628b6c072b1eeaad6f9d038442f6acf31146ec51c372b8cf8d568ef0e44d0ffb",
+    "requirements_sha256": "ced780744847ec56362e773789ba26d25af1c66371e026b2581f9d343d769723",
+    "passed": false,
+    "stages": {},
+    "failure": {
+      "phase": "source",
+      "type": "RuntimeError"
+    },
+    "owned_container_cleanup_verified": false,
+    "owned_image_tag_cleanup_verified": false,
+    "elapsed_seconds": 0.404
+  },
+  "failed_attempts": [
+    {
+      "name": "Initial full run",
+      "source": "e9a3eb8",
+      "result": "Interrupted during disk exhaustion; partial progress contains failures/errors without a valid final total. No pass inferred."
+    },
+    {
+      "name": "Memory-affected full run",
+      "source": "e9740c0",
+      "result": {
+        "tests": 392,
+        "failures": 1,
+        "errors": 1,
+        "skipped": 7,
+        "passed": 383,
+        "seconds": 110.79
+      },
+      "exit": 3,
+      "observations": "Arabic isolated worker assertion failed, then pytest internal MemoryError. Failure is retained; not all outcomes are relabelled infrastructure. The exact Arabic test passed in the focused resource check and the final full run."
+    },
+    {
+      "name": "Concurrent frontend",
+      "source": "e9740c0",
+      "exit": 134,
+      "result": "V8 memory failures; no valid successful aggregate."
+    },
+    {
+      "name": "First focus-build attempt",
+      "source": "1b8ea07dda765fe624620be0d5f3fc0a37369643",
+      "exit": -2147483645,
+      "result": "Native out-of-memory; later bounded-pool build passed."
+    },
+    {
+      "name": "Initial keyboard baseline attempt",
+      "source": "e9740c0 built UI plus strengthened test",
+      "result": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "seconds": 6.995
+      },
+      "observations": "Failed with cannot start new thread before the intended focus assertion. It is not proof of a failing focus assertion."
+    },
+    {
+      "name": "Empty-output full retry",
+      "source": "1b8ea07dda765fe624620be0d5f3fc0a37369643",
+      "result": "Stopped after several minutes without completed test output; no pass or numerical aggregate."
+    },
+    {
+      "name": "Fresh dependency install",
+      "result": "npm ci --offline denied access to the existing cache. Reused matching node_modules through a junction; no fresh install pass."
+    },
+    {
+      "name": "Artifact materialization",
+      "result": "GitHub artifact metadata/file reference available, but local signed-URL byte retrieval failed. Archive digest is metadata only, not locally verified."
+    }
+  ],
+  "resource_scope": "Final checks serialized; OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=MKL_NUM_THREADS=1 for final backend/browser. Frontend files run with concurrency1; build uses bounded V8 pool/heap. No assertions, deadlines or security gates weakened. Passed disposable fixtures removed by pytest retention policy; failed-run logs/XML retained. Earlier fixtures were not deleted by this task. Duplicate files created in the new clone were removed/shared/compressed to manage storage; full tracked docs restored before final review.",
+  "files": {
+    "candidate-snapshot.json": "0478c03ee7116381465a5ed92a44828999065b6517d596690d00359995c74d74",
+    "remote-observations.json": "c814591416b82f310eb09e8aaf078529f5b1d11ffb522af7d028ef04add474a4",
+    "hosted-log-observations.json": "006d7be1ed56023337b43e0a7b8e5eba3325f7a301c7553bce0a0b0770fed88c",
+    "pr119-patch.json": "09d582b8dd4ff5066de3f2afe4ec65526a850e812987928f187f106d69b48cd4",
+    "isolated-full-backend.xml": "eb7d0529ff16a2127a441baea390c329486aa9a9b060ff9e6edce1f40f6eee53",
+    "isolated-full-backend.log": "a1b0c7a165ee8b6bf27090741070855cdf06cba76d6bbc37a08076acca27a502",
+    "critical-backend.xml": "bb3c9d45b2dcbc23120d1fa765c782fd53a8f9684d48234fa21a71ff728348a2",
+    "critical-backend.log": "52cf77405ff6faeea53d8dc2be06b7a2f8a710ef46684affa13b0476755a9e27",
+    "final-browser.xml": "a7781821872c40131b0d917e9262e60050658c77bd64c385a202deb012890271",
+    "final-browser.log": "7fbe072bd6c74a7b0b55ddd2583fc288534b9dfe428b8a0f002c2ecdfb8dc490",
+    "serial-frontend.log": "36a7de7edb963fcdd669486f73920bfd10897d8065ded30a492f2e56dc6c7f27",
+    "bounded-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bounded-build.log": "fa04484b0a5ba5a28c6cbb9cce0d4168467c02b12257691361308dab6f66ae08",
+    "roadmap.log": "9241a7eb6e659b973a6f13ca8d3ef6d19234939895dc4af4622c546433f3b01f",
+    "docker-access.log": "121ec906cb5d30d1c59b344242943ffa5926fa0482663f55f342adb4b3653973",
+    "image-final-source.log": "18f3ef1dac70dd8cb18474e02411553d08d1962a28088e26b842a451026e73e5",
+    "final-workload.json": "9dbe47eb5af2b6e8cc4651665729550da7f35df28ac947b9ced3f1701177c5cd",
+    "final-workload.log": "a8b3e3e6f7ceaddd832d2605236d6afd0505a6bc9f17d7b5b474c1f29cc41177",
+    "answer-measured-final.log": "1069b75eb3981274c99a49b8231994238082a62006d37b3e2a041c43716a59e1",
+    "final-backup.log": "facf95192e533eed5b68d8b0d5dbbf8969e82ef825dabb69d45fe7891c0678f2",
+    "final-recovery.log": "22544f775adaf00cb0d954000fa40dafe494d61227d997664a574de9d54801a7",
+    "npm-ci.log": "53ae5b122448113d37028b651bb852dda1b91b5c6e7db8d13896238d0a4c06a4",
+    "build.log": "2c9af6696aff8118ec5e2f4f9ba1eb5d07c8fd449ba28d0a6f7ce2dd2cffcfc2",
+    "build-retry.log": "c94362e5c104a7a292abc20041f9b2999a14cbf8ec9299317ad5e421768c155c",
+    "full-backend.log": "aa568625cf743f633dd84b436388f67cd88093fcbebcfe3e8e8d4dee79decbde",
+    "final-full-backend.xml": "56fb729d744b85c39b563c951f9ae1b22331ae43d915c860eba48905f154a626",
+    "final-full-backend.log": "a10346f591b0801cafbbf754c895b0a42ebb08ea7fdefd8bcc57c5167dcd31a2",
+    "final-frontend.log": "3445cf6bf97dd62616f6ca29f7f79f3d52c701a23c201fd96bc5c0aa622e3b31",
+    "final-build.log": "c50ffeab7998f54395240d185682840928f503d9716fc75e3fc26d13914f6f94",
+    "focus-build.log": "f08e873eeb9a690e320fef723645b733ab1a2bd81c8a468a0a93020e8a6c3e9d",
+    "keyboard-before.xml": "4717c0d50b00bdf31a4ba3f48dcc5695bdc530fa1f73de97833c9e949ff31c33",
+    "keyboard-before.log": "39dc2ab6c714f499d5c7b3bd52faa3182aa650e497a0a9368ab1f97a3c0c28ca",
+    "focused-resource.xml": "59413134dd20a116630d18ee3a9ff2a15239b1fc7e1f3480ba3fc4637cb0faf3",
+    "focused-resource.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "serial-full-backend.log": "7c909b69896bba9adb879bccb0cfafbae374b0ba82bd56a1ca2745f8f5829adb",
+    "pre-focus-snapshot.json": "70e3ae116dc766bc2534206285d4e2bf3564472ec872b12c88bdf8bc8a1b7a96",
+    "current-image-gate.json": "861c0639ca5b5df594aacbb320a5cb1bc8a4f196d29973f26e0fe5a138fff60b",
+    "image-gate-failure.log": "cf44f01f542dd1f11c9f56bfeba36553a7fcf8875ac46776994cac9025d70ac7",
+    "disk-exhausted-image-attempt.log": "7013af200b5883d7d422914e2659bb3eb254725f91adf49d1d825a7b73ad0f3d",
+    "actual-model-report.json": "2602b4b7b213f6bb3ce065a0a4b83c233e00ee0acca5f47e4a169183c52ca04f",
+    "frozen-answer-cases.json": "fa4a9d9d9eddb458ba514b0321b14d3c64764dcf1fc01995b3ec9bd5d4152e2f",
+    "mock-answer-report.json": "3fd43a25ec743d8b9d641e859e00bc7977b512a8083235f976d0ca3054b6b526",
+    "backup-report.json": "760a320a98798232ecbb594c071ecb91ec7c14d3f50318fcdd9d3b2dfd8b1839",
+    "recovery-report.json": "e0dd12c2e078078b309ea69a923497ac7534e711f4ccc47a068efbb8ade5cc99",
+    "run_browser.py": "ce42c7a74345d7b5eff2bbeb8c182b796ca58f088b626e247365472087e89f2b",
+    "measure_answer_run.py": "31124291800cd53a3384e19b82f6d389616f115f9e65ac798c78496df6cfeec4",
+    "snapshot_candidate.py": "c876748cc350fbf3734b93eb834b5c0c2d7369a9c5dfa4b9f9d1c058b534b3e5",
+    "image-history.json": "f74f238f30d4392c9ffea65bbef35a56e45690616a25bd56652e29b473f52a07",
+    "pr118-artifact-metadata.json": "d0d0cd3116812dffaa3181b72e8af47f66966123564caef630a1d03a447cc707",
+    "frontend-dependencies.json": "2f001b96e36bd9ccfe4bb71fea06c4aacf6478e60ea6a206f75d5cf138d6779c",
+    "unavailable-access.json": "54991d83b8b71acf0b19cdf06ffb2f1bd085d0a35cd445810f6d660e9fe12934",
+    "final-mock.log": "68e8a415545faf2798c0774ccdfbfbd04ad4b8a9a695116b097192aff68ffa2a",
+    "timeline-capture.xml": "687b8438914e298d556131e6f24e2f19bad7860c2c7f1d1d1e46f09edce79960",
+    "timeline-capture.log": "914192d0b998765b000418f37d07a01536c2ae674628eb5a10b106f2b50ebb92",
+    "capture_reconciliation.py": "e768a7d3a73ef900a97b6dc120955c30258516e06978979ed13591bcefe6fa27",
+    "precommit-targeted.xml": "d1190f4a773c90f7ff3fc27a3c8bdf8fabe52f034392f09a282c930a1c54007a",
+    "precommit-targeted.log": "7ec20ebda15c4c37c141599e42f400acd44a51861517fe7c25d9558e0bd1a644",
+    "precommit-frontend.log": "4de12f6488e16dae116f8f8f3cdd83c15b1678d433e9d6e7be57b84888b51cb2",
+    "disk-exhausted-image-receipt.empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preliminary-actual-model-report.json": "9e9f4f0c2a1ff8ff7a7d87dbcb7a821a4150fb1f299b4c5f58459b2be016b85e",
+    "preliminary-measured-model-report.json": "e8a8803b23932365760f6aa7d33ac96f5581a2717e1454af3093b71e3abb89f0",
+    "preliminary-model-measurement-tool.py": "512dbc5bedf270683e4b35d0faa97365de66a6db4da46ec973b2af7b12e3bc3b",
+    "approval-history-mobile.png": "43998fba53cf35659da7639e583afd7896f82cffdc24415a3069909cf49e6a7d",
+    "approvals-normal.png": "0d1fe9da1b455b93ca326bc3c9e46be688405744d4c0ffede928e300d0d9f792",
+    "candidate-keyboard-mobile.png": "20a6c4d1d03dce56fb7b8225f132cc358e6c03f1c7060ecca1857ff1157980c1",
+    "candidate-reconciled-timeline.png": "0169a3c77b77f7c6b8d805e51f06f9b7b887d22a610f750b6d10d28ea391860f",
+    "candidate-unknown-timeline.png": "6848ad95450e03ac82adcdab3eea58904ae41394de3b9ea3df509da7fd2aa840",
+    "failed-action.png": "8d09a1cef3b2e4da1c77f6ad7cb3608d472e79c0f22c36cd98d1af6afcd79c7f",
+    "unknown-action.png": "62f52856c2dd1ba8f7238daa439616244bfdfff9971c79d08efcffae08e75f4e",
+    "verified-action-normal.png": "19a0e344ec16598fd228e3e10f4cc36ac57d0d17b102ad7b1427022778290269",
+    "verified-action-timeout_after_commit.png": "04cc0f04c17a00b8a988d1690a6a01c43b382b3a3f048f25aba858fa306eebea",
+    "keyboard-transition-before.png": "ba4ff364de9a6698d345fc0b3ac3779eccef77920c67e563772bf33028aa0d41"
+  },
+  "remaining": [
+    "Current candidate image build/SBOM/scan/digest blocked by Docker engine access; adoption HOLD",
+    "Exact proposed integration-tree hosted CI and other platforms, fresh dependency installation",
+    "Independent security and supported vendor/native provenance review",
+    "Qualified English-Arabic reference/answer/citation/refusal assessment; no model quality acceptance",
+    "Actual screen-reader and representative device/bilingual/accessibility acceptance",
+    "Approved customer sandbox, real identity, managed-secret, cloud, production/load/recovery RPO/RTO acceptance",
+    "Earlier unnamed platform-restricted checks remain pending/unverified; no bypass",
+    "Known usability finding: scrolled action-dialog header overlaps some metadata; correct/recheck layering before broad accessibility acceptance.",
+    "Original earlier intermittent native shutdown failure cause remains unconfirmed; current native passes do not erase historical failure or establish representative acceptance."
+  ],
+  "publication": "Local source/docs/drafts only; no push/PR/body update/close/merge/deployment, paid resource or cloud write. Primary workspace/services/credentials/databases/settings untouched. Testing remains archived; Cloud/MLOps and System Design drafts remain local and unchanged."
+}

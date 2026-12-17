@@ -1,0 +1,34 @@
+{
+  "application_source": "6a9e50b14fcffe078f38d75bd3813ed90d6a4b44",
+  "source_tree": "64aa045abbedf0624efa37441db7382c0135002f",
+  "production_assets_sha256": {
+    "index.html": "1aae80790020e004e2796274fb8607795bf23baaffa14bf6800c4d0a159b6db9",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-ClE2bjKO.js": "938c973e983902bbabdcc8db8939c903b0591e04772853905fc57a0d8133aca3",
+    "assets/EnvironmentSetupPanel-BH-DWzUS.js": "de90206d2f189876f0fdb4f98462cc12cb9fb75a0581c5765aff79737715d6ae",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-BfsKZEjm.css": "a2daf3756b2497d0cae948d08ff25edb18b2bd3c10e46cb177a7f780e114c39c",
+    "assets/index-CcFTU85c.js": "49ccd73ea516801b1f0c3d87560b697cc9e14c3daaa039061dd19efc849ae990",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-mm9Mgqua.js": "cafeea0f5626212044e9ab271434aa5b22c6a76a7d420f587e90034dceb205dc",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-DuYcBEcQ.js": "71ddf18ed5bda1a56cdb817b6c748f294662bf4ca7fb8b8e533a0146193a26d6",
+    "assets/RetrievalQuality-yE1uVzf0.js": "9afa4fcf9b8bf67d75cee07dcbac2e58dc1e63f4b6a6bb23ee750d95815f2424",
+    "assets/RuntimeOperations-BQtOwNxW.js": "86c7ab5fb4d79cc19913131a42c7810fcd661624934ec5c8fa6165201470d1ed"
+  },
+  "files_sha256": {
+    "expired-1440-light-evidence.png": "66a423af99d528ad579dbbaead9699973d2ce1bb36f72d95366d68ec42bb4904",
+    "expired-1440-light-review.png": "2150cf53c017edd8b7550885e2ae6b6ffb2c02120b4b8e1a00e26c94c58e8608",
+    "expired-390-dark-evidence.png": "4e62f3c424f8616fa08089c520acce1fcfc86f8fba06fd9d3c6817055a07df53",
+    "expired-390-dark-review.png": "a9c754f7375a26dc0d039ed4b25f5054d80f504767d7a4e48eb2e1867ee36b92",
+    "expired-390-light-evidence.png": "01e13204e622edcf3da1f7772f3ce49a26bb19e084dca6dc734049fd94cea199",
+    "expired-390-light-review.png": "727ada9b30cabcff3aab584b6d74fc8e3c968e023fac6f092c70675aa15a0e64",
+    "expired-1440-dark-evidence.png": "bf0fce8fdf23aa9a9c8a4b4b7ac215ed0c2f1d1b7948e5de10eeb1cc68f2f43a",
+    "expired-1440-dark-review.png": "19cc87b1cff6ebe116f1f6d3bca3646d52a3325f2492367b6bd8e7c016df1df0"
+  },
+  "selected_images_individually_inspected": 8,
+  "scope": "Corrected blank-panel interpretation: original and delayed dark1440 review-panel RGB bytes are identical within each source pair. Prior incomplete/blank claim withdrawn; no wait or code repair demonstrated. Selected image bytes/source/14asset hashes unchanged. Narrow scroll/clipping and full accessibility limits remain; see correction record.",
+  "prior_scope_superseded_for_blank_panel_claim": "Six final-run images and repeated dark1440 pair. Final-run dark1440 review has blank controls despite DOM checks and is retained,rejected as complete proof. The repeated pair adds a bounded750ms observation wait; root cause unresolved. Narrow review scrolls to guidance; narrow evidence lower expiry event is below frame,asserted DOM/SQL only. No credentials/real business data/full accessibility acceptance.",
+  "correction_record": "docs/acceptance/REVIEW_PANEL_PIXEL_CORRECTION_2026_12_14.md"
+}

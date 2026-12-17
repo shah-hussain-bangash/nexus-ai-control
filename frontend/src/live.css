@@ -255,6 +255,20 @@
   color: #cde6f6;
   padding: 0 8px;
 }
+.ops-dialog .live-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ops-dialog .live-checkbox input[type="checkbox"] {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin: 3px 0 0;
+  padding: 0;
+  accent-color: #2cc6d9;
+}
 .live-role-options label {
   flex-direction: row !important;
   align-items: center;

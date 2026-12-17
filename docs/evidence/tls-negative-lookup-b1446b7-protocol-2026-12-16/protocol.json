@@ -1,0 +1,46 @@
+{
+  "application_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+  "schema": 12,
+  "console": "0.16.2",
+  "expected_cases": 4,
+  "modes": [
+    "missing",
+    "mismatched_receipt",
+    "unavailable",
+    "wrong_tenant"
+  ],
+  "receiver_first_get_statuses": [
+    404,
+    200,
+    503,
+    200
+  ],
+  "expected_first_control_statuses": [
+    200,
+    200,
+    503,
+    503
+  ],
+  "expected_final_status": "verified",
+  "receiver_posts_per_case": 1,
+  "receiver_gets_per_case": 2,
+  "stored_effects_per_case": 1,
+  "worker_empty_polls_per_case": 9,
+  "protocol_pushed_before_execution": true,
+  "scope": "Authenticated requester and independent reviewer/in-process API and worker;real loopback HTTPS/private CA/process-local localhost:443 resolver mapping to owned ephemeral port. Receiver commits POST then closes socket without response. Only first GET response is changed,not stored rows. Later GET returns original receipt. Not browser,OS-worker restart,external/customer,real IdP,model,load,universal exactly-once or production acceptance.",
+  "invariants": [
+    "Original fingerprint/approval policy and independent reviewer",
+    "One stored receiver result/call,byte-identical before and after all lookups",
+    "One claim,no repeated purchase,original audit IDs retained",
+    "200 unmatched remains unknown and writes execution.reconciled status outcome_unknown",
+    "503 unavailable or wrong scope remains unknown,transaction leaves action audit unchanged",
+    "Later valid scoped receipt verifies;repeated verified reconcile409 with no receiver lookup"
+  ],
+  "bounds": {
+    "pytest_seconds": 180,
+    "server_join_seconds": 5
+  },
+  "state": "New exact host fixture directory only;generated synthetic CA/key/token/databases. No primary state/schema/settings/services/credentials changed. No external network destination or paid service.",
+  "cleanup": "Fixture closes owned loopback listener and joins its thread;remove only resolved exact task fixture directory after collecting filtered evidence. Never broad process/port cleanup.",
+  "gates": "Both images HOLD/findings OPEN;independent bilingual review PENDING by user decision;human accessibility,native remediation,representative operations and authorized customer/cloud/production acceptance remain pending."
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-11",
+  "assessed_application_source": "b676f65654c2c2e881230622f9043b797e005767",
+  "canonical_markdown_sha256": {
+    "README.md": "2ad3d3c984af0b3dc84885c6bdce9fdec8ed08f6d6fc389f0f3b0c759c36493f",
+    "CURSOR_QUICKSTART.md": "378e202a725811390d0bc6ac86d62523aa38ee5c83ead32290a099b182926090",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "540ca256fe5bc1b997a9b94828cb4e521f95f82404e4796fb5f095ab88fd2742",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "6464b77c41879a15a16301fb5db87614a8181d19d654a4180a136ef829fd49f6"
+  },
+  "retained_capture_receipt_sha256": "991bc7a1a15fc81075b4c462b6f21962c038edaed99f86ecf3a33a25fff63a21",
+  "retained_capture_files_hashed": 27,
+  "selected_screenshots_visually_inspected": [
+    "independent-review.png",
+    "verified-action-timeout_after_commit.png"
+  ],
+  "markdown_links_checked": 78,
+  "link_check_scope": "Local file existence and URL syntax, not HTTP reachability or rendered anchor verification.",
+  "referenced_test_files_exist_at_assessed_source": 9,
+  "source_setup_script_sha256": "da312f6c74ef023bd18cbd961c22aea9d52d4a4e83c98eddbf4bbe778e871d5b",
+  "npm_commands_match_package_scripts": true,
+  "runtime_subtrees_unchanged": 5,
+  "new_application_model_image_or_setup_runs": 0,
+  "qualified_bilingual_review": "pending_per_user_instruction",
+  "scope": "Documentation correction and retained-image inspection only. Images are reused with their original source/receipt; dependencies not freshly installed. Both image paths and external/production acceptance remain HOLD/pending."
+}

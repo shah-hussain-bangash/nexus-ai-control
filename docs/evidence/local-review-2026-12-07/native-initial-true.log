@@ -1,0 +1,25 @@
+Starting NEXUS at: http://127.0.0.1:51235
+API and execution worker share this terminal. Press Ctrl+C to stop both.
+INFO:     Started server process [48152]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51237 - "GET /health/ready HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"7c5253c26f2f40d5881c86a1f1cd8ea4","method":"GET","route":"/health/ready","status":200,"duration_ms":2.742}
+INFO:     127.0.0.1:51237 - "GET /v1/runtime HTTP/1.1" 401 Unauthorized
+{"event":"http.request","request_id":"d4ebce5b52e04942b805dda9721ec861","method":"GET","route":"/v1/runtime","status":401,"duration_ms":3.032}
+INFO:     127.0.0.1:51237 - "POST /auth/local/login HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"f2ac338e5dd14c1c9424f46876ad6e29","method":"POST","route":"/auth/local/login","status":200,"duration_ms":46.346}
+INFO:     127.0.0.1:51237 - "POST /v1/console/actions HTTP/1.1" 202 Accepted
+{"event":"http.request","request_id":"e079404bfe234372bc80446891dfc678","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":21.138}
+INFO:     127.0.0.1:51237 - "GET /v1/actions/023dc422-9588-45fe-88d1-0f200eab1e5f HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"0d6e55496ca34f9d9cf9545332b95e12","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":6.621}
+INFO:     127.0.0.1:51237 - "GET /v1/actions/023dc422-9588-45fe-88d1-0f200eab1e5f HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"e0b9dc062c2d487f8cee5f09b47cc3e6","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":5.231}
+NEXUS execution worker started. Waiting for authorized queued actions; keep this terminal open.
+INFO:     127.0.0.1:51237 - "GET /v1/actions/023dc422-9588-45fe-88d1-0f200eab1e5f HTTP/1.1" 200 OK
+{"event":"http.request","request_id":"c95b9902ec8546a4972b97ef0e78d1ca","method":"GET","route":"/v1/actions/{id}","status":200,"duration_ms":4.201}
+NEXUS execution worker stopped.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48152]

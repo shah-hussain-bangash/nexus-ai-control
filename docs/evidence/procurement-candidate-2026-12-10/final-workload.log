@@ -1,0 +1,41 @@
+C:\Users\Gaming PC i9 3080\Documents\Codex\2026-11-18\gi\work\nexus-flagship-evidence-20261207\browser-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{"event":"http.request","request_id":"76b9781d808c46aebd8ab0c649cda133","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":30.262}
+{"event":"http.request","request_id":"27597dac72a34dc591f70b05cf7c982a","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":24.6}
+{"event":"http.request","request_id":"bb4598a172ec4816bcbf6350a8dd159e","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":27.817}
+{"event":"http.request","request_id":"e84fda4dc6194a5887f46d8ebc208a5c","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":124.266}
+{"event":"http.request","request_id":"a2e5926708ee41dfb26677c902905364","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":25.286}
+{"event":"http.request","request_id":"829af1c7cdf84177b39c0927eb779718","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":78.877}
+{"event":"http.request","request_id":"0aa49fe095dc4306bff5fd020a845060","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":36.994}
+{"event":"http.request","request_id":"4acb9f04c9fc47f89bb6eb6aa6d8a7f5","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":28.672}
+{"event":"http.request","request_id":"c7ba7f40f16941f6aacd7d676017817e","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":20.987}
+{"event":"http.request","request_id":"99dda2c78e874b258be2ecad8e8ab841","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":23.929}
+{"event":"http.request","request_id":"40ea750c88e84889a641bf2db1760d69","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":18.452}
+{"event":"http.request","request_id":"9598631ad19544aa83a7ded0188ab204","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":16.359}
+{"event":"http.request","request_id":"8a73f69931994e18ba0b4cc2d3ee4f03","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":162.124}
+{"event":"http.request","request_id":"49601e11038c437cbf4253cd6b7c6fd1","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":17.816}
+{"event":"http.request","request_id":"c6910ba2fb394b98b97d0113067431d4","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":62.525}
+{"event":"http.request","request_id":"3bfcb001f03f4bc2b2bcdadc10e7022e","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":39.172}
+{"event":"http.request","request_id":"03492a88a6f04bca96e18bfdee780d7d","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":41.014}
+{"event":"http.request","request_id":"8c59de896ef349f3a908d66a4696f82f","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":40.545}
+{"event":"http.request","request_id":"6331053b69bb4c57b416e9641dd55321","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":31.056}
+{"event":"http.request","request_id":"9f64dc1a304b4e129d6ef0d7e66bc365","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":71.394}
+{"event":"http.request","request_id":"f8f7203d9f61465fb73147212f10f716","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":39.934}
+{"event":"http.request","request_id":"60911475c2274b6f9bdf8edc8e0fa0a0","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":20.669}
+{"event":"http.request","request_id":"8705badd309441f899a4d03adf97906b","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":67.289}
+{"event":"http.request","request_id":"102283d5d0fe4cbeae00e6e421063469","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":20.888}
+{"event":"http.request","request_id":"d12b4029361d433f966cb71bf28ff943","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":60.769}
+{"event":"http.request","request_id":"deb973983ade4faf927111acd7152636","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":21.348}
+{"event":"http.request","request_id":"7a006d719f0d4f5f9cd72db4e6a7db58","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":69.635}
+{"event":"http.request","request_id":"d93ab27eea7d4856aa6a865d8f3dea25","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":35.656}
+{"event":"http.request","request_id":"225f36c0c2e5476faafe9dbdcc7bf3b5","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":25.772}
+{"event":"http.request","request_id":"8e7d4cd9d236481abf72540324cd2773","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":770.847}
+{"event":"http.request","request_id":"33eed7e39a554fa6b51fbc67ef945a6c","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":92.615}
+{"event":"http.request","request_id":"f2880b3acce744b29b6f22c3d9a8870c","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":873.841}
+{"event":"http.request","request_id":"3b88e098a6d941048a98a956e3ca4c4f","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":20.041}
+{"event":"http.request","request_id":"87ff21fc44874b5bb5af7e14c2632748","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":24.504}
+{"event":"http.request","request_id":"aa9e294a91a340daa5aef163f36c52bd","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":23.951}
+{"event":"http.request","request_id":"29bc464a315448419aa6e8edf9b43415","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":13.039}
+{"event":"http.request","request_id":"c78685565de64d78bdc9bdb1c217773e","method":"POST","route":"/v1/actions/{id}/reconcile","status":200,"duration_ms":30.215}
+{"event":"http.request","request_id":"ab80b5c0266e4396a3f21e11110d02e2","method":"POST","route":"/v1/console/actions","status":202,"duration_ms":30.603}
+{"passed": true, "cleanup_passed": true, "actions": 32, "workers": 4, "measurement": {"elapsed_seconds": 3.088, "dispatch_seconds": 2.029, "throughput_actions_per_second": 10.361, "dispatch_actions_per_second": 15.768, "submission_ms": {"p50": 42.12, "p95": 800.302, "p99": 905.095}, "end_to_end_ms": {"p50": 1634.454, "p95": 2252.36, "p99": 2255.851}, "queue_wait_ms": {"p50": 1489.294, "p95": 1958.187, "p99": 1974.863}, "max_sampled_queue_age_seconds": 1.96, "process_cpu_seconds": 1.141, "process_cpu_percent_one_core": 36.93, "sampled_peak_process_rss_bytes": 111288320, "sample_count": 49, "action_errors": 0, "action_error_rate": 0, "sampling_errors": [], "worker_claim_counts": [9, 9, 5, 9]}}

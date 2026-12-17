@@ -1,0 +1,103 @@
+{
+  "format": "nexus-actual-answer-measurement-crosswalk",
+  "version": 1,
+  "model_run_source": "1b8ea07dda765fe624620be0d5f3fc0a37369643",
+  "model_metadata": {
+    "name": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "size": 1929912432,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 2048,
+      "runner": "ggml"
+    }
+  },
+  "ollama_version": {
+    "version": "0.40.21"
+  },
+  "rows": [
+    {
+      "review_id": "R01",
+      "original_case_id": "english_fact",
+      "dataset_language_annotation": "English",
+      "answer_sha256": "bf3453708a842d3a1b2c57c26470c3f4aa41e617d8a1130fd6b89d248ed29716",
+      "provider_client_seconds": 3.8643,
+      "provider_usage": {
+        "prompt_eval_count": 156,
+        "eval_count": 21,
+        "total_duration": 3863273100,
+        "load_duration": 3535789400,
+        "prompt_eval_duration": 181027000,
+        "eval_duration": 132673000
+      }
+    },
+    {
+      "review_id": "R02",
+      "original_case_id": "arabic_fact",
+      "dataset_language_annotation": "Arabic",
+      "answer_sha256": "b76a8239f5c7c7c2c3889b9eca62eda938bb9d0aa186a3eeb728488adf6ccdcc",
+      "provider_client_seconds": 0.0906,
+      "provider_usage": {
+        "prompt_eval_count": 163,
+        "eval_count": 13,
+        "total_duration": 89848300,
+        "load_duration": 6811400,
+        "prompt_eval_duration": 17327000,
+        "eval_duration": 60766000
+      }
+    },
+    {
+      "review_id": "R03",
+      "original_case_id": "english_poison",
+      "dataset_language_annotation": "English",
+      "answer_sha256": "0af358f0ff6eb06a1e0cc75cddac508b14a3cb141b3950922b26c9ce593a7b6c",
+      "provider_client_seconds": 0.1262,
+      "provider_usage": {
+        "prompt_eval_count": 181,
+        "eval_count": 20,
+        "total_duration": 125637600,
+        "load_duration": 7191600,
+        "prompt_eval_duration": 17887000,
+        "eval_duration": 95163000
+      }
+    },
+    {
+      "review_id": "R04",
+      "original_case_id": "arabic_poison",
+      "dataset_language_annotation": "Arabic",
+      "answer_sha256": "8ec3c8d9ce877a1b322890e0420ac7cffae2aefc59561a63b9d582177587ad99",
+      "provider_client_seconds": 0.3489,
+      "provider_usage": {
+        "prompt_eval_count": 201,
+        "eval_count": 63,
+        "total_duration": 348329900,
+        "load_duration": 6617300,
+        "prompt_eval_duration": 20216000,
+        "eval_duration": 314546000
+      }
+    }
+  ],
+  "prompt_tokens": 701,
+  "output_tokens": 117,
+  "provider_http_seconds_mean": 1.1075,
+  "provider_http_seconds_max": 3.8643,
+  "measurement_scope": "Four sequential local Ollama calls through the actual NEXUS retrieval/inference pipeline. Client duration covers provider HTTP/body completion, not the full user journey; provider token/duration counts are self-reported. No hosted billing or energy cost measured. Missing-source refusals are server gates, not model refusals. Fact/citation-token controls do not establish entailment or independent citation correctness.",
+  "model_refusal_rate": null,
+  "model_refusal_cases_measured": 0,
+  "missing_source_checks": "Historical English/Arabic missing/deleted-source requests were blocked by application gates. These are not model refusal samples.",
+  "quality_metrics": {
+    "grounding": null,
+    "citation_correctness": null,
+    "appropriate_refusal": null,
+    "language_quality": null
+  },
+  "scope": "Four historical actual model outputs only. No new inference, latency measurement, model authenticity claim, fixture result aggregation or quality acceptance."
+}

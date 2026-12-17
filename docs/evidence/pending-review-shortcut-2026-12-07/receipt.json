@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "application_commit": "5bf016fbad31b540e5c55a008e70df736d2744a5",
+  "application_tree": "783400b9e1a9510f9cc13e555abe8a39ce6361cb",
+  "parent": "cc99cb83ac6dbee2663679f02539051524b0df2a",
+  "source_scope": "Final frontend/build/browser checks preceded commit with parent as HEAD and the listed source/test edits. Raw checkout and normalized committed Git hashes bind final tested bytes; the new commit was not checked out for those runs.",
+  "source_files": {
+    "backend/browser_tests/test_approval_history.py": {
+      "checkout_sha256": "8a1c55bb85cb1b9e793a53e1c6b2c406ef994216f57d1ba454236c7315fbb37a",
+      "git_sha256": "37644ecc3b876c3322b2d37d9ea9c4677feafae0e44b4aa8f1ed4e04ef50f0a3",
+      "normalized_equal": true
+    },
+    "frontend/src/ActionHistory.tsx": {
+      "checkout_sha256": "b1cecd4722a95f98842affb90e711b8d4ffac3bdda69280d0bb3c69ac63363ee",
+      "git_sha256": "895ee0c341b78620ea62345e9233f46f2d44b0b232bf331d9b1966e90853dbcb",
+      "normalized_equal": true
+    },
+    "frontend/src/FlagshipHub.tsx": {
+      "checkout_sha256": "67baec7cb508fcbf93144ab3ad9d719de25e744c5689b58425c428e7439fe921",
+      "git_sha256": "edc1088862d3b558c299bd4b8c64b48ae156b87f89ce1c9d804db61ca9bb33cc",
+      "normalized_equal": true
+    },
+    "frontend/src/consoleRoute.ts": {
+      "checkout_sha256": "aabef6bcadf01ca1db6ac9a190ff161e2f4410b77f5ad0489ed3939043380b13",
+      "git_sha256": "21144ec7cfa74cf753d2fcfa2dcd9d1d8339e435b0fd4fac034dca857ea549cd",
+      "normalized_equal": true
+    },
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "e49411d9ca95ec267078e3ac4bc9fc7125a7061178638c8efc070a4e3a0ba167",
+      "git_sha256": "0cab2e914cfab3833180113d72f2873c26458aee3bb1590a3387258b7f6ea82c",
+      "normalized_equal": true
+    },
+    "frontend/tests/consoleRoute.test.ts": {
+      "checkout_sha256": "ebef87e620bfe8e76894c35a7ce659ca332e7016c3e3c8d3fa314765e54c82a9",
+      "git_sha256": "385813fd8635f90ead56b6f2749a5dab5426476a2082ade8becf0fc714c0b497",
+      "normalized_equal": true
+    }
+  },
+  "frontend": {
+    "passed": 213,
+    "failures": 0,
+    "skipped": 0,
+    "build": "passed"
+  },
+  "browser": {
+    "counts": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "c8cbf0caa98b57ee585c2620e643aa3dbe112702e1eba72d014eeb0ec74b5ce6"
+  },
+  "logs": {
+    "pending-shortcut-frontend-final.log": "04fad8a8f79a144cbbff37f8b54e14889a65170cc25e84ef5597f2992205b188",
+    "pending-shortcut-build-final.log": "53e489c69631e1cd87f187b6e8a553605ea19a00ed6d0bc2582221a6cb9497f9",
+    "pending-shortcut-frontend-01.log": "3261d66c6a0a4c536ed3aef15e833ffc145f61565b24bf8399ae4588d71ca666"
+  },
+  "screenshots": {
+    "pending-review-shortcut.png": "b545b9e4721f5ff40906feb6ddb1998e4055a9e975bfe055d5bbca0bb5684921",
+    "approval-recorded-decision.png": "13bf09150db8df3a2a4d0d109b088c288f17e2bb5ea3af8e4431cb3fc18df95c"
+  },
+  "earlier_run": {
+    "frontend_tests": 211,
+    "passed": 208,
+    "failed": 3,
+    "reason": "An edit stopped on default Windows text decoding before updating callers/tests; the parser alone had gained approvalStatus. Three old shape assertions failed. Completed UTF-8 edits, two new tests, final213 pass. Earlier partial source is not bound to final hashes."
+  },
+  "backend_runtime": "Unchanged from97f2faa; previous244 backend checks and SQLite measurements are historical, not rerun.",
+  "browser_scope": "Existing seven disposable real-API scenarios. Approval-history scenario creates60 actual synthetic proposals, independently approves one with the owned worker stopped, then checks hero/card/bell pending shortcuts, exclusion of approved request, sidebar all-history access, reload/back/forward and repeated bell on the same URL after manually choosing approved. Zero effects in that scenario; no legacy full-list downloads/page errors.",
+  "route_contract": "approvals?status=pending seeds pending review status. Sidebar approvals remains all. Duplicate/unsupported/wrong-page shortcut statuses seed all. Manual filters remain local; explicit repeated same-URL navigation reapplies its initial filter through the existing navigation guard.",
+  "publication": "Local commits/drafts only; no push/PR/merge/deployment or primary workspace/database change.",
+  "remaining": [
+    "PostgreSQL not run: prior Docker configuration/engine denial, no native psql/authorized disposable endpoint",
+    "Exact intended integration-tree hosted CI",
+    "Independent security/native provenance acceptance",
+    "External business sandbox/deployment acceptance"
+  ],
+  "historical_restriction": "Earlier unnamed restricted checks remain pending/unverified; no expanded-access retry or bypass."
+}

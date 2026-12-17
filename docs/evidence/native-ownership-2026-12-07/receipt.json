@@ -1,0 +1,1062 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Dubai",
+  "test_commit": "2ad6ab379258d1dfe55bbf065c110a4c3b19d908",
+  "test_tree": "ab08f6555ad59abf172d0ff2048f005ffaeb552a",
+  "parent": "78f73cab92dc17a25de801c20e3c0a8bfe46a48c",
+  "source_scope": "Initial20 native repetition cases ran on clean78f73ca before edits. Final16-case target and20 guarded native repetition cases ran before commit with these test/helper edits. Current native helper bytes are bound below; earlier14-case development selections preceded the two additional handle-fault unit tests. No commit-checkout run is claimed for the new test commit.",
+  "source_files": {
+    ".github/workflows/ci.yml": {
+      "checkout_sha256": "f807dcabcd33785f9b4066d982a8ce6318aa24bcbf814208687d2d69e22e3d84",
+      "git_sha256": "53db02fb4a32ec39beb6d4742fc5b2ba8ddcfb3bcf0bb08d52235fa089f92051",
+      "normalized_equal": true
+    },
+    "backend/tests/test_windows_local_shutdown.py": {
+      "checkout_sha256": "67aa434523bb66f9ac484a3cecc88a94cae9482f7c0d6f77f037d70b6806aced",
+      "git_sha256": "cb6de3f18f38d6f5dc714f33ff4481d67b152959172b684f1ee4f458302d5c5b",
+      "normalized_equal": true
+    },
+    "backend/tests/test_windows_process_scope.py": {
+      "checkout_sha256": "7bb299f1bff70cda15be6a27e36e26d4b28beee9da57d073abb85d56ab88f781",
+      "git_sha256": "7bb299f1bff70cda15be6a27e36e26d4b28beee9da57d073abb85d56ab88f781",
+      "normalized_equal": true
+    },
+    "backend/tests/windows_process_scope.py": {
+      "checkout_sha256": "53e2e25a16fd346d87fc900adc771851156aa2c8c053c1eaa046304e0a289cbd",
+      "git_sha256": "53e2e25a16fd346d87fc900adc771851156aa2c8c053c1eaa046304e0a289cbd",
+      "normalized_equal": true
+    }
+  },
+  "reports": {
+    "native-identity-guard-01": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 13
+    },
+    "native-identity-final": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 13
+    },
+    "native-identity-acceptance": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 15
+    },
+    "native-repro-1": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-repro-2": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-repro-3": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-repro-4": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-repro-5": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-repro-6": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-repro-7": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-repro-8": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-repro-9": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-repro-10": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-1": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-2": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-3": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-4": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-5": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-6": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-7": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-8": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-9": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native-guard-repeat-10": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    }
+  },
+  "files": {
+    "native-identity-guard-01.xml": "35678b85798caa6e042829a74da2be642396016ec28653ff9002307c20b2f6c0",
+    "native-identity-guard-01.log": "501c2a4767a9f294d2a22fc689169125f11e787976160183d5a6923586da7efe",
+    "native-identity-final.xml": "814a26a125dbda7091591a4dac3d8e49b722ba6eb9662d63a4fa3fc4247cd273",
+    "native-identity-final.log": "501c2a4767a9f294d2a22fc689169125f11e787976160183d5a6923586da7efe",
+    "native-identity-acceptance.xml": "e8a770772844612639687fbdd06c1420927c8c83539a4f988f77885e634b026e",
+    "native-identity-acceptance.log": "12d3cb8e677f9fa2c431f7d20e70f0093b7f477a9cfb562767c38dc8a5cfcdeb",
+    "native-repro-1.xml": "cebf9e32ce1038427cdbe614b44e7191ce53409cbf2f3028b9f30d614ce472c1",
+    "native-repro-1.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-repro-2.xml": "f722bd42cb6012f41d5bde3986cc91eee78afc6f81d80b3b3abf0565ce623fbb",
+    "native-repro-2.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-repro-3.xml": "392da80d9b651c3e909af4a9f3d1660213ec6209bbf2b17465cdc2480768cac3",
+    "native-repro-3.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-repro-4.xml": "fc0b74da6ff9ec8ce16ae9d3aea947c85634f6f35e9c979a1b7db9d140c7121c",
+    "native-repro-4.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-repro-5.xml": "2cf65a17d3600b9a95a317bc1a7e464ce9fe5468a704c647520830d780e498aa",
+    "native-repro-5.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-repro-6.xml": "344c8767e6e88ec4fe532b7fde28c7d8f4385266f5c38b2fb0cd10d77dcc3c75",
+    "native-repro-6.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-repro-7.xml": "3db6f29cc18bf7afa2e59872498f740d533575eda42ce8ff0d64a7d6c2413fe5",
+    "native-repro-7.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-repro-8.xml": "feadbf2a216642ae68de29e803daec1f0e38f029449587122ae89b250a9d3c3e",
+    "native-repro-8.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-repro-9.xml": "4e6b950e30e05080634ddbb58d15e5e30ce3a8da6d4caead35f7eb853854801c",
+    "native-repro-9.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-repro-10.xml": "0821c57f0cd9a4f8e6fe98af5b51d25e263948155a35af2dc2ef90fbbf415cee",
+    "native-repro-10.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-1.xml": "3039a6f1dc2aa426b5f1de08c06d35d635fe4aea1346f5d752ef8af322e6b98d",
+    "native-guard-repeat-1.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-2.xml": "f9aa293844d69755b9803d78895d37d1d35a240d08a911afcb448814a0b02253",
+    "native-guard-repeat-2.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-3.xml": "4248330f32192fd101a49e360f7762a2727643e5adab1fef882c68e3bf0f6a9d",
+    "native-guard-repeat-3.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-4.xml": "7573725868eb48eb2dd5186f9361d83539de7cabb0221ef1b360ff0035ad6b1e",
+    "native-guard-repeat-4.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-5.xml": "3bbfee818684886a1de02758b2847b1e512b382b967dcc00c4b7385af9804ed8",
+    "native-guard-repeat-5.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-6.xml": "14fc1354dfb1ac82027a5eb92efdb2c7ebba929663d561783eb3f0b8d78af0d4",
+    "native-guard-repeat-6.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-7.xml": "8d747b62a4e8f57c6b18a0148d670e5b7c3dc1f5b341c0e0953ce0db73aa61bf",
+    "native-guard-repeat-7.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-8.xml": "4bf4fa33278735fb2fb4634ead98b885c33b770d67bbab5824b07ebde04ba2aa",
+    "native-guard-repeat-8.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-9.xml": "eef4638331760144ecb55a8e67e36b8dd52bbff8ecb955f2a58a76b5bc6287a3",
+    "native-guard-repeat-9.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd",
+    "native-guard-repeat-10.xml": "257973593e4ebbb2bbe6ae52cf15c401e3d58c9d2e7346a96cb1ca6c2e5855a3",
+    "native-guard-repeat-10.log": "afb0b94bf4603ee2d558b9cc8f22655190807a8a85ecfe9709c65f2e5afdbecd"
+  },
+  "native_properties": [
+    {
+      "report": "native-identity-acceptance",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 24564,
+          "image": "python.exe",
+          "created": 134411180616712551
+        },
+        {
+          "pid": 80660,
+          "image": "conhost.exe",
+          "created": 134411180616808020
+        },
+        {
+          "pid": 76232,
+          "image": "python.exe",
+          "created": 134411180617156070
+        },
+        {
+          "pid": 41432,
+          "image": "python.exe",
+          "created": 134411180623813276
+        },
+        {
+          "pid": 72720,
+          "image": "python.exe",
+          "created": 134411180623965486
+        }
+      ]
+    },
+    {
+      "report": "native-identity-acceptance",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-identity-acceptance",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 53112,
+          "image": "python.exe",
+          "created": 134411180660565029
+        },
+        {
+          "pid": 74584,
+          "image": "conhost.exe",
+          "created": 134411180660627118
+        },
+        {
+          "pid": 7872,
+          "image": "python.exe",
+          "created": 134411180660897221
+        },
+        {
+          "pid": 72420,
+          "image": "python.exe",
+          "created": 134411180667193185
+        },
+        {
+          "pid": 68484,
+          "image": "python.exe",
+          "created": 134411180667332102
+        }
+      ]
+    },
+    {
+      "report": "native-identity-acceptance",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-1",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 77172,
+          "image": "python.exe",
+          "created": 134411179741450949
+        },
+        {
+          "pid": 56416,
+          "image": "conhost.exe",
+          "created": 134411179741518254
+        },
+        {
+          "pid": 59956,
+          "image": "python.exe",
+          "created": 134411179741761716
+        },
+        {
+          "pid": 49904,
+          "image": "python.exe",
+          "created": 134411179747839287
+        },
+        {
+          "pid": 43984,
+          "image": "python.exe",
+          "created": 134411179747961869
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-1",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-1",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 82580,
+          "image": "python.exe",
+          "created": 134411179784645827
+        },
+        {
+          "pid": 70144,
+          "image": "conhost.exe",
+          "created": 134411179784714099
+        },
+        {
+          "pid": 58732,
+          "image": "python.exe",
+          "created": 134411179784950916
+        },
+        {
+          "pid": 74188,
+          "image": "python.exe",
+          "created": 134411179791016248
+        },
+        {
+          "pid": 49212,
+          "image": "python.exe",
+          "created": 134411179791123434
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-1",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-2",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 56484,
+          "image": "python.exe",
+          "created": 134411179843541860
+        },
+        {
+          "pid": 72736,
+          "image": "conhost.exe",
+          "created": 134411179843603380
+        },
+        {
+          "pid": 79540,
+          "image": "python.exe",
+          "created": 134411179843853683
+        },
+        {
+          "pid": 75068,
+          "image": "python.exe",
+          "created": 134411179850282439
+        },
+        {
+          "pid": 75932,
+          "image": "python.exe",
+          "created": 134411179850409643
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-2",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-2",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 53272,
+          "image": "python.exe",
+          "created": 134411179887931189
+        },
+        {
+          "pid": 79644,
+          "image": "conhost.exe",
+          "created": 134411179888198880
+        },
+        {
+          "pid": 16956,
+          "image": "python.exe",
+          "created": 134411179888508103
+        },
+        {
+          "pid": 64388,
+          "image": "python.exe",
+          "created": 134411179894929916
+        },
+        {
+          "pid": 63836,
+          "image": "python.exe",
+          "created": 134411179895071971
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-2",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-3",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 55436,
+          "image": "python.exe",
+          "created": 134411179949342881
+        },
+        {
+          "pid": 56828,
+          "image": "conhost.exe",
+          "created": 134411179949404497
+        },
+        {
+          "pid": 65816,
+          "image": "python.exe",
+          "created": 134411179949652793
+        },
+        {
+          "pid": 82224,
+          "image": "python.exe",
+          "created": 134411179956357177
+        },
+        {
+          "pid": 65432,
+          "image": "python.exe",
+          "created": 134411179956536229
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-3",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-3",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 42728,
+          "image": "python.exe",
+          "created": 134411179993896770
+        },
+        {
+          "pid": 63416,
+          "image": "conhost.exe",
+          "created": 134411179993964063
+        },
+        {
+          "pid": 32328,
+          "image": "python.exe",
+          "created": 134411179994207077
+        },
+        {
+          "pid": 54584,
+          "image": "python.exe",
+          "created": 134411180000196607
+        },
+        {
+          "pid": 70584,
+          "image": "python.exe",
+          "created": 134411180000305214
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-3",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-4",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 76712,
+          "image": "python.exe",
+          "created": 134411180054223353
+        },
+        {
+          "pid": 36296,
+          "image": "conhost.exe",
+          "created": 134411180054286175
+        },
+        {
+          "pid": 75680,
+          "image": "python.exe",
+          "created": 134411180054539243
+        },
+        {
+          "pid": 80948,
+          "image": "python.exe",
+          "created": 134411180060806080
+        },
+        {
+          "pid": 64872,
+          "image": "python.exe",
+          "created": 134411180060921532
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-4",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-4",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 33904,
+          "image": "python.exe",
+          "created": 134411180098090504
+        },
+        {
+          "pid": 47828,
+          "image": "conhost.exe",
+          "created": 134411180098166898
+        },
+        {
+          "pid": 46976,
+          "image": "python.exe",
+          "created": 134411180098409308
+        },
+        {
+          "pid": 81328,
+          "image": "python.exe",
+          "created": 134411180104556330
+        },
+        {
+          "pid": 81436,
+          "image": "python.exe",
+          "created": 134411180104672192
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-4",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-5",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 71188,
+          "image": "python.exe",
+          "created": 134411180156581603
+        },
+        {
+          "pid": 75068,
+          "image": "conhost.exe",
+          "created": 134411180156656623
+        },
+        {
+          "pid": 68108,
+          "image": "python.exe",
+          "created": 134411180156952983
+        },
+        {
+          "pid": 34852,
+          "image": "python.exe",
+          "created": 134411180163846550
+        },
+        {
+          "pid": 75912,
+          "image": "python.exe",
+          "created": 134411180163967373
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-5",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-5",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 68184,
+          "image": "python.exe",
+          "created": 134411180203322971
+        },
+        {
+          "pid": 78336,
+          "image": "conhost.exe",
+          "created": 134411180203385827
+        },
+        {
+          "pid": 80304,
+          "image": "python.exe",
+          "created": 134411180203623353
+        },
+        {
+          "pid": 76216,
+          "image": "python.exe",
+          "created": 134411180210157759
+        },
+        {
+          "pid": 64640,
+          "image": "python.exe",
+          "created": 134411180210269845
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-5",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-6",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 77460,
+          "image": "python.exe",
+          "created": 134411180265361147
+        },
+        {
+          "pid": 81944,
+          "image": "conhost.exe",
+          "created": 134411180265425844
+        },
+        {
+          "pid": 8660,
+          "image": "python.exe",
+          "created": 134411180265670910
+        },
+        {
+          "pid": 73164,
+          "image": "python.exe",
+          "created": 134411180272058166
+        },
+        {
+          "pid": 69480,
+          "image": "python.exe",
+          "created": 134411180272193179
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-6",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-6",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 78448,
+          "image": "python.exe",
+          "created": 134411180311462709
+        },
+        {
+          "pid": 13380,
+          "image": "conhost.exe",
+          "created": 134411180311532188
+        },
+        {
+          "pid": 44588,
+          "image": "python.exe",
+          "created": 134411180311763496
+        },
+        {
+          "pid": 55388,
+          "image": "python.exe",
+          "created": 134411180317856394
+        },
+        {
+          "pid": 82532,
+          "image": "python.exe",
+          "created": 134411180317967331
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-6",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-7",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 67260,
+          "image": "python.exe",
+          "created": 134411180370044471
+        },
+        {
+          "pid": 56760,
+          "image": "conhost.exe",
+          "created": 134411180370114614
+        },
+        {
+          "pid": 69676,
+          "image": "python.exe",
+          "created": 134411180370365104
+        },
+        {
+          "pid": 10304,
+          "image": "python.exe",
+          "created": 134411180376718902
+        },
+        {
+          "pid": 31824,
+          "image": "python.exe",
+          "created": 134411180376826296
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-7",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-7",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 68164,
+          "image": "python.exe",
+          "created": 134411180416587931
+        },
+        {
+          "pid": 49756,
+          "image": "conhost.exe",
+          "created": 134411180416657337
+        },
+        {
+          "pid": 26736,
+          "image": "python.exe",
+          "created": 134411180416900301
+        },
+        {
+          "pid": 72856,
+          "image": "python.exe",
+          "created": 134411180423490104
+        },
+        {
+          "pid": 72496,
+          "image": "python.exe",
+          "created": 134411180423604666
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-7",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-8",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 24384,
+          "image": "python.exe",
+          "created": 134411180478452761
+        },
+        {
+          "pid": 58788,
+          "image": "conhost.exe",
+          "created": 134411180478535791
+        },
+        {
+          "pid": 78056,
+          "image": "python.exe",
+          "created": 134411180478763623
+        },
+        {
+          "pid": 54800,
+          "image": "python.exe",
+          "created": 134411180485067517
+        },
+        {
+          "pid": 72848,
+          "image": "python.exe",
+          "created": 134411180485179925
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-8",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-8",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 46156,
+          "image": "python.exe",
+          "created": 134411180522236771
+        },
+        {
+          "pid": 50236,
+          "image": "conhost.exe",
+          "created": 134411180522307481
+        },
+        {
+          "pid": 68036,
+          "image": "python.exe",
+          "created": 134411180522543192
+        },
+        {
+          "pid": 76024,
+          "image": "python.exe",
+          "created": 134411180529028351
+        },
+        {
+          "pid": 55472,
+          "image": "python.exe",
+          "created": 134411180529149151
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-8",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-9",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 49640,
+          "image": "python.exe",
+          "created": 134411180581280201
+        },
+        {
+          "pid": 23708,
+          "image": "conhost.exe",
+          "created": 134411180581348697
+        },
+        {
+          "pid": 70096,
+          "image": "python.exe",
+          "created": 134411180581587959
+        },
+        {
+          "pid": 64240,
+          "image": "python.exe",
+          "created": 134411180587745404
+        },
+        {
+          "pid": 65364,
+          "image": "python.exe",
+          "created": 134411180587850518
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-9",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-9",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 71972,
+          "image": "python.exe",
+          "created": 134411180625232655
+        },
+        {
+          "pid": 61032,
+          "image": "conhost.exe",
+          "created": 134411180625348000
+        },
+        {
+          "pid": 13996,
+          "image": "python.exe",
+          "created": 134411180625711258
+        },
+        {
+          "pid": 4556,
+          "image": "python.exe",
+          "created": 134411180632054093
+        },
+        {
+          "pid": 60480,
+          "image": "python.exe",
+          "created": 134411180632152269
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-9",
+      "name": "windows_console.survivors.True",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-10",
+      "name": "windows_console.owned.False",
+      "value": [
+        {
+          "pid": 68908,
+          "image": "python.exe",
+          "created": 134411180683836364
+        },
+        {
+          "pid": 73004,
+          "image": "conhost.exe",
+          "created": 134411180683897692
+        },
+        {
+          "pid": 72088,
+          "image": "python.exe",
+          "created": 134411180684124675
+        },
+        {
+          "pid": 80608,
+          "image": "python.exe",
+          "created": 134411180690121546
+        },
+        {
+          "pid": 71296,
+          "image": "python.exe",
+          "created": 134411180690241207
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-10",
+      "name": "windows_console.survivors.False",
+      "value": []
+    },
+    {
+      "report": "native-guard-repeat-10",
+      "name": "windows_console.owned.True",
+      "value": [
+        {
+          "pid": 65624,
+          "image": "python.exe",
+          "created": 134411180726597173
+        },
+        {
+          "pid": 81716,
+          "image": "conhost.exe",
+          "created": 134411180726661694
+        },
+        {
+          "pid": 80112,
+          "image": "python.exe",
+          "created": 134411180726893782
+        },
+        {
+          "pid": 70756,
+          "image": "python.exe",
+          "created": 134411180732904415
+        },
+        {
+          "pid": 80956,
+          "image": "python.exe",
+          "created": 134411180733015621
+        }
+      ]
+    },
+    {
+      "report": "native-guard-repeat-10",
+      "name": "windows_console.survivors.True",
+      "value": []
+    }
+  ],
+  "summary": {
+    "baseline_native_passed": 20,
+    "guarded_native_repetition_passed": 20,
+    "final_target_passed": 15,
+    "final_target_skipped": 1,
+    "skip_reason": "POSIX shutdown assertion unavailable on Windows",
+    "runtime_changed": false,
+    "hosted_ci_started": false
+  },
+  "change": "Test ownership requires PID ancestry and child creation time >= verified parent creation time. Cleanup handles revalidate creation identity after opening. Missing identities are not adopted/traversed; identity errors close acquired handles. Only verified held PIDs authorize the new-console signal. Same original survivor assertion and five-second wait; native process images/times are recorded. Windows CI command includes pure ownership tests.",
+  "conclusion": "Original full-run Windows survivor failure did not reproduce. PID-only ancestry is a demonstrated ownership weakness, not a confirmed explanation for that failure. Native shutdown acceptance remains open; no production launcher/worker fix or full passing regression is claimed.",
+  "prior_full_suite": {
+    "source": "05553abbcf11994e62364fb16ffdb2497534e5d5",
+    "passed": 2699,
+    "skipped": 31,
+    "failed": 1,
+    "scope": "Historical and unchanged; not rerun here."
+  },
+  "open_gates": [
+    "Original intermittent native shutdown failure",
+    "Exact-tree hosted CI/platform lanes",
+    "PostgreSQL under prior Docker access denial/no authorized service",
+    "Independent security/native provenance",
+    "External business sandbox/deployment acceptance"
+  ],
+  "publication": "Local commits/drafts only; no push/PR/merge/deployment, primary workspace/database/credential changes or cloud writes. Testing companion stays archived.",
+  "historical_restriction": "Earlier unnamed restricted checks remain pending/unverified. No expanded access or bypass."
+}

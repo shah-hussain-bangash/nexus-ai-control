@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Dubai",
+  "review_base": "624c4108751a5996d9b862e213bf625ebe1294a1",
+  "snapshot_commit": "0cfb4a52fe6f22b6094a9f48ae72748d9327d508",
+  "snapshot_tree": "25aab8b234ebd162062b0e3fec7731a63b32bbb9",
+  "source_paths_checked": 633,
+  "files": {
+    "historical-evidence-audit.json": "62b4ddf57f59ed1da02b062affd4e2bcd8d0aaad1e6ca6c7f4756a808a477a10",
+    "source-manifest.json": "8152e94043d95ebf3a1264ca21b03b6c066241fc2e2183a08700f8be92a78e83"
+  },
+  "latest_ui_source": "b6b4663f12249a5c94ae77315d6173a55057b92e",
+  "frontend": {
+    "passed": 219,
+    "failed": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser_reports": {
+    "configuration-status-browser": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "configuration-status-captures": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "unique_browser_scenarios": 12,
+  "ui_scope": "Current frontend and browser test paths are identical to latest UI source b6b4663. That milestone ran final UI through219 frontend checks/build and12 browser cases, then focused1 capture-only test update. No application tests rerun for this packaging task.",
+  "historical_full_backend_source": "9cecca64a4619d7e176dcd23df4d63d9ac533e90",
+  "historical_full_backend": {
+    "tests": 2746,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 31,
+    "passed": 2715,
+    "seconds": 1152.868
+  },
+  "backend_scope_unchanged": [
+    "backend/nexus",
+    "backend/tests",
+    "backend/requirements*.txt",
+    ".github/workflows"
+  ],
+  "backend_scope": "Backend runtime, backend/tests, requirements and workflows are unchanged since9cecca6. Earlier full2715 passes/31 skips remains a historical run, not an exact-current-tree full pass; browser modules and frontend changed afterward.",
+  "historical_evidence_audit": {
+    "receipts_inspected": 18,
+    "historical_source_hash_checks": 78,
+    "artifact_hash_checks": 258,
+    "all_declared_checks_match": true,
+    "receipts_without_supported_hash_fields": [
+      "docs/evidence/focused-2026-12-04/receipt.json"
+    ],
+    "scope": "Original source hashes use their original commits. Saved evidence is compared byte-for-byte with current Git blobs and working files. Unrecognized receipt schemas are listed, not silently accepted."
+  },
+  "remaining": [
+    "Recorded review base is not freshly fetched main; stacked ancestry and intended integration tree need reviewer reconciliation",
+    "Hosted CI/platforms and future integration-tree full regression",
+    "Original intermittent native failure cause unconfirmed; representative native/provenance acceptance",
+    "PostgreSQL after prior engine access denial/no approved disposable endpoint",
+    "Independent security review and existing image/native findings",
+    "Approved external Business v1 sandbox and live identity/provider acceptance",
+    "Representative load and authorized deployment/isolated recovery acceptance",
+    "Earlier unnamed restricted checks pending/unverified; no bypass or inferred clearance"
+  ],
+  "publication": "Local review package only; no push/PR/merge/deployment/cloud write, primary workspace/schema/credential changes or broader access. Testing stays archived."
+}

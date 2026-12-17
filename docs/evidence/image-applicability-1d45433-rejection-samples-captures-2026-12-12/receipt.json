@@ -1,0 +1,40 @@
+{
+  "application_source": "1d4543386d4da6818c2dd55799a99fab01c95cd4",
+  "source_tree": "1f02bac1a0eac443b64001c49292604125cc77cc",
+  "production_assets_sha256": {
+    "index.html": "c4513e2e402935703b5235e380d7efaf37bba04378ed36f5287840ce8c738200",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-CXJuEDSf.js": "0977a630038904bbdb9a3a729460720f485cd029766f7094306de39f5efda831",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/EnvironmentSetupPanel-D_ZuacLd.js": "1be7f1473a1b8c7efb367457c0e8f5a18bca41ac47b96d4b33db370b971de564",
+    "assets/index-B3I5fNua.css": "c84c077fca29e3cf3796878039977f43ed108bc7d5888e154a2a2cf88b8afddc",
+    "assets/index-CWYlvv8X.js": "09c4f27984e50776de96d60995c02d676cc6f42747cb2e281abc4eda18ba0782",
+    "assets/IntakeQueue-B3inHSyn.js": "739780c309de00971e28e82fdb0b7f24a2d81168e0e56e075b1e0069a630aca3",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-CthBMqLR.js": "aee6163deb625f464e437f8a867ac36d81b8f2af651d52a8b20e000d12e4ade7",
+    "assets/RetrievalQuality-CPGhbDkh.js": "b3543d59a0acf6b773247c21412ae969ccc7769a721bd5a53346ba570a46f0db",
+    "assets/RuntimeOperations-DkzH0Tfw.js": "b133597fcace3bf6f1e2ba7c9fa5a1c707db291a0c63d9d76150575646524c84"
+  },
+  "local_browser": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 2
+  },
+  "screenshots": 9,
+  "files_sha256": {
+    "reject_purchase-1440-dark-business-review.png": "7451afaa1c6f77fee647c1e41de9e02952e6e36f82db67b5e8d68f44c7edfc33",
+    "reject_purchase-1440-dark-create.png": "1a44bb08e69aa0e5314f6d6421eefe2b8636bfc2601bfad3d88625c271d3fa5f",
+    "reject_purchase-1440-dark-final.png": "e668fe8fc44ba77bac45a9d8fb436c5c590d846df521ade2f30447076631e983",
+    "reject_purchase-1440-dark-workflow-review.png": "a7ba8216e85ba1e18f9138c52349a3ec77346a5d951ea3c107d5ccd3437ebb05",
+    "reject_purchase-1440-dark-workflow-wait.png": "21d6ef8714cc37e3970ab590bfe53f6408d95f935c8b176fa2d2b78702170872",
+    "reject_workflow-390-light-create.png": "95446a9ac83e35335f05197f77d68982d10b74814f9cfcc217fcdbe6027359bd",
+    "reject_workflow-390-light-final.png": "e844ce4f4f3d005f696e306a29b0b709d07cd703f12f001e1a9b49a13f2cc1cf",
+    "reject_workflow-390-light-workflow-review.png": "9eaccbbed9d7847bd2da4962b3c0038a372d7aa1c0a8e7190af0ba0220411db2",
+    "reject_workflow-390-light-workflow-wait.png": "2a3400021c33d00666891b29f55155015d622f7acb8bb2cc5b076f3a04e8cd3d"
+  },
+  "scope": "Two representative current-source default UI rejection samples; six deselected combinations are not skips; full eight are separately hosted, separate reviewer, natural OS worker and read-only SQL/stored mock effects/audit. Not customer/external/production acceptance. Six deselected rejection combinations are not skips; full8 separately hosted."
+}

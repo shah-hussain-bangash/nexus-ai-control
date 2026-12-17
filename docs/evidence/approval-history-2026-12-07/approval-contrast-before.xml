@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.708" timestamp="2026-12-07T13:05:03.339603+04:00" hostname="DESKTOP-48AI2L6"><testcase classname="browser_tests.test_approval_history" name="test_paged_approval_search_keeps_independent_review_and_no_full_list_download" time="4.082"><failure message="AssertionError: Purchase amount contrast is 1.731; review amounts must be readable.&#10;assert 1.7310789198245855 &gt;= 4.5">browser_tests\test_approval_history.py:68: in test_paged_approval_search_keeps_independent_review_and_no_full_list_download
+    assert amount_contrast &gt;= 4.5, f'Purchase amount contrast is {amount_contrast:.3f}; review amounts must be readable.'
+E   AssertionError: Purchase amount contrast is 1.731; review amounts must be readable.
+E   assert 1.7310789198245855 &gt;= 4.5</failure></testcase></testsuite></testsuites>

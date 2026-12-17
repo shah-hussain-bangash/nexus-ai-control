@@ -1,0 +1,48 @@
+{
+  "application_source": "7309990cb39bea01586ea3fa5651871504814d56",
+  "source_tree": "fadf8fcc7ac5d3411619328f1faee2bf5fbbb0b9",
+  "documentation_parent": "5272b2fcc1bbe615b7418125cdb6d9bb4c36424e",
+  "recipe_sha256_lf": "bed9f3b3631fe2c29ad525490399f3a1f80a35ae6311dc6bd2c3fb1c75ccb90e",
+  "syntax_check": {
+    "method": "PowerShell Language.Parser.ParseFile",
+    "syntax_errors": 0,
+    "recipe_executed_by_parser": false
+  },
+  "guard_check": {
+    "source": "7309990cb39bea01586ea3fa5651871504814d56",
+    "check": "existing-destination guard only",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "stopped_before_clone": true,
+    "marker_unchanged": true,
+    "raw_output_sha256": "56a45545a099c06f794d7891a3db12e18e84f0259a7e03a37049d3deb18ffbfa",
+    "public_output_sha256": "81116b1236d7bf3946ad2b5ba14bf690b5c786a529677cc9c189f295ddf1379b",
+    "packages_installed": 0,
+    "application_launches": 0,
+    "new_demo_state_created": false,
+    "owned_guard_fixture_removed": true,
+    "scope": "Recipe parsed separately; only existing-destination failure branch executed. No network clone,child setup,install,launcher or browser journey run."
+  },
+  "selected_existing_image_sha256": {
+    "docs/evidence/forced-surface-7309990-captures-2026-12-17/keyboard-route-1440-light-business-review.png": "c24617cebad724d5b2bf011253b8a99a3721de7666710f7f5bb3fbbb9b71d606",
+    "docs/evidence/forced-surface-7309990-captures-2026-12-17/keyboard-operator-1440-light-unknown.png": "f411e6c486f2ea8520608b46e1aa817749ff039b9337e118357c7390f2dda7a5",
+    "docs/evidence/forced-surface-7309990-captures-2026-12-17/keyboard-operator-1440-light-recovered.png": "c0dbfbdb2503aac58f0ff9dd3061003338a55232bd164b70a327e4607705436d"
+  },
+  "images_existing_unedited": true,
+  "images_reinspected_in_this_documentation_review": 3,
+  "new_screenshots": 0,
+  "new_full_setup_or_browser_runs": 0,
+  "markdown_sha256_lf": {
+    "README.md": "6102d5490ba9f562a071d79d9dcf0b805f6685d5fa4c6b936cc3c8fbf3c209cc",
+    "docs/README.md": "2c919a1da5cdf587c9bbdb9be8116935c3bc3369af1faf70e53532d49a4aa03e",
+    "docs/PORTFOLIO_DEMO.md": "683603a8c70cadf7a80adf2bba13396f7d39a12a68c9cc4194314b110d1923e4",
+    "docs/LOCAL_PILOT_ACCEPTANCE.md": "e01fd890c0eb86cd9b2371a1a1acee9de2a26ac2a86aa41e747798967785ab88",
+    "docs/PROCUREMENT_REVIEW_7309990_2026_12_17.md": "07c1eecef26582807701961a0b24d3621969e2c752a7bb47ef3b1c901c2115aa"
+  },
+  "scope": "Documentation/source/link/hash checks and one intended existing-destination guard refusal only;not a fresh complete rehearsal,network clone,install,live UI,user/AT/accessibility or production acceptance.",
+  "production_acceptance": false,
+  "local_links_checked": 47,
+  "source_trees_preserved": 8,
+  "source_inputs_preserved": 14,
+  "gate_ledger_unchanged": true
+}

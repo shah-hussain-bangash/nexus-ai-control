@@ -591,7 +591,7 @@
   margin: 7px 0;
 }
 .ops-dialog {
-  background: linear-gradient(135deg, #102f4b, #081c32);
+  background: #081c32 linear-gradient(135deg, #102f4b, #081c32);
   color: #e4f1ff;
   border: 1px solid #48b8d2;
   border-radius: 17px;

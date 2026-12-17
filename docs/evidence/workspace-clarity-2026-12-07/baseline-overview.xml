@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="3.595" timestamp="2026-12-07T12:31:30.134015+04:00" hostname="DESKTOP-48AI2L6"><testcase classname="work.capture_baseline" name="test_baseline_overview" time="3.054" /></testsuite></testsuites>

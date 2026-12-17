@@ -1,0 +1,70 @@
+{
+  "observed_date": "2026-12-07",
+  "run_id": 47774681432,
+  "url": "https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47774681432",
+  "review_head": "624c4108751a5996d9b862e213bf625ebe1294a1",
+  "test_merge": "1935cc4c96b16114d6fc264a7c1752558860744e",
+  "tree": "be3d21310e5e4f5ceac9f9eede16bac04881c849",
+  "jobs": [
+    {
+      "id": 146479018260,
+      "name": "windows-local",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018567,
+      "name": "backend (3.12)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018617,
+      "name": "backend (3.14)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018633,
+      "name": "frontend (24)",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018667,
+      "name": "candidate-image",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018691,
+      "name": "browser",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018692,
+      "name": "pilot-compose",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018721,
+      "name": "postgresql",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018766,
+      "name": "opa",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018785,
+      "name": "pilot-image",
+      "conclusion": "success"
+    },
+    {
+      "id": 146479018849,
+      "name": "frontend (22)",
+      "conclusion": "success"
+    }
+  ],
+  "inspected_logs": {
+    "backend_python312": "2624 passed, 21 skipped, 1 warning; skips not individually reviewed in this chat",
+    "browser": "1 passed"
+  },
+  "scope": "Baseline only. Local workspace clarity source has no hosted CI run; green image jobs do not imply zero vulnerabilities or security acceptance."
+}

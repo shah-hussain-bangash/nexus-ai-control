@@ -1,0 +1,41 @@
+{
+  "application_source": "7d9b010ccf1f366c03af475cf9291d08a00dfe60",
+  "documentation_checkout": "290a48efa1db342851cac4fb91e94a4d07f9a1b4",
+  "production_assets_sha256": {
+    "index.html": "1ac4fe173b15db8a4db637485d3ad4729e007b7407216e808a870d62cbe1c276",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-CKB9-H-7.js": "b1352110ab769efdc1e478e27dc9d2b8cae81bf80af1646517c712e9edadf80a",
+    "assets/EnvironmentSetupPanel-Ba2kyhRi.js": "1cfa43aa22c12cc5c4929e54be3cc223fc28ca5388c12614d21da40231962c0e",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-p2mbGCYJ.css": "2e5cec29ad5fa8751925d5d59a73aad14b8f99cc2637164d57b8b4c40951f515",
+    "assets/index-pGAiwr4Z.js": "e2d8bbfd361d03c21ac90f50f7aef5cf389a3229aca1d0267026f8eff1f0e292",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/IntakeQueue-D74gkq6q.js": "21953c6ea5941e2e184445dd9db88a7166f9d99ea7caa12f724ffe8b9f4f54ba",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-BklfQDGg.js": "2c7896dee20ef00779a7eb37a3e6ae2ab02409088ff02fa1a6700dbfcdf205b5",
+    "assets/RetrievalQuality-soyW_kGZ.js": "cff447316fc151ebdf5d1c28270bfbf1e6ac4ac2f4535899af3a54169cad5cf8",
+    "assets/RuntimeOperations-BvBlfU1L.js": "78ea0ffd04a3db3489c8b40ae4f9953946ada60fb041129851f2c1f7a24d13e4"
+  },
+  "files_sha256": {
+    "keyboard-route-320-dark-business-review.png": "556bb2e5618eaa69fc1161accdfa4a56b66df93ff7178e785899eaa59ded4493",
+    "keyboard-route-320-dark-create.png": "03926a779d9d91622efeb9828f3866e8ad40a6da4df3e11371abbdda9b58511b",
+    "keyboard-route-320-dark-final.png": "89b57dfe78c71f4e4dd337afdbe91ad2b0840115811342bfa56e89f2055bff22",
+    "keyboard-route-320-dark-native-slot-0.png": "c2d9118d3ccdb275b734929087173c48fa1dc6c47fcc5e493a476de518411a80",
+    "keyboard-route-320-dark-native-slot-2.png": "baa64e73eb660d47e12af81a90deb46a6889b1d6962245b978a41b67d260bf6a",
+    "keyboard-route-320-dark-native-slot-4.png": "14455b634fbd9a00a00c31e1e1fb2d816e10c6810497892262e9f95f2c93a607",
+    "keyboard-route-320-dark-workflow-review.png": "fa5d2dc1e9f078d104e306f39813484bad5c87ded479552ec8065dbd9bb8fb81",
+    "keyboard-route-320-dark-workflow-wait.png": "8ab8f0118ee54ebe5406f720944b12a27f9aef5077e7f62b84c940df002eb67a",
+    "keyboard-route-320-light-business-review.png": "f155c53d0739afca4843e4ccb4a09ddbf97cdd7bbf63d5ddb27bc9976d950d14",
+    "keyboard-route-320-light-create.png": "b8e94be0f6a7cf4c9f4a0c07985a11acccaf409c1dd11b7c5d24c6b893f4df78",
+    "keyboard-route-320-light-final.png": "7af3ca8c0ec7eecfff38f6feb90189a95b4bbf33de097602cc5504105de2f3ec",
+    "keyboard-route-320-light-native-slot-0.png": "0b753879d5f9d1514d42be4bdd01a45f3fa8ff7c65da5230f19fab9cf55a24c2",
+    "keyboard-route-320-light-native-slot-2.png": "f341662206201067da43a592476444844773a9490f1aaefc2e3c5fe792497482",
+    "keyboard-route-320-light-native-slot-4.png": "8c6ceb84507e1cb15d65bacca8363f24c5b1a76ad736be5d6cb5885b32bef3af",
+    "keyboard-route-320-light-workflow-review.png": "6da62c725e60eeacb66adbb5a7055baea7cfd8667303c4e9731b45bf1e08d331",
+    "keyboard-route-320-light-workflow-wait.png": "3b853fb9713c76bc756b2a415cc01d2e235fee307d9448639d9d3b8f3703abec"
+  },
+  "screenshots": 16,
+  "cases": 2,
+  "scope": "Additional keyboard-input-only automated completion routes at320x800 CSS px; app-managed focus included. Four selected views reviewed, not manual review of every capture, human keyboard, screen-reader, zoom/device or full accessibility acceptance. Final captures retain visible viewport limits; outcome proof uses raw assertions/stored state/effects/audit."
+}

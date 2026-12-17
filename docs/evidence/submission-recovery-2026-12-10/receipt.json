@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-10",
+  "source_commit": "a08a15983609b552a1a3644f54fcc9cc05885549",
+  "source_tree": "6e1a78de7ed94ae823e5ad49fbf8dc7ed093b2f6",
+  "source_files": {
+    "frontend/src/main.tsx": {
+      "checkout_sha256": "cbaf6cd04e333794fb7578475b7451ae4b4cbf4a679f17ffd4390b4cd6752dc6",
+      "git_sha256": "8a02b5390ca2a8cb46ad0043a32480b4f86ae85a659308e6f3f3100c67eb6311",
+      "canonical_equal": true
+    },
+    "backend/browser_tests/test_submission_recovery.py": {
+      "checkout_sha256": "d4808a2305910462f0a62daa03cc9732d6072c203e0342a537b50d5d9a8d6918",
+      "git_sha256": "d4808a2305910462f0a62daa03cc9732d6072c203e0342a537b50d5d9a8d6918",
+      "canonical_equal": true
+    }
+  },
+  "files": {
+    "submission-before.xml": "2747d4943f215c6a925a5078234c03eaa6634a11b6164f7ad2e38881dd1d178e",
+    "submission-before.log": "0ed7d44a751d85e6f9a68bff0c8b3916b3c23fca56833c46e418cbd74e5d2bdc",
+    "submission-before-test.py": "42150430f41742176860c0f34e38ca8c9f3599e4d370e9e477cd45e33dfd12b8",
+    "submission-focused.xml": "1d570034cfcd29003415a71f83b9f0968de3ef79a735722142855d61e45b8f5b",
+    "submission-focused.log": "718c669911c4b01e2b087b3b351e0101a97b188ca2b8c52393d293ec0bb4f52d",
+    "submission-focused-final.xml": "dd92d04ba2f03889cf6e23e4dbc716a8386f4643936bdd0c6839dc56f503ed3f",
+    "submission-focused-final.log": "48b2940bf0e79c3cb122b3a79bc3649ae2a653dfa206ada9d120044049b1fa2e",
+    "submission-ledger-test.py": "43696145934b3a2300124d62b7b32cf44e772d48a4a6de4be118b710e2db93a6",
+    "submission-navigation-before.xml": "3d29ecdd1222a994695455ffcd56f52e7ae52be7b2c6ac51a1eb12f54e9e2303",
+    "submission-navigation-before.log": "313cce66d685358dd80807236c2ffc82ac105f5a45b1ec2bcf4eb2a8bb2bc5a3",
+    "submission-fixed-focused.xml": "095fd9392a933806abe0e73e3950187bf877894cce59997d66df93a7e10226a5",
+    "submission-fixed-focused.log": "e39c7c8495c11b3781a4116112e8edaad58e79f9e534b4818722b9eae3cfa6a2",
+    "submission-fixed-frontend.log": "30f159be4e936f54ad62048dfd5f1065272f097e03123b73e4ec2fac1455c800",
+    "submission-fixed-build.log": "8023cbd58fbcf7672286461952d060be217f89b429b3c6de6d337d58a625558c",
+    "submission-browser-full.xml": "300e8aaca443524e147bad3bef36bc13144ab6876af6c90a5b9dd570bd9ec612",
+    "submission-browser-full.log": "dda0df2a5159d1af76b6e0acce4b10db8872d11cd8f72f1ac9177341e2a17886",
+    "submission-recovery-1440.png": "444a9ee3998d9c0f322355501e16fe8e69cbe6e13cce96e75356cb03af658173",
+    "submission-recovery-390.png": "cd7dc937294378a49a8181847dfaabf34d8ef60b7880815a4bd5fa6d02322dbb"
+  },
+  "browser": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 19
+  },
+  "focused": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 2
+  },
+  "frontend_passes": 219,
+  "frontend_build_exit": 0,
+  "properties": {
+    "submission_recovery.1440.same_request_key_body_id": "True",
+    "submission_recovery.1440.actions_approvals_effects": "1/1/0",
+    "submission_recovery.390.same_request_key_body_id": "True",
+    "submission_recovery.390.actions_approvals_effects": "1/1/0"
+  },
+  "failed_attempts": {
+    "submission-before": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0
+    },
+    "submission-focused": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0
+    },
+    "submission-focused-final": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0
+    },
+    "submission-navigation-before": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0
+    }
+  },
+  "scope": "Frontend/build and focused checks ran on final working bytes before commit; full 19 ran on clean committed source. Lost admission acknowledgement is distinct from lost downstream purchase response. Worker stopped; 1 stored action / 1 approval / 0 receiver effects at both widths. Retry key registry is memory-only. Backend runtime/tests/pins/workflows unchanged from 1b8ea07; historical full 2722/31 not rerun. No current hosted CI/image/production acceptance."
+}

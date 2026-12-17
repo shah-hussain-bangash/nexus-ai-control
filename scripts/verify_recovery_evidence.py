@@ -219,7 +219,7 @@ def _verify(path,expected_sha256=None,expected_revision=None):
                     require(nested.get('passed') is True and nested.get('synthetic_api_exercised') is True,'RECORDED_CHECKS');checks(nested['steps'])
         totals=r['regression_tests'];require(totals==stage.get('regression_tests') and all(type(totals.get(k)) is int and totals[k]>=0 for k in ('tests','failures','errors','skipped')) and totals['tests']>0 and totals['failures']==totals['errors']==0,'TEST_RESULTS')
         require(len(xmls)==1,'TEST_RESULTS')
-        text=xmls[0].decode('utf-8');require('<!DOCTYPE' not in text.upper() and '<!ENTITY' not in text.upper(),'XML_FORMAT')
+        text=xmls[0].decode('utf-8');require('\x00' not in text and '<!DOCTYPE' not in text.upper() and '<!ENTITY' not in text.upper(),'XML_FORMAT')
         root=ET.fromstring(text);suites=list(root.findall('testsuite'));require(len(suites)==1,'TEST_RESULTS')
         suite=suites[0];require({k:int(suite.get(k,'-1')) for k in totals}==totals,'TEST_RESULTS')
         cases=list(suite.findall('testcase'));require(len(cases)==totals['tests'] and not any(c.find('failure') is not None or c.find('error') is not None for c in cases),'TEST_RESULTS')

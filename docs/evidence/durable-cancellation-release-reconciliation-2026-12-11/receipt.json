@@ -1,0 +1,28 @@
+{
+  "application_source": "76494590b6fcb68de83003d1f895b21a9e9e1c8a",
+  "security_evidence_commit": "5d12c0a9a7cdd538f514919053a0359c89f62710",
+  "security_manifest_sha256": "3e421fc9daa44a52595a9a9a0b7187a77abcff025a6759cd4fd2e5445046aa8b",
+  "security_artifacts_hashed": 33,
+  "canonical_markdown_sha256": {
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_DURABLE_CANCELLATION.md": "fcc82d3cadcd903f2f4f4bab7a77dc20040671f999b3d581446f23faa2ac02be",
+    "README.md": "463e66045b036b01fc82002591efa6e0e6d013c8d100716c277dc53aa32ce757",
+    "docs/case-study/NEXUS_AI_CONTROL_CASE_STUDY.md": "e02d5321f59e9dbf6452678855a3011badf0a9a860000016420966f45427c946",
+    "CURSOR_QUICKSTART.md": "cffee212647bfe4ddf0a28e76b71c6417074054b8067cd3449ff1f694d8f0815",
+    "docs/FLAGSHIP_PURCHASE_WORKFLOW.md": "26e7e6d8dd9d4b4a0bf63470034f4374d2ef26990dadb618295330df38b96228",
+    "docs/acceptance/STAGING_ACCEPTANCE_RECORD.md": "d400ae0488fc4792dcdda7cee5e781cde42f7a848521a1f1d1301973d13f75a3",
+    "docs/README.md": "46bb14b246159ff1a73603f5f3437d6edaf5fa38bfb2bd91b4b0e617dec77599",
+    "docs/CANDIDATE_IMAGE_CI.md": "7441c1d9558efd22f1aa68ccabb8039b2ac067746a82582a968d6b80ce053928",
+    "docs/acceptance/IMAGE_VULNERABILITY_TRIAGE.md": "218d7e1eb293d27c25d0a4edbb29a03fa325b8a76e9dc3534ba3d41fb6aea8d5",
+    "docs/companion-updates/testing-procurement-409cf90-draft.md": "bd935aa14bde5d920a9d7ed1cf654d6ccb4f3dbcffd28404f5d816e864ebd2bd",
+    "docs/RELEASE_EVIDENCE_MAP_2026_12_11_DISPATCH_EXPLANATION.md": "fa2b52bd1eedb86f23d9a1e98ec649cc2343c3b5b687e8c7c671c7c4e8760426"
+  },
+  "markdown_links_checked": 194,
+  "link_scope": "Local target existence/URL syntax, not full HTTP/rendered-anchor crawling.",
+  "runtime_subtrees_unchanged": 5,
+  "current_screenshots": 28,
+  "local_browser_passes": 12,
+  "hosted_browser_passes": 60,
+  "qualified_bilingual_review": "pending_per_user_instruction",
+  "live_acceptance": "pending",
+  "scope": "Documentation/capture publication after assessed runtime; both image holds retained. Historical records keep original source/date."
+}

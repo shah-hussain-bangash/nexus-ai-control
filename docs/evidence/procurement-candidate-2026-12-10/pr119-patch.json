@@ -1,0 +1,16 @@
+{
+  "patches": [
+    {
+      "filename": "backend/nexus/worker.py",
+      "patch": "@@ -51,6 +51,8 @@ def run_once(factory, settings, connector):\n                  policy.version == candidate.policy_version and candidate.envelope.get('destination')==connector_identity(settings) and digest(canonical(candidate.envelope)) == candidate.payload_hash)\n         if candidate.decision == 'require_approval':\n             valid = valid and approval and approval.status == 'approved' and approval.expires > now() and approval.payload_hash == candidate.payload_hash\n+            reviewer = db.get(User, approval.approver_id) if approval and approval.approver_id else None\n+            valid = valid and reviewer and reviewer.active and reviewer.org_id == candidate.org_id and reviewer.id != candidate.requester_id and 'approve' in PERMISSIONS.get(reviewer.role, set()) and environment_user_allowed(db, reviewer.id, candidate.org_id, candidate.env, allow_non_staging=settings.mode == 'local')\n         if not valid:\n             candidate.status = 'blocked'; candidate.reason = 'DISPATCH_AUTHORIZATION_CHANGED'\n             audit(db, candidate.org_id, 'worker', 'execution.blocked', candidate)"
+    },
+    {
+      "filename": "backend/tests/test_approval_dispatch_membership.py",
+      "patch": "@@ -0,0 +1,21 @@\n+\"\"\"Approver eligibility is revalidated at the persisted dispatch cutoff.\"\"\"\n+import pytest\n+from sqlalchemy import select\n+from nexus.db import User, Action\n+from nexus.worker import run_once\n+from conftest import submit, approve\n+\n+@pytest.mark.parametrize('change',['deactivate','remove_permission'])\n+def test_approved_request_blocks_if_reviewer_loses_eligibility(ctx,change):\n+    response=submit(ctx);assert response.status_code==202\n+    id=response.json()['id']\n+    assert approve(ctx).status_code==200\n+    with ctx['db'].begin() as db:\n+        user=db.scalar(select(User).where(User.role=='approver'))\n+        if change=='deactivate':user.active=0\n+        else:user.role='auditor'\n+    assert run_once(ctx['db'],ctx['settings'],ctx['connector'])\n+    with ctx['db']() as db:\n+        row=db.get(Action,id)\n+        assert row.status=='blocked' and row.reason=='DISPATCH_AUTHORIZATION_CHANGED'\n+        assert row.verification=={}"
+    }
+  ],
+  "url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/119",
+  "title": "shah-hussain-bangash/nexus-ai-control#119 (patch)",
+  "display_url": "https://github.com/shah-hussain-bangash/nexus-ai-control/pull/119",
+  "display_title": "shah-hussain-bangash/nexus-ai-control#119 (patch)"
+}

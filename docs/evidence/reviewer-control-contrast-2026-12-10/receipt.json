@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-10",
+  "base_revision": "9c9477b8356fc07cf4da5a589ecca4cbb272c1c5",
+  "source_state": "Final working bytes measured before commit; canonical source hashes bind the committed CSS and test. Fresh hosted CI/image evidence must bind the subsequent candidate revision.",
+  "sources_canonical_lf_sha256": {
+    "frontend/src/clarity.css": "4513ee4776a2b277ad89dc664a364f8bdb0d0e6bdebc39d855cc7b225c60f27e",
+    "backend/browser_tests/test_approval_control_contrast.py": "68d1942dcddbb368f9c4e5f681583bd553d9faede888e089d54ad73b99f16e58"
+  },
+  "first_attempt": {
+    "counts": {
+      "tests": 4,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scope": "One expected desktop light-theme contrast failure and two narrow-screen navigation timeouts in the new test harness. The fixture now opens the reviewer dialog before resizing; no application assertion or deadline was weakened."
+  },
+  "corrected_baseline": {
+    "counts": {
+      "tests": 4,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scope": "Two light-theme failures at 1440/390; dark theme passes. Actual label/disclosure contrast, not a screenshot-only inference."
+  },
+  "fixed_full_browser": {
+    "counts": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scope": "All 27 browser cases passed against the fresh production build; includes requester/reviewer/operator recovery, actual stopped/replaced worker process and four reviewer-control contrast variants. Reused local dependencies; no clean-install, screen-reader/device/RTL or production acceptance."
+  },
+  "frontend": "219 checks and production build passed; raw logs retained",
+  "metrics": {
+    "before2": {
+      "approval_controls.light.1440": [
+        {
+          "label": "Full request references",
+          "color": "rgb(37, 76, 108)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 9.016817299569428
+        },
+        {
+          "label": "Inspect canonical action",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 1.5776491149883565
+        },
+        {
+          "label": "Decision note",
+          "color": "rgb(23, 56, 83)",
+          "background": "rgb(12, 41, 75)",
+          "ratio": 1.2039865960502047
+        }
+      ],
+      "approval_controls.dark.1440": [
+        {
+          "label": "Full request references",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(4, 19, 41)",
+          "ratio": 11.776153544386338
+        },
+        {
+          "label": "Inspect canonical action",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(4, 19, 41)",
+          "ratio": 11.776153544386338
+        },
+        {
+          "label": "Decision note",
+          "color": "rgb(217, 236, 255)",
+          "background": "rgb(12, 41, 75)",
+          "ratio": 12.125230060860819
+        }
+      ],
+      "approval_controls.light.390": [
+        {
+          "label": "Full request references",
+          "color": "rgb(37, 76, 108)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 9.016817299569428
+        },
+        {
+          "label": "Inspect canonical action",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 1.5776491149883565
+        },
+        {
+          "label": "Decision note",
+          "color": "rgb(23, 56, 83)",
+          "background": "rgb(12, 41, 75)",
+          "ratio": 1.2039865960502047
+        }
+      ],
+      "approval_controls.dark.390": [
+        {
+          "label": "Full request references",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(4, 19, 41)",
+          "ratio": 11.776153544386338
+        },
+        {
+          "label": "Inspect canonical action",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(4, 19, 41)",
+          "ratio": 11.776153544386338
+        },
+        {
+          "label": "Decision note",
+          "color": "rgb(217, 236, 255)",
+          "background": "rgb(12, 41, 75)",
+          "ratio": 12.125230060860819
+        }
+      ]
+    },
+    "fixed": {
+      "approval_controls.light.1440": [
+        {
+          "label": "Full request references",
+          "color": "rgb(37, 76, 108)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 9.016817299569428
+        },
+        {
+          "label": "Inspect canonical action",
+          "color": "rgb(37, 76, 108)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 9.016817299569428
+        },
+        {
+          "label": "Decision note",
+          "color": "rgb(211, 229, 247)",
+          "background": "rgb(12, 41, 75)",
+          "ratio": 11.377923457100026
+        }
+      ],
+      "approval_controls.dark.1440": [
+        {
+          "label": "Full request references",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(4, 19, 41)",
+          "ratio": 11.776153544386338
+        },
+        {
+          "label": "Inspect canonical action",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(4, 19, 41)",
+          "ratio": 11.776153544386338
+        },
+        {
+          "label": "Decision note",
+          "color": "rgb(211, 229, 247)",
+          "background": "rgb(12, 41, 75)",
+          "ratio": 11.377923457100026
+        }
+      ],
+      "approval_controls.light.390": [
+        {
+          "label": "Full request references",
+          "color": "rgb(37, 76, 108)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 9.016817299569428
+        },
+        {
+          "label": "Inspect canonical action",
+          "color": "rgb(37, 76, 108)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 9.016817299569428
+        },
+        {
+          "label": "Decision note",
+          "color": "rgb(211, 229, 247)",
+          "background": "rgb(12, 41, 75)",
+          "ratio": 11.377923457100026
+        }
+      ],
+      "approval_controls.dark.390": [
+        {
+          "label": "Full request references",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(4, 19, 41)",
+          "ratio": 11.776153544386338
+        },
+        {
+          "label": "Inspect canonical action",
+          "color": "rgb(177, 210, 237)",
+          "background": "rgb(4, 19, 41)",
+          "ratio": 11.776153544386338
+        },
+        {
+          "label": "Decision note",
+          "color": "rgb(211, 229, 247)",
+          "background": "rgb(12, 41, 75)",
+          "ratio": 11.377923457100026
+        }
+      ]
+    }
+  },
+  "files": {
+    "before/browser.log": "db58e9eb932951fbf0113a7298444d8a02269c60ccc2e9a05cb46ec7bae71201",
+    "before/browser.xml": "02ac2baad3b6fa47c249d37eecf8b942ac95392ecf8ba7044e3f63592a529be7",
+    "before2/browser.log": "9e5544458ee3e9690b7b70f0f8af0896cccd59ef282d010b2df727950074cc8f",
+    "before2/browser.xml": "89a4bc0a7e3e3c0a4ff65676fb20a99f1c5063cda6771fff67428349e0961ce9",
+    "fixed/browser.log": "18395083f2cb1e70edeb9bfc9b39da059cb217359d0fe9eaea01cc89e8d751d4",
+    "fixed/browser.xml": "0a3b9b969b5bfde5b70023771f59176584f89b9d8a3f3b2818ca548091443af7",
+    "fixed/build.log": "5923c9f2ff7f424537eca6fd434e5e7a19e628d2158a319eb1dc3e95afa6d653",
+    "fixed/frontend.log": "08991f7651d9718091368e45e5b711e2392263812c5e5a596989da6aef9bebce"
+  },
+  "sanitized_files": [
+    {
+      "path": "before/browser.xml",
+      "raw_local_sha256": "faa6945cfefda94aab17796591e8fcd3a6990c5e4521f69b287495d7016550d0",
+      "published_sha256": "02ac2baad3b6fa47c249d37eecf8b942ac95392ecf8ba7044e3f63592a529be7",
+      "scope": "Local workspace/host labels only; outcomes and exception text preserved."
+    },
+    {
+      "path": "before2/browser.xml",
+      "raw_local_sha256": "77380b11cf8681fea9062f15e72bbe0ef04c9cf6011c478191207692e9429e45",
+      "published_sha256": "89a4bc0a7e3e3c0a4ff65676fb20a99f1c5063cda6771fff67428349e0961ce9",
+      "scope": "Local workspace/host labels only; outcomes and exception text preserved."
+    },
+    {
+      "path": "fixed/browser.xml",
+      "raw_local_sha256": "535e112f2509111f4cff158033ac49656958e85e913b0263ffba40fbfe95664e",
+      "published_sha256": "0a3b9b969b5bfde5b70023771f59176584f89b9d8a3f3b2818ca548091443af7",
+      "scope": "Local workspace/host labels only; outcomes and exception text preserved."
+    }
+  ],
+  "acceptance": "Adoption HOLD. Independent security/native/bilingual/accessibility and authorized external acceptance remain pending. No merge, primary upgrade or deployment."
+}
