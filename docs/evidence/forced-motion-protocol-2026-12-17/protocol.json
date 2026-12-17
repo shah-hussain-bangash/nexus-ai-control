@@ -1,0 +1,118 @@
+{
+  "application_source": "389e63ae15800f92ec19ced5c36a725ebc5514cb",
+  "source_binding": {
+    "application_source": "389e63ae15800f92ec19ced5c36a725ebc5514cb",
+    "assessed_tree": "92046d8ebc0c2a4ab247454fb777a88875e1864f",
+    "schema": 12,
+    "console": "0.16.2",
+    "baseline_source": "b1446b761433e6b5e4e0bcd75f51127e37aa7c4b",
+    "runtime_subtrees": {
+      "backend": "d979e7c77dd02b03784f8a163b333d5fee98ad6d",
+      "frontend": "c7c2ea844e43cb0eca105adc9e97da195d12e101",
+      "scripts": "495f0535bb7458bb86548f3cc1b3a69356133e05",
+      ".github/workflows": "809b8d89aef764f2c08996f1987e34fed017e965",
+      "infra": "297b2a3e6ac2b5a24e38efffc413aa99be08da64",
+      "contracts": "9761689f2f6fef5e2a3bc62d22b3c4d6d43fe1e5",
+      "policies": "4a39695e321e008da365e05f7fb5951ae95a20aa",
+      "sdk": "dd0f3814f54e5b1f846312722b6159ac6e1daa9a"
+    },
+    "files_sha256_lf": {
+      "frontend/src/clarity.css": "723a7fbcd21acb9885629d14625e1783237375e9800bdb9df1ee33212369ac3e",
+      "backend/browser_tests/test_runtime_focus_contrast.py": "5d86dbcb6608e6f36777c98401e2c1f621d5b6a861d1912650ebe23755b72c50",
+      "backend/requirements.txt": "4dbb299be2c4b6c153e348d6746812b5c08f63667100b051c56b70df1c9e5752",
+      "backend/requirements-dev.txt": "11b0006f4e3d389726c8528c5b6797083f14aeaf1ea854cb961f975ad0ae3b39",
+      "frontend/package-lock.json": "7cd5f93b21b9fc331d9269b34a306107d4ea384a1447a0f8a4581375a4b04708",
+      "package.json": "fb68cc33f1480fb166a6f71391ae56fb1f7e193e49fe24a454b8d341af655906",
+      "Dockerfile": "41d68f500acb7d8c57a14f149b049dfb10f4f38c8416b91e8162bbc2a7385cf8",
+      ".dockerignore": "e0694071a163939c9c20dd4a67e29b08b545e602fded01eb9020c432ec89e5e1",
+      "compose.yaml": "56a9fbbea03b9c06e4f1b24121471a56eb4550900569e20324ec5815f0c4953a",
+      ".env.example": "8e2451632c4518e4ff36f7c58f380fc6c9869e4f1fc5c509751bf19c61dafb41",
+      "backend/nexus/worker.py": "31d372d3b8446200ad39b53b991fb0bfba24522b8e6cb8c353e32845b1415f0d",
+      "backend/tests/test_dispatch_envelope_integrity.py": "4f0ffecd6731e97b47613c4c6f27968b45f38178a81807c07ebe2d5891d1718e"
+    },
+    "changed_product_paths": [
+      "backend/nexus/worker.py",
+      "backend/tests/test_dispatch_envelope_integrity.py"
+    ],
+    "protocol_freezes": {
+      "integrity": {
+        "commit": "7791221e50f3b6f52ebac336a61275234e1f215b",
+        "folder": "docs/evidence/dispatch-envelope-integrity-protocol-2026-12-16"
+      },
+      "final": {
+        "commit": "b27db438b09e444c1c9eb01f3400bbfd11a32ca7",
+        "folder": "docs/evidence/envelope-candidate-389e63a-protocol-2026-12-16"
+      }
+    },
+    "preserved_stack_ancestors": [
+      "c0dd93040204119af3904840230f1e43068b8dd3",
+      "4e42cadb8219655db92ef929a462491f11832a0f",
+      "624c4108751a5996d9b862e213bf625ebe1294a1"
+    ],
+    "pr119_regression": {
+      "original_commit": "d721c21f68a4d148bdca31da25226b69a7311c3b",
+      "path": "backend/tests/test_approval_dispatch_membership.py",
+      "canonical_sha256": "1fb9ffcfdf97aa5a5741e8dcb337c15deb3dccefb8e80481f228a5798769d34b"
+    },
+    "scope": "Exact new source/tree/runtime/build-input bindings;later documentation commits may differ only outside these runtime/build inputs. Older source packets are historical,not current scan/AI/UI proof."
+  },
+  "created_at_utc": "2026-12-17T05:20:29.927430+00:00",
+  "frozen_before_execution": true,
+  "expected_tests": 4,
+  "cases": {
+    "widths": [
+      320,
+      1440
+    ],
+    "height": 1000,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "forced_colors": "active",
+    "reduced_motion": "reduce"
+  },
+  "production_assets_sha256": {
+    "index.html": "75da6f839a3ba51aeebfb6a7725ca81d438f17c463bfaa9c80b1b0ca3b64b81d",
+    "nexus-agent-neon.png": "90d627f9fbda2599c3a0c667827e3145c683bf3c12eca1296a29088229ee3c98",
+    "nexus-governance.svg": "421bb4dbf1b36ced227127cbaa06b0563232aa6595839850d9d80c2ad029057a",
+    "assets/EnterpriseRuntime-B16Wyoo0.js": "d0ed6fa9dbe03ab4a12492e19d39570c8efa3b2ebacf45d3ad61e7ca290f0158",
+    "assets/EnvironmentSetupPanel-B_sUvsIC.js": "302062a39f62e1a129e51a140e3a5c4510bf0c9572301b130cb65b83e5154907",
+    "assets/EnvironmentSetupPanel-DSI36roY.css": "14c02c2cd5e0879ef9a4a3b117adc822da5d0d285d40dd5179f36822d46ca690",
+    "assets/index-B_g9E6V6.js": "74f99903b81193f80e30b98b3709806c122b42407fb35a6cd21557a5125826fa",
+    "assets/index-CO7Vx6if.css": "554cc8c466f8e904d43e18a07af1153297732b8079bd1078b12bb7f67c2b5687",
+    "assets/IntakeQueue-C0-CVSD2.js": "08256b7844d9b27b19d44242eb190dec261fd2cbd74c5d6f25ce852a2afd80ea",
+    "assets/IntakeQueue-CnUFZ-2P.css": "d55c331f7b88ea6928a749d74cd809a4ca50584564f2c834fa30610dd614b400",
+    "assets/ProductExperienceView-B148EnM5.css": "f7a64de840b861be57b3a4c86641fccddb9a95fc4d166ee02d67df2230f3709d",
+    "assets/ProductExperienceView-CLU55g8T.js": "6d398c72e93ddcc6a84a93baf1ec32387379eecc1be71b11a36d10c3d65104d9",
+    "assets/RetrievalQuality-BqabJGzh.js": "6ef9044c28413c0d8374a2ca849bd2b50901a108a2e6f358e1327b5e1534b864",
+    "assets/RuntimeOperations-Diai77Py.js": "2eb23dfaa3c56cf4281ca8f040cf781af298bb46b79b4c5d0004a67a567976a4"
+  },
+  "keyboard_guard_sha256": "e4cee066f79bc7284d556ec912fdcb95a9d6cf5e88b2e4759edd24c251b32330",
+  "bounds": {
+    "process_seconds": 240,
+    "keyboard_target_tabs": 90,
+    "expected_screenshots": 8,
+    "run_admissions": 0,
+    "receiver_effects": 0
+  },
+  "assertions": [
+    "Keyboard-only sign-in/navigation/opening/traversal through close and cancel",
+    "Forced-colors/reduced-motion media are active and requested appearance matches",
+    "Focused controls have computed visible solid outline and viewport-contained positive rectangle",
+    "All current DOM elements report zero transition durations,animation none and scroll auto in this dialog state",
+    "Accessible role/name snapshot is recorded;Escape closes and restores opener focus",
+    "No run/action admission or receiver effects;no page errors"
+  ],
+  "limitations": [
+    "Browser emulation,not native Windows high-contrast setting or real screen-reader/spoken feedback",
+    "No pixel/text/gradient contrast ratio,outline clipping/occlusion,whole-app accessibility or WCAG conformance claim",
+    "Motion covers DOM element computed styles at one state,not pseudo-elements,JS/video/canvas or all routes",
+    "Existing source/CI/images/model/core captures remain unchanged;no new production build or rescan",
+    "All14 gates unaccepted and independent bilingual review remains pending by user decision"
+  ],
+  "references": [
+    "https://playwright.dev/python/docs/api/class-page#page-emulate-media",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors"
+  ]
+}
