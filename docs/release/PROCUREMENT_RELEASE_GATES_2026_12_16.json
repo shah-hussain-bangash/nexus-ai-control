@@ -220,11 +220,12 @@
       "id": "independent-security",
       "title": "Independent security acceptance",
       "status": "PENDING_INDEPENDENT_REVIEW",
-      "evidence": "Retained local/hosted authorization,scope,dependency/image and recovery evidence. All image findings remain OPEN.",
+      "evidence": "Retained local/hosted authorization,scope,dependency/image and recovery evidence. All image findings remain OPEN. Supplemental recorded Windows runtime PyPI-coordinate OSV queries:30 packages returned no advisory IDs;separate positive control detected. Service snapshot only,not native/image clearance,vulnerability-free certification or independent security acceptance. No package changes.",
       "required": "Qualified threat/security review and intended-environment penetration/applicability assessment. Test pass or checksum inventory is not independent certification.",
       "links": [
         "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/4ba6fa66da4e467e2d8022071a2dc1f8de2f7b50/projects/nexus-ai-control/evidence/python-advisories-7309990-2026-12-17/README.md"
       ],
       "accepted": false,
       "reviewer": null,

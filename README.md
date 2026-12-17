@@ -36,6 +36,7 @@ Dark runtime dialogs used a gradient without a solid background. Under Chromium 
 | Node 22/24 | 219 passes each; 0 failures/skips/cancel/todo | Actual successful npm install/test/build job logs |
 | Guarded local UI | 4 forced-colour +14 keyboard passes, 0 failures/errors/skips | Different bounded protocols; not 18 independently accepted workflows |
 | Local receiver/recovery | 9 passes, 0 failures/errors/skips | 2 TLS +4 negative-lookup +3 encrypted-copy cases; existing TestClient warning |
+| [Python advisory queries](https://github.com/shah-hussain-bangash/ai-security-governance/blob/4ba6fa66da4e467e2d8022071a2dc1f8de2f7b50/projects/nexus-ai-control/evidence/python-advisories-7309990-2026-12-17/README.md) | 30 recorded Windows package versions; 0 OSV IDs returned; positive-control query detected | OSV service snapshot only; no native/image clearance or vulnerability-free claim |
 | Final screenshots | 20 inspected raw synthetic captures | 12 normal and 8 forced-colour frames at 320/1440; bounded viewport/scroll |
 
 CI 49985034481 has 11 successful jobs, 11 agreeing source guards and 7 verified artifact-ZIP digests. Baseline failures, earlier CI setup failures, original skips and warnings remain recorded.
