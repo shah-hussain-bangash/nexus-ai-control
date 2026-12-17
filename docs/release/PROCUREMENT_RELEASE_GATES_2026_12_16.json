@@ -63,11 +63,12 @@
       "id": "source-ci",
       "title": "Source-bound checks",
       "status": "EVIDENCE_AVAILABLE_NOT_SIGNOFF",
-      "evidence": "Fresh source-bound run49985034481:11 successful jobs/source guards, 7 verified artifact-ZIP digests. backend-tests-3.14/test-results.xml:2771 passed/22 skipped; postgresql-tests/postgresql-ci-results.xml:2752 passed/17 skipped; postgresql-tests/postgresql-recovery-ci-results.xml:24 passed/0 skipped; backend-tests-3.12/test-results.xml:2771 passed/22 skipped; windows-local-tests/windows-local-results.xml:22 passed/1 skipped; browser-tests/browser-results.xml:92 passed/0 skipped. Node22/24 each219 passes;raw skips/warnings retained.",
+      "evidence": "Fresh source-bound run49985034481:11 successful jobs/source guards, 7 verified artifact-ZIP digests. backend-tests-3.14/test-results.xml:2771 passed/22 skipped; postgresql-tests/postgresql-ci-results.xml:2752 passed/17 skipped; postgresql-tests/postgresql-recovery-ci-results.xml:24 passed/0 skipped; backend-tests-3.12/test-results.xml:2771 passed/22 skipped; windows-local-tests/windows-local-results.xml:22 passed/1 skipped; browser-tests/browser-results.xml:92 passed/0 skipped. Node22/24 each219 passes;raw skips/warnings retained. Separate current-source local OPA HTTP admission cases:3 passed,0 failures/errors/skips,1 existing TestClient warning;legacy1.0.1 compatibility fixture,not production adoption. All62 original hosted skip occurrences remain;no IdP/OCR/independent acceptance inferred.",
       "required": "Keep exact source/tree/schema/dependency/image bindings and original warnings/skips. Any future product change needs checks appropriate to its changed inputs.",
       "links": [
         "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/b73eaadcb16cf057c98ad59659fb179812e31f12/projects/nexus-ai-control/evidence/live-opa-http-7309990-2026-12-17/README.md"
       ],
       "accepted": false,
       "reviewer": null,
