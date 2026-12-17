@@ -16,7 +16,7 @@ def focus_sample(target):
 def test_runtime_forced_colors_opaque_surface_and_keyboard(workspace,theme,width,record_testsuite_property):
  origin,password,ledger,stop_worker,_=workspace;stop_worker()
  with sync_playwright() as p:
-  browser=p.chromium.launch(executable_path=os.environ['NEXUS_TEST_CHROMIUM']);page=browser.new_page(viewport={'width':width,'height':1000});page.emulate_media(forced_colors='active',reduced_motion='reduce');page.add_init_script("localStorage.setItem('nexus.appearance','"+theme+"')");errors=[];admissions=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda q:admissions.append(q.url) if q.method=='POST' and any(q.url==origin+path for path in ['/v1/agent-runs','/v1/console/actions']) else None)
+  browser=p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None);page=browser.new_page(viewport={'width':width,'height':1000});page.emulate_media(forced_colors='active',reduced_motion='reduce');page.add_init_script("localStorage.setItem('nexus.appearance','"+theme+"')");errors=[];admissions=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda q:admissions.append(q.url) if q.method=='POST' and any(q.url==origin+path for path in ['/v1/agent-runs','/v1/console/actions']) else None)
   keyboard_sign_in(page,origin,password)
   menu=page.get_by_role('button',name='Open navigation',exact=True)
   if menu.is_visible():tab_to(page,menu);page.keyboard.press('Enter')
