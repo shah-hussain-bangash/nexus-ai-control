@@ -105,11 +105,12 @@
       "id": "default-image",
       "title": "Default image candidate",
       "status": "HOLD",
-      "evidence": "Fresh final-source build receipt sha256:93e1f2cfb9389244341a4957f06f6c4454fc05a6390b09b661f8bcb6b9da8d20; 59 High, 14 Low, 68 Medium, 55 Negligible, 6 Unknown;scan 2026-12-17T05:38:28.360913321Z;all findings OPEN/adoption HOLD. Exact source,config/manifest/SBOM/scanner/database/native records retained.",
+      "evidence": "Fresh final-source build receipt sha256:93e1f2cfb9389244341a4957f06f6c4454fc05a6390b09b661f8bcb6b9da8d20; 59 High, 14 Low, 68 Medium, 55 Negligible, 6 Unknown;scan 2026-12-17T05:38:28.360913321Z;all findings OPEN/adoption HOLD. Exact source,config/manifest/SBOM/scanner/database/native records retained. Supplemental 17 December vendor-only review: all 59 High matches/18 Debian pages match vulnerable version strings; no selected Trixie fixed row reported. Original final-source scan/SBOM/tool/database identities unchanged; no installed remediation or acceptance.",
       "required": "Supported remediation and qualified applicability/provenance review;fresh assessment for changed source/image. No suppression,waiver or risk acceptance supplied.",
       "links": [
         "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/6d1a63b7cd799b8c4dfeb564d88a1d7f0b639935/projects/nexus-ai-control/evidence/vendor-review-7309990-2026-12-17/README.md"
       ],
       "accepted": false,
       "reviewer": null,
@@ -119,11 +120,12 @@
       "id": "experimental-image",
       "title": "Experimental image candidate",
       "status": "HOLD",
-      "evidence": "Fresh final-source build receipt sha256:54dfa4e2c83c483858e3a372ef60d41c6daccec7d2c0cf96134dcedf6242436f; 6 Low, 190 Medium;scan 2026-12-17T05:40:25.87557425Z;all findings OPEN/adoption HOLD. Exact source,config/manifest/SBOM/scanner/database/native records retained.",
+      "evidence": "Fresh final-source build receipt sha256:54dfa4e2c83c483858e3a372ef60d41c6daccec7d2c0cf96134dcedf6242436f; 6 Low, 190 Medium;scan 2026-12-17T05:40:25.87557425Z;all findings OPEN/adoption HOLD. Exact source,config/manifest/SBOM/scanner/database/native records retained. Supplemental 17 December vendor-only review: two official Ubuntu coreutils fixed rows retained; installed coreutils-from transition/source/executable mapping unresolved. Original final-source scan/SBOM/tool/database identities unchanged; no installed remediation or acceptance.",
       "required": "Independent adoption decision after supported remediation,compatibility and native provenance/applicability evidence. An experimental scan does not clear the default.",
       "links": [
         "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/README.md",
-        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json"
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/c459de06b157a643bfe34fbfb2856dee0285f9cb/projects/nexus-ai-control/evidence/forced-surface-7309990-2026-12-17/ci-completion.json",
+        "https://github.com/shah-hussain-bangash/ai-security-governance/blob/6d1a63b7cd799b8c4dfeb564d88a1d7f0b639935/projects/nexus-ai-control/evidence/vendor-review-7309990-2026-12-17/README.md"
       ],
       "accepted": false,
       "reviewer": null,
