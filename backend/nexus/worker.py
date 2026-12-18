@@ -9,6 +9,7 @@ from .business_connector import business_connector, connector_identity
 from .service import active_policy, canonical, audit, verify
 from .security import digest, PERMISSIONS
 from .dispatch_contract import tool_contract_current, approval_reviewer_current
+from .execution_completion import completion_state
 from .runtime_context import environment_user_allowed
 from .durable import run_flow_once
 from .ingestion import run_ingestion_once
@@ -18,10 +19,16 @@ from .neural_index_jobs import run_index_job_once
 def run_once(factory, settings, connector):
     # Recover an expired dispatched lease conservatively; never replay blindly.
     with factory.begin() as db:
-        expired = db.scalars(select(Action).where(Action.status == 'executing', Action.lease_until < now())).all()
+        recovered_at = now()
+        expired = db.scalars(select(Action).where(Action.status == 'executing', Action.lease_until <= recovered_at)).all()
         for row in expired:
-            row.status = 'outcome_unknown'; row.updated = now()
-            audit(db, row.org_id, 'worker', 'execution.lease_expired', row)
+            changed = db.execute(update(Action).where(Action.id == row.id,
+                Action.status == 'executing', Action.attempts == row.attempts,
+                Action.lease_until == row.lease_until, Action.lease_until <= recovered_at).values(
+                    status='outcome_unknown', updated=recovered_at))
+            if changed.rowcount == 1:
+                db.refresh(row)
+                audit(db, row.org_id, 'worker', 'execution.lease_expired', row)
     with factory.begin() as db:
         candidate = db.scalar(select(Action).where(Action.status == 'queued').order_by(Action.created).limit(1))
         if not candidate: return False
@@ -74,6 +81,7 @@ def run_once(factory, settings, connector):
             audit(db, candidate.org_id, 'worker', 'execution.blocked', candidate)
             return True
         action_id, envelope, org = candidate.id, candidate.envelope, candidate.org_id
+        attempt, claim_lease, environment = candidate.attempts, candidate.lease_until, candidate.env
         audit(db, org, 'worker', 'execution.started', candidate, {'attempt': candidate.attempts})
         # Commit establishes the documented dispatch cutoff. Later revocation cannot undo this external call.
     try:
@@ -87,9 +95,29 @@ def run_once(factory, settings, connector):
         # Unknown connector failures may have side effects. Avoid false failure/automatic replay.
         result, status = {}, 'outcome_unknown'
     with factory.begin() as db:
-        action = db.get(Action, action_id)
-        action.status = status; action.updated = now(); action.external_ref = result.get('external_ref')
-        action.verification = {'matched': status == 'verified', 'result': result}
+        action = db.scalar(select(Action).where(Action.id == action_id,
+                           Action.org_id == org, Action.env == environment).with_for_update())
+        if action is None:
+            return True
+        completed_at = now()
+        state = completion_state(action, attempt=attempt, lease_until=claim_lease, timestamp=completed_at)
+        if state == 'superseded':
+            audit(db, org, 'worker', 'execution.completion_ignored', action, {'attempt': attempt})
+            return True
+        values = ({'status': 'outcome_unknown', 'reason': 'EXECUTION_COMPLETION_AFTER_LEASE',
+                   'updated': completed_at} if state == 'expired' else {
+                       'status': status, 'updated': completed_at, 'external_ref': result.get('external_ref'),
+                       'verification': {'matched': status == 'verified', 'result': result}})
+        changed = db.execute(update(Action).where(Action.id == action_id,
+            Action.org_id == org, Action.env == environment, Action.status == 'executing',
+            Action.attempts == attempt, Action.lease_until == claim_lease).values(**values))
+        db.refresh(action)
+        if changed.rowcount != 1:
+            audit(db, org, 'worker', 'execution.completion_ignored', action, {'attempt': attempt})
+            return True
+        if state == 'expired':
+            audit(db, org, 'worker', 'execution.completion_expired', action, {'attempt': attempt})
+            return True
         audit(db, org, 'worker', 'execution.' + status, action, {'external_ref': action.external_ref})
     return True
 
