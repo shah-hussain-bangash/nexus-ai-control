@@ -68,3 +68,7 @@ The worker now [revalidates the scoped registry tool](DISPATCH_TOOL_CONTRACT.md)
 ## Current reviewer access at dispatch
 
 Approval-required work now [rechecks its independent reviewer's current access](DISPATCH_REVIEWER_ACCESS.md), including active account, approval permission, environment membership and approval/request identity binding. Revocation before the dispatch cutoff blocks execution with an audit event and no connector call. Policy-allowed requests retain their existing approval requirements.
+
+## Durable worker completion claims
+
+The [completion claim checks](EXECUTION_COMPLETION_CLAIMS.md) prevent stale worker results from overwriting newer state and preserve unknown outcomes when the original lease expires. Conditional recovery/completion updates bind the action status, attempt and lease, with audit events and no automatic purchase replay. Deployment/customer recovery acceptance remains open.

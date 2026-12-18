@@ -129,6 +129,7 @@ The [local pilot runbook](docs/LOCAL_PILOT_ACCEPTANCE.md) has the repeatable che
 <summary>Implementation guides and verification references</summary>
 
 - [Architecture decision record for pre-dispatch revalidation](docs/ADR-DISPATCH-REVALIDATION.md)
+- [Worker completion claims and late-result handling](docs/EXECUTION_COMPLETION_CLAIMS.md)
 - [Current reviewer access revalidation at dispatch](docs/DISPATCH_REVIEWER_ACCESS.md)
 - [Current tool contract revalidation at dispatch](docs/DISPATCH_TOOL_CONTRACT.md)
 - [Implemented source and verification](docs/IMPLEMENTATION_REPORT.md)
