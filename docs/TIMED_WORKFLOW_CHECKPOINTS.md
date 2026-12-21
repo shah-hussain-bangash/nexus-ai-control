@@ -28,6 +28,7 @@ visual delay editor is not added by this increment.
   anchor. The worker does not restart the delay on every claim.
 - Pause/resume preserves the wall-clock deadline. Time continues while paused;
   resuming after the deadline still requires the normal current-authority checks.
+- An operator-reviewed retry after an authorization failure preserves the original wait anchor; current authority must be restored first. Invalid wait metadata remains invalid.
 - Cancellation stops the run. Due time does not reactivate a cancelled workflow.
 - At or after the deadline, the worker completes the checkpoint and advances one
   step. Subsequent governed actions keep their current grant, policy, destination,

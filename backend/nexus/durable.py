@@ -354,6 +354,11 @@ def run_flow_once(factory,settings):
             if run:
                 run.error=exc.detail.get('code','CONTROL_FAILED') if isinstance(exc.detail,dict) else 'CONTROL_FAILED';touch(run,'failed')
                 step=step_for(db,run)
-                if step:step.status='failed';step.result={'error_code':run.error};step.updated=now()
+                if step:
+                    step.status='failed';step.updated=now()
+                    timed=(step.kind=='checkpoint' and run.cursor<len(run.definition['steps'])
+                           and run.definition['steps'][run.cursor].get('delay_seconds') is not None)
+                    # Retain the wait anchor across an operator-reviewed retry.
+                    if not timed:step.result={'error_code':run.error}
                 event(db,run,'worker','failed',{'code':run.error})
         return True

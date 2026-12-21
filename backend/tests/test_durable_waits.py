@@ -201,3 +201,27 @@ def test_one_hour_delay_boundary(ctx, clock):
     run = response.json()
     assert wake(ctx, run)
     assert detail(ctx, run)['next_checkpoint_at'] == clock[0] + 3600
+
+
+def test_reviewed_retry_after_revocation_preserves_original_wait_anchor(ctx, clock):
+    response, _, _ = submit(ctx, review=False, purchase=False)
+    run = response.json()
+    assert wake(ctx, run)
+    waiting = detail(ctx, run)
+    with ctx['db'].begin() as db:
+        db.get(User, run['author_id']).role = 'auditor'
+    clock[0] += 30
+    assert wake(ctx, run)
+    failed = detail(ctx, run)
+    assert failed['status'] == 'failed'
+    assert failed['steps'][0]['result'] == waiting['steps'][0]['result']
+    with ctx['db'].begin() as db:
+        db.get(User, run['author_id']).role = 'owner'
+    clock[0] += 60
+    retried = control(ctx, failed, 'retry')
+    assert retried.status_code == 200
+    assert wake(ctx, run)
+    completed = detail(ctx, run)
+    assert completed['cursor'] == 1
+    assert completed['steps'][0]['result']['resume_at'] == waiting['next_checkpoint_at']
+    assert ctx['connector'].count() == 0
