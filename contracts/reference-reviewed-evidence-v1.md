@@ -17,6 +17,18 @@ A policy administrator explicitly configures reference application grants:
 
 Body: `expected_version` (strict integer, initially 0), `producer` and
 `consumer` (strict booleans), and a visible `note` of 5–500 characters.
+Local synthetic owners can manage these explicit grants in **Workspace settings →
+Reference application access**. The console shows the saved version and proposed
+producer/consumer flags, and requires a visible reason and review confirmation.
+The API remains authoritative: a stale version is refused. An unconfirmed save
+requires refreshing saved access before any further edit; the console never
+resends automatically. Refreshing reports current state rather than attributing
+an unconfirmed operation to a particular response. Delayed old-version writes
+cannot overwrite a newer recorded change. Changing a member's combined grant
+version invalidates their earlier consumer authority and any evidence they
+published. Changing a different consumer alone does not remove other consumers'
+valid authority.
+
 Workspace sign-in, an owner role or document access alone creates neither grant.
 This registry is a reference application boundary, **not native NAWA membership**.
 
@@ -136,7 +148,7 @@ No parallel execution engine is introduced.
 In local mode with the synthetic connector, open **Agent execution → Start durable
 run → Reference evidence request**. Workspace sign-in alone does not provide
 consumer access: an administrator must explicitly configure application grants
-through the existing entitlement API. The selector shows only named, entitled
+in Workspace settings or through the existing entitlement API. The selector shows only named, entitled
 consumer evidence; unreadable source details are withheld. Read the versioned
 passage, select current evidence, enter the typed purchase inputs, preview the
 exact server-built workflow, then add a visible review note and confirmation.

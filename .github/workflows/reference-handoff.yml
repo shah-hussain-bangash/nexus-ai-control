@@ -8,6 +8,11 @@ on:
       - 'backend/browser_tests/test_reference_console.py'
       - 'frontend/src/referenceEvidence.ts'
       - 'frontend/src/ReferenceEvidencePicker.tsx'
+      - 'frontend/src/ReferenceAccessAdmin.tsx'
+      - 'frontend/src/referenceAccess.ts'
+      - 'frontend/src/EnterpriseRuntime.tsx'
+      - 'frontend/tests/referenceAccess.test.ts'
+      - 'backend/browser_tests/test_reference_access.py'
       - 'frontend/src/LiveWorkspaces.tsx'
       - 'frontend/src/liveRequests.ts'
       - 'frontend/src/liveIntent.ts'
@@ -94,7 +99,7 @@ jobs:
       - run: npm ci && npm test && npm run build
         working-directory: frontend
       - run: python -m playwright install --with-deps chromium
-      - run: python -m pytest browser_tests/test_reference_console.py browser_tests/test_proposal_source.py browser_tests/test_governed_purchase.py --junitxml=reference-handoff-browser.xml
+      - run: python -m pytest browser_tests/test_reference_access.py browser_tests/test_reference_console.py browser_tests/test_proposal_source.py browser_tests/test_governed_purchase.py --junitxml=reference-handoff-browser.xml
         working-directory: backend
       - uses: actions/upload-artifact@v4
         if: always()

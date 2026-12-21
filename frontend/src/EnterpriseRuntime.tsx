@@ -1,3 +1,4 @@
+import { ReferenceAccessAdmin } from "./ReferenceAccessAdmin";
 import { IdentityBindingAdmin } from "./IdentityBindingAdmin";
 import { useEffect, useState } from "react";
 import { api } from "./api";
@@ -621,6 +622,16 @@ export function MemberAdmin({ me }: { me: Row }) {
     >
       <Alerts error={!modal ? error : ""} notice={notice} />
       <IdentityBindingAdmin me={me} onChanged={refresh} />
+      <ReferenceAccessAdmin
+        key={JSON.stringify([me.user.org_id, me.user.id, me.environment])}
+        me={{
+          user: me.user,
+          environment: me.environment,
+          mode: me.mode,
+          synthetic: me.synthetic,
+          permissions: me.permissions,
+        }}
+      />
       {owner && (
         <section className="panel runtime-card">
           <div className="live-actions">

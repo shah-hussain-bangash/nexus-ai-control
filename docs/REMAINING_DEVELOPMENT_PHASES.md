@@ -77,3 +77,20 @@ authentication/entitlement mapping, customer ERP acceptance, representative
 document evaluation, consenting-human review, deployment or production readiness.
 See [the reference contract](../contracts/reference-reviewed-evidence-v1.md)
 for reproduction, operator behavior and the bounded cancellation storage limit.
+
+
+## Explicit reference access administration
+
+Local synthetic owners can review producer/consumer grants in the existing
+Workspace settings member screen. Saved and proposed flags, member, environment
+and expected grant version are shown before confirmation. A reason is required;
+unchanged flags cannot be submitted. Stale or unconfirmed outcomes require
+refreshing saved state, with no automatic resend. Both grants default to absent.
+
+Changing a member's combined grant version invalidates that member's earlier
+consumer authority and evidence they published. Other consumers can retain their
+own valid access when only a different consumer's grant changes. Restoring the
+same flags does not restore the affected authority; a fresh reviewed event
+revision is required. This console change uses the existing API, creates no
+native NAWA membership, changes no document ACL and makes no approval decision.
+It remains a dependent source increment above the reference review console.
