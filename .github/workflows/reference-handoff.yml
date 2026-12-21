@@ -1,0 +1,93 @@
+name: Reference evidence handoff
+on:
+  pull_request:
+    paths:
+      - 'backend/nexus/reference_handoff.py'
+      - 'backend/tests/test_reference_handoff.py'
+      - 'backend/nexus/app.py'
+      - 'backend/nexus/workbench.py'
+      - 'backend/nexus/proposal_evidence.py'
+      - 'backend/nexus/plan_proposals.py'
+      - 'backend/nexus/durable.py'
+      - 'backend/nexus/service.py'
+      - 'backend/nexus/worker.py'
+      - 'backend/nexus/durable_evidence.py'
+      - 'backend/tests/test_proposal_source_dispatch.py'
+      - 'backend/browser_tests/test_proposal_source.py'
+      - 'backend/browser_tests/test_governed_purchase.py'
+      - 'frontend/src/PlanProposalPanel.tsx'
+      - '.github/workflows/reference-handoff.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/nexus/reference_handoff.py'
+      - 'backend/nexus/proposal_evidence.py'
+      - '.github/workflows/reference-handoff.yml'
+permissions:
+  contents: read
+jobs:
+  evidence-regression:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m pytest tests/test_reference_handoff.py tests/test_proposal_source_dispatch.py tests/test_plan_proposals.py tests/test_proposal_evidence_origin.py tests/test_durable.py tests/test_reviewer_dispatch.py tests/test_control_plane.py tests/test_tool_dispatch_contract.py tests/test_durable_evidence.py --junitxml=reference-handoff.xml
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'reference-handoff-${{ matrix.os }}', path: backend/reference-handoff.xml}
+  postgresql-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: nexus_ci
+          POSTGRES_USER: nexus_ci
+          POSTGRES_PASSWORD: ci_disposable_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U nexus_ci -d nexus_ci"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      NEXUS_TEST_DATABASE_URL: postgresql+psycopg://nexus_ci:ci_disposable_only@127.0.0.1:5432/nexus_ci
+      NEXUS_TEST_ALLOW_SCHEMA_CREATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m pytest tests/test_reference_handoff.py tests/test_proposal_source_dispatch.py tests/test_plan_proposals.py tests/test_proposal_evidence_origin.py tests/test_durable.py tests/test_reviewer_dispatch.py tests/test_control_plane.py tests/test_tool_dispatch_contract.py tests/test_durable_evidence.py --junitxml=reference-handoff-postgresql.xml
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: reference-handoff-postgresql, path: backend/reference-handoff-postgresql.xml}
+  source-review-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -r backend/requirements-browser.txt
+      - run: npm ci && npm test && npm run build
+        working-directory: frontend
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest browser_tests/test_proposal_source.py browser_tests/test_governed_purchase.py --junitxml=reference-handoff-browser.xml
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: reference-handoff-browser, path: backend/reference-handoff-browser.xml}

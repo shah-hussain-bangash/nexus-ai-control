@@ -1,0 +1,130 @@
+# Reference reviewed evidence — version 1
+
+Contract identifier: `reference-reviewed-evidence/1`. This is an implemented
+**local synthetic** NEXUS contract. It is distinct from the proposed native NAWA
+envelope in PR #120; no compatibility with an unimplemented native transport,
+external login, signature or NAWA reviewer identity is asserted.
+
+The source system is exactly `nawa-reference`. The source points to a pre-existing,
+permission-controlled NEXUS document mapped by the reference caller. It carries
+metadata only; it does not upload, parse, extract or copy document contents.
+
+## Application access
+
+A policy administrator explicitly configures reference application grants:
+
+`PUT /v1/reference-evidence/entitlements/{user_id}`
+
+Body: `expected_version` (strict integer, initially 0), `producer` and
+`consumer` (strict booleans), and a visible `note` of 5–500 characters.
+Workspace sign-in, an owner role or document access alone creates neither grant.
+This registry is a reference application boundary, **not native NAWA membership**.
+
+The publisher needs an active producer grant, current workspace/environment
+membership and source read access. Every named subject needs an active consumer
+grant when reviewed evidence is received. New action requesters/reviewers need
+current consumer grants, named-subject scope and independent document read access.
+Granting consumer access never adds a document ACL grant. Named consumers can
+see their event's recorded status, but source identifiers/hashes are withheld
+when the underlying source is not currently readable. The `evidence_current`
+field additionally checks current publisher/consumer authority, revision and
+expiry; it does not approve an action. Received events freeze the publisher's
+and named consumers' reference grant versions. Changing and restoring a grant
+cannot reactivate an older review; a fresh reviewed revision is required. These
+authority snapshots are server-owned and cannot be supplied in an event.
+
+## Event schema and delivery
+
+`POST /v1/reference-evidence/events` uses an authenticated local session and CSRF
+protection. Raw JSON is limited to 16 KiB and requires one application/json content
+type, UTF-8, unique keys, finite numbers and bounded nesting. The application's OpenAPI generates the strict request schema from the
+`Message` and `Source` models. Unknown fields are rejected.
+
+| Field | Constraint |
+| --- | --- |
+| schema_version | Exactly `reference-reviewed-evidence/1` |
+| event_type | `evidence.reviewed` or `evidence.withdrawn` |
+| evidence_id | Canonical lowercase UUID, reserved within workspace/environment |
+| revision | Strict integer 1–20; advances by exactly one |
+| source.system | Exactly `nawa-reference` |
+| source.document_id | Existing NEXUS opaque ID, 1–64 safe characters |
+| source.document_version | Strict integer 1–2147483647 |
+| source.document_sha256 | Lowercase full-text digest |
+| source.chunk | Strict integer 1–2147483647, one-based passage position |
+| source.sha256 | Lowercase passage digest |
+| subject_ids | 1–30 distinct explicitly entitled local reference subjects |
+| issued_at, expires_at | Strict Unix seconds; positive lifetime at most one hour |
+| review_ref | Required only for reviewed evidence; opaque producer assertion |
+| withdraws_revision, reason | Required only for withdrawal; exact current reviewed revision and fixed reason code |
+
+Only five seconds of forward clock skew are permitted; expired new messages are
+rejected. The authenticated producer identity, not the claimed review reference,
+owns the reserved evidence identity.
+
+Identical redelivery returns its immutable receipt. A changed body at the same
+revision, another producer, a missing predecessor or an out-of-order event is
+rejected. Replaying an older event never changes the current state. Its replay
+response includes the current revision. A later new review after withdrawal needs
+the next revision and fresh review reference; it never revives older workflow pins.
+
+Withdrawals match the preceding source and subject set exactly. They remain
+possible after the source becomes unreadable or is deleted; requiring a fresh
+source read for a revocation would prevent the revocation itself.
+
+Storage is bounded to 100 reserved evidence identities and 20 revisions each per
+workspace/environment, with up to 200 explicit entitlement records. Failed
+admission creates no receipt or checkpoint. Internal handoff records are excluded
+from generic workbench history. Evidence metadata uses existing scoped durable
+storage; no schema migration or background synchronization is required.
+
+## Existing governed action journey
+
+1. A permitted consumer calls
+   `POST /v1/reference-evidence/{evidence_id}/proposal/preview` with
+   `agent_id`, `tool_id` and the existing typed purchase `arguments`.
+2. NEXUS checks current event/source authority, the validated tool/grant and
+   configured synthetic destination. It builds a bounded workflow with a
+   mandatory independent review immediately before the purchase.
+3. Queue the same body at `.../proposal/queue`, adding `preview_digest`,
+   `reviewed: true`, a visible `note` and the normal `Idempotency-Key`.
+   The review binds the evidence revision/digest, source pins, requester,
+   agent generation, policy and destination. Changed intent/review note with
+   the same key conflicts; the existing run recovery endpoint handles lost replies.
+4. The returned run is an ordinary durable run visible in Agent execution.
+   Existing checkpoint/business approval, operator controls, audit, result
+   verification and reconciliation apply. The event's producer review assertion
+   never approves that action.
+5. Every new review/action boundary checks current publisher/consumer grants,
+   event revision/status/expiry and document/passages. Withdrawal, supersession,
+   expiry or revoked access stops new effects. Reference work also cannot
+   dispatch after switching to pilot or a customer HTTP connector.
+6. Authoritative lookup/reconciliation of an already-uncertain effect remains
+   available after withdrawal. No automatic purchase retry is introduced.
+
+Evidence binding version 2 is server-owned. Generic workflow input cannot forge
+`handoff_source` or `proposal_evidence`. Version 1 saved-model document pins
+retain their behavior. Existing workflow exports validate the version-2 binding
+and action/parent equality, but do not authenticate an external producer or
+represent this handoff as a model-generated origin.
+
+## Reproduction and limits
+
+The dedicated `Reference evidence handoff` CI workflow runs the new contract and
+connected-journey tests plus proposal authority, control-plane and durable
+regressions on Linux, Windows and PostgreSQL. Browser checks retain the existing
+proposal/purchase journeys. Tests use disposable users, simulated review decisions,
+synthetic documents and the synthetic connector; no live provider or human review
+acceptance is claimed.
+
+```text
+cd backend
+python -m pytest tests/test_reference_handoff.py tests/test_proposal_source_dispatch.py tests/test_durable.py tests/test_control_plane.py
+```
+
+Native NAWA producer authentication, independently administered NAWA entitlement
+mapping, external document-version mapping, delivery authentication, distributed
+transport retry/acknowledgement and customer acceptance remain open. Existing run/action records retain their existing workspace operational-record
+access and retention rules. Reference grant revocation does not erase those
+historical records or their previously submitted typed arguments. There is no
+new procurement UI or parallel execution engine. Use the existing console for the
+returned run and its normal approval and recovery workflow.

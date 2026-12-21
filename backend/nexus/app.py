@@ -530,6 +530,8 @@ def create_app(settings=None):
     register_durable(app,factory,settings,human)
     from .plan_proposals import register_plan_proposals
     register_plan_proposals(app,factory,settings,human)
+    from .reference_handoff import register_reference_handoff
+    register_reference_handoff(app,factory,settings,human)
     from .answer_reviews import register_answer_reviews
     register_answer_reviews(app,factory,human)
     from .documents import register_documents

@@ -11,12 +11,20 @@ FIELDS = {'document_id', 'document_version', 'document_sha256', 'chunk', 'sha256
 
 
 def valid_binding(value):
-    if type(value) is not dict or set(value) != {'version', 'sources'}:
+    if type(value) is not dict or type(value.get('version')) is not int or value['version'] not in (1, 2):
         return False
-    if type(value['version']) is not int or value['version'] != 1:
+    if set(value) != ({'version', 'sources'} if value['version'] == 1 else {'version', 'sources', 'handoff'}):
         return False
+    if value['version'] == 2:
+        reference = value['handoff']
+        if (type(reference) is not dict or set(reference) != {'evidence_id', 'revision', 'event_sha256'} or
+                type(reference['evidence_id']) is not str or
+                not re.fullmatch(r'[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}', reference['evidence_id']) or
+                type(reference['revision']) is not int or not 1 <= reference['revision'] <= 20 or
+                type(reference['event_sha256']) is not str or not re.fullmatch(r'[a-f0-9]{64}', reference['event_sha256'])):
+            return False
     sources = value['sources']
-    if type(sources) is not list or len(sources) > 5:
+    if type(sources) is not list or len(sources) > 5 or value['version'] == 2 and len(sources) != 1:
         return False
     seen = set()
     for pin in sources:
@@ -42,6 +50,10 @@ def binding_current(db, user, org, environment, binding):
     context = bound_runtime_context(db)
     if context is not None and context != (org, environment):
         return False
+    if binding['version'] == 2:
+        from .reference_handoff import current
+        if not current(db, user, org, environment, binding['handoff'], binding['sources']):
+            return False
     for pin in binding['sources']:
         doc = db.scalar(select(KnowledgeDocument).where(KnowledgeDocument.id == pin['document_id'],
             KnowledgeDocument.org_id == org, KnowledgeDocument.env == environment).execution_options(populate_existing=True))
@@ -80,12 +92,23 @@ def capture(db, user, saved):
     return binding
 
 
+def origin_current(run):
+    binding = run.definition.get('proposal_evidence')
+    source = run.definition.get('handoff_source')
+    if source is None:
+        return not (type(binding) is dict and binding.get('version') == 2)
+    return (type(source) is dict and set(source) == {'reference', 'review_digest', 'note_sha256'} and
+            type(binding) is dict and binding.get('version') == 2 and source['reference'] == binding.get('handoff') and
+            all(type(source[key]) is str and re.fullmatch(r'[a-f0-9]{64}', source[key])
+                for key in ('review_digest', 'note_sha256')) and 'proposal_source' not in run.definition)
+
+
 def require_run(db, run, user):
-    if 'proposal_source' not in run.definition:
+    if 'proposal_source' not in run.definition and 'handoff_source' not in run.definition:
         if 'proposal_evidence' in run.definition:
             fail(409, 'PROPOSAL_EVIDENCE_CHANGED', 'Evidence binding has no recorded proposal origin.')
         return
-    if not binding_current(db, user, run.org_id, run.env, run.definition.get('proposal_evidence')):
+    if not origin_current(run) or not binding_current(db, user, run.org_id, run.env, run.definition.get('proposal_evidence')):
         fail(409, 'PROPOSAL_EVIDENCE_CHANGED', 'Proposal evidence is unavailable, stale, unpinned or unreadable. Review a new proposal.')
 
 
@@ -102,9 +125,9 @@ def action_current(db, action, user):
     if len(parents) > 1:
         return False
     parent, linked = parents[0] if parents else (None, None)
-    if parent and 'proposal_source' in parent.definition:
+    if parent and ('proposal_source' in parent.definition or 'handoff_source' in parent.definition):
         expected = parent.definition.get('proposal_evidence')
-        if (parent.author_id != action.requester_id or parent.agent_id != action.agent_id or
+        if (not origin_current(parent) or parent.author_id != action.requester_id or parent.agent_id != action.agent_id or
                 digest(canonical(parent.definition)) != parent.payload_hash or
                 parent.payload_hash != parent.request_digest or binding != expected or
                 not binding_current(db, user, action.org_id, action.env, expected)):
