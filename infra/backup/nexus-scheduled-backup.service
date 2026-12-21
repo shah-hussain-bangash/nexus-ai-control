@@ -1,0 +1,15 @@
+[Unit]
+Description=NEXUS declared-writer encrypted maintenance backup
+Documentation=https://github.com/shah-hussain-bangash/nexus-ai-control/blob/main/docs/SCHEDULED_ENCRYPTED_BACKUPS.md
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/nexus/backend
+EnvironmentFile=%h/.config/nexus/backup.env
+ExecStart=/opt/nexus/.venv/bin/python -m nexus.backup_schedule --destination-directory %h/.local/share/nexus/backups --writer-unit nexus-api.service --writer-unit nexus-worker.service
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+TimeoutStartSec=45min
+TimeoutStopSec=5min
+KillMode=control-group
