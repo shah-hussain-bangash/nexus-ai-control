@@ -16,6 +16,23 @@ function pending(scope: string) {
   }
 }
 const errorText: Record<string, string> = {
+  MALWARE_SCAN_BLOCKED:
+    "The scanner blocked this source because of a detection or scan policy limit. Parsing and publication were stopped.",
+  MALWARE_SCAN_UNAVAILABLE:
+    "The required scanner is unavailable. Ask the operator to inspect the pinned scanner image and runtime.",
+  MALWARE_SCAN_TIMEOUT:
+    "The required scan timed out. No parser result was accepted.",
+  MALWARE_DEFINITIONS_STALE:
+    "Scanner definitions are missing a current accepted build timestamp. Ask the operator to refresh the scanner image.",
+  MALWARE_SCAN_RESULT_INVALID:
+    "The scan result did not match the exact source or current scanner policy. Publication is blocked.",
+  MALWARE_DATABASE_NOT_ACCEPTED:
+    "The scanner database profile is not accepted here. Synthetic reference definitions are only for the local synthetic system.",
+  MALWARE_SCAN_CLEANUP_FAILED:
+    "Scanner cleanup could not be confirmed. Ask the operator to inspect the runtime before another intake.",
+  MALWARE_SCAN_REQUIRED:
+    "A fresh clear scan is required before publication. Rescan the retained source.",
+
   TEXT_ENCODING:
     "Save this TXT or Markdown file as UTF-8, then upload it again.",
   TEXT_CONTROL_CHARACTERS:
@@ -331,6 +348,11 @@ export function IntakeQueue({
                 : "Parser container selected · unsupported host"
               : "Parser uses a separate local process"}
           </span>
+          <span>
+            {caps.malware_scan_required
+              ? "Malware scan required before parsing and publication"
+              : "Malware scanning is not enabled"}
+          </span>
           <span>Review expires after 24 hours</span>
         </div>
       )}
@@ -415,6 +437,19 @@ export function IntakeQueue({
                   </p>
                 </div>
               )}
+              {detail.extraction?.malware_scan && (
+                <p>
+                  Recorded scan: clear · {detail.extraction.malware_scan.database_profile.replaceAll("_", " ")} ·{" "}
+                  {new Date(detail.extraction.malware_scan.scanned_at * 1000).toLocaleString()}.
+                  A clear scan does not establish file safety.
+                </p>
+              )}
+              {detail.status === "awaiting_review" && detail.scan_current === false && (
+                <p role="alert">
+                  The required scan is missing, stale or tied to an earlier scanner image.
+                  Rescan this retained source before publication.
+                </p>
+              )}
               {detail.extraction?.method && (
                 <p>
                   Method: {detail.extraction.method} · pages:{" "}
@@ -448,7 +483,7 @@ export function IntakeQueue({
               )}
               {detail.status === "processing" && (
                 <p role="status">
-                  The worker is extracting this file in a bounded process.
+                  The worker is checking and extracting this file under the configured scan and parser policy.
                   Cancellation stops publication; the parser may take until its
                   timeout to exit.
                 </p>
@@ -472,9 +507,15 @@ export function IntakeQueue({
                 {canOperate && detail.status === "awaiting_review" && (
                   <button
                     className="btn btn-primary"
+                    disabled={!!caps?.malware_scan_required && detail.scan_current !== true}
                     onClick={() => open("publish")}
                   >
                     Review and publish
+                  </button>
+                )}
+                {canOperate && caps?.malware_scan_required && detail.can_rescan && (
+                  <button className="btn btn-outline" onClick={() => open("rescan")}>
+                    Rescan retained source
                   </button>
                 )}
                 {canOperate && detail.can_retry && (
@@ -679,6 +720,8 @@ export function IntakeQueue({
             <p>
               {command === "publish"
                 ? "Publishing indexes the extracted text with the declared reader grants. The original upload bytes are removed from active intake storage."
+                : command === "rescan"
+                  ? "Rescan keeps the original file intent and expiry, clears the pending text, and queues a new scan and extraction under the current scanner image. The three-attempt limit still applies."
                 : command === "archive"
                   ? "Archiving removes pending file/text buffers and hides the job from the list. Published sources and audit receipts are preserved."
                   : "Cancellation prevents publication of late extraction results. Retry is explicit, bounded to three attempts and keeps the original file intent."}
@@ -713,7 +756,7 @@ export function IntakeQueue({
             <footer>
               <button
                 className="btn btn-primary"
-                disabled={busy || (command === "publish" && !reviewed)}
+                disabled={busy || (command === "publish" && (!reviewed || (!!caps?.malware_scan_required && target.scan_current !== true)))}
               >
                 Confirm {command}
               </button>

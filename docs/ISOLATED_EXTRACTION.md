@@ -2,7 +2,8 @@
 
 The opt-in `container` extraction backend adds a deployment boundary around
 native document parsing. The existing `process` backend remains the default
-for local compatibility. Neither backend performs malware scanning.
+for local compatibility. A separately configured [required malware gate](REQUIRED_MALWARE_SCAN.md) can
+scan before either parser backend. Parser isolation alone does not enable scanning.
 
 ## Build and select
 
@@ -74,7 +75,7 @@ a deliberately stalled disposable test image.
 The base image and OS packages still require normal dependency/image scanning,
 review, rebuilding and deployment approval. CI is not target deployment
 acceptance. This closes the implemented container-boundary gap for an explicitly
-selected Linux reference deployment; malware scanning, source synchronization,
+selected Linux reference deployment; production scanner/signature-feed acceptance, source synchronization,
 representative bilingual quality and target security review remain separate work.
 
 Docker flag reference: https://docs.docker.com/reference/cli/docker/container/run/

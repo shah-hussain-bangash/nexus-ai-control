@@ -21,6 +21,7 @@ from .security import fail,digest,PERMISSIONS
 from .service import audit,canonical
 from .runtime_context import environment_user_allowed,runtime_environment
 from .extraction_result import normalize_result
+from .malware_scan import scan_file, current_scan
 
 ACTIVE=('queued','processing','awaiting_review')
 class Intake(Strict):
@@ -56,10 +57,13 @@ def job_for(db,id,user,lock=False):
     if not job or not manageable(job,user,runtime_environment(db,user.org_id)):fail(404,'INTAKE_NOT_FOUND','Intake record is not visible to this account.')
     return job
 
-def serialize(job,detail=False):
+def serialize(job,detail=False,settings=None):
     data={k:getattr(job,k) for k in ('id','author_id','title','filename','format','language','extraction_mode','original_sha256','original_bytes','extraction','allowed_roles','allowed_users','status','version','attempts','error_code','created','updated','expires','document_id','published_version')}
     data['can_retry']=job.status=='failed' and job.attempts<3 and job.expires>now()
-    if detail and job.status=='awaiting_review':data['extracted_text']=job.extracted_text
+    data['can_rescan']=job.status in ('failed','awaiting_review') and job.attempts<3 and job.expires>now() and bool(job.original_data)
+    if detail and job.status=='awaiting_review':
+        data['extracted_text']=job.extracted_text
+        data['scan_current']=current_scan(job.extraction.get('malware_scan'),job.original_sha256,settings,now()) if settings and settings.ingestion_scan_required else None
     return data
 
 def check_version(job,body):
@@ -84,7 +88,7 @@ def register_ingestion(app,factory,settings,human):
     @app.get('/v1/ingestion-capabilities')
     def capabilities(request:Request):
         with factory() as db:human(request,db)
-        return {'formats':['pdf','docx','png','jpg','jpeg','csv','xlsx','txt','md'],'text_encoding':'UTF-8 (optional BOM)','markdown_rendering':'literal text; no link or include resolution','xlsx_max_sheets':4,'xlsx_max_rows':500,'xlsx_max_columns':32,'xlsx_max_cell_bytes':2048,'xlsx_formulas_supported':False,'xlsx_value_mode':'stored values; no number/date formatting','csv_max_rows':500,'csv_max_columns':32,'csv_max_cell_bytes':2048,'csv_encoding':'UTF-8 (optional BOM)','csv_delimiter':',','max_file_bytes':1048576,'max_pdf_pages':12,'max_extracted_text_bytes':32768,'ocr_enabled':bool(settings.ingestion_ocr_enabled),'ocr_executable_available':bool(shutil.which(settings.tesseract_command)),'ocr_languages_configured':settings.ingestion_ocr_languages,'language_data_verified':False,'review_before_publication':True,'timeout_seconds':settings.ingestion_timeout_seconds,'extraction_backend':settings.ingestion_extraction_backend,'container_runtime_supported':sys.platform=='linux','container_image_configured':bool(settings.ingestion_container_image),'boundary':'Separate process or opt-in isolated Linux parser container; not malware scanning or a complete OS sandbox. OCR language data, isolated worker resources and production acceptance require operator provisioning.'}
+        return {'formats':['pdf','docx','png','jpg','jpeg','csv','xlsx','txt','md'],'text_encoding':'UTF-8 (optional BOM)','markdown_rendering':'literal text; no link or include resolution','xlsx_max_sheets':4,'xlsx_max_rows':500,'xlsx_max_columns':32,'xlsx_max_cell_bytes':2048,'xlsx_formulas_supported':False,'xlsx_value_mode':'stored values; no number/date formatting','csv_max_rows':500,'csv_max_columns':32,'csv_max_cell_bytes':2048,'csv_encoding':'UTF-8 (optional BOM)','csv_delimiter':',','max_file_bytes':1048576,'max_pdf_pages':12,'max_extracted_text_bytes':32768,'ocr_enabled':bool(settings.ingestion_ocr_enabled),'ocr_executable_available':bool(shutil.which(settings.tesseract_command)),'ocr_languages_configured':settings.ingestion_ocr_languages,'language_data_verified':False,'review_before_publication':True,'timeout_seconds':settings.ingestion_timeout_seconds,'malware_scan_required':bool(settings.ingestion_scan_required),'scanner_image_configured':bool(settings.ingestion_scanner_image),'extraction_backend':settings.ingestion_extraction_backend,'container_runtime_supported':sys.platform=='linux','container_image_configured':bool(settings.ingestion_container_image),'boundary':'Separate process or opt-in isolated Linux parser container; optional independent ClamAV gate when required. A clear scan is not proof of safety or a complete OS sandbox. OCR language data, isolated worker resources and production acceptance require operator provisioning.'}
 
     @app.get('/v1/ingestion-jobs')
     def listing(request:Request,offset:int=Query(0,ge=0,le=10000),limit:int=Query(20,ge=1,le=50)):
@@ -123,13 +127,16 @@ def register_ingestion(app,factory,settings,human):
     @app.get('/v1/ingestion-jobs/{id}')
     def detail(id:str,request:Request):
         with factory() as db:
-            user=human(request,db);return serialize(job_for(db,id,user),True)
+            user=human(request,db);return serialize(job_for(db,id,user),True,settings)
 
     @app.post('/v1/ingestion-jobs/{id}/control/{command}')
-    def control(id:str,command:Literal['retry','cancel','archive'],body:Control,request:Request):
+    def control(id:str,command:Literal['retry','cancel','archive','rescan'],body:Control,request:Request):
         with factory.begin() as db:
             user=human(request,db,True,'operate');db.execute(update(Organization).where(Organization.id==user.org_id).values(name=Organization.name));job=job_for(db,id,user,True);check_version(job,body)
-            if command=='retry':
+            if command=='rescan':
+                if not settings.ingestion_scan_required or job.status not in ('failed','awaiting_review') or job.expires<=now() or job.attempts>=3 or not job.original_data:fail(409,'INTAKE_RESCAN_UNAVAILABLE','Only retained, unexpired sources below three attempts can be rescanned under a required scan policy.')
+                release(job,'queued');job.extracted_text='';job.extraction={}
+            elif command=='retry':
                 if job.status!='failed' or job.expires<=now() or job.attempts>=3 or not job.original_data:fail(409,'INTAKE_RETRY_UNAVAILABLE','Only an unexpired failed job below three attempts can retry.')
                 release(job,'queued');job.extracted_text='';job.extraction={}
             elif command=='cancel':
@@ -148,6 +155,7 @@ def register_ingestion(app,factory,settings,human):
             if job.status=='indexed':return serialize(job)
             check_version(job,body)
             if job.status!='awaiting_review' or job.expires<=now() or not job.extracted_text:fail(409,'INTAKE_NOT_REVIEWABLE','Only an unexpired extracted result can be reviewed and published.')
+            if settings.ingestion_scan_required and not current_scan(job.extraction.get('malware_scan'),job.original_sha256,settings,now()):fail(409,'INTAKE_SCAN_REQUIRED','The current scan policy requires a fresh clear scan for this exact source and scanner image. Rescan the retained source before publication.')
             author=db.get(User,job.author_id)
             if not author or author.org_id!=job.org_id or not author.active or 'operate' not in PERMISSIONS.get(author.role,set()) or not environment_user_allowed(db,author.id,job.org_id,job.env,allow_non_staging=settings.mode=='local'):fail(403,'INTAKE_AUTHOR_REVOKED','The original requesting author is no longer authorized.')
             validate_members(db,user.org_id,job.allowed_users)
@@ -190,12 +198,33 @@ def run_ingestion_once(factory,settings,extractor=None):
             release(job,'failed','WORKER_INTERRUPTED');audit(db,job.org_id,'worker','intake.interrupted',detail={'job_id':job.id},env=job.env)
         job=db.scalar(select(IngestionJob).where(IngestionJob.status=='queued').order_by(IngestionJob.created).with_for_update(skip_locked=True).limit(1))
         if not job:return False
-        token=uid();claimed=db.execute(update(IngestionJob).where(IngestionJob.id==job.id,IngestionJob.org_id==job.org_id,IngestionJob.env==job.env,IngestionJob.version==job.version,IngestionJob.status=='queued').values(status='processing',version=job.version+1,attempts=job.attempts+1,lease_token=token,lease_until=now()+90,updated=now()))
+        token=uid();claimed=db.execute(update(IngestionJob).where(IngestionJob.id==job.id,IngestionJob.org_id==job.org_id,IngestionJob.env==job.env,IngestionJob.version==job.version,IngestionJob.status=='queued').values(status='processing',version=job.version+1,attempts=job.attempts+1,lease_token=token,lease_until=now()+(2*(settings.ingestion_timeout_seconds+22)+10 if settings.ingestion_scan_required else 90),updated=now()))
         if not claimed.rowcount:return False
         id=job.id;org=job.org_id;environment=job.env;data=bytes(job.original_data);author=db.get(User,job.author_id)
         permitted=author and author.org_id==job.org_id and author.active and 'operate' in PERMISSIONS.get(author.role,set()) and environment_user_allowed(db,author.id,job.org_id,job.env,allow_non_staging=settings.mode=='local')
         db.expunge(job)
-    try:result=(extractor or extract_file)(data,job,settings) if permitted else {'error_code':'REQUESTER_REVOKED'}
+    scan=None
+    try:
+        if not permitted:
+            result={'error_code':'REQUESTER_REVOKED'}
+        elif settings.ingestion_scan_required:
+            scanned=scan_file(data,job,settings)
+            if 'error_code' in scanned:
+                result=scanned
+            else:
+                scan=scanned['scan']
+                if not current_scan(scan,job.original_sha256,settings,now()):result={'error_code':'MALWARE_SCAN_RESULT_INVALID'}
+                else:
+                    # A completed scan does not authorize the next native process
+                    # after cancellation, lease expiry or requester revocation.
+                    with factory() as check:
+                        live=check.scalar(select(IngestionJob).where(IngestionJob.id==id,IngestionJob.org_id==org,IngestionJob.env==environment,IngestionJob.status=='processing',IngestionJob.lease_token==token))
+                        active=live and live.lease_until>now() and live.expires>now()
+                        requester=check.get(User,live.author_id) if active else None
+                        authorized=bool(requester and requester.active and requester.org_id==org and 'operate' in PERMISSIONS.get(requester.role,set()) and environment_user_allowed(check,requester.id,org,environment,allow_non_staging=settings.mode=='local'))
+                    result=(extractor or extract_file)(data,job,settings) if authorized else {'error_code':'REQUESTER_REVOKED' if active else 'WORKER_INTERRUPTED'}
+        else:
+            result=(extractor or extract_file)(data,job,settings)
     except Exception:result={'error_code':'EXTRACTION_UNAVAILABLE'}
     with factory.begin() as db:
         current=db.scalar(select(IngestionJob).where(IngestionJob.id==id,IngestionJob.org_id==org,IngestionJob.env==environment,IngestionJob.status=='processing',IngestionJob.lease_token==token).with_for_update())
@@ -211,10 +240,18 @@ def run_ingestion_once(factory,settings,extractor=None):
             author=db.get(User,current.author_id)
             if not author or not environment_user_allowed(db,current.author_id,current.org_id,current.env,allow_non_staging=settings.mode=='local') or 'operate' not in PERMISSIONS.get(author.role,set()):
                 result={'error_code':'REQUESTER_REVOKED'}
+            if settings.ingestion_scan_required and type(result) is dict and not result.get('error_code'):
+                if not current_scan(scan,current.original_sha256,settings,completed):result={'error_code':'MALWARE_SCAN_REQUIRED'}
             result=normalize_result(result)
             text=result.get('text','');error=result.get('error_code','')
             if error or not text.strip():
                 current.extracted_text='';current.extraction={};release(current,'failed',error or 'NO_EXTRACTABLE_TEXT')
-            else:current.extracted_text=text;current.extraction=result.get('info',{});release(current,'awaiting_review')
-        audit(db,current.org_id,'worker','intake.'+current.status,detail={'job_id':id,'attempt':current.attempts,'error_code':current.error_code},env=current.env)
+            else:
+                current.extracted_text=text
+                current.extraction={**result.get('info',{}),**({'malware_scan':scan} if scan is not None else {})}
+                release(current,'awaiting_review')
+        metadata={'job_id':id,'attempt':current.attempts,'error_code':current.error_code}
+        if current.status=='awaiting_review' and scan is not None:
+            metadata.update(scan_image_sha256=scan['image_sha256'],scan_database_profile=scan['database_profile'])
+        audit(db,current.org_id,'worker','intake.'+current.status,detail=metadata,env=current.env)
     return True

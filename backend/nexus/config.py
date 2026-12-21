@@ -66,6 +66,8 @@ class Settings:
     ingestion_timeout_seconds: int = 30
     ingestion_extraction_backend: str = 'process'
     ingestion_container_image: str = ''
+    ingestion_scan_required: int = 0
+    ingestion_scanner_image: str = ''
     ingestion_container_socket: str = '/var/run/docker.sock'
     audit_signing_key_file: str = ''
     metrics_token: str = ''  
@@ -87,7 +89,7 @@ class Settings:
                 continue
             v = os.getenv('NEXUS_' + k.upper())
             if v is not None:
-                values[k] = int(v) if k in ('session_seconds', 'alert_webhook_enabled', 'live_inference', 'ollama_enabled', 'ollama_embedding_enabled', 'ollama_rerank_enabled', 'inference_max_output', 'inference_response_bytes', 'inference_requests_per_minute', 'inference_max_inflight', 'business_timeout_seconds', 'business_response_bytes', 'ingestion_ocr_enabled', 'ingestion_timeout_seconds', 'ingestion_in_action_worker') else v
+                values[k] = int(v) if k in ('session_seconds', 'alert_webhook_enabled', 'live_inference', 'ollama_enabled', 'ollama_embedding_enabled', 'ollama_rerank_enabled', 'inference_max_output', 'inference_response_bytes', 'inference_requests_per_minute', 'inference_max_inflight', 'business_timeout_seconds', 'business_response_bytes', 'ingestion_ocr_enabled', 'ingestion_timeout_seconds', 'ingestion_in_action_worker', 'ingestion_scan_required') else v
         settings=cls(**values)
         settings._secret_input_sources={key:source('NEXUS_'+key.upper()) for key in STARTUP_SECRETS}
         return settings
@@ -99,6 +101,8 @@ class Settings:
         if not self.tesseract_command or len(self.tesseract_command)>500 or any(ord(c)<32 for c in self.tesseract_command):raise RuntimeError('Invalid operator Tesseract command.')
         from .container_extraction import validate_container
         validate_container(self)
+        from .malware_scan import validate_scanner
+        validate_scanner(self)
         from .business_connector import validate_business
         validate_business(self)
         from .alert_webhook import validate_webhook
