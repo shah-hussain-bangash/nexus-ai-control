@@ -64,6 +64,9 @@ class Settings:
     tesseract_command: str = 'tesseract'
     ingestion_ocr_languages: str = 'eng'
     ingestion_timeout_seconds: int = 30
+    ingestion_extraction_backend: str = 'process'
+    ingestion_container_image: str = ''
+    ingestion_container_socket: str = '/var/run/docker.sock'
     audit_signing_key_file: str = ''
     metrics_token: str = ''  
     operational_metrics_token: str = field(default='', repr=False)
@@ -94,6 +97,8 @@ class Settings:
         if self.ingestion_in_action_worker not in (0,1) or self.ingestion_ocr_enabled not in (0,1) or not 5<=self.ingestion_timeout_seconds<=60:raise RuntimeError('Invalid document extraction bounds.')
         if not re.fullmatch(r'(eng|ara)(\+(eng|ara))?',self.ingestion_ocr_languages):raise RuntimeError('OCR languages must be eng, ara or eng+ara.')
         if not self.tesseract_command or len(self.tesseract_command)>500 or any(ord(c)<32 for c in self.tesseract_command):raise RuntimeError('Invalid operator Tesseract command.')
+        from .container_extraction import validate_container
+        validate_container(self)
         from .business_connector import validate_business
         validate_business(self)
         from .alert_webhook import validate_webhook

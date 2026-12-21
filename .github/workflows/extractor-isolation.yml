@@ -1,0 +1,62 @@
+name: Isolated document extraction
+on:
+  pull_request:
+    paths:
+      - 'backend/nexus/*extract*.py'
+      - 'backend/nexus/ingestion.py'
+      - 'backend/nexus/config.py'
+      - 'backend/tests/test_*extract*.py'
+      - 'backend/tests/test_container_extraction.py'
+      - 'infra/extractor/**'
+      - '.github/workflows/extractor-isolation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/nexus/container_*.py'
+      - 'backend/nexus/ingestion.py'
+      - 'infra/extractor/**'
+      - '.github/workflows/extractor-isolation.yml'
+permissions:
+  contents: read
+jobs:
+  process-regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m pytest tests/test_container_extraction.py tests/test_ingestion.py tests/test_extraction_results.py tests/test_ingestion_completion_deadlines.py --junitxml=extractor-regression.xml
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extractor-regression-${{ matrix.os }}
+          path: backend/extractor-regression.xml
+  linux-container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - name: Build minimal credential-free parser image
+        run: docker build --tag nexus-extractor-ci --file infra/extractor/Dockerfile .
+      - name: Select exact local image ID
+        run: echo "NEXUS_TEST_EXTRACTOR_IMAGE=$(docker image inspect --format='{{.Id}}' nexus-extractor-ci)" >> "$GITHUB_ENV"
+      - name: Exercise real extraction, runtime constraints and timeout cleanup
+        run: python -m pytest tests/test_container_extraction_integration.py --junitxml=extractor-container.xml
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extractor-container
+          path: backend/extractor-container.xml

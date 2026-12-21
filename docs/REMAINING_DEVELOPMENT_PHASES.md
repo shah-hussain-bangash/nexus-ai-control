@@ -9,7 +9,7 @@ Its pass result does not close missing software or production acceptance.
 | --- | --- | --- |
 | 1. Procurement integration | Business v1 reference gateway, typed HTTPS adapter, scoped operation receipts and reconciliation tests | Choose and implement the customer ERP/resource mapping; accept the contract against its approved sandbox. |
 | 2. Governed execution | Independent approval, current tool/reviewer checks, durable state, persisted timed checkpoints, claim recovery and late-result protection | Customer workflow acceptance; general graph/parallel/planning and compensation behavior where needed by the chosen workflow. |
-| 3. Document AI | Reviewed ingestion, bilingual retrieval controls, current-source permissions and synthetic evaluation | Representative documents and quality targets; remaining source sync, parser isolation and malware scanning requirements. |
+| 3. Document AI | Reviewed ingestion, opt-in Linux parser container with network/filesystem/resource bounds, bilingual retrieval controls, current-source permissions and synthetic evaluation | Representative documents and quality targets; source synchronization and malware scanning implementation; target parser runtime/image acceptance. |
 | 4. Identity/infrastructure | Scoped accounts/environments, session revocation, SSO-binding controls and secret-input checks | Deployed MFA/IdP acceptance, automated identity lifecycle, managed secret custody/rotation and deployment-enforced network policy. |
 | 5. Model/cost | Provider deadline/failure handling, admission/spending controls and usage records | Live provider and invoice reconciliation acceptance, representative answer evaluation, required provider-specific fallback/streaming. |
 | 6. Audit/retention | Audit history, optional signed metadata, holds/removal receipts and offline verifier tests | Trusted signing-key custody/rotation, immutable off-host archive and approved general retention rules. |
@@ -26,7 +26,7 @@ Its pass result does not close missing software or production acceptance.
 4. Keep the [generated roadmap](PRODUCTION_ROADMAP.md) as the source of workstream
    states. Do not mark a workstream complete from test counts or this document.
 
-The current increment adds phase orchestration/reporting and stabilizes the
-revocation/accounting regression's provider clock; it does not remove runtime
-timeouts or simulate production sign-off. General enterprise features listed
+Current source increments include phase orchestration, timed-workflow controls,
+due-poll monitoring and an opt-in isolated parser container. They do not remove
+runtime timeouts or provide production sign-off. General enterprise features listed
 above remain development work even with a fully passing synthetic run.

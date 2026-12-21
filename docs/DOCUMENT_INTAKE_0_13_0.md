@@ -75,3 +75,10 @@ Archive hides an intake receipt; it does not remove a published document or its 
 - [PDFium Python API](https://pypdfium2.readthedocs.io/en/stable/python_api.html)
 - [Tesseract CLI and language selection](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html)
 - [Tesseract installation guidance](https://tesseract-ocr.github.io/tessdoc/Installation.html)
+
+## Linux deployment isolation
+
+Operators can select the [isolated parser container](ISOLATED_EXTRACTION.md)
+without changing the review-before-publication workflow. The intake console shows
+the selected backend and fixed availability/cleanup failures. Default local
+process extraction remains available; neither mode adds malware scanning.
