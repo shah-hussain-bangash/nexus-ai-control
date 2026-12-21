@@ -20,7 +20,7 @@ def test_pinned_source_can_be_read_before_proposal_queue(workspace):
         page.get_by_text('Review a saved model workflow proposal', exact=True).click()
         page.get_by_label('Saved inference call ID', exact=True).fill(call['id'])
         panel = page.locator('details').filter(has=page.get_by_text('Review a saved model workflow proposal', exact=True))
-        panel.get_by_label('Agent', exact=True).select_option(label='Procurement Atlas')
+        panel.get_by_role('combobox', name='Proposal agent', exact=True).select_option(label='Procurement Atlas')
         panel.get_by_role('button', name='Preview proposal', exact=True).click()
         expect(panel.get_by_label('Pinned proposal evidence')).to_be_visible()
         panel.get_by_role('button', name='Read pinned passage 1', exact=True).click()

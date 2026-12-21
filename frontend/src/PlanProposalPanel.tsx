@@ -194,6 +194,7 @@ export function PlanProposalPanel({
       <label>
         Agent
         <select
+          aria-label="Proposal agent"
           value={agent}
           disabled={busy || !!pending}
           onChange={(e) => {
