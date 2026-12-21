@@ -20,10 +20,10 @@ def call(page, origin, path, method='GET', body=None, key=None):
     return page.request.fetch(origin + path, method=method, headers=headers, data=body)
 
 
-def seed_reference(owner, reviewer, origin):
+def seed_reference(owner, reviewer, origin, configure_grants=True):
     owner_id = owner.request.get(origin + '/v1/me').json()['user']['id']
     reviewer_id = reviewer.request.get(origin + '/v1/me').json()['user']['id']
-    for subject, producer in [(owner_id, True), (reviewer_id, False)]:
+    for subject, producer in ([(owner_id, True), (reviewer_id, False)] if configure_grants else []):
         result = call(owner, origin, BASE + '/entitlements/' + subject, 'PUT',
             {'expected_version':0, 'producer':producer, 'consumer':True,
              'note':'Explicit synthetic browser application grant.'})
