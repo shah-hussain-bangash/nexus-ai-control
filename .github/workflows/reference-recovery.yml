@@ -1,0 +1,46 @@
+name: Reference state recovery
+on:
+  pull_request:
+    paths:
+      - 'backend/nexus/reference_recovery_drill.py'
+      - 'backend/nexus/reference_handoff.py'
+      - 'backend/nexus/recovery_drill.py'
+      - 'backend/nexus/encrypted_backup.py'
+      - 'backend/nexus/backup*.py'
+      - 'backend/nexus/readiness.py'
+      - 'backend/tests/test_reference_recovery_drill.py'
+      - 'scripts/run_reference_recovery_drill.py'
+      - 'scripts/export_production_roadmap.py'
+      - '.github/workflows/reference-recovery.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/nexus/reference_recovery_drill.py'
+      - '.github/workflows/reference-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  recovered-reference:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python scripts/export_production_roadmap.py --check
+      - run: python -m pytest tests/test_reference_recovery_drill.py tests/test_recovery_drill.py tests/test_reference_handoff.py tests/test_readiness_history.py --junitxml=reference-recovery.xml
+        working-directory: backend
+      - run: python scripts/run_reference_recovery_drill.py --output-dir "${{ runner.temp }}/reference-recovery-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-recovery-${{ matrix.os }}
+          path: |
+            backend/reference-recovery.xml
+            ${{ runner.temp }}/reference-recovery-evidence/reference-recovery-*.json

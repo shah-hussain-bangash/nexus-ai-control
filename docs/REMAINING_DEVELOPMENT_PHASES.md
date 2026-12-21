@@ -13,7 +13,7 @@ Its pass result does not close missing software or production acceptance.
 | 4. Identity/infrastructure | Scoped accounts/environments, session revocation, SSO-binding controls and secret-input checks | Deployed MFA/IdP acceptance, automated identity lifecycle, managed secret custody/rotation and deployment-enforced network policy. |
 | 5. Model/cost | Provider deadline/failure handling, admission/spending controls and usage records | Live provider and invoice reconciliation acceptance, representative answer evaluation, required provider-specific fallback/streaming. |
 | 6. Audit/retention | Audit history, optional signed metadata, holds/removal receipts and offline verifier tests | Trusted signing-key custody/rotation, immutable off-host archive and approved general retention rules. |
-| 7. Operations/recovery | Monitoring/alert routing foundations, encrypted snapshots, opt-in declared-writer backup scheduling and isolated synthetic recovery | Target maintenance-schedule/service acceptance, deployed supervision/alert delivery, off-host custody and measured restore/data-loss targets. |
+| 7. Operations/recovery | Monitoring/alert routing foundations, encrypted snapshots, opt-in declared-writer backup scheduling and isolated synthetic recovery including reference grants/revisions/approval continuity with observed fixture-stage timings | Target maintenance-schedule/service acceptance, deployed supervision/alert delivery, off-host custody and measured restore/data-loss targets. |
 | 8. Release | Staging preflight, deployment tooling, launcher tests and existing frontend/browser/image CI | Real target staging, security/load/accessibility review, rollout/rollback rehearsal and dated release decision. |
 
 ## Evidence to use
@@ -146,3 +146,19 @@ The tested local lifecycle now includes initial publication, withdrawal,
 source replacement, a fresh reviewed revision, blocked old-workflow approval
 and a new independently approved synthetic purchase. These are simulated
 identities/documents and decisions, not native NAWA or production acceptance.
+
+
+## Recovered reference-governance state
+
+The disposable [reference-state recovery drill](SYNTHETIC_REFERENCE_RECOVERY.md)
+recovers encrypted synthetic control/business snapshots into a new SQLite copy.
+It verifies that explicit grants, withdrawn revision pins, pending approvals and
+cancelled queue intents keep their semantics after recovery. Only the recovered
+copy receives the second independent approval and one verified synthetic effect;
+the source stays unchanged and further polling/recovery does not duplicate it.
+
+The report records observed synchronous fixture stage durations, without
+accepting a production recovery-time or data-loss target. No native/customer
+system, active database, deployment cutover or operator key is used. Existing
+recovery/readiness workstreams remain partial until their target acceptance
+evidence is supplied.
