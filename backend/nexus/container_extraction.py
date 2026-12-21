@@ -1,4 +1,5 @@
 """Linux-only, no-network parser container; the Docker daemon is operator-trusted."""
+from copy import copy
 import json
 import os
 from pathlib import Path
@@ -27,7 +28,7 @@ def validate_container(settings):
         raise RuntimeError("Container extraction requires a local absolute Unix socket path.")
 
 
-def command(settings, source, config, name):
+def command(settings, source, config, name, *, scanner=False):
     """No shell, automatic pulls, host networking, output mounts or application env."""
     validate_container(settings)
     mounts = []
@@ -36,11 +37,12 @@ def command(settings, source, config, name):
         if "," in host or any(ord(c) < 32 for c in host):
             raise ValueError("Unsupported container input path")
         mounts += ["--mount", "type=bind,source=" + host + ",target=" + target + ",readonly"]
+    memory = "2g" if scanner else "1g"
     return ["docker", "--host", "unix://" + settings.ingestion_container_socket,
             "run", "--name", name, "--rm", "--pull", "never", "--init",
             "--network", "none", "--read-only", "--user", "65532:65532",
             "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
-            "--memory", "1g", "--memory-swap", "1g", "--cpus", "1",
+            "--memory", memory, "--memory-swap", memory, "--cpus", "1",
             "--pids-limit", "32", "--ulimit", "fsize=16777216:16777216",
             "--tmpfs", "/work:rw,noexec,nosuid,nodev,size=16777216,mode=1777",
             "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=16777216,mode=1777",
@@ -65,10 +67,14 @@ def decode_result(raw):
         return {"error_code": "EXTRACTOR_RESULT_INVALID"}
 
 
-def run_container(data, job, settings):
+def run_container(data, job, settings, *, scanner=False):
     if sys.platform != "linux":
         return dict(UNAVAILABLE)
-    name = "nexus-extract-" + uuid4().hex
+    if scanner:
+        settings = copy(settings)
+        settings.ingestion_extraction_backend = "container"
+        settings.ingestion_container_image = settings.ingestion_scanner_image
+    name = ("nexus-scan-" if scanner else "nexus-extract-") + uuid4().hex
     with tempfile.TemporaryDirectory(prefix="nexus-container-intake-") as temp:
         root = Path(temp)
         os.chmod(root, 0o700)
@@ -88,7 +94,7 @@ def run_container(data, job, settings):
         chunks = []
         result = dict(UNAVAILABLE)
         try:
-            argv = command(settings, source, config, name)
+            argv = command(settings, source, config, name, scanner=scanner)
             process = subprocess.Popen(argv, env=env, stdin=subprocess.DEVNULL,
                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
             def read():

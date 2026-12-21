@@ -35,7 +35,7 @@ grant customer or production acceptance.
 | [Identity and tenant isolation](docs/IDENTITY_LIFECYCLE_0_16_0.md) | Scoped workspace/environment membership, session revocation and reviewed SSO bindings. | Live IdP/MFA and isolation acceptance. |
 | [Model and retrieval controls](docs/DOCUMENT_INFERENCE.md) | Model admission/spending limits and authorization-filtered, version-aware retrieval. | Representative bilingual quality and live provider acceptance. |
 | [Audit trail and evidence retention](docs/AUDIT_PAYLOAD_RETENTION.md) | Audit history, optional signed metadata snapshots, explicit retention holds and removal receipts. | Trusted-key custody and immutable off-host archive. |
-| [Monitoring and encrypted recovery](infra/pilot/README.md#staging-verification) | Operational thresholds, opt-in monitoring and encrypted backup/recovery exercises. | Live alerts, scheduled backups and measured RPO/RTO. |
+| [Monitoring and encrypted recovery](infra/pilot/README.md#staging-verification) | Operational thresholds, opt-in monitoring, encrypted backup/recovery exercises and [maintenance scheduling](docs/SCHEDULED_ENCRYPTED_BACKUPS.md). | Live alerts, target schedule acceptance and measured RPO/RTO. |
 | [Staged rollout and rollback](docs/acceptance/STAGING_ACCEPTANCE_RECORD.md) | Pilot deployment reference, image checks and staging acceptance procedure. | Target rollout, rollback rehearsal and release sign-off. |
 
 Follow the [eight-capability delivery and acceptance plan](docs/GOVERNED_PROCUREMENT_CAPABILITIES.md) for source/test links, the end-to-end workflow and evidence required for completion. These are roadmap capabilities, not a claim that a customer ERP or production deployment is connected.
@@ -43,6 +43,8 @@ Follow the [eight-capability delivery and acceptance plan](docs/GOVERNED_PROCURE
 **Procurement acceptance tooling:** the [offline record checker](docs/PROCUREMENT_ACCEPTANCE_CHECKER.md) checks 24 operator-recorded cases across these eight areas, with expected revision/environment matching and local evidence-file hashes. It does not grant deployment sign-off.
 
 **Procurement receipt validation:** the HTTP connector now uses [strict UTF-8 JSON decoding](docs/BUSINESS_RESPONSE_VALIDATION.md), rejecting ambiguous receipts while preserving uncertain outcomes for reconciliation.
+
+**Queued file intake controls:** operators can require an independent [ClamAV scan](docs/REQUIRED_MALWARE_SCAN.md) before parsing and publication. [Parser isolation](docs/ISOLATED_EXTRACTION.md) and encrypted maintenance scheduling are opt-in deployment options. Synthetic reference checks support development review; target signature-feed and deployment acceptance remain open.
 
 ## Running portal
 

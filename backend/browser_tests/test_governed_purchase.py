@@ -39,8 +39,19 @@ def capture_evidence(target, filename):
 
 
 @pytest.fixture
-def workspace(tmp_path):
+def workspace(tmp_path, request):
     assert (FRONTEND / "index.html").is_file(), "Build the frontend before running the browser test."
+    options = {}
+    profile = getattr(request, "param", None)
+    if profile == "required_reference_scan":
+        scanner = os.environ.get("NEXUS_TEST_SCANNER_IMAGE", "")
+        parser = os.environ.get("NEXUS_TEST_EXTRACTOR_IMAGE", "")
+        if not scanner or not parser:
+            pytest.skip("Explicit disposable scanner/parser images required")
+        options = {"ingestion_scan_required":1, "ingestion_scanner_image":scanner,
+                   "ingestion_extraction_backend":"container", "ingestion_container_image":parser}
+    elif profile is not None:
+        pytest.fail("Unsupported browser fixture profile")
     password = secrets.token_urlsafe(24)
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -52,6 +63,7 @@ def workspace(tmp_path):
             agent_secret=secrets.token_urlsafe(48),
             origin=origin,
             frontend_dir=str(FRONTEND),
+            **options,
         )
         app = create_app(settings)
         migrate(app.state.engine, app.state.factory)
@@ -68,6 +80,10 @@ def workspace(tmp_path):
             NEXUS_MODE="local",
             NEXUS_POLICY_MODE="reference",
             NEXUS_BUSINESS_CONNECTOR="synthetic",
+            NEXUS_INGESTION_SCAN_REQUIRED=str(settings.ingestion_scan_required),
+            NEXUS_INGESTION_SCANNER_IMAGE=settings.ingestion_scanner_image,
+            NEXUS_INGESTION_EXTRACTION_BACKEND=settings.ingestion_extraction_backend,
+            NEXUS_INGESTION_CONTAINER_IMAGE=settings.ingestion_container_image,
         )
         server = uvicorn.Server(uvicorn.Config(app, log_level="warning", timeout_graceful_shutdown=5))
         api = Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
