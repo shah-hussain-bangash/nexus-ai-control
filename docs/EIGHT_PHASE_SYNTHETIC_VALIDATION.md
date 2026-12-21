@@ -7,7 +7,7 @@ features or complete production acceptance.
 
 ## Run in a clean checkout
 
-Use Python 3.12 with Git and the backend development requirements installed.
+Use Python 3.12 with Git, the backend development requirements and the Tesseract OCR binary with English language data installed. The scan fixture is synthetic English text; Arabic retrieval controls are tested separately, and representative Arabic OCR quality remains open.
 The hosted workflow uses a clean Linux checkout. Print the plan first:
 
 ```sh
