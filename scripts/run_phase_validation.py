@@ -15,7 +15,10 @@ PHASES = {
     "customer_integration": [
         "test_business_connector.py",
         "test_business_reference.py",
-        "test_business_sandbox.py"
+        "test_business_sandbox.py",
+        "test_reference_handoff.py",
+        "test_reference_publication_recovery.py",
+        "test_reference_published_history.py"
     ],
     "governed_workflows": [
         "test_control_plane.py",
@@ -23,7 +26,10 @@ PHASES = {
         "test_durable_waits.py",
         "test_tool_dispatch_contract.py",
         "test_reviewer_dispatch.py",
-        "test_execution_completion.py"
+        "test_execution_completion.py",
+        "test_reference_intent_recovery.py",
+        "test_proposal_source_dispatch.py",
+        "test_proposal_evidence_origin.py"
     ],
     "document_bilingual": [
         "test_ingestion.py",
@@ -58,7 +64,9 @@ PHASES = {
         "test_operational_alerts.py",
         "test_alert_routing.py",
         "test_encrypted_backup.py",
-        "test_recovery_drill.py"
+        "test_recovery_drill.py",
+        "test_backup_schedule.py",
+        "test_reference_recovery_drill.py"
     ],
     "staging_release": [
         "test_staging_preflight.py",
@@ -67,6 +75,7 @@ PHASES = {
         "test_interfaces.py"
     ]
 }
+SELECTION_VERSION = 2
 TIMEOUT = 300
 MAX_XML = 2 * 1024 * 1024
 MAX_SOURCE_BYTES = 32 * 1024 * 1024
@@ -75,6 +84,11 @@ BOUNDARY = (
     'complete missing software, customer integration, representative AI quality, '
     'live security/load/accessibility testing or deployment acceptance.'
 )
+
+
+def selection_manifest(selected):
+    return {phase: ['backend/tests/' + name for name in PHASES[phase]]
+            for phase in selected}
 
 
 def child_environment(project):
@@ -190,6 +204,8 @@ def run_phase(project, output, phase):
 def summary_markdown(result):
     lines = [
         '# Eight-phase synthetic validation', '', BOUNDARY, '',
+        'Selection version: ' + str(result['selection_version']) + '.',
+        'All eight phases requested: ' + str(result['all_phases_selected']).lower() + '.', '',
         '| Phase | Status | Tests | Failures | Errors | Skipped | Seconds |',
         '| --- | --- | ---: | ---: | ---: | ---: | ---: |',
     ]
@@ -198,6 +214,12 @@ def summary_markdown(result):
     lines.extend(['', 'Source status: ' + result['source_status'] + '.',
                   'Synthetic checks passed: ' + str(result['synthetic_passed']).lower() + '.',
                   'All development complete: false. Customer acceptance: false. Production ready: false.', ''])
+    lines.extend(['## Declared regression selection', '',
+                  'Declared files identify the selection; observed results appear above.', ''])
+    for phase, paths in result['test_files'].items():
+        lines.extend(['**' + phase + '**', ''])
+        lines.extend('- `' + path + '`' for path in paths)
+        lines.append('')
     return '\n'.join(lines)
 
 
@@ -239,6 +261,9 @@ def run_phases(project, output, selected=None):
     state = 'unavailable' if before is None or after is None else 'unchanged' if before == after else 'changed'
     result = {
         'format': 'nexus-eight-phase-synthetic-validation-v1',
+        'selection_version': SELECTION_VERSION,
+        'test_files': selection_manifest(selected),
+        'all_phases_selected': len(selected) == len(PHASES),
         'created_at_utc': datetime.now(timezone.utc).isoformat(),
         'source_before': before, 'source_after': after, 'source_status': state,
         'synthetic_passed': state == 'unchanged' and all(row['status'] == 'passed' for row in rows),
@@ -263,7 +288,8 @@ def main(argv=None):
     if not args.run:
         if args.output_dir is not None:
             parser.error('--output-dir requires --run')
-        print(json.dumps({'mode': 'plan', 'phases': {name: PHASES[name] for name in (args.phase or PHASES)},
+        print(json.dumps({'mode': 'plan', 'selection_version': SELECTION_VERSION,
+                          'test_files': selection_manifest(args.phase or PHASES), 'phases': {name: PHASES[name] for name in (args.phase or PHASES)},
                           'boundary': BOUNDARY}, indent=2))
         return 0
     if args.output_dir is None:
@@ -275,7 +301,7 @@ def main(argv=None):
                           'production_ready': False, 'boundary': BOUNDARY}))
         return 2
     print(json.dumps({key: result[key] for key in (
-        'synthetic_passed', 'phases_requested', 'phases_passed', 'tests', 'source_status',
+        'synthetic_passed', 'selection_version', 'all_phases_selected', 'phases_requested', 'phases_passed', 'tests', 'source_status',
         'all_development_complete', 'customer_acceptance', 'production_ready', 'boundary')},
         sort_keys=True))
     return 0 if result['synthetic_passed'] else 1
