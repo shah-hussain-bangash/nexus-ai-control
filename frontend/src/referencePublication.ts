@@ -1,3 +1,8 @@
+import {
+  readDelivery,
+  saveDelivery,
+  clearDelivery,
+} from "./referenceDelivery.ts";
 import type { ReferenceSource } from "./referenceEvidence.ts";
 type Row = Record<string, any>;
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -32,7 +37,7 @@ function integer(value: unknown, max = 2147483647) {
     Number.isSafeInteger(value) && Number(value) >= 1 && Number(value) <= max
   );
 }
-function sourcePin(value: unknown): ReferenceSource {
+export function checkedReferenceSourcePin(value: unknown): ReferenceSource {
   const v = object(value);
   exact(v, [
     "system",
@@ -81,7 +86,7 @@ export function publicationSource(
       "The passage does not match the current selected document. Inspect it again.",
     );
   return {
-    source: sourcePin({
+    source: checkedReferenceSourcePin({
       system: "nawa-reference",
       document_id: c.id,
       document_version: c.version,
@@ -127,7 +132,7 @@ export function checkedPublication(value: unknown): Publication {
     event_type: "evidence.reviewed",
     evidence_id: v.evidence_id,
     revision: 1,
-    source: sourcePin(v.source),
+    source: checkedReferenceSourcePin(v.source),
     subject_ids: [...v.subject_ids].sort(),
     issued_at: v.issued_at,
     expires_at: v.expires_at,
@@ -160,48 +165,21 @@ export function readPublication(
   storage: Store,
   scope: string,
 ): Publication | null {
-  const raw = storage.getItem(scope);
-  if (raw === null) return null;
-  if (raw.length > 16384)
-    throw Error(
-      "Saved reference metadata is too large. Resolve the original delivery before proceeding.",
-    );
-  const record = object(JSON.parse(raw));
-  exact(record, ["version", "scope", "event"]);
-  if (record.version !== 1 || record.scope !== scope)
-    throw Error("Saved reference delivery belongs to another context.");
-  return checkedPublication(record.event);
+  return readDelivery(storage, scope, checkedPublication);
 }
 export function savePublication(
   storage: Store,
   scope: string,
   event: Publication,
 ) {
-  const next = checkedPublication(event),
-    prior = readPublication(storage, scope);
-  if (prior && JSON.stringify(prior) !== JSON.stringify(next))
-    throw Error("Resolve the original reference delivery before replacing it.");
-  const value = JSON.stringify({ version: 1, scope, event: next });
-  if (value.length > 16384)
-    throw Error("Reference metadata exceeds this tab's delivery bound.");
-  storage.setItem(scope, value);
-  if (storage.getItem(scope) !== value)
-    throw Error(
-      "The tab could not retain the original metadata for delivery recovery.",
-    );
-  return next;
+  return saveDelivery(storage, scope, event, checkedPublication);
 }
 export function clearPublication(
   storage: Store,
   scope: string,
   event: Publication,
 ) {
-  const current = readPublication(storage, scope);
-  if (
-    current &&
-    JSON.stringify(current) === JSON.stringify(checkedPublication(event))
-  )
-    storage.removeItem(scope);
+  return clearDelivery(storage, scope, event, checkedPublication);
 }
 export function checkedPublicationReceipt(value: unknown, event: Publication) {
   const r = object(value),
@@ -215,7 +193,8 @@ export function checkedPublicationReceipt(value: unknown, event: Publication) {
     !matches(hash, r.event_sha256) ||
     !["reviewed", "expired"].includes(r.status) ||
     typeof r.replayed !== "boolean" ||
-    JSON.stringify(sourcePin(r.source)) !== JSON.stringify(submitted.source) ||
+    JSON.stringify(checkedReferenceSourcePin(r.source)) !==
+      JSON.stringify(submitted.source) ||
     (r.replayed && !integer(r.current_revision, 20))
   )
     throw Error(

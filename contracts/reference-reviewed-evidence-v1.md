@@ -192,8 +192,9 @@ The console creates a fresh evidence UUID at revision 1. It sends only source
 identifiers/digests, selected consumer IDs, timestamps and an opaque console
 review reference. It copies no document passage into the event. This records a
 local producer assertion and does not authenticate a native NAWA reviewer or
-approve a purchase. Subsequent revisions and withdrawals remain available
-through the existing reference event API.
+approve a purchase. Subsequent reviewed revisions remain available through the existing event API.
+Owners can review withdrawals in Document Library as described below; the
+existing event API remains available to producers.
 
 An unconfirmed delivery saves one immutable metadata envelope per account,
 workspace and environment in this tab's session storage, capped at 16 KiB.
@@ -221,3 +222,47 @@ the server refuses it. Future clock skew returns the distinct
 errors also keep it for resolution, with no automatic resend or silent change
 of event identity. A receipt proves recording only; consumers must still check
 current evidence authority, and both independent approval gates remain.
+
+
+## Own published metadata and reviewed withdrawal
+
+`GET /v1/reference-evidence/published` lists up to 100 current reference states
+authored by the signed-in account in the current workspace/environment. It
+requires current authenticated workspace/environment membership, rather than a
+current producer or consumer application grant. This is historical own-record
+access. Other authors' records are not included. Returned state IDs are not the
+immutable delivery receipt IDs.
+
+The response includes the existing reference view, the original producer ID and
+subject IDs, and a current informational `can_withdraw` flag. It retains previously
+submitted source identifiers/digests after source deletion or grant revocation.
+It returns no source text, recipient names/emails or renewed source permission.
+Actual withdrawal admission still checks the producer grant, exact predecessor,
+reserved producer identity, source pin and subject set. No new source read or
+current consumer grant is required to revoke an existing review.
+
+Local synthetic owners can use **Document library → Your published reference
+evidence** to refresh their own history, choose an eligible reviewed revision,
+select a fixed reason, preview the next-revision withdrawal and confirm it.
+The source pin and recipient set remain unchanged; the new metadata delivery
+expires after ten minutes. The existing 20-revision limit applies. Producers
+without owner-console access can use the same history and event APIs.
+
+One original withdrawal envelope per account/workspace/environment is retained
+in this tab's session storage under a separate withdrawal scope. It shares the
+bounded metadata-only storage implementation with first publication, with no
+document content or credentials. A lost response retries that exact envelope.
+A matching historical receipt remains recoverable after producer revocation.
+Closing this view does not cancel delivery or reverse an external effect.
+
+Server refusals for an expired event, an already-occupied immutable revision,
+an exact-predecessor withdrawal conflict or an already-reserved different
+producer permanently refuse that specific envelope. The console retires that
+attempt, refreshes history and explicitly reports that no withdrawal was
+confirmed. It does not submit a replacement. A user must review the new state
+before another attempt. Future clock skew, a revision gap, permission errors,
+network loss and incomplete replies retain the original metadata for resolution.
+
+A confirmed withdrawal invalidates earlier review pins at subsequent approval
+and dispatch boundaries. It does not cancel a durable run, undo a purchase, or
+prevent lookup/reconciliation of an already-dispatched uncertain effect.

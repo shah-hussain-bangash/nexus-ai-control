@@ -109,7 +109,23 @@ One unconfirmed metadata envelope is retained per account/workspace/environment
 in this tab for exact replay. Historical own-receipt recovery remains possible
 after producer revocation or source loss; new publication still checks current
 authority. Only a server-refused expired original can be retired as expired;
-future clock skew remains unresolved. Subsequent reference revisions and
-withdrawals use the existing API. Native application transport, independent
+future clock skew remains unresolved. Subsequent reviewed revisions use the existing API; reviewed withdrawal is
+available through the owner console and the existing event API. Native application transport, independent
 external identities, representative document quality, consenting-human review
 and target deployment acceptance remain open.
+
+
+## Reviewed reference withdrawal
+
+Document Library now shows only the current account's published reference
+metadata in the active environment. Eligible withdrawals preserve the exact
+source/recipient pins, advance one revision, require a fixed reason and explicit
+review, and use the existing event API. Previously submitted metadata remains
+readable to its author after source loss without restoring source access.
+Withdrawal remains possible without re-reading a deleted source.
+
+Unconfirmed withdrawals retain the exact metadata for original-delivery
+recovery. A permanently refused envelope is retired with an explicit
+not-confirmed result; changed state needs a fresh review. No automatic
+replacement, durable-run cancellation, purchase reversal or external application
+membership is introduced. Native NAWA and target-specific acceptance gates remain.
