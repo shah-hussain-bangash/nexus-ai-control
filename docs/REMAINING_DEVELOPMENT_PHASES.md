@@ -94,3 +94,22 @@ same flags does not restore the affected authority; a fresh reviewed event
 revision is required. This console change uses the existing API, creates no
 native NAWA membership, changes no document ACL and makes no approval decision.
 It remains a dependent source increment above the reference review console.
+
+
+## Owner-operated synthetic publication
+
+The Document library now lets a local synthetic owner with an explicit producer
+grant read a pinned source passage, choose explicitly granted consumers, preview
+bounded reference metadata and publish the initial reviewed event. This connects
+the existing access settings, document upload, consumer review and governed
+purchase journey through the console. It copies no source text into the event
+and makes no native NAWA reviewer claim.
+
+One unconfirmed metadata envelope is retained per account/workspace/environment
+in this tab for exact replay. Historical own-receipt recovery remains possible
+after producer revocation or source loss; new publication still checks current
+authority. Only a server-refused expired original can be retired as expired;
+future clock skew remains unresolved. Subsequent reference revisions and
+withdrawals use the existing API. Native application transport, independent
+external identities, representative document quality, consenting-human review
+and target deployment acceptance remain open.

@@ -1,3 +1,4 @@
+import { ReferencePublisher } from "./ReferencePublisher";
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import {
   ArrowRight,
@@ -1240,6 +1241,7 @@ export function DocumentLibrary({ me }: { me: Row }) {
           </button>
         </div>
       )}
+      <ReferencePublisher key={scope} me={me} document={detail} />
       <Suspense fallback={<p role="status">Loading document intake…</p>}>
         <IntakeQueue
           me={me}

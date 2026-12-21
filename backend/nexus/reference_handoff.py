@@ -172,8 +172,6 @@ def consumer_view(db, user, row):
 
 def receive(db, user, body):
     environment = runtime_environment(db, user.org_id)
-    if not entitled(db, user, user.org_id, environment, 'producer'):
-        fail(403, 'REFERENCE_PRODUCER_REQUIRED', 'An explicit reference producer grant is required.')
     value = body.model_dump()
     fingerprint = digest(canonical(value))
     old_event = record(db, user.org_id, environment, EVENT, body.evidence_id + ':' + str(body.revision))
@@ -182,8 +180,12 @@ def receive(db, user, body):
             fail(409, 'REFERENCE_EVENT_CONFLICT', 'This evidence revision belongs to another immutable event.')
         state = record(db, user.org_id, environment, STATE, body.evidence_id)
         return {**view(old_event), 'replayed': True, 'current_revision': state.result['revision'] if state else None}
-    if not body.issued_at <= now() + 5 or body.expires_at <= now():
-        fail(409, 'REFERENCE_EVENT_EXPIRED', 'Use a current evidence event.')
+    if body.expires_at <= now():
+        fail(409, 'REFERENCE_EVENT_EXPIRED', 'The unrecorded evidence event expired and cannot be admitted.')
+    if body.issued_at > now() + 5:
+        fail(409, 'REFERENCE_EVENT_CLOCK_SKEW', 'The evidence clock is ahead of the permitted reference window.')
+    if not entitled(db, user, user.org_id, environment, 'producer'):
+        fail(403, 'REFERENCE_PRODUCER_REQUIRED', 'An explicit reference producer grant is required.')
     state = record(db, user.org_id, environment, STATE, body.evidence_id)
     if state and state.author_id != user.id:
         fail(409, 'REFERENCE_PRODUCER_CONFLICT', 'The reserved evidence identity belongs to another producer.')

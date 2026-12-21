@@ -10,6 +10,7 @@ export function liveIntentScope(
   kind:
     | "run"
     | "reference-handoff"
+    | "reference-publication"
     | "plan-proposal"
     | "answer-review"
     | "policy-promotion"
