@@ -1,18 +1,32 @@
-# Remaining development work queue
+# Remaining development and acceptance work
 
-This queue follows the source-defined workstreams in `backend/nexus/readiness.py`. It separates software work from later target-environment acceptance. It does not declare a complete production system or turn a dashboard preview into implemented infrastructure.
+Selected scope on 21 December 2026: synthetic reference integration. The
+[eight-phase validation run](EIGHT_PHASE_SYNTHETIC_VALIDATION.md) supplies
+repeatable, measured regression evidence for the existing source foundations.
+Its pass result does not close missing software or production acceptance.
 
-The selected scope remains a local pilot on this PC, the local reference business gateway, and synthetic recovery tests. Continue source development in review checkouts. Actual records, credentials, live integrations, merges and deployments require their own concrete maintenance/release scope.
-
-| Development area | Current source baseline | Remaining engineering / dependency |
+| Phase | Available foundation and selected verification | Still required |
 | --- | --- | --- |
-| Provider resilience — started here | Declared JSON media checks, strict bounded provider JSON decoding, fixed private failure diagnostics and typed text-completion validation now accompany existing uncertain-outcome accounting, route spending, explicit owner pauses, optional recorded-pending limits and uncertainty admission controls. Truncated/refused/filtered outcomes are distinguished, searchable through scoped history filters and excluded from workflow proposal admission. | Broader provider-specific response/failure contracts and controlled admission behaviour. Add streaming/fallback only if an agreed workflow requires it; never blindly replay uncertain calls. Live provider acceptance follows source work. |
-| Bounded model-assisted workflows | Saved model JSON can be inspected and explicitly admitted to the governed durable engine. New runs pin the source call and reviewed preview in their immutable identity and expose that recorded origin in the unsigned workflow export; purchases require independent approval. The dashboard clears known-stale reviews and supports discarding an unsubmitted preview. | A complete scoped planning lifecycle and generated-plan validation need an agreed bounded workflow. Arbitrary autonomous tool execution is not enabled by this queue. Customer protocol mapping remains dependent on a selected system; keep the reference gateway for now. |
-| Knowledge intake and retrieval scale | Reviewed TXT/Markdown/CSV/XLSX and existing document/OCR intake, ACL checks, local/hybrid/neural indexing and scoped evaluation controls exist. | Additional agreed formats, larger-corpus engineering and source-permission federation. A real source's mapping requires its authorization contract. Representative bilingual/answer/OCR quality is acceptance work after the relevant code is ready. |
-| Identity and runtime configuration | Membership/SSO binding, deactivation, design copying and local reference business-limit promotion exist. | Automated IdP provisioning/offboarding, workload federation and other configuration-promotion families need their concrete provider/configuration contracts. No IdP account or live configuration is changed here. |
-| Governance and retention | Route budgets/cost groups, statement comparison, reviewed answer/audit payload retention and signed metadata tooling exist. | Broader retention rules, immutable archive adapters, provider-account aggregation and verified billing interfaces. Custody/trust and real provider statements remain operator inputs, not synthetic proof. |
-| Operations and delivery | Operational monitoring/notification controls, scoped metrics export and a separate fixed-scope collector credential exist; isolated recovery tooling remains synthetic. | External collection/logs/traces, process supervision and deployment lifecycle integrations. Actual scheduled backups remain outside the selected synthetic-only recovery scope. No real collector or deployment starts automatically. |
+| 1. Procurement integration | Business v1 reference gateway, typed HTTPS adapter, scoped operation receipts and reconciliation tests | Choose and implement the customer ERP/resource mapping; accept the contract against its approved sandbox. |
+| 2. Governed execution | Independent approval, current tool/reviewer checks, durable state, claim recovery and late-result protection | Customer workflow acceptance; general graph/parallel/planning and compensation behavior where needed by the chosen workflow. |
+| 3. Document AI | Reviewed ingestion, bilingual retrieval controls, current-source permissions and synthetic evaluation | Representative documents and quality targets; remaining source sync, parser isolation and malware scanning requirements. |
+| 4. Identity/infrastructure | Scoped accounts/environments, session revocation, SSO-binding controls and secret-input checks | Deployed MFA/IdP acceptance, automated identity lifecycle, managed secret custody/rotation and deployment-enforced network policy. |
+| 5. Model/cost | Provider deadline/failure handling, admission/spending controls and usage records | Live provider and invoice reconciliation acceptance, representative answer evaluation, required provider-specific fallback/streaming. |
+| 6. Audit/retention | Audit history, optional signed metadata, holds/removal receipts and offline verifier tests | Trusted signing-key custody/rotation, immutable off-host archive and approved general retention rules. |
+| 7. Operations/recovery | Monitoring/alert routing foundations, encrypted snapshots and isolated synthetic recovery | Deployed supervision/alert delivery, scheduled encrypted backups, off-host custody and measured restore/data-loss targets. |
+| 8. Release | Staging preflight, deployment tooling, launcher tests and existing frontend/browser/image CI | Real target staging, security/load/accessibility review, rollout/rollback rehearsal and dated release decision. |
 
-After each bounded source increment, run focused engineering checks and retain its reviewed revision/results. This verification supports development; it is not the later independent acceptance phase.
+## Evidence to use
 
-Keep customer sandbox acceptance, representative generated-answer/plan quality, real SSO/MFA/rotation, live alert delivery, measured RPO/RTO, staging rollback, independent security/load/accessibility and release sign-off separately pending until their real evidence exists.
+1. Read the exact-source GitHub Actions run and its phase report/JUnit artifacts.
+2. Review skipped/failed cases and open implementation requirements.
+3. Supply target-specific evidence in the existing
+   [sandbox](acceptance/EXTERNAL_SANDBOX_VERIFICATION.md) and
+   [staging](acceptance/STAGING_ACCEPTANCE_RECORD.md) records.
+4. Keep the [generated roadmap](PRODUCTION_ROADMAP.md) as the source of workstream
+   states. Do not mark a workstream complete from test counts or this document.
+
+The current increment adds phase orchestration/reporting and stabilizes the
+revocation/accounting regression's provider clock; it does not remove runtime
+timeouts or simulate production sign-off. General enterprise features listed
+above remain development work even with a fully passing synthetic run.

@@ -227,6 +227,13 @@ def test_search_withholds_results_if_environment_access_changes_during_compute(c
 
 def test_inference_denies_delivery_after_revocation_but_keeps_actual_accounting(ctx,monkeypatch):
     from test_inference import setup
+    from types import SimpleNamespace
+    import time
+    from nexus import inference
+    # This case checks revocation and accounting, not wall-clock provider latency.
+    # A loaded PostgreSQL runner may spend over two seconds in fixture revocation.
+    monkeypatch.setattr(inference,'time',SimpleNamespace(monotonic=lambda:100.0,
+        time=time.time,perf_counter=time.perf_counter))
     def provider(request):
         with ctx['db']() as db:owner=db.scalar(select(User).where(User.role=='owner',User.org_id=='northstar'))
         revoke(ctx,owner.id)
