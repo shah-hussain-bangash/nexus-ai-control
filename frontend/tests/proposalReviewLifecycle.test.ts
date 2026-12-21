@@ -27,6 +27,7 @@ const body = {
 test("known proposal dependency rejections retire the rejected intent and require fresh review", async () => {
   for (const code of [
     "PROPOSAL_CHANGED",
+    "PROPOSAL_EVIDENCE_CHANGED",
     "PROPOSAL_SOURCE_UNAVAILABLE",
     "PROPOSAL_AGENT_INACTIVE",
     "PROPOSAL_TOOL_UNAVAILABLE",

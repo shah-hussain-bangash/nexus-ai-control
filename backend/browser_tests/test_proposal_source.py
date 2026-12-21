@@ -16,7 +16,7 @@ def test_pinned_source_can_be_read_before_proposal_queue(workspace):
         sign_in(page, origin, 'owner@nexus.local', password)
         call = page.request.get(origin + '/v1/inference-calls').json()['items'][0]
         # Use the existing Agent runs journey; no test-only HTTP endpoints exist.
-        page.get_by_role('link', name='Agent runs', exact=True).click()
+        page.get_by_role('link', name='Agent execution', exact=True).click()
         page.get_by_text('Review a saved model workflow proposal', exact=True).click()
         page.get_by_label('Saved inference call ID', exact=True).fill(call['id'])
         panel = page.locator('details').filter(has=page.get_by_text('Review a saved model workflow proposal', exact=True))
