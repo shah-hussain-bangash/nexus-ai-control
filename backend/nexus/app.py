@@ -534,6 +534,8 @@ def create_app(settings=None):
     register_answer_reviews(app,factory,human)
     from .documents import register_documents
     register_documents(app,factory,settings,human)
+    from .source_sync import register_source_sync
+    register_source_sync(app,factory,settings,human)
     from .retrieval_checks import register_retrieval_checks
     register_retrieval_checks(app,factory,settings,human)
     from .runtime_operations import register_runtime_operations

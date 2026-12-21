@@ -44,7 +44,8 @@ export function liveIntentScope(
     | "member-identity"
     | "member"
     | "asset-copy"
-    | "connector-check",
+    | "connector-check"
+    | "synthetic-source-sync",
   org: string,
   user: string,
   environment: string,
@@ -76,6 +77,11 @@ export async function sendLiveIntent<T extends { id: string; status: string }>(
       (status === 409 &&
         [
           "STALE_VERSION",
+          "SYNC_LOCAL_CONFLICT",
+          "SYNC_STATE_INVALID",
+          "SYNC_REVIEW_CHANGED",
+          "SYNC_COMPLETE",
+          "SYNC_INTENT_CANCELLED",
           "POLICY_PROMOTION_CHANGED",
           "POLICY_PROMOTION_TARGET_BUSY",
           "POLICY_PROMOTION_POLICY_UNAVAILABLE",

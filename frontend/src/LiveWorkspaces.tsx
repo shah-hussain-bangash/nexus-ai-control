@@ -24,6 +24,7 @@ import { scheduleRun } from "./runSchedule";
 import { withCheckpointDelay } from "./checkpointDelay";
 import { CheckpointWaitStatus } from "./CheckpointWaitStatus";
 import { withSupplierCondition } from "./supplierCondition";
+import { SyntheticSourceSync } from "./SyntheticSourceSync";
 import { DocumentCopyReview } from "./DocumentCopyReview";
 const RetrievalQuality = lazy(() =>
   import("./RetrievalQuality").then((m) => ({ default: m.RetrievalQuality })),
@@ -1127,6 +1128,9 @@ export function DocumentLibrary({ me }: { me: Row }) {
             Recover pending upload
           </button>
         </div>
+      )}
+      {me.mode === "local" && me.synthetic && me.permissions?.includes("policy") && (
+        <SyntheticSourceSync key={scope} me={me} onApplied={() => {setDetail(null); setResults(null); void load();}} />
       )}
       <Suspense fallback={<p role="status">Loading document intake…</p>}>
         <IntakeQueue
