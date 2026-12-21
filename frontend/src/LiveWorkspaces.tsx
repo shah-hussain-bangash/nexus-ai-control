@@ -10,7 +10,10 @@ import {
   ShieldCheck,
   Upload,
 } from "lucide-react";
-import { api } from "./api";
+import { api, ApiError } from "./api";
+import { sessionContext } from "./sessionContext";
+import { ReferenceEvidencePicker } from "./ReferenceEvidencePicker";
+import { usableReference, referenceRequest, checkedReferencePreview, referenceQueueBody, referenceNeedsFreshReview, checkedReferenceRun, checkedReferenceCancellation, type ReferenceEvidence, type ReferencePreview } from "./referenceEvidence";
 import { sendLiveIntent, liveIntentScope } from "./liveIntent";
 import { readRecovery, acknowledgeRecovery } from "./inferenceRecovery";
 import { procurementRun, intakeMetadata, runControls } from "./liveRequests";
@@ -94,6 +97,27 @@ export function DurableExecution({
       me.synthetic ? "Synthetic replacement equipment" : "",
     );
   const scope = liveIntentScope("run", me.user.org_id, me.user.id, me.environment);
+  const referenceScope = liveIntentScope("reference-handoff", me.user.org_id, me.user.id, me.environment);
+  const [pendingReference, setPendingReference] = useState(() => pendingIntent(referenceScope));
+  const [referenceEvidence, setReferenceEvidence] = useState<ReferenceEvidence | null>(null);
+  const [referencePreview, setReferencePreview] = useState<ReferencePreview | null>(null);
+  const [referenceNote, setReferenceNote] = useState(""), [referenceReviewed, setReferenceReviewed] = useState(false);
+  const [referenceNow, setReferenceNow] = useState(Date.now());
+  const referenceUsable = usableReference(referenceEvidence, referenceNow / 1000);
+  function clearReferenceReview() {setReferencePreview(null); setReferenceNote(""); setReferenceReviewed(false);}
+  useEffect(() => {clearReferenceReview();}, [agent, mode, supplier, amount, purpose,
+    referenceEvidence?.evidence_id, referenceEvidence?.revision, referenceEvidence?.event_sha256]);
+  useEffect(() => {if (!referenceUsable) clearReferenceReview();}, [referenceUsable]);
+  useEffect(() => {
+    if (!creating || mode !== "reference") return;
+    setReferenceNow(Date.now());
+    const timer = setInterval(() => setReferenceNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [creating, mode]);
+  useEffect(() => sessionContext.subscribe(() => {
+    setReferenceEvidence(null); clearReferenceReview(); setCreating(false); setBusy(false);
+    setPendingReference(pendingIntent(referenceScope));
+  }), [referenceScope]);
   const [pendingRun, setPendingRun] = useState(() => pendingIntent(scope));
   const listRequests = useRef(new RunListRequests());
   const canEdit = me.permissions?.includes("operate"),
@@ -142,6 +166,8 @@ export function DurableExecution({
   }, [offset, selected, attentionOnly, scope]);
   async function create(e: React.FormEvent) {
     e.preventDefault();
+    if (busy || pendingRun || pendingReference) return;
+    if (mode === "reference") {await submitReference(); return;}
     setBusy(true);
     setError("");
     try {
@@ -193,6 +219,60 @@ export function DurableExecution({
     } finally {
       setBusy(false);
     }
+  }
+  function acceptedReference(result: Row, message: string) {
+    setPendingReference(null); setSelected(result.id); setAttentionOnly(false); setOffset(0);
+    setCreating(false); clearReferenceReview(); setNotice(message); void load();
+  }
+  async function submitReference() {
+    if (busy || pendingReference || pendingRun) return;
+    const snapshot = sessionContext.capture();
+    setBusy(true); setError("");
+    try {
+      if (me.mode !== "local" || !me.synthetic || !usableReference(referenceEvidence))
+        throw Error("Choose current, readable reference evidence before proceeding.");
+      const tool = data.tools.find((item: Row) => item.kind === "purchase" && item.status === "validated");
+      const body = referenceRequest(agent, tool?.id || "", supplier, amount, purpose);
+      const path = "/v1/reference-evidence/" + encodeURIComponent(referenceEvidence!.evidence_id) + "/proposal";
+      if (!referencePreview) {
+        const result = checkedReferencePreview(await api(path + "/preview", "POST", body), referenceEvidence!, body);
+        if (sessionContext.current(snapshot)) {setReferencePreview(result); setReferenceReviewed(false);}
+      } else {
+        const preview = checkedReferencePreview(referencePreview, referenceEvidence!, body);
+        const request = referenceQueueBody(preview, body, referenceReviewed, referenceNote);
+        const result = await sendLiveIntent(sessionStorage, referenceScope, request, async key => {
+          if (!sessionContext.current(snapshot)) throw new ApiError("Workspace context changed. Review again.", 409, "STALE_CONTEXT_RESPONSE", "");
+          return checkedReferenceRun(await api(path + "/queue", "POST", request, key), preview.preview_digest);
+        });
+        if (sessionContext.current(snapshot)) acceptedReference(result,
+          "Reference workflow recorded. Independent review and any business approval still apply; no success is inferred from queuing.");
+      }
+    } catch (e) {
+      if (sessionContext.current(snapshot)) {
+        setError((e as Error).message);
+        if (referenceNeedsFreshReview(e)) {setReferenceEvidence(null); clearReferenceReview();}
+        setPendingReference(pendingIntent(referenceScope));
+      }
+    } finally {if (sessionContext.current(snapshot)) setBusy(false);}
+  }
+  async function resolveReference(command: "recover" | "cancel-pending") {
+    if (!pendingReference || busy) return;
+    const snapshot = sessionContext.capture();
+    setBusy(true); setError("");
+    try {
+      const value = command === "recover"
+        ? checkedReferenceRun(await api("/v1/agent-runs/recover", "POST", {key: pendingReference.key}))
+        : checkedReferenceCancellation(await api("/v1/reference-evidence/cancel-pending", "POST", {key: pendingReference.key}));
+      const result = command === "recover" ? value : value.run ? checkedReferenceRun(value.run) : null;
+      if (sessionContext.current(snapshot)) {
+        if (!result && (value.status !== "cancelled" || typeof value.id !== "string" || !value.id))
+          throw Error("The pending request outcome is incomplete. Keep its original recovery key.");
+        acknowledgeRecovery(sessionStorage, referenceScope, pendingReference, value);
+        if (result) acceptedReference(result, "Original reference run recovered unchanged. Use its normal controls to manage recorded work.");
+        else {setPendingReference(null); clearReferenceReview(); setNotice("Pending reference intent cancelled. A delayed request with that key cannot queue a workflow.");}
+      }
+    } catch (e) {if (sessionContext.current(snapshot)) setError((e as Error).message);}
+    finally {if (sessionContext.current(snapshot)) setBusy(false);}
   }
   async function recover() {
     if (!pendingRun) return;
@@ -270,7 +350,7 @@ export function DurableExecution({
           </button>
           <button
             className="btn btn-primary"
-            disabled={!canEdit || busy}
+            disabled={!canEdit || busy || !!pendingRun || !!pendingReference}
             onClick={() => setCreating(true)}
           >
             <Play size={16} /> Start durable run
@@ -317,6 +397,14 @@ export function DurableExecution({
           stopped runs. Inspect the original action before using existing
           controls; this view does not retry anything.
         </p>
+      )}
+      {pendingReference && (
+        <div className="ops-alert" role="status">
+          <p>A reference queue request is awaiting confirmation. Recover it or cancel its pending key before creating another run.
+            Cancellation preserves an already-recorded run; it does not undo an effect.</p>
+          <button className="btn btn-outline" disabled={busy} onClick={() => void resolveReference("recover")}>Recover reference run</button>
+          <button className="btn btn-outline" disabled={busy} onClick={() => void resolveReference("cancel-pending")}>Cancel pending reference intent</button>
+        </div>
       )}
       {pendingRun && (
         <div className="ops-alert" role="status">
@@ -556,6 +644,9 @@ export function DurableExecution({
           }}
         >
           <form onSubmit={create}>
+            <fieldset disabled={busy || !!pendingReference || !!pendingRun} style={{border: 0, padding: 0, margin: 0}}>
+            <legend>Run inputs</legend>
+            {mode !== "reference" && <>
             <label>
               Start once at (this computer’s local time; leave empty to start
               now)
@@ -591,6 +682,7 @@ export function DurableExecution({
                 Pausing keeps its deadline; purchase approvals still apply.
               </small>
             </fieldset>
+            </>}
             <p>
               This creates real database records and sends authorized work to
               {me.synthetic
@@ -606,8 +698,11 @@ export function DurableExecution({
               <select value={mode} onChange={(e) => setMode(e.target.value)}>
                 <option value="lookup">Supplier lookup</option>
                 <option value="procurement">Supervised procurement</option>
+                {me.mode === "local" && me.synthetic && <option value="reference">Reference evidence request</option>}
               </select>
             </label>
+            {mode === "reference" && <ReferenceEvidencePicker key={referenceScope} selected={referenceEvidence}
+              onSelect={setReferenceEvidence} now={referenceNow / 1000} disabled={busy || !!pendingReference} />}
             <label>
               Active requesting agent
               <select
@@ -643,9 +738,9 @@ export function DurableExecution({
                 />
               )}
             </label>
-            {mode === "procurement" && (
+            {mode !== "lookup" && (
               <>
-                <label>
+                {mode === "procurement" && <><label>
                   <input
                     type="checkbox"
                     checked={conditional}
@@ -669,6 +764,7 @@ export function DurableExecution({
                     </small>
                   </label>
                 )}
+                </>}
                 <label>
                   Amount USD
                   <input
@@ -690,12 +786,27 @@ export function DurableExecution({
                   />
                 </label>
                 <p>
-                  Supplier lookup → independent workflow review → purchase
-                  policy evaluation → execution verification. The requester
+                  {mode === "reference" ? "Reference evidence → independent workflow review → purchase" : "Supplier lookup → independent workflow review → purchase"}
+                  {" "}policy evaluation → execution verification. The requester
                   cannot approve their own checkpoints.
                 </p>
               </>
             )}
+            {mode === "reference" && referencePreview && (
+              <section aria-label="Reviewed reference request" className="ops-alert">
+                <h3>Review exact reference request</h3>
+                <p>Evidence {referenceEvidence?.evidence_id} · revision {referenceEvidence?.revision}. This records a synthetic workflow, not a verified effect.</p>
+                <pre style={{whiteSpace: "pre-wrap", overflowWrap: "anywhere"}}>{JSON.stringify(referencePreview.workflow, null, 2)}</pre>
+                <label>Reference request review note
+                  <input required minLength={5} maxLength={500} value={referenceNote} onChange={event => {setReferenceNote(event.target.value); setReferenceReviewed(false);}} />
+                </label>
+                <label><input type="checkbox" checked={referenceReviewed} onChange={event => setReferenceReviewed(event.target.checked)} />
+                  {" "}I reviewed the pinned evidence and exact proposed action.
+                </label>
+                <button type="button" className="btn btn-outline" onClick={clearReferenceReview}>Discard reference preview</button>
+              </section>
+            )}
+            </fieldset>
             {error && (
               <p className="error" role="alert">
                 {error}
@@ -710,8 +821,9 @@ export function DurableExecution({
               >
                 Cancel
               </button>
-              <button className="btn btn-primary" disabled={busy || !agent}>
-                {busy ? "Saving run…" : "Create and queue run"}
+              <button className="btn btn-primary" disabled={busy || !agent || !!pendingReference || !!pendingRun ||
+                (mode === "reference" && (!referenceUsable || (!!referencePreview && (!referenceReviewed || referenceNote.trim().length < 5))))}>
+                {busy ? "Saving run…" : mode === "reference" ? (referencePreview ? "Queue reviewed reference run" : "Preview reference request") : "Create and queue run"}
               </button>
             </footer>
           </form>

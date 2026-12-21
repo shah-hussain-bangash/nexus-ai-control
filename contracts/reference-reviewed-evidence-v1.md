@@ -111,8 +111,9 @@ represent this handoff as a model-generated origin.
 
 The dedicated `Reference evidence handoff` CI workflow runs the new contract and
 connected-journey tests plus proposal authority, control-plane and durable
-regressions on Linux, Windows and PostgreSQL. Browser checks retain the existing
-proposal/purchase journeys. Tests use disposable users, simulated review decisions,
+regressions on Linux, Windows and PostgreSQL. Browser checks exercise explicit application access, source reading, both independent
+approval gates, committed lost-response recovery after withdrawal, and cancellation
+before a delayed queue arrives, alongside the existing proposal/purchase journeys. Tests use disposable users, simulated review decisions,
 synthetic documents and the synthetic connector; no live provider or human review
 acceptance is claimed.
 
@@ -125,6 +126,40 @@ Native NAWA producer authentication, independently administered NAWA entitlement
 mapping, external document-version mapping, delivery authentication, distributed
 transport retry/acknowledgement and customer acceptance remain open. Existing run/action records retain their existing workspace operational-record
 access and retention rules. Reference grant revocation does not erase those
-historical records or their previously submitted typed arguments. There is no
-new procurement UI or parallel execution engine. Use the existing console for the
-returned run and its normal approval and recovery workflow.
+historical records or their previously submitted typed arguments. The existing Agent execution modal now includes a local synthetic Reference evidence
+request mode, described below; its returned run uses the normal approval and recovery workflow.
+No parallel execution engine is introduced.
+
+
+## Operator review and pending-intent resolution
+
+In local mode with the synthetic connector, open **Agent execution → Start durable
+run → Reference evidence request**. Workspace sign-in alone does not provide
+consumer access: an administrator must explicitly configure application grants
+through the existing entitlement API. The selector shows only named, entitled
+consumer evidence; unreadable source details are withheld. Read the versioned
+passage, select current evidence, enter the typed purchase inputs, preview the
+exact server-built workflow, then add a visible review note and confirmation.
+Changing an input or selected revision discards its preview. Recorded producer
+review does not satisfy either independent approval gate.
+
+A matching queue retry returns its original immutable run before evaluating
+new-source admission, even after withdrawal or application grant revocation.
+This recovers a receipt; current worker/approval checks still prevent newly
+unauthorized effects. Changed intent under the same key conflicts.
+
+The tab stores only the scoped recovery key, fingerprint and creation time,
+not purchase fields or review notes. An uncertain reply blocks another create
+until the operator recovers the original run or cancels the pending key.
+`POST /v1/reference-evidence/cancel-pending`, body `{"key":"original-key"}`,
+requires an authenticated operator and CSRF, and serializes with queue admission.
+If already committed it returns `{id,status,run}` unchanged. Otherwise it returns
+`{id,status:"cancelled",run:null}` and records a cancellation fence; any delayed
+reference queue with that key is refused. Repeated cancellation returns the same
+receipt. This does not cancel a recorded run or undo an external effect.
+
+Cancellation fences are scoped to account, workspace and environment, hidden
+from generic workbench history, and bounded to 250 records per environment.
+They do not expire automatically: reaching the limit refuses further new fences
+while existing receipts and ordinary run recovery remain readable. Native
+application integration and production storage lifecycle acceptance remain open.

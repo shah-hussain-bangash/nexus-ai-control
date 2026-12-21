@@ -6,7 +6,7 @@ from fastapi import Request, Header, Depends
 from pydantic import Field, field_validator, model_validator
 from sqlalchemy import select, func
 from .schemas import Strict, PurchaseArguments
-from .db import WorkbenchRun, User, Agent, Tool, Grant, Audit, now
+from .db import WorkbenchRun, User, Agent, Tool, Grant, Audit, DurableRun, now
 from .runtime_context import runtime_environment, environment_user_allowed
 from .security import fail, digest
 from .service import canonical, audit, active_policy
@@ -16,6 +16,7 @@ BASE = '/v1/reference-evidence'
 ENTITLEMENT = 'reference_evidence_entitlement'
 STATE = 'reference_evidence_state'
 EVENT = 'reference_evidence_event'
+CANCEL = 'reference_evidence_cancel'
 BOUNDARY = ('Local synthetic handoff only. Explicit reference-application grants do not establish '
             'native NAWA membership, authenticated external review, or authority to execute a purchase.')
 
@@ -297,6 +298,40 @@ async def strict_json(request: Request):
         fail(422, 'REFERENCE_JSON_INVALID', 'Use strict bounded UTF-8 JSON with unique keys and finite numbers.')
 
 
+class Intent(Strict):
+    key: str = Field(min_length=8, max_length=128)
+
+    @field_validator('key')
+    @classmethod
+    def visible_key(cls, value):
+        if any(ord(c) < 32 or ord(c) == 127 for c in value):
+            raise ValueError('Use a visible intent key.')
+        return value
+
+
+def prior_intent(db, user, key):
+    return db.scalar(select(DurableRun).where(DurableRun.org_id == user.org_id,
+        DurableRun.env == runtime_environment(db, user.org_id), DurableRun.author_id == user.id,
+        DurableRun.idem_key == key))
+
+
+def cancellation(db, user, key):
+    return record(db, user.org_id, runtime_environment(db, user.org_id), CANCEL, canonical([user.id, key]))
+
+
+def matching_intent(run, evidence_id, body):
+    from .proposal_evidence import origin_current
+    source = run.definition.get('handoff_source', {})
+    steps = run.definition.get('steps', [])
+    action = steps[2] if len(steps) == 4 else {}
+    request = action.get('request', {})
+    return (digest(canonical(run.definition)) == run.payload_hash == run.request_digest and
+            origin_current(run) and source.get('reference', {}).get('evidence_id') == evidence_id and
+            source.get('review_digest') == body.preview_digest and source.get('note_sha256') == digest(body.note) and
+            run.agent_id == body.agent_id and action.get('tool_id') == body.tool_id and
+            request.get('arguments') == body.arguments.model_dump())
+
+
 def register_reference_handoff(app, factory, settings, human):
     def actor(request, db, write=False, permission=None):
         enabled(settings)
@@ -354,6 +389,30 @@ def register_reference_handoff(app, factory, settings, human):
                 WorkbenchRun.env == environment, WorkbenchRun.kind == STATE).order_by(WorkbenchRun.created, WorkbenchRun.id)).all()
             return {'items': [consumer_view(db, user, row) for row in rows if user.id in row.result['subject_ids']], 'boundary': BOUNDARY}
 
+    @app.post(BASE + '/cancel-pending', dependencies=[Depends(strict_json)])
+    def cancel_pending(body: Intent, request: Request):
+        from .durable import serialize
+        with factory.begin() as db:
+            user = actor(request, db, True, 'operate')
+            existing = prior_intent(db, user, body.key)
+            if existing:
+                if 'handoff_source' not in existing.definition:
+                    fail(409, 'REFERENCE_INTENT_CONFLICT', 'This key belongs to a different recorded operation.')
+                return {'id': existing.id, 'status': existing.status, 'run': serialize(db, existing)}
+            row = cancellation(db, user, body.key)
+            if row is None:
+                environment = runtime_environment(db, user.org_id)
+                count = db.scalar(select(func.count()).select_from(WorkbenchRun).where(
+                    WorkbenchRun.org_id == user.org_id, WorkbenchRun.env == environment, WorkbenchRun.kind == CANCEL))
+                if count >= 250:
+                    fail(429, 'REFERENCE_CANCEL_CAPACITY', 'This reference environment has reached its 250 pending-intent receipt limit.')
+                row = WorkbenchRun(id=record_id(user.org_id, environment, CANCEL, canonical([user.id, body.key])),
+                    org_id=user.org_id, env=environment, author_id=user.id, kind=CANCEL,
+                    status='completed', duration_ms=0, result={'status': 'cancelled'})
+                db.add(row); db.flush()
+                audit(db, user.org_id, user.id, 'reference_evidence.intent_cancelled', detail={'receipt_id': row.id})
+            return {'id': row.id, 'status': 'cancelled', 'run': None}
+
     @app.get(BASE + '/{evidence_id}')
     def inspect(evidence_id: str, request: Request):
         with factory() as db:
@@ -379,6 +438,15 @@ def register_reference_handoff(app, factory, settings, human):
         from .durable import create_run, serialize, event
         with factory.begin() as db:
             user = actor(request, db, True, 'operate')
+            if not 8 <= len(idempotency_key) <= 128 or any(ord(c) < 32 or ord(c) == 127 for c in idempotency_key):
+                fail(422, 'IDEMPOTENCY_KEY_REQUIRED', 'Use a visible 8–128 character intent key.')
+            existing = prior_intent(db, user, idempotency_key)
+            if existing:
+                if not matching_intent(existing, evidence_id, body):
+                    fail(409, 'REFERENCE_INTENT_CONFLICT', 'This key belongs to a different immutable request. Recover its original outcome.')
+                return serialize(db, existing)
+            if cancellation(db, user, idempotency_key):
+                fail(409, 'REFERENCE_INTENT_CANCELLED', 'This pending key was cancelled and cannot create a workflow.')
             workflow, binding, fingerprint = proposal(db, settings, user, evidence_id, body)
             if body.preview_digest != fingerprint:
                 fail(409, 'REFERENCE_EVIDENCE_CHANGED', 'The reviewed evidence or execution context changed. Preview again.')

@@ -59,3 +59,21 @@ review-slice PRs are not instructions to merge their entire historical chains.
 The current repair adds no schema migration, new framework or external service.
 
 The reference handoff is a dependent source increment above PR #133; it is not a claim that native NAWA integration is complete. Its contract has a distinct reference-only identifier. No external application access is inferred from workspace sign-in.
+
+
+## Reference handoff operator milestone
+
+The existing Agent execution screen now supports selecting explicitly entitled
+reference evidence, reading its pinned document passage, reviewing the exact
+typed synthetic purchase, and queueing an ordinary durable workflow. Both
+independent approval gates remain in force. It also recovers an original run
+after a lost response and can fence an uncommitted pending key against delayed
+arrival. Matching retries recover immutable receipts after evidence withdrawal;
+new effects still revalidate current authority.
+
+This is a local synthetic integration milestone, stacked on the reference
+handoff and proposal-authority changes. It does not close native NAWA
+authentication/entitlement mapping, customer ERP acceptance, representative
+document evaluation, consenting-human review, deployment or production readiness.
+See [the reference contract](../contracts/reference-reviewed-evidence-v1.md)
+for reproduction, operator behavior and the bounded cancellation storage limit.
