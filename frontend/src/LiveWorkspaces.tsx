@@ -21,6 +21,8 @@ import { RunEvidencePanel } from "./RunEvidencePanel";
 import { PlanProposalPanel } from "./PlanProposalPanel";
 import { RunListRequests } from "./runListRequests";
 import { scheduleRun } from "./runSchedule";
+import { withCheckpointDelay } from "./checkpointDelay";
+import { CheckpointWaitStatus } from "./CheckpointWaitStatus";
 import { withSupplierCondition } from "./supplierCondition";
 import { DocumentCopyReview } from "./DocumentCopyReview";
 const RetrievalQuality = lazy(() =>
@@ -78,6 +80,8 @@ export function DurableExecution({
     [next, setNext] = useState<number | null>(null),
     [creating, setCreating] = useState(false),
     [startAt, setStartAt] = useState(""),
+    [delayEnabled, setDelayEnabled] = useState(false),
+    [checkpointDelay, setCheckpointDelay] = useState("60"),
     [conditional, setConditional] = useState(false),
     [allowedSuppliers, setAllowedSuppliers] = useState(""),
     [command, setCommand] = useState(""),
@@ -156,11 +160,10 @@ export function DurableExecution({
         amount,
         purpose,
       );
+      const conditioned = mode === "procurement" && conditional
+        ? withSupplierCondition(workflow, allowedSuppliers) : workflow;
       const body = scheduleRun(
-        mode === "procurement" && conditional
-          ? withSupplierCondition(workflow, allowedSuppliers)
-          : workflow,
-        startAt,
+        withCheckpointDelay(conditioned, delayEnabled, checkpointDelay), startAt,
       );
       const result = await sendLiveIntent<Row & { id: string; status: string }>(
         sessionStorage,
@@ -173,12 +176,16 @@ export function DurableExecution({
       setAttentionOnly(false);
       setCreating(false);
       setStartAt("");
+      setDelayEnabled(false);
+      setCheckpointDelay("60");
       setOffset(0);
       setNotice(
         result.scheduled_start_at
           ? "Run saved with its scheduled start. The worker will check current permissions when it becomes due."
           : "Run saved and queued. The worker will advance each persisted checkpoint.",
       );
+      if (body.steps[0]?.delay_seconds)
+        setNotice((message) => message + " The first checkpoint will wait " + body.steps[0].delay_seconds + " seconds after it is reached.");
       await load();
     } catch (e) {
       setPendingRun(pendingIntent(scope));
@@ -372,6 +379,7 @@ export function DurableExecution({
               Checkpoint {Math.min(run.cursor + 1, run.steps.length)} of{" "}
               {run.steps.length} · lease recoveries {run.recoveries}
             </p>
+            <CheckpointWaitStatus run={run} />
             {run.scheduled_start_at && (
               <p>
                 Scheduled start:{" "}
@@ -409,6 +417,9 @@ export function DurableExecution({
                     <strong>{step.label}</strong>
                     <State value={step.status} />
                     <small>{step.kind.replaceAll("_", " ")}</small>
+                    {typeof run.definition?.steps?.[i]?.delay_seconds === "number" && (
+                      <small>Configured wait: {run.definition.steps[i].delay_seconds} seconds</small>
+                    )}
                     {step.kind === "condition" &&
                       typeof step.result?.matched === "boolean" && (
                         <p>
@@ -558,6 +569,28 @@ export function DurableExecution({
               Choose a future time within seven days. This does not create a
               recurring schedule or guarantee an exact start time.
             </p>
+            <fieldset className="checkpoint-delay-field" disabled={busy}>
+              <legend>Timed checkpoint</legend>
+              <label className="checkpoint-delay-toggle">
+                <input type="checkbox" checked={delayEnabled}
+                  onChange={(event) => setDelayEnabled(event.target.checked)} />
+                {" "}Wait at the first checkpoint
+              </label>
+              {delayEnabled && (
+                <label htmlFor="checkpoint-delay-seconds">
+                  Checkpoint wait (seconds)
+                  <input id="checkpoint-delay-seconds" name="checkpoint_delay_seconds"
+                    type="number" inputMode="numeric" min={1} max={3600} step={1}
+                    required value={checkpointDelay}
+                    aria-describedby="checkpoint-delay-help"
+                    onChange={(event) => setCheckpointDelay(event.target.value)} />
+                </label>
+              )}
+              <small id="checkpoint-delay-help">
+                Choose 1–3600 seconds. The wait starts when the first checkpoint is reached.
+                Pausing keeps its deadline; purchase approvals still apply.
+              </small>
+            </fieldset>
             <p>
               This creates real database records and sends authorized work to
               {me.synthetic
