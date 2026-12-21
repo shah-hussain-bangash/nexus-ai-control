@@ -193,3 +193,24 @@ def test_partial_stop_failure_still_attempts_every_original_writer(tmp_path):
     report = schedule.run_cycle(root(tmp_path), UNITS, supervisor, operation, {})
     assert not report["completed"] and report["error"] == "writer_quiescence_failed"
     assert supervisor.started == UNITS and report["writers_restored"]
+
+
+def test_archive_timeout_kills_its_owned_process_group(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    import subprocess
+    process = SimpleNamespace(pid=12345, returncode=None)
+    process.poll = lambda: process.returncode
+    def wait(timeout):
+        if process.returncode is None:
+            raise subprocess.TimeoutExpired("private-command-not-printed", timeout)
+        return process.returncode
+    process.wait = wait
+    killed = []
+    def killpg(pid, signal):
+        killed.append(pid)
+        process.returncode = -9
+    monkeypatch.setattr(schedule, "os", SimpleNamespace(name="posix", killpg=killpg))
+    monkeypatch.setattr(schedule.subprocess, "Popen", lambda *args, **kwargs: process)
+    with pytest.raises(schedule.CycleError, match="archive_operation_failed"):
+        schedule.archive_command("backup-encrypted", tmp_path / "new.enc", {})
+    assert killed == [12345]

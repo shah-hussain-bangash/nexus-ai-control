@@ -124,11 +124,30 @@ def archive_command(operation, destination, env):
             "--destination" if operation == "backup-encrypted" else "--source", str(destination)]
     if operation == "backup-encrypted":
         argv.append("--quiesced")
+    process = None
     try:
-        subprocess.run(argv, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL, check=True, timeout=1000 if operation == "backup-encrypted" else 120)
+        process = subprocess.Popen(argv, env=env, stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            start_new_session=os.name == "posix",
+            creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
+        process.wait(timeout=1000 if operation == "backup-encrypted" else 120)
+        if process.returncode:
+            raise CycleError("archive_operation_failed")
     except (OSError, subprocess.SubprocessError):
         raise CycleError("archive_operation_failed") from None
+    finally:
+        if process is not None and process.poll() is None:
+            try:
+                if os.name == "posix":
+                    os.killpg(process.pid, signal.SIGKILL)
+                else:
+                    subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL, timeout=10, check=False)
+                    process.kill()
+                process.wait(timeout=10)
+            except (OSError, subprocess.SubprocessError):
+                raise CycleError("archive_process_cleanup_failed") from None
 
 
 def run_cycle(directory, units, supervisor=None, operation=None, environment=None):
