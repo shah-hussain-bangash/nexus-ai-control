@@ -65,9 +65,9 @@ class GrantInput(Strict):
 class Source(Strict):
     system: Literal['nawa-reference']
     document_id: str = Field(pattern=r'^[A-Za-z0-9_-]{1,64}$')
-    document_version: int = Field(ge=1, strict=True)
+    document_version: int = Field(ge=1, le=2147483647, strict=True)
     document_sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
-    chunk: int = Field(ge=1, strict=True)
+    chunk: int = Field(ge=1, le=2147483647, strict=True)
     sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
 
 

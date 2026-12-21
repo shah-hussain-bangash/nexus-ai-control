@@ -45,9 +45,9 @@ type, UTF-8, unique keys, finite numbers and bounded nesting. The application's 
 | revision | Strict integer 1–20; advances by exactly one |
 | source.system | Exactly `nawa-reference` |
 | source.document_id | Existing NEXUS opaque ID, 1–64 safe characters |
-| source.document_version | Strict positive integer |
+| source.document_version | Strict integer 1–2147483647 |
 | source.document_sha256 | Lowercase full-text digest |
-| source.chunk | Strict positive one-based passage position |
+| source.chunk | Strict integer 1–2147483647, one-based passage position |
 | source.sha256 | Lowercase passage digest |
 | subject_ids | 1–30 distinct explicitly entitled local reference subjects |
 | issued_at, expires_at | Strict Unix seconds; positive lifetime at most one hour |

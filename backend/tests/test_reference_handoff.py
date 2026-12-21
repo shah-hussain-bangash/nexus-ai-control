@@ -363,3 +363,12 @@ def test_oversized_raw_metadata_is_rejected_without_a_receipt(ctx, reference):
     assert result.status_code == 413
     with ctx['db']() as db:
         assert db.scalar(select(func.count()).select_from(WorkbenchRun).where(WorkbenchRun.kind == EVENT)) == 0
+
+
+@pytest.mark.parametrize('field', ['document_version', 'chunk'])
+def test_source_numbers_must_fit_portable_database_integer_bounds(ctx, reference, field):
+    message = deepcopy(reference['message'])
+    message['source'][field] = 10 ** 80
+    assert send(ctx, message).status_code == 422
+    with ctx['db']() as db:
+        assert db.scalar(select(func.count()).select_from(WorkbenchRun).where(WorkbenchRun.kind == EVENT)) == 0
