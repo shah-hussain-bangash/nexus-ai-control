@@ -77,7 +77,11 @@ success receipt requires archive creation, inspection and writer restoration.
 Errors are fixed stage names without raw subprocess output, credentials or
 database URLs. Failed/partial archives remain for protected review; nothing is
 automatically pruned or uploaded. A file can remain when receipt publication or
-the host fails. Track disk capacity and review incomplete runs.
+the host fails. Interrupted child processes can also leave private plaintext
+snapshot directories on the backup filesystem. Use protected encrypted storage
+and inspect these remnants under the existing backup cleanup procedure. No
+automatic deletion or secure erasure is claimed. Track disk capacity and review
+incomplete runs.
 
 The receipt's duration measures this maintenance cycle. It is **not RPO/RTO**.
 Inspection does not start a restored application or establish full PostgreSQL

@@ -210,6 +210,7 @@ def test_archive_timeout_kills_its_owned_process_group(monkeypatch, tmp_path):
         killed.append(pid)
         process.returncode = -9
     monkeypatch.setattr(schedule, "os", SimpleNamespace(name="posix", killpg=killpg))
+    monkeypatch.setattr(schedule, "signal", SimpleNamespace(SIGKILL=9))
     monkeypatch.setattr(schedule.subprocess, "Popen", lambda *args, **kwargs: process)
     with pytest.raises(schedule.CycleError, match="archive_operation_failed"):
         schedule.archive_command("backup-encrypted", tmp_path / "new.enc", {})
