@@ -1,0 +1,87 @@
+name: Synthetic source synchronization
+on:
+  pull_request:
+    paths:
+      - 'backend/nexus/source_sync.py'
+      - 'backend/nexus/documents.py'
+      - 'backend/nexus/app.py'
+      - 'backend/nexus/workbench.py'
+      - 'backend/tests/test_source_sync.py'
+      - 'backend/browser_tests/test_source_sync.py'
+      - 'frontend/src/SyntheticSourceSync.tsx'
+      - 'frontend/src/LiveWorkspaces.tsx'
+      - 'frontend/src/liveIntent.ts'
+      - '.github/workflows/source-sync.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/nexus/source_sync.py'
+      - '.github/workflows/source-sync.yml'
+permissions:
+  contents: read
+jobs:
+  source-regression:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m pytest tests/test_source_sync.py tests/test_documents.py tests/test_document_lifecycle.py tests/test_document_environment_context.py tests/test_neural_index_storage.py --junitxml=source-sync.xml
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'source-sync-${{ matrix.os }}', path: backend/source-sync.xml}
+  postgresql-source-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: nexus_ci
+          POSTGRES_USER: nexus_ci
+          POSTGRES_PASSWORD: ci_disposable_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U nexus_ci -d nexus_ci"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      NEXUS_TEST_DATABASE_URL: postgresql+psycopg://nexus_ci:ci_disposable_only@127.0.0.1:5432/nexus_ci
+      NEXUS_TEST_ALLOW_SCHEMA_CREATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m pytest tests/test_source_sync.py tests/test_documents.py tests/test_document_lifecycle.py tests/test_document_environment_context.py tests/test_neural_index_storage.py --junitxml=source-sync-postgresql.xml
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: source-sync-postgresql, path: backend/source-sync-postgresql.xml}
+  reviewed-console:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -r backend/requirements-browser.txt
+      - run: npm ci && npm test && npm run build
+        working-directory: frontend
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest browser_tests/test_source_sync.py --junitxml=source-sync-browser.xml
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: source-sync-browser, path: backend/source-sync-browser.xml}
