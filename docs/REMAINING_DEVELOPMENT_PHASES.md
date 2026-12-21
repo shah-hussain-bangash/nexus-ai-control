@@ -50,10 +50,12 @@ branch. Existing operator databases and unrelated local files are not inputs.
 | Priority | Deliverable | Acceptance criteria |
 | --- | --- | --- |
 | 1 | Carry document evidence authority from saved proposal through approval and dispatch | Changed versions, deleted sources, corrupt passages and lost requester/reviewer access prevent new effects; low-value policy-allowed purchases retain independent workflow review; unchanged requests execute; uncertain effects remain reconcilable without replay. |
-| 2 | Implement a bounded reference evidence handoff using an agreed NAWA contract | Versioned strict envelope, scoped producer identity, separate application entitlement, changed/withdrawn evidence handling and one connected synthetic journey. Resolve the proposed contract before claiming native NAWA integration. |
+| 2 | Verify the bounded [reference evidence handoff](../contracts/reference-reviewed-evidence-v1.md), then implement native NAWA mapping | Versioned reference envelope, explicit producer/consumer grants, changed/withdrawn evidence handling and one connected synthetic journey. Native NAWA authentication, independently administered membership and external document mapping remain separate acceptance/development work. |
 | 3 | Complete target acceptance and measured operations | Named consenting reviewer, approved sandbox/provider, dated source/image/schema, representative workload, observed latency/recovery, release decision and rollback rehearsal. |
 
 PR #120 overlaps worker/runtime work and includes proposed NAWA documentation;
 it must be rebased/reviewed against this repair before integration. Older open
 review-slice PRs are not instructions to merge their entire historical chains.
 The current repair adds no schema migration, new framework or external service.
+
+The reference handoff is a dependent source increment above PR #133; it is not a claim that native NAWA integration is complete. Its contract has a distinct reference-only identifier. No external application access is inferred from workspace sign-in.

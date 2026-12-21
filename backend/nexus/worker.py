@@ -51,6 +51,13 @@ def run_once(factory, settings, connector):
             candidate.status='blocked';candidate.reason='DISPATCH_ENVIRONMENT_ACCESS_CHANGED';candidate.updated=now()
             audit(db,candidate.org_id,'worker','execution.blocked',candidate)
             return True
+        binding = candidate.envelope.get('proposal_evidence')
+        if type(binding) is dict and binding.get('version') == 2:
+            from .reference_handoff import reference_mode
+            if not reference_mode(settings):
+                candidate.status='blocked';candidate.reason='REFERENCE_HANDOFF_DISABLED';candidate.updated=now()
+                audit(db,candidate.org_id,'worker','execution.blocked',candidate)
+                return True
         from .proposal_evidence import action_current
         if not action_current(db,candidate,requester):
             candidate.status='blocked';candidate.reason='PROPOSAL_EVIDENCE_CHANGED';candidate.updated=now()
