@@ -133,7 +133,7 @@ def serialize(db,run):
     data['boundary']='Persistent bounded execution with a pinned business destination. Autonomous model planning and arbitrary customer protocol mapping remain outside this engine.'
     return data
 
-def create_run(db,settings,user,body,key,proposal_source=None):
+def create_run(db,settings,user,body,key,proposal_source=None,proposal_evidence=None):
     if not key or not 8<=len(key)<=128:fail(422,'IDEMPOTENCY_KEY_REQUIRED','Use an 8–128 character idempotency key.')
     # Serialize organization admission before the idempotency and quota reads.
     db.execute(update(Organization).where(Organization.id==user.org_id).values(name=Organization.name))
@@ -141,6 +141,7 @@ def create_run(db,settings,user,body,key,proposal_source=None):
     # Server-owned provenance joins the immutable definition and request hash.
     # Generic API bodies cannot supply this field (RunInput is strict).
     if proposal_source is not None:request['proposal_source']=proposal_source
+    if proposal_evidence is not None:request['proposal_evidence']=proposal_evidence
     # Preserve the exact legacy immediate-run fingerprint, including nested nulls.
     if body.start_at is None:request.pop('start_at')
     for step in request['steps']:
@@ -252,6 +253,9 @@ def register_durable(app,factory,settings,human):
             if run.version!=body.expected_version or run.status!='waiting_review':fail(409,'STALE_VERSION','This review is no longer pending at that version.')
             if run.review_until<=now():fail(409,'REVIEW_EXPIRED','This checkpoint review expired. Create a new run.')
             if digest(canonical(run.definition))!=run.payload_hash:fail(409,'PAYLOAD_CHANGED','The workflow fingerprint changed.')
+            from .proposal_evidence import require_run
+            require_run(db,run,user)
+            require_run(db,run,db.get(User,run.author_id))
             step=step_for(db,run)
             if not step or step.kind!='approval':fail(409,'RUN_STATE','No independent review checkpoint is active.')
             step.result={'reviewer_id':user.id,'decision':body.decision,'note':body.note.strip()};step.status='completed' if body.decision=='approve' else 'rejected';step.updated=now()
@@ -275,6 +279,7 @@ def run_flow_once(factory,settings):
         run_id=candidate.id;org=candidate.org_id;environment=candidate.env
     try:
         with factory.begin() as db:
+            db.execute(update(Organization).where(Organization.id==org).values(name=Organization.name))
             run=db.scalar(select(DurableRun).where(DurableRun.id==run_id,DurableRun.org_id==org,DurableRun.env==environment,DurableRun.status=='processing',DurableRun.lease_token==token).with_for_update())
             if not run:return True
             # A matching token is insufficient if this worker started its step
@@ -310,6 +315,8 @@ def run_flow_once(factory,settings):
             author=db.scalar(select(User).where(User.id==run.author_id).with_for_update());agent=db.scalar(select(Agent).where(Agent.id==run.agent_id,Agent.org_id==run.org_id,Agent.env==run.env).with_for_update())
             if not author or author.org_id!=run.org_id or not author.active or 'operate' not in PERMISSIONS.get(author.role,set()) or not environment_user_allowed(db,author.id,run.org_id,run.env,allow_non_staging=settings.mode=='local'):fail(403,'REQUESTER_REVOKED','Requester is no longer authorized.')
             if not agent or agent.org_id!=run.org_id or agent.env!=run.env or agent.status!='active' or agent.generation!=run.generation or not environment_user_allowed(db,agent.owner_id,run.org_id,run.env,allow_non_staging=settings.mode=='local'):fail(403,'AGENT_CHANGED','Agent identity or authorization changed.')
+            from .proposal_evidence import require_run
+            if definition['kind'] in ('approval','governed_action'):require_run(db,run,author)
             if run.cursor==0 and run.definition.get('start_at',0)>now():
                 # next_poll is a wake-up hint, not authority to start early.
                 touch(run,'queued');return True
@@ -342,7 +349,7 @@ def run_flow_once(factory,settings):
             elif definition['kind']=='governed_action':
                 tool=scoped(db,Tool,definition['tool_id'],run.org_id,environment=run.env)
                 body=ActionInput.model_validate(definition['request'])
-                action=submit_action(db,settings,agent,tool,body,'run-'+run.id+'-'+str(run.cursor),'durable:'+author.id,author.id)
+                action=submit_action(db,settings,agent,tool,body,'run-'+run.id+'-'+str(run.cursor),'durable:'+author.id,author.id,proposal_evidence=run.definition.get('proposal_evidence'))
                 step.action_id=action.id;step.status='waiting_action';step.updated=now();touch(run,'waiting_action');event(db,run,'worker','action_submitted',{'action_id':action.id})
             else:
                 step.status='completed';step.result={'checkpoint':definition['label'],'completed_at':now(),**wait_state};step.updated=now();run.cursor+=1

@@ -7,6 +7,7 @@ from .schemas import Strict, PurchaseArguments, SupplierArguments
 from .db import InferenceCall, Agent, Tool, Grant, Policy, Organization, DurableRun, Audit
 from .durable import StepInput, RunInput, create_run, serialize, event
 from .inference_evidence import visible_call
+from .proposal_evidence import capture
 from .runtime_context import runtime_environment
 from .service import scoped, canonical
 from .security import fail, digest
@@ -93,12 +94,13 @@ def inspect(db, settings, user, source):
         tools.append({'id': tool.id, 'version': tool.version, 'grant_id': grant.id})
     policies = db.scalars(select(Policy).where(Policy.org_id == user.org_id, Policy.env == environment,
         Policy.active == 1).order_by(Policy.id)).all()
-    pin = {'call_id': row.id, 'answer_digest': digest(answer), 'org_id': user.org_id,
+    evidence = capture(db, user, saved)
+    pin = {'proposal_evidence': evidence, 'call_id': row.id, 'answer_digest': digest(answer), 'org_id': user.org_id,
         'environment': environment, 'author_id': user.id, 'agent_generation': agent.generation,
         'workflow': body.model_dump(), 'tools': tools, 'destination': connector_identity(settings),
         'policies': [{'id': p.id, 'version': p.version, 'threshold': p.threshold, 'maximum': p.maximum} for p in policies]}
     return body, {'call_id': row.id, 'agent_generation': agent.generation, 'workflow': body.model_dump(),
-        'preview_digest': digest(canonical(pin)), 'boundary': BOUNDARY}
+        'preview_digest': digest(canonical(pin)), 'proposal_evidence': evidence, 'boundary': BOUNDARY}
 
 
 def register_plan_proposals(app, factory, settings, human):
@@ -136,7 +138,7 @@ def register_plan_proposals(app, factory, settings, human):
                     binding = None
                 if not matched:
                     fail(409, 'PROPOSAL_INTENT_CONFLICT', 'This key is not bound to this reviewed proposal. Recover the existing run using its original key; use a new key only for a separate intentional workflow.')
-            run = create_run(db, settings, user, workflow, idempotency_key, proposal_source=binding)
+            run = create_run(db, settings, user, workflow, idempotency_key, proposal_source=binding, proposal_evidence=(existing.definition.get('proposal_evidence') if existing else result['proposal_evidence']))
             # No prompt, answer text, arguments or credentials are copied to the audit event.
             if not existing:
                 event(db, run, user.id, 'proposal_reviewed', {'call_id': body.call_id, 'preview_digest': body.preview_digest})

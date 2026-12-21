@@ -40,7 +40,7 @@ def active_policy(db, org, environment=None):
     return policy
 
 
-def submit_action(db, settings, agent, tool, body, key, principal, requester):
+def submit_action(db, settings, agent, tool, body, key, principal, requester, *, proposal_evidence=None):
     environment=runtime_environment(db,agent.org_id,agent.env)
     agent = db.scalar(select(Agent).where(Agent.id == agent.id,Agent.org_id==agent.org_id,Agent.env==environment).with_for_update().execution_options(populate_existing=True))
     if not agent:fail(403,'AGENT_INACTIVE','Agent identity is unavailable in this environment.')
@@ -49,7 +49,7 @@ def submit_action(db, settings, agent, tool, body, key, principal, requester):
     previous = db.scalar(select(Action).where(Action.org_id == agent.org_id, Action.env == agent.env,
                                             Action.principal == principal, Action.idem_key == key))
     if previous:
-        if previous.request_digest != request_digest: fail(409, 'IDEMPOTENCY_CONFLICT', 'This key belongs to a different immutable request.')
+        if previous.envelope.get('proposal_evidence') != proposal_evidence or previous.request_digest != request_digest: fail(409, 'IDEMPOTENCY_CONFLICT', 'This key belongs to a different immutable request.')
         return previous
     if agent.status != 'active': fail(403, 'AGENT_INACTIVE', 'Activate the agent before requesting an action.')
     if tool.status != 'validated' or tool.org_id != agent.org_id or tool.env != agent.env or body.tool_version != tool.version:
@@ -70,6 +70,7 @@ def submit_action(db, settings, agent, tool, body, key, principal, requester):
                 'tool_version': tool.version, 'schema_version': body.schema_version, 'destination': connector_identity(settings),
                 'action': body.action, 'resource': body.resource, 'arguments': args,
                 'policy_version': policy.version, 'simulation': body.simulation}
+    if proposal_evidence is not None:envelope['proposal_evidence']=proposal_evidence
     status = {'allow': 'queued', 'deny': 'denied', 'require_approval': 'awaiting_approval'}[result['decision']]
     action = Action(id=uid(), org_id=agent.org_id, env=agent.env, agent_id=agent.id, tool_id=tool.id,
                     requester_id=requester, principal=principal, idem_key=key, request_digest=request_digest,
@@ -94,6 +95,11 @@ def decide(db, user, approval, decision):
     if policy.version != approval.policy_version: fail(409, 'POLICY_CHANGED', 'Policy changed. Submit a new action for review.')
     if decision.request_hash != approval.payload_hash or digest(canonical(action.envelope)) != approval.payload_hash:
         fail(409, 'PAYLOAD_CHANGED', 'Action fingerprint does not match the reviewed request.')
+    if decision.decision == 'approve':
+        from .proposal_evidence import action_current
+        from .db import User
+        if not action_current(db,action,user) or not action_current(db,action,db.get(User,action.requester_id)):
+            fail(409,'PROPOSAL_EVIDENCE_CHANGED','Proposal evidence changed or is unreadable. Review a new proposal.')
     status = {'approve': 'approved', 'reject': 'rejected', 'request_changes': 'changes_requested'}[decision.decision]
     changed = db.execute(update(Approval).where(Approval.id == approval.id, Approval.org_id == user.org_id,Approval.env==action.env,
                   Approval.status == 'pending', Approval.version == decision.expected_version).values(

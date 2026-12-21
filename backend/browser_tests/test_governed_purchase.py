@@ -50,6 +50,8 @@ def workspace(tmp_path, request):
             pytest.skip("Explicit disposable scanner/parser images required")
         options = {"ingestion_scan_required":1, "ingestion_scanner_image":scanner,
                    "ingestion_extraction_backend":"container", "ingestion_container_image":parser}
+    elif profile == 'document_proposal':
+        pass
     elif profile is not None:
         pytest.fail("Unsupported browser fixture profile")
     password = secrets.token_urlsafe(24)
@@ -68,6 +70,8 @@ def workspace(tmp_path, request):
         app = create_app(settings)
         migrate(app.state.engine, app.state.factory)
         assert seed(app.state.factory, password)
+        if profile == 'document_proposal':
+            seed_document_proposal(app.state.factory)
 
         env = {name: value for name, value in os.environ.items() if not name.startswith("NEXUS_")}
         env.update(
@@ -191,3 +195,37 @@ def test_independently_approved_purchase_reaches_verified_execution(workspace):
         assert not exceptions
         capture_evidence(owner, "verified-action.png")
         browser.close()
+
+
+def seed_document_proposal(factory):
+    """Disposable saved-output fixture, never a live model or human approval."""
+    import json
+    from sqlalchemy import select
+    from nexus.db import User, Agent, Tool, KnowledgeDocument, DocumentChunk, InferenceCall
+    from nexus.documents import index_document
+    from nexus.security import digest
+    with factory.begin() as db:
+        owner = db.scalar(select(User).where(User.role == 'owner', User.org_id == 'northstar'))
+        agent = db.scalar(select(Agent).where(Agent.org_id == owner.org_id, Agent.name == 'Procurement Atlas'))
+        tool = db.scalar(select(Tool).where(Tool.org_id == owner.org_id, Tool.kind == 'purchase'))
+        text = 'Synthetic source: independently review the supplier, amount and purpose. مصدر تجريبي للمراجعة المستقلة.'
+        doc = KnowledgeDocument(org_id=owner.org_id, env='staging', author_id=owner.id,
+            title='Synthetic proposal evidence', filename='proposal-evidence.txt', language='Bilingual',
+            content=text, content_hash=digest(text), byte_count=len(text.encode()), allowed_roles=['approver'],
+            idem_key='browser-proposal-evidence', request_digest='synthetic')
+        db.add(doc); db.flush(); index_document(db, doc); db.flush()
+        chunk = db.scalar(select(DocumentChunk).where(DocumentChunk.document_id == doc.id))
+        workflow = {'name': 'Synthetic saved model proposal', 'steps': [
+            {'kind':'checkpoint','label':'Review source evidence'},
+            {'kind':'approval','label':'Simulated independent checkpoint'},
+            {'kind':'governed_action','label':'Synthetic purchase','tool_id':tool.id,
+             'request':{'action':'purchase:create','resource':'purchase_requests',
+                'arguments':{'supplier_id':'SUP-DEMO-104','amount':'1.00','currency':'USD',
+                             'purpose':'Synthetic source-bound browser review'}}},
+            {'kind':'output','label':'Collect confirmed receipt'}]}
+        db.add(InferenceCall(org_id=owner.org_id, env='staging', author_id=owner.id,
+            asset_id='synthetic-saved-output', asset_version=1, period='2026-12', key_hash='synthetic-browser-proposal',
+            request_hash='synthetic', status='completed', reserved=0, charged=0, input_rate='0', output_rate='0',
+            result={'answer':json.dumps(workflow), 'evidence_source':'document_library', 'citations':[{
+                'source_kind':'document_library','document_id':doc.id,'document_version':1,'chunk':1,
+                'text':chunk.text,'excerpt':chunk.text,'sha256':chunk.content_hash}]}))

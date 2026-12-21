@@ -1,7 +1,7 @@
 """Run separately: python -m nexus.worker. A durable action row is the MVP outbox."""
 import time
 from sqlalchemy import select, update
-from .db import Action, Agent, Tool, Grant, Approval, User, now
+from .db import Action, Agent, Tool, Grant, Approval, User, Organization, now
 from .config import Settings
 from .db import database
 from .mock_connector import UncertainOutcome
@@ -32,6 +32,7 @@ def run_once(factory, settings, connector):
     with factory.begin() as db:
         candidate = db.scalar(select(Action).where(Action.status == 'queued').order_by(Action.created).limit(1))
         if not candidate: return False
+        db.execute(update(Organization).where(Organization.id==candidate.org_id).values(name=Organization.name))
         claimed = db.execute(update(Action).where(Action.id == candidate.id, Action.status == 'queued').values(
             status='executing', lease_until=now() + 60, attempts=Action.attempts + 1, updated=now()))
         if claimed.rowcount != 1: return False
@@ -48,6 +49,11 @@ def run_once(factory, settings, connector):
             allowed=allowed and 'operate' in PERMISSIONS.get(requester.role,set())
         if not allowed:
             candidate.status='blocked';candidate.reason='DISPATCH_ENVIRONMENT_ACCESS_CHANGED';candidate.updated=now()
+            audit(db,candidate.org_id,'worker','execution.blocked',candidate)
+            return True
+        from .proposal_evidence import action_current
+        if not action_current(db,candidate,requester):
+            candidate.status='blocked';candidate.reason='PROPOSAL_EVIDENCE_CHANGED';candidate.updated=now()
             audit(db,candidate.org_id,'worker','execution.blocked',candidate)
             return True
         tool = db.scalar(select(Tool).where(Tool.id == candidate.tool_id,
@@ -69,6 +75,10 @@ def run_once(factory, settings, connector):
             if valid:
                 reviewer = db.scalar(select(User).where(User.id == approval.approver_id,
                                      User.org_id == candidate.org_id).with_for_update())
+                if not action_current(db,candidate,reviewer):
+                    candidate.status='blocked';candidate.reason='PROPOSAL_EVIDENCE_CHANGED';candidate.updated=now()
+                    audit(db,candidate.org_id,'worker','execution.blocked',candidate)
+                    return True
                 if not approval_reviewer_current(approval, candidate, reviewer,
                         can_approve=bool(reviewer and 'approve' in PERMISSIONS.get(reviewer.role,set())),
                         has_access=bool(reviewer and environment_user_allowed(db,reviewer.id,

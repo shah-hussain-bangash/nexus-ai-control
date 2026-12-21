@@ -87,6 +87,7 @@ export async function sendLiveIntent<T extends { id: string; status: string }>(
           "ANSWER_REVIEW_SOURCE_CHANGED",
           "ANSWER_REVIEW_INTENT_CANCELLED",
           "PROPOSAL_CHANGED",
+    "PROPOSAL_EVIDENCE_CHANGED",
           "PROPOSAL_CONFIRMATION",
           "PROPOSAL_SOURCE_UNAVAILABLE",
           "PROPOSAL_AGENT_INACTIVE",
