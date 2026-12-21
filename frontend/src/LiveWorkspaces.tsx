@@ -1,3 +1,4 @@
+import type {PublishedReference} from "./referenceWithdrawal";
 import { ReferenceWithdrawals } from "./ReferenceWithdrawals";
 import { ReferencePublisher } from "./ReferencePublisher";
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
@@ -912,6 +913,8 @@ export function DocumentLibrary({ me }: { me: Row }) {
     [managing, setManaging] = useState(""),
     [note, setNote] = useState(""),
     [leave, setLeave] = useState(false);
+  const [revisionReview,setRevisionReview] = useState<PublishedReference|null>(null);
+  const [referenceHistoryVersion,setReferenceHistoryVersion] = useState(0);
   const scope = liveIntentScope("document", me.user.org_id, me.user.id, me.environment);
   const [pendingUpload, setPendingUpload] = useState(() =>
     pendingIntent(scope),
@@ -1242,8 +1245,8 @@ export function DocumentLibrary({ me }: { me: Row }) {
           </button>
         </div>
       )}
-      <ReferenceWithdrawals key={scope + ":withdrawals"} me={me} />
-      <ReferencePublisher key={scope} me={me} document={detail} />
+      <ReferenceWithdrawals key={scope + ":withdrawals:" + referenceHistoryVersion} me={me} onReviewRevision={setRevisionReview} />
+      <ReferencePublisher key={scope} me={me} document={detail} revising={revisionReview} onRevisionClosed={()=>setRevisionReview(null)} onRecorded={()=>{setRevisionReview(null);setReferenceHistoryVersion(value=>value+1);}} />
       <Suspense fallback={<p role="status">Loading document intake…</p>}>
         <IntakeQueue
           me={me}

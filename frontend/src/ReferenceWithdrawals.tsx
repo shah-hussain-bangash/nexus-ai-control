@@ -19,7 +19,13 @@ const message = (e: unknown) =>
   e instanceof Error
     ? e.message
     : "Reference withdrawal could not be confirmed.";
-export function ReferenceWithdrawals({ me }: { me: Row }) {
+export function ReferenceWithdrawals({
+  me,
+  onReviewRevision,
+}: {
+  me: Row;
+  onReviewRevision?: (row: PublishedReference) => void;
+}) {
   const enabled =
     me.mode === "local" &&
     me.synthetic &&
@@ -307,6 +313,17 @@ export function ReferenceWithdrawals({ me }: { me: Row }) {
                   >
                     Review withdrawal
                   </button>
+                  {onReviewRevision && (
+                    <button
+                      type="button"
+                      className="btn"
+                      disabled={locked || row.revision >= 20}
+                      aria-label={"Review next revision for " + row.evidence_id}
+                      onClick={() => onReviewRevision(row)}
+                    >
+                      Review next revision
+                    </button>
+                  )}
                   {!row.can_withdraw && (
                     <small>
                       Check current producer access, recorded state and the

@@ -109,8 +109,8 @@ One unconfirmed metadata envelope is retained per account/workspace/environment
 in this tab for exact replay. Historical own-receipt recovery remains possible
 after producer revocation or source loss; new publication still checks current
 authority. Only a server-refused expired original can be retired as expired;
-future clock skew remains unresolved. Subsequent reviewed revisions use the existing API; reviewed withdrawal is
-available through the owner console and the existing event API. Native application transport, independent
+future clock skew remains unresolved. Subsequent reviewed revisions and withdrawals are available through the owner
+console and the existing event API. Native application transport, independent
 external identities, representative document quality, consenting-human review
 and target deployment acceptance remain open.
 
@@ -129,3 +129,20 @@ recovery. A permanently refused envelope is retired with an explicit
 not-confirmed result; changed state needs a fresh review. No automatic
 replacement, durable-run cancellation, purchase reversal or external application
 membership is introduced. Native NAWA and target-specific acceptance gates remain.
+
+
+## Fresh reviewed revisions through the console
+
+Owners can select their published evidence, read a current source, explicitly
+choose current consumers and confirm the next reviewed revision. The evidence
+identity is retained, the revision advances by one and the existing limit of
+20 remains. A new review does not revive older workflow pins, repeat purchases
+or restore revoked application/document grants.
+
+The console preserves original metadata for lost-response recovery at later
+revisions. Stale review attempts are refused without an automatic new identity
+or replacement review; current history must be refreshed and selected again.
+The tested local lifecycle now includes initial publication, withdrawal,
+source replacement, a fresh reviewed revision, blocked old-workflow approval
+and a new independently approved synthetic purchase. These are simulated
+identities/documents and decisions, not native NAWA or production acceptance.
