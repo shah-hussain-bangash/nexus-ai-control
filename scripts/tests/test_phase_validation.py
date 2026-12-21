@@ -167,7 +167,8 @@ class PhaseValidationTests(unittest.TestCase):
     def test_fingerprint_changes_when_source_bytes_change(self):
         completed = subprocess.CompletedProcess([], 0, stdout=('a' * 40).encode())
         with patch.object(runner.subprocess, 'run', return_value=completed):
-            first = runner.source_state(self.project)
+            first = runner.source_state(self.project / '..' / 'project')
+            self.assertEqual(first, runner.source_state(self.project.resolve()))
             (self.project / 'scripts/example.py').write_text('synthetic = False\n')
             second = runner.source_state(self.project)
         self.assertNotEqual(first['sha256'], second['sha256'])

@@ -90,6 +90,7 @@ def child_environment(project):
 
 
 def source_state(project):
+    project = Path(project).resolve()
     paths = []
     for folder in ('backend/nexus', 'backend/tests', 'scripts'):
         root = project / folder
