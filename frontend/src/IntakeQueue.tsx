@@ -518,7 +518,7 @@ export function IntakeQueue({
                     Rescan retained source
                   </button>
                 )}
-                {canOperate && detail.can_retry && (
+                {canOperate && detail.can_retry && !caps?.malware_scan_required && (
                   <button
                     className="btn btn-outline"
                     onClick={() => open("retry")}

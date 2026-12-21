@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import time
+import zipfile
 
 MAX_AGE = 86400
 DB = Path("/var/lib/clamav")
@@ -23,6 +24,27 @@ def unique(pairs):
     return value
 
 
+def zip_policy(source):
+    """Reject bounded ZIP-container policy violations without unpacking members."""
+    if not zipfile.is_zipfile(source):
+        return True
+    try:
+        with zipfile.ZipFile(source) as archive:
+            entries = archive.infolist()
+            if len(entries) > 200:
+                return False
+            total = 0
+            for item in entries:
+                total += item.file_size
+                if (item.flag_bits & 1 or item.file_size > 2 * 1024 * 1024 or
+                        total > 16 * 1024 * 1024 or
+                        item.file_size > 100 * max(1, item.compress_size)):
+                    return False
+        return True
+    except (OSError, ValueError, zipfile.BadZipFile):
+        return False
+
+
 def main():
     source = Path("/input/source.bin")
     try:
@@ -30,6 +52,8 @@ def main():
             raw = stream.read(1048577)
         if not 1 <= len(raw) <= 1048576:
             return error("MALWARE_SCAN_RESULT_INVALID")
+        if not zip_policy(source):
+            return error("MALWARE_SCAN_BLOCKED")
         with (DB / "nexus-definitions.json").open("rb") as stream:
             manifest_raw = stream.read(4097)
         if len(manifest_raw) > 4096:
