@@ -26,13 +26,16 @@ grant when reviewed evidence is received. New action requesters/reviewers need
 current consumer grants, named-subject scope and independent document read access.
 Granting consumer access never adds a document ACL grant. Named consumers can
 see their event's recorded status, but source identifiers/hashes are withheld
-when the underlying source is not currently readable.
+when the underlying source is not currently readable. The `evidence_current`
+field additionally checks current publisher/consumer authority, revision and
+expiry; it does not approve an action.
 
 ## Event schema and delivery
 
 `POST /v1/reference-evidence/events` uses an authenticated local session and CSRF
-protection. The strict schema is also available in the application's OpenAPI as
-`Message` and `Source`. Unknown fields are rejected.
+protection. Raw JSON is limited to 16 KiB and requires one application/json content
+type, UTF-8, unique keys, finite numbers and bounded nesting. The application's OpenAPI generates the strict request schema from the
+`Message` and `Source` models. Unknown fields are rejected.
 
 | Field | Constraint |
 | --- | --- |
@@ -117,6 +120,8 @@ python -m pytest tests/test_reference_handoff.py tests/test_proposal_source_disp
 
 Native NAWA producer authentication, independently administered NAWA entitlement
 mapping, external document-version mapping, delivery authentication, distributed
-transport retry/acknowledgement and customer acceptance remain open. There is no
+transport retry/acknowledgement and customer acceptance remain open. Existing run/action records retain their existing workspace operational-record
+access and retention rules. Reference grant revocation does not erase those
+historical records or their previously submitted typed arguments. There is no
 new procurement UI or parallel execution engine. Use the existing console for the
 returned run and its normal approval and recovery workflow.

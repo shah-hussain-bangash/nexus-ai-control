@@ -333,3 +333,33 @@ def test_consumer_grant_does_not_disclose_unreadable_document_metadata(ctx, refe
     assert detail.json()['source'] is None and not detail.json()['source_readable']
     listing = ctx['client'].get(BASE).json()['items'][0]
     assert listing['source'] is None
+
+
+def test_status_distinguishes_recorded_review_from_current_authority(ctx, reference):
+    publish(ctx, reference)
+    grant(ctx, 'reference-publisher', version=1)
+    auth(ctx)
+    response = ctx['client'].get(BASE + '/' + reference['message']['evidence_id'])
+    assert response.json()['status'] == 'reviewed'
+    assert response.json()['source_readable']
+    assert not response.json()['evidence_current']
+
+
+def test_duplicate_json_keys_are_rejected_before_receipt_mutation(ctx, reference):
+    import json
+    headers, _ = auth(ctx, 'engineer')
+    raw = json.dumps(reference['message'])[:-1] + ', "revision": 1}'
+    result = ctx['client'].post(BASE + '/events', headers={**headers, 'Content-Type': 'application/json'}, content=raw)
+    assert result.status_code == 422 and result.json()['error']['code'] == 'REFERENCE_JSON_INVALID'
+    with ctx['db']() as db:
+        assert db.scalar(select(func.count()).select_from(WorkbenchRun).where(WorkbenchRun.kind == EVENT)) == 0
+
+
+def test_oversized_raw_metadata_is_rejected_without_a_receipt(ctx, reference):
+    import json
+    headers, _ = auth(ctx, 'engineer')
+    raw = json.dumps(reference['message']) + (' ' * 16384)
+    result = ctx['client'].post(BASE + '/events', headers={**headers, 'Content-Type': 'application/json'}, content=raw)
+    assert result.status_code == 413
+    with ctx['db']() as db:
+        assert db.scalar(select(func.count()).select_from(WorkbenchRun).where(WorkbenchRun.kind == EVENT)) == 0

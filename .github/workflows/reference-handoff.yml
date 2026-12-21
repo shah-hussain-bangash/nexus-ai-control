@@ -20,6 +20,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'backend/nexus/reference_handoff.py'
       - 'backend/nexus/proposal_evidence.py'
       - '.github/workflows/reference-handoff.yml'
 permissions:

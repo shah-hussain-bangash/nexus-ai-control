@@ -2,7 +2,7 @@
 import re
 from typing import Literal
 from uuid import UUID
-from fastapi import Request, Header
+from fastapi import Request, Header, Depends
 from pydantic import Field, field_validator, model_validator
 from sqlalchemy import select, func
 from .schemas import Strict, PurchaseArguments
@@ -151,7 +151,11 @@ def consumer_view(db, user, row):
     from .proposal_evidence import binding_current
     environment = runtime_environment(db, user.org_id)
     readable = binding_current(db, user, user.org_id, environment, source_binding(row.result['source']))
-    return {**view(row), 'source': row.result['source'] if readable else None, 'source_readable': readable}
+    reference = {'evidence_id': row.result['evidence_id'], 'revision': row.result['revision'],
+                 'event_sha256': row.result['fingerprint']}
+    binding = {**source_binding(row.result['source']), 'version': 2, 'handoff': reference}
+    return {**view(row), 'source': row.result['source'] if readable else None, 'source_readable': readable,
+            'evidence_current': binding_current(db, user, user.org_id, environment, binding)}
 
 
 def receive(db, user, body):
@@ -218,13 +222,19 @@ class Proposal(Strict):
 
 class Queue(Proposal):
     preview_digest: str = Field(pattern=r'^[a-f0-9]{64}$')
-    reviewed: Literal[True]
+    reviewed: bool = Field(strict=True)
     note: str = Field(min_length=5, max_length=500)
 
     @field_validator('note')
     @classmethod
     def visible(cls, value):
         return GrantInput.visible(value)
+
+    @model_validator(mode='after')
+    def confirmed(self):
+        if self.reviewed is not True:
+            raise ValueError('Explicit review confirmation is required.')
+        return self
 
 
 def proposal(db, settings, user, evidence_id, body):
@@ -260,12 +270,26 @@ def proposal(db, settings, user, evidence_id, body):
     return workflow, binding, digest(canonical(pin))
 
 
+async def strict_json(request: Request):
+    from .provider_json import decode
+    media = request.headers.getlist('content-type')
+    if len(media) != 1 or media[0].split(';', 1)[0].strip().lower() != 'application/json':
+        fail(415, 'REFERENCE_JSON_REQUIRED', 'Use one application/json content type.')
+    raw = await request.body()
+    if len(raw) > 16384:
+        fail(413, 'REFERENCE_MESSAGE_TOO_LARGE', 'Reference JSON is limited to 16 KiB.')
+    try:
+        decode(raw, code='reference_json_invalid')
+    except ValueError:
+        fail(422, 'REFERENCE_JSON_INVALID', 'Use strict bounded UTF-8 JSON with unique keys and finite numbers.')
+
+
 def register_reference_handoff(app, factory, settings, human):
     def actor(request, db, write=False, permission=None):
         enabled(settings)
         return human(request, db, write, permission)
 
-    @app.put(BASE + '/entitlements/{user_id}')
+    @app.put(BASE + '/entitlements/{user_id}', dependencies=[Depends(strict_json)])
     def grant(user_id: str, body: GrantInput, request: Request):
         with factory.begin() as db:
             user = actor(request, db, True, 'policy')
@@ -300,7 +324,7 @@ def register_reference_handoff(app, factory, settings, human):
                 WorkbenchRun.org_id == user.org_id, WorkbenchRun.env == runtime_environment(db, user.org_id),
                 WorkbenchRun.kind == ENTITLEMENT)).all()], 'boundary': BOUNDARY}
 
-    @app.post(BASE + '/events')
+    @app.post(BASE + '/events', dependencies=[Depends(strict_json)])
     def submit(body: Message, request: Request):
         with factory.begin() as db:
             user = actor(request, db, True)
@@ -328,7 +352,7 @@ def register_reference_handoff(app, factory, settings, human):
             require_consumer(db, user, user.org_id, environment, row)
             return consumer_view(db, user, row)
 
-    @app.post(BASE + '/{evidence_id}/proposal/preview')
+    @app.post(BASE + '/{evidence_id}/proposal/preview', dependencies=[Depends(strict_json)])
     def preview(evidence_id: str, body: Proposal, request: Request):
         with factory.begin() as db:
             user = actor(request, db, True, 'operate')
@@ -336,7 +360,7 @@ def register_reference_handoff(app, factory, settings, human):
             return {'workflow': workflow.model_dump(), 'proposal_evidence': binding,
                     'preview_digest': fingerprint, 'boundary': BOUNDARY}
 
-    @app.post(BASE + '/{evidence_id}/proposal/queue', status_code=201)
+    @app.post(BASE + '/{evidence_id}/proposal/queue', status_code=201, dependencies=[Depends(strict_json)])
     def queue(evidence_id: str, body: Queue, request: Request,
               idempotency_key: str = Header(default='', alias='Idempotency-Key')):
         from .durable import create_run, serialize, event
