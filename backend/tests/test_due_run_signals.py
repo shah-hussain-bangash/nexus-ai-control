@@ -70,6 +70,8 @@ def test_timed_wait_and_early_hint_keep_the_actual_checkpoint_boundary(ctx, cloc
     assert reading(ctx)["values"][METRIC] == 0
     resumed = control(ctx, paused.json(), "resume")
     assert resumed.status_code == 200
+    assert reading(ctx)["values"][METRIC] == 0
+    clock[0] += 1  # Resume preserves the scheduler\'s one-second polling backoff.
     assert reading(ctx)["values"][METRIC] == 1
     assert control(ctx, resumed.json(), "cancel").status_code == 200
     assert reading(ctx)["values"][METRIC] == 0
