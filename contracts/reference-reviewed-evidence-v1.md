@@ -192,9 +192,8 @@ The console creates a fresh evidence UUID at revision 1. It sends only source
 identifiers/digests, selected consumer IDs, timestamps and an opaque console
 review reference. It copies no document passage into the event. This records a
 local producer assertion and does not authenticate a native NAWA reviewer or
-approve a purchase. Subsequent reviewed revisions remain available through the existing event API.
-Owners can review withdrawals in Document Library as described below; the
-existing event API remains available to producers.
+approve a purchase. Owners can review subsequent revisions and withdrawals in Document Library as
+described below. The existing event API remains available to producers.
 
 An unconfirmed delivery saves one immutable metadata envelope per account,
 workspace and environment in this tab's session storage, capped at 16 KiB.
@@ -266,3 +265,36 @@ network loss and incomplete replies retain the original metadata for resolution.
 A confirmed withdrawal invalidates earlier review pins at subsequent approval
 and dispatch boundaries. It does not cancel a durable run, undo a purchase, or
 prevent lookup/reconciliation of an already-dispatched uncertain effect.
+
+
+## Fresh reviewed revision after withdrawal or expiry
+
+Local synthetic owners can choose **Review next revision** in their own
+published history. The publisher keeps the evidence UUID and advances exactly
+one revision, within the existing 20-revision bound. It shows the predecessor
+status/source/recipients and requires reading a currently accessible source
+passage, explicitly selecting currently granted consumers, previewing metadata
+and confirming a fresh review. The new source or recipient set can differ from
+the predecessor; the existing event API validates current authority again.
+
+This does not reactivate older workflow/action pins, retry their purchases,
+restore application or document grants, or approve new business work. A newly
+queued workflow binds the new reviewed revision and current document pins and
+still requires both independent approval gates.
+
+Initial publication and later reviewed revisions share the same immutable
+metadata delivery slot and existing version-1 browser record format. Existing
+initial-publication packets remain readable. Later-revision packets survive
+reload even when no predecessor is selected in the UI. Older clients that
+understand only revision 1 refuse later-revision packets rather than silently
+replacing them; use the matching console/API release to resolve those packets.
+No document passage is stored in the delivery record.
+
+A matching receipt returns the submitted revision even if a newer current
+revision exists. Immutable event/producer conflicts and server-confirmed expiry
+retire the refused envelope with an explicit not-confirmed result. The editor
+does not generate a replacement identity or revision automatically. Refresh
+published history and select its current row before a new revision attempt.
+Clock skew, revision gaps, missing authority and ambiguous outcomes retain the
+original delivery for resolution. Closing the review intentionally returns to
+the separate new-identity workflow and does not cancel a submitted delivery.

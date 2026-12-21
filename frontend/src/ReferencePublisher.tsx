@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { api, ApiError } from "./api";
+import { api } from "./api";
+import { readDelivery, saveDelivery, clearDelivery } from "./referenceDelivery";
+import {
+  checkedReviewEvent,
+  reviewRevisionDraft,
+  confirmReviewEvent,
+  checkedReviewReceipt,
+  reviewRejectedPermanently,
+  type ReviewedReferenceEvent,
+} from "./referenceRevision";
+import type { PublishedReference } from "./referenceWithdrawal";
 import { sessionContext } from "./sessionContext";
 import { liveIntentScope } from "./liveIntent";
 import {
   referenceAccessDirectory,
   type ReferenceAccess,
 } from "./referenceAccess";
-import {
-  publicationSource,
-  publicationDraft,
-  confirmPublication,
-  readPublication,
-  savePublication,
-  clearPublication,
-  checkedPublicationReceipt,
-  type Publication,
-} from "./referencePublication";
+import { publicationSource, publicationDraft } from "./referencePublication";
 type Row = Record<string, any>;
 const message = (e: unknown) =>
   e instanceof Error
@@ -24,9 +25,15 @@ const message = (e: unknown) =>
 export function ReferencePublisher({
   me,
   document,
+  revising = null,
+  onRevisionClosed,
+  onRecorded,
 }: {
   me: Row;
   document: Row | null;
+  revising?: PublishedReference | null;
+  onRevisionClosed?: () => void;
+  onRecorded?: () => void;
 }) {
   const enabled =
     me.mode === "local" &&
@@ -44,8 +51,8 @@ export function ReferencePublisher({
   const [chunk, setChunk] = useState("1"),
     [minutes, setMinutes] = useState("10"),
     [pin, setPin] = useState<ReturnType<typeof publicationSource> | null>(null);
-  const [preview, setPreview] = useState<Publication | null>(null),
-    [pending, setPending] = useState<Publication | null>(null);
+  const [preview, setPreview] = useState<ReviewedReferenceEvent | null>(null),
+    [pending, setPending] = useState<ReviewedReferenceEvent | null>(null);
   const [reviewed, setReviewed] = useState(false),
     [loading, setLoading] = useState(true),
     [reading, setReading] = useState(false),
@@ -53,6 +60,7 @@ export function ReferencePublisher({
   const [blocked, setBlocked] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
+  const [revisionInvalid, setRevisionInvalid] = useState(false);
   const [receipt, setReceipt] = useState<Row | null>(null),
     [clock, setClock] = useState(Date.now());
   const active = useRef(false),
@@ -103,6 +111,15 @@ export function ReferencePublisher({
     setChunk("1");
   }, [docKey]);
   useEffect(() => {
+    reads.current++;
+    setPin(null);
+    setPreview(null);
+    setReviewed(false);
+    setReading(false);
+    setSubjects([]);
+    setRevisionInvalid(false);
+  }, [revising]);
+  useEffect(() => {
     setPreview(null);
     setReviewed(false);
   }, [subjects, minutes, chunk]);
@@ -127,7 +144,7 @@ export function ReferencePublisher({
     setReviewed(false);
     setSubjects([]);
     try {
-      const saved = readPublication(sessionStorage, scope);
+      const saved = readDelivery(sessionStorage, scope, checkedReviewEvent);
       if (current()) {
         setPending(saved);
         setBlocked(false);
@@ -148,7 +165,8 @@ export function ReferencePublisher({
     }
   }
   async function inspect() {
-    if (!document || busy || pending || blocked || !producer) return;
+    if (!document || busy || pending || blocked || !producer || revisionInvalid)
+      return;
     const ticket = ++reads.current,
       snapshot = sessionContext.capture(),
       selected = { ...document };
@@ -188,67 +206,90 @@ export function ReferencePublisher({
       if (
         !pin ||
         !producer ||
+        revisionInvalid ||
         subjects.some((id) => !consumers.some((m) => m.id === id))
       )
         throw Error(
           "Read the selected passage and choose explicitly granted consumers.",
         );
-      setPreview(publicationDraft(pin.source, subjects, minutes));
+      setPreview(
+        revising
+          ? reviewRevisionDraft(
+              revising,
+              pin.source,
+              subjects,
+              minutes,
+              me.user.id,
+            )
+          : publicationDraft(pin.source, subjects, minutes),
+      );
       setReviewed(false);
     } catch (e) {
       setError(message(e));
     }
   }
-  async function deliver(original?: Publication) {
+  async function deliver(original?: ReviewedReferenceEvent) {
     if (busy || blocked) return;
     const snapshot = sessionContext.capture();
     const current = () => active.current && sessionContext.current(snapshot);
-    let event: Publication | null = null;
+    let event: ReviewedReferenceEvent | null = null;
     setError("");
     setNotice("");
     try {
-      if (original) event = savePublication(sessionStorage, scope, original);
+      if (original)
+        event = saveDelivery(
+          sessionStorage,
+          scope,
+          original,
+          checkedReviewEvent,
+        );
       else {
-        if (!preview || !producer)
+        if (!preview || !producer || revisionInvalid)
           throw Error(
             "Prepare and review the original reference metadata before publishing.",
           );
-        event = savePublication(
+        event = saveDelivery(
           sessionStorage,
           scope,
-          confirmPublication(preview, reviewed),
+          confirmReviewEvent(preview, reviewed),
+          checkedReviewEvent,
         );
       }
       setPending(event);
       setSaving(true);
-      const result = checkedPublicationReceipt(
+      const result = checkedReviewReceipt(
         await api("/v1/reference-evidence/events", "POST", event),
         event,
       );
       if (!current()) return;
-      clearPublication(sessionStorage, scope, event);
-      setPending(readPublication(sessionStorage, scope));
+      clearDelivery(sessionStorage, scope, event, checkedReviewEvent);
+      setPending(readDelivery(sessionStorage, scope, checkedReviewEvent));
       setPreview(null);
       setReviewed(false);
       setPin(null);
       setReceipt(result);
+      onRecorded?.();
       setNotice(
         "Original reference event receipt confirmed. This does not approve a purchase or prove that the evidence remains current.",
       );
     } catch (e) {
       if (!current()) return;
-      if (
-        e instanceof ApiError &&
-        e.status === 409 &&
-        e.code === "REFERENCE_EVENT_EXPIRED"
-      ) {
+      if (reviewRejectedPermanently(e)) {
         try {
-          if (event) clearPublication(sessionStorage, scope, event);
-          setPending(readPublication(sessionStorage, scope));
+          if (event)
+            clearDelivery(sessionStorage, scope, event, checkedReviewEvent);
+          setPending(readDelivery(sessionStorage, scope, checkedReviewEvent));
           setPreview(null);
           setReviewed(false);
-          setNotice(
-            "The server found no matching receipt and refused the expired event. Prepare a fresh review if needed.",
+          setPin(null);
+          if (revising) setRevisionInvalid(true);
+          setError(
+            "The server refused this original review metadata: " +
+              message(e) +
+              ". No new reference review is confirmed. " +
+              (revising
+                ? "Refresh published history and reselect the current revision before another review."
+                : "Read the current source again and prepare a fresh publication preview."),
           );
         } catch (storageError) {
           setBlocked(true);
@@ -256,7 +297,7 @@ export function ReferencePublisher({
         }
       } else {
         try {
-          setPending(readPublication(sessionStorage, scope));
+          setPending(readDelivery(sessionStorage, scope, checkedReviewEvent));
         } catch {
           setBlocked(true);
         }
@@ -270,13 +311,55 @@ export function ReferencePublisher({
     }
   }
   if (!enabled) return null;
-  const locked = busy || blocked || !!pending;
+  const locked = busy || blocked || !!pending || revisionInvalid;
   return (
     <section
       className="panel runtime-card"
       aria-label="Reference evidence publication"
     >
-      <h2>Publish reference evidence</h2>
+      <h2>
+        {revising
+          ? "Review next reference revision"
+          : "Publish reference evidence"}
+      </h2>
+      {revising && (
+        <div
+          className="ops-alert"
+          aria-label="Reference revision being reviewed"
+        >
+          <p>
+            Evidence {revising.evidence_id}: recorded revision{" "}
+            {revising.revision} ({revising.status}) → proposed revision{" "}
+            {revising.revision + 1}. Previous source{" "}
+            {revising.source.document_id} · version{" "}
+            {revising.source.document_version} · passage {revising.source.chunk}
+            . Previous recipients:{" "}
+            {revising.subject_ids
+              .map((id) => members.find((m) => m.id === id)?.name || id)
+              .join(", ")}
+            .
+          </p>
+          <p>
+            A new review does not reactivate older workflow pins or retry their
+            purchases. Read the current source and explicitly select the new
+            recipients.
+          </p>
+          <button
+            className="btn"
+            type="button"
+            disabled={busy || !!pending}
+            onClick={onRevisionClosed}
+          >
+            Close revision review
+          </button>
+        </div>
+      )}
+      {revisionInvalid && (
+        <p role="alert">
+          Refresh your published history and reselect its current revision. This
+          rejected review will not be replaced automatically.
+        </p>
+      )}
       <p>
         Local synthetic review metadata only. This records a producer assertion
         about an existing NEXUS document; it does not authenticate a native NAWA
@@ -424,8 +507,8 @@ export function ReferencePublisher({
             >
               <h3>Review original metadata</h3>
               <p>
-                Evidence {preview.evidence_id} · revision 1. Source{" "}
-                {preview.source.document_id} · version{" "}
+                Evidence {preview.evidence_id} · revision {preview.revision}.
+                Source {preview.source.document_id} · version{" "}
                 {preview.source.document_version} · passage{" "}
                 {preview.source.chunk}.
               </p>
@@ -490,8 +573,8 @@ export function ReferencePublisher({
           <p>
             Consumers can inspect eligible evidence in Agent execution. Current
             permissions, expiry and both independent approval gates still apply.
-            Subsequent revisions and withdrawals use the existing reference
-            event API.
+            Owners can review new revisions or withdrawals from their published
+            history. Producers retain the existing reference event API.
           </p>
         </div>
       )}
