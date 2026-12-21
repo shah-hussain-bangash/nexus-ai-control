@@ -57,6 +57,10 @@ const errorText: Record<string, string> = {
     "The worker could not find the configured Tesseract executable.",
   OCR_ENGINE_FAILED:
     "OCR failed. Check language data and review the source before retrying.",
+  EXTRACTOR_CONTAINER_UNAVAILABLE:
+    "The selected parser container is unavailable. Ask the operator to check its local image, daemon and Linux host.",
+  EXTRACTOR_CONTAINER_CLEANUP_FAILED:
+    "Container cleanup could not be confirmed. Ask the operator to inspect the parser runtime before starting another intake.",
   EXTRACTION_TIMEOUT:
     "The bounded parser timed out. Simplify the file or inspect worker resource limits.",
   PDF_PAGE_LIMIT: "The PDF exceeds the 12-page limit.",
@@ -319,6 +323,13 @@ export function IntakeQueue({
             {caps.ocr_enabled
               ? "OCR enabled · " + caps.ocr_languages_configured
               : "OCR disabled · searchable PDF/DOCX/CSV/XLSX available"}
+          </span>
+          <span>
+            {caps.extraction_backend === "container"
+              ? caps.container_runtime_supported
+                ? "Parser container selected · runtime readiness not verified"
+                : "Parser container selected · unsupported host"
+              : "Parser uses a separate local process"}
           </span>
           <span>Review expires after 24 hours</span>
         </div>

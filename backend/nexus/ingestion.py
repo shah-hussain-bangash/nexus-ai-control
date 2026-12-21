@@ -84,7 +84,7 @@ def register_ingestion(app,factory,settings,human):
     @app.get('/v1/ingestion-capabilities')
     def capabilities(request:Request):
         with factory() as db:human(request,db)
-        return {'formats':['pdf','docx','png','jpg','jpeg','csv','xlsx','txt','md'],'text_encoding':'UTF-8 (optional BOM)','markdown_rendering':'literal text; no link or include resolution','xlsx_max_sheets':4,'xlsx_max_rows':500,'xlsx_max_columns':32,'xlsx_max_cell_bytes':2048,'xlsx_formulas_supported':False,'xlsx_value_mode':'stored values; no number/date formatting','csv_max_rows':500,'csv_max_columns':32,'csv_max_cell_bytes':2048,'csv_encoding':'UTF-8 (optional BOM)','csv_delimiter':',','max_file_bytes':1048576,'max_pdf_pages':12,'max_extracted_text_bytes':32768,'ocr_enabled':bool(settings.ingestion_ocr_enabled),'ocr_executable_available':bool(shutil.which(settings.tesseract_command)),'ocr_languages_configured':settings.ingestion_ocr_languages,'language_data_verified':False,'review_before_publication':True,'timeout_seconds':settings.ingestion_timeout_seconds,'boundary':'Bounded local extraction, not malware scanning or a complete OS sandbox. OCR language data, isolated worker resources and production acceptance require operator provisioning.'}
+        return {'formats':['pdf','docx','png','jpg','jpeg','csv','xlsx','txt','md'],'text_encoding':'UTF-8 (optional BOM)','markdown_rendering':'literal text; no link or include resolution','xlsx_max_sheets':4,'xlsx_max_rows':500,'xlsx_max_columns':32,'xlsx_max_cell_bytes':2048,'xlsx_formulas_supported':False,'xlsx_value_mode':'stored values; no number/date formatting','csv_max_rows':500,'csv_max_columns':32,'csv_max_cell_bytes':2048,'csv_encoding':'UTF-8 (optional BOM)','csv_delimiter':',','max_file_bytes':1048576,'max_pdf_pages':12,'max_extracted_text_bytes':32768,'ocr_enabled':bool(settings.ingestion_ocr_enabled),'ocr_executable_available':bool(shutil.which(settings.tesseract_command)),'ocr_languages_configured':settings.ingestion_ocr_languages,'language_data_verified':False,'review_before_publication':True,'timeout_seconds':settings.ingestion_timeout_seconds,'extraction_backend':settings.ingestion_extraction_backend,'container_runtime_supported':sys.platform=='linux','container_image_configured':bool(settings.ingestion_container_image),'boundary':'Separate process or opt-in isolated Linux parser container; not malware scanning or a complete OS sandbox. OCR language data, isolated worker resources and production acceptance require operator provisioning.'}
 
     @app.get('/v1/ingestion-jobs')
     def listing(request:Request,offset:int=Query(0,ge=0,le=10000),limit:int=Query(20,ge=1,le=50)):
@@ -159,6 +159,9 @@ def register_ingestion(app,factory,settings,human):
 
 
 def extract_file(data,job,settings):
+    if settings.ingestion_extraction_backend == 'container':
+        from .container_extraction import run_container
+        return run_container(data,job,settings)
     with tempfile.TemporaryDirectory(prefix='nexus-intake-') as temp:
         root=Path(temp);os.chmod(root,0o700);source=root/'source.bin';source.write_bytes(data)
         config={'format':job.format,'language':job.language,'mode':job.extraction_mode,'ocr_enabled':bool(settings.ingestion_ocr_enabled),'ocr_languages':settings.ingestion_ocr_languages,'tesseract':settings.tesseract_command}
