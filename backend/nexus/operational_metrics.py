@@ -17,6 +17,7 @@ METRICS = (
     ('expired_ingestion_lease_count', 'Processing ingestion jobs whose worker lease has expired.'),
     ('expired_index_build_lease_count', 'Processing neural index jobs whose worker lease has expired.'),
     ('expired_agent_run_lease_count', 'Processing durable agent runs whose worker lease has expired.'),
+    ('due_queued_agent_run_count', 'Queued durable runs whose next polling hint is due; not checkpoint authorization.'),
 )
 BOUNDARY = ('Read-only operational database gauges for the selected workspace/environment. '
     'No record contents, credentials, process/resource telemetry, uptime guarantee or production acceptance. '

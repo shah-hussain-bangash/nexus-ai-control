@@ -87,6 +87,11 @@ export function OperationalAlerts({ me }: { me: Row }) {
         point-in-time result. No background alert delivery or automatic action
         is enabled.
       </p>
+      <p>
+        Due queued agent polls count queued runs whose next polling hint has arrived.
+        Future poll times and paused runs are excluded. A due hint does not bypass
+        a checkpoint deadline, approval or permission check.
+      </p>
       {message && <p role="status">{message}</p>}
       <button className="btn" disabled={busy} onClick={() => void act()}>
         Reload readings and policy (discards edits)

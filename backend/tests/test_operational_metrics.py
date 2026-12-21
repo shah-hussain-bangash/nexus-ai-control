@@ -35,13 +35,13 @@ def test_owner_preview_and_plaintext_are_fixed_private_read_only_gauges(ctx,monk
     assert response.status_code == 200,response.text
     value = response.json(); content=value['content']
     assert value['scope']=={'workspace_id':'northstar','environment':'staging'}
-    assert value['metric_families']==8 and value['sha256']==hashlib.sha256(content.encode()).hexdigest()
+    assert value['metric_families']==9 and value['sha256']==hashlib.sha256(content.encode()).hexdigest()
     assert content.endswith('\n') and '\r' not in content
     readings=samples(content)
-    assert len(readings)==8 and readings[('nexus_unknown_inference_count','staging')]==1
+    assert len(readings)==9 and readings[('nexus_unknown_inference_count','staging')]==1
     assert readings[('nexus_overdue_pending_inference_count','staging')]==1
     assert readings[('nexus_operational_sample_timestamp_seconds','staging')]==STAMP
-    assert content.count('# HELP ')==8 and content.count('# TYPE ')==8 and content.count(' gauge\n')==8
+    assert content.count('# HELP ')==9 and content.count('# TYPE ')==9 and content.count(' gauge\n')==9
     assert 'PRIVATE' not in content and 'northstar' not in content and 'password' not in content
     plain=ctx['client'].get(BASE)
     assert plain.status_code==200 and plain.text==content

@@ -6,7 +6,7 @@ Owners can preview and download the selected workspace/environment's operational
 
 Open runtime operations and expand **Operational metrics export**. Preview reads a fresh sample without saving a receipt, changing alert policy or invoking any worker/provider. Inspect the environment and sample time, then download that exact snapshot as a `.prom` file.
 
-The browser verifies the declared format, scope, eight fixed metric families, environment labels, gauge shape, sample timestamp and content checksum before making the download available. A workspace/session context change hides the previous preview and prevents its download. The checksum detects changed bytes; it is not a signature or proof of trusted origin. A downloaded file stops updating immediately and is not live monitoring.
+The browser verifies the declared format, scope, nine fixed metric families, environment labels, gauge shape, sample timestamp and content checksum before making the download available. A workspace/session context change hides the previous preview and prevents its download. The checksum detects changed bytes; it is not a signature or proof of trusted origin. A downloaded file stops updating immediately and is not live monitoring.
 
 ## Authenticated endpoints
 
@@ -19,7 +19,7 @@ These owner-session routes do not mint collector credentials or start an externa
 
 ## Fixed metric contract
 
-Every sample contains these eight gauge families with only an `environment` label:
+Every sample contains these nine gauge families with only an `environment` label:
 
 | Metric | Meaning |
 | --- | --- |
@@ -30,16 +30,33 @@ Every sample contains these eight gauge families with only an `environment` labe
 | nexus_expired_ingestion_lease_count | Processing ingestion jobs with expired leases |
 | nexus_expired_index_build_lease_count | Processing neural index jobs with expired leases |
 | nexus_expired_agent_run_lease_count | Processing durable runs with expired leases |
+| nexus_due_queued_agent_run_count | Queued durable runs whose next polling hint is at or before the sample time |
 | nexus_operational_sample_timestamp_seconds | Unix time when this operational reading began |
 
-Counts describe current database states, so they are gauges rather than monotonic counters. Retention, reconciliation and work completion can decrease them. The seven operational values reuse the existing single-statement alert reading; the export does not evaluate alert policy, create alert samples or send notifications.
+Counts describe current database states, so they are gauges rather than monotonic counters. Retention, reconciliation and work completion can decrease them. The eight operational values reuse the existing single-statement alert reading; the export does not evaluate alert policy, create alert samples or send notifications.
 
 Workspace identifiers, record IDs, names, user IDs, status strings from rows, document text, prompts, answers, amounts, endpoints, credentials and error details are not metric labels or values. Use external job/instance labels to distinguish separately authorized scrape targets; merging different workspace sessions under the same external series identity is outside this contract. Counts are emitted as integers, while collectors may represent them with floating-point precision.
 
-These gauges do not measure CPU, memory, network, request latency, uptime, all queue sizes or service-objective attainment. All-zero counts mean only that these seven conditions were absent in this reading. They do not mean all services are healthy. Database-reading/protocol failures return a fixed 503 error without a fake healthy sample; authentication and scope failures return their normal non-success responses.
+These gauges do not measure CPU, memory, network, request latency, uptime, all queue sizes or service-objective attainment. All-zero counts mean only that these eight conditions were absent in this reading. They do not mean all services are healthy. Database-reading/protocol failures return a fixed 503 error without a fake healthy sample; authentication and scope failures return their normal non-success responses.
 
 ## Verification and remaining scope
 
 Disposable API tests cover the fixed exposition grammar, gauges and content headers; source/tenant/environment isolation; stale-context rejection; owner-only reads; no receipt or business side effects; fixed errors on failed reads; invalid numeric data; and label injection rejection. Frontend tests cover byte checksums, scope/format/timestamp bounds, environment labels and unexpected series. The connected frontend build is checked. No external Prometheus server or `promtool` acceptance is claimed.
 
 This is local source development. No running app, actual records, credentials, persistent services, live monitoring destination, merge or deployment is changed. External collection, managed machine identity, logs/traces, process supervision and representative operational acceptance remain separate work.
+
+## Due queued workflow polls
+
+`nexus_due_queued_agent_run_count` counts only durable runs in `queued`
+state with `next_poll <= sampled_at`. Future poll times and paused, processing,
+review-waiting and terminal runs are excluded. The polling hint is distinct
+from a timed checkpoint's persisted deadline: an early hint may be due while
+the checkpoint still waits. The worker rechecks its deadline and current authority.
+
+Use an owner-reviewed threshold on `due_queued_agent_run_count` to observe
+a backlog through the existing manual or explicitly enabled periodic monitor.
+No rule, worker or notification route is enabled automatically. This count is
+not an age, dispatch permission, worker heartbeat or delivery-latency guarantee.
+Exports now contain nine families; update the browser together with the backend.
+Historical saved eight-family text remains a historical file, rather than a
+new live preview accepted by this strict export contract.

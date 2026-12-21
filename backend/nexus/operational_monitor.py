@@ -11,7 +11,7 @@ from .service import audit, canonical
 
 POLICY = 'operational_monitor_policy'
 STATE = 'operational_monitor_state'
-BOUNDARY = ('Opt-in periodic observations of seven local database signals by a separately started worker. '
+BOUNDARY = ('Opt-in periodic observations of eight local database signals by a separately started worker. '
             'Latest state and up to 20 recent status transitions are mutable operational records, not immutable evidence. '
             'No direct notification transport or remediation in this monitor process; separate owner-reviewed routing and a delivery worker are required. No process supervision, external telemetry or SLO acceptance. '
             'A recent check does not prove that every service is healthy.')

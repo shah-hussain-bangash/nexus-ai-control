@@ -23,7 +23,7 @@ The key is resolved at startup. Changing a mounted file alone does not rotate a 
 
 Send a cookie-free `GET /metrics/operational` with the dedicated `X-Nexus-Operational-Metrics-Token` header. Do not use a query token, browser cookies, or `X-Nexus-Environment`, `X-Nexus-Context-ID` or `X-Nexus-Context-Revision` selectors. Valid-token requests containing any cookies, query parameters or browser context selectors are rejected. Duplicate or invalid credential headers are rejected.
 
-Only the eight existing operational gauges are returned, with the same Prometheus format and no-cache headers as the owner export. The scope is determined entirely by server configuration. No provider, business operation, receipt, configuration change or worker is invoked by a scrape.
+Only the fixed operational gauge set is returned, with the same Prometheus format and no-cache headers as the owner export. The scope is determined entirely by server configuration. No provider, business operation, receipt, configuration change or worker is invoked by a scrape.
 
 The configured owner must still be active, retain the owner role, belong to the configured workspace and have membership in its active environment. These conditions are checked before collection and again by response validation before releasing a successful response. A revoked binding does not return an all-zero sample. Non-success responses mean that no usable sample is available; a binding change during a read can return the existing stale-context error.
 
