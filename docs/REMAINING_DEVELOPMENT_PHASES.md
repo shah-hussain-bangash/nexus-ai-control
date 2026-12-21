@@ -13,7 +13,7 @@ Its pass result does not close missing software or production acceptance.
 | 4. Identity/infrastructure | Scoped accounts/environments, session revocation, SSO-binding controls and secret-input checks | Deployed MFA/IdP acceptance, automated identity lifecycle, managed secret custody/rotation and deployment-enforced network policy. |
 | 5. Model/cost | Provider deadline/failure handling, admission/spending controls and usage records | Live provider and invoice reconciliation acceptance, representative answer evaluation, required provider-specific fallback/streaming. |
 | 6. Audit/retention | Audit history, optional signed metadata, holds/removal receipts and offline verifier tests | Trusted signing-key custody/rotation, immutable off-host archive and approved general retention rules. |
-| 7. Operations/recovery | Monitoring/alert routing foundations, encrypted snapshots and isolated synthetic recovery | Deployed supervision/alert delivery, scheduled encrypted backups, off-host custody and measured restore/data-loss targets. |
+| 7. Operations/recovery | Monitoring/alert routing foundations, encrypted snapshots, opt-in declared-writer backup scheduling and isolated synthetic recovery | Target maintenance-schedule/service acceptance, deployed supervision/alert delivery, off-host custody and measured restore/data-loss targets. |
 | 8. Release | Staging preflight, deployment tooling, launcher tests and existing frontend/browser/image CI | Real target staging, security/load/accessibility review, rollout/rollback rehearsal and dated release decision. |
 
 ## Evidence to use
