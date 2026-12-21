@@ -175,3 +175,49 @@ from generic workbench history, and bounded to 250 records per environment.
 They do not expire automatically: reaching the limit refuses further new fences
 while existing receipts and ordinary run recovery remain readable. Native
 application integration and production storage lifecycle acceptance remain open.
+
+
+## Owner-operated first publication
+
+Local synthetic owners can use **Document library → Publish reference evidence**
+to create an initial reviewed event for an inspected source. The console requires
+an explicit producer grant, an exact current indexed passage, 1–30 explicitly
+granted active reference consumers, a 5–60 minute lifetime, a metadata preview
+and explicit review confirmation. No recipients or application grants are added
+automatically. Consumer document permissions are still checked independently at
+use. This owner interface uses the existing owner directory; producers without
+owner directory access retain the existing event API.
+
+The console creates a fresh evidence UUID at revision 1. It sends only source
+identifiers/digests, selected consumer IDs, timestamps and an opaque console
+review reference. It copies no document passage into the event. This records a
+local producer assertion and does not authenticate a native NAWA reviewer or
+approve a purchase. Subsequent revisions and withdrawals remain available
+through the existing reference event API.
+
+An unconfirmed delivery saves one immutable metadata envelope per account,
+workspace and environment in this tab's session storage, capped at 16 KiB.
+This differs from the queue recovery record described above: publication
+recovery retains source identifiers/digests, consumer IDs, timestamps and the
+review reference, but no document text, names, emails or credentials. Protect
+the browser session according to workspace policy. Closing the panel does not
+cancel delivery; clearing browser storage or closing the tab can lose this
+local recovery record. No new publication is permitted in this console while
+that context's original delivery is unresolved.
+
+Retry resends the exact original metadata and receives the same immutable
+receipt. A currently authenticated member in the original workspace/environment
+can recover their own matching recorded event after producer-grant removal or
+source deletion/expiry. This is historical receipt access, including previously
+submitted source identifiers/digests, rather than renewed publication or source
+read permission. Changed bodies or another account cannot adopt that receipt.
+Every unrecorded event still requires current producer and source/consumer
+authority before admission.
+
+Receipt lookup precedes time checks. An expired unrecorded event returns
+`REFERENCE_EVENT_EXPIRED`; the console can retire that original delivery after
+the server refuses it. Future clock skew returns the distinct
+`REFERENCE_EVENT_CLOCK_SKEW` and retains the original metadata. Other unconfirmed
+errors also keep it for resolution, with no automatic resend or silent change
+of event identity. A receipt proves recording only; consumers must still check
+current evidence authority, and both independent approval gates remain.
