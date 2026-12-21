@@ -3,13 +3,25 @@ from copy import deepcopy
 from concurrent.futures import ThreadPoolExecutor
 import pytest
 from sqlalchemy import select, func
-from conftest import auth
+from conftest import auth, assign_staging
 from nexus.db import KnowledgeDocument, DocumentChunk, WorkbenchRun, Audit, User, NeuralIndex, NeuralVector
 from nexus.source_sync import BASE, STATE, RECEIPT, SOURCE, snapshot, doc_id
 from nexus.security import digest
 from test_documents import upload, payload
 
 KEY = 'reference-sync-key-0001'
+
+
+@pytest.fixture(autouse=True)
+def additional_accounts(ctx):
+    # The shared seed intentionally omits these roles.
+    with ctx['db'].begin() as db:
+        for role in ('security', 'engineer'):
+            user = User(id='sync-' + role, org_id='northstar', role=role,
+                        email='sync-' + role + '@test.invalid', name='Sync ' + role)
+            db.add(user); db.flush()
+            assign_staging(db, user)
+
 
 
 def plan(ctx, role='owner'):
@@ -292,6 +304,8 @@ def test_checkpoint_corruption_refuses_recovery_without_mutation(ctx):
     with ctx['db'].begin() as db:
         state = db.scalar(select(WorkbenchRun).where(WorkbenchRun.kind == STATE))
         state.result = {'source': SOURCE, 'cursor': True}
+        from sqlalchemy.orm.attributes import flag_modified
+        flag_modified(state, 'result')  # Python considers True == 1; persist the malformed JSON deliberately.
     before = counts(ctx)
     auth(ctx)
     assert ctx['client'].get(BASE).status_code == 409
@@ -327,3 +341,14 @@ def test_concurrent_reviews_have_one_atomic_winner(ctx):
     with ctx['db']() as db:
         assert db.scalar(select(func.count()).select_from(KnowledgeDocument)) == 2
         assert db.scalar(select(func.count()).select_from(WorkbenchRun).where(WorkbenchRun.kind == RECEIPT)) == 1
+
+
+def test_permission_revocation_after_preview_prevents_apply_with_same_session(ctx):
+    value = plan(ctx)
+    headers, owner = auth(ctx)
+    headers['Idempotency-Key'] = KEY
+    with ctx['db'].begin() as db:
+        db.get(User, owner).role = 'engineer'
+    before = counts(ctx)
+    assert ctx['client'].post(BASE + '/apply', headers=headers, json=body(value)).status_code == 403
+    assert counts(ctx) == before
