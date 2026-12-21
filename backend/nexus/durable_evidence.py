@@ -82,6 +82,10 @@ def build_evidence(rows, actor):
                     'tool_version':request['tool_version'],'policy_version':action.policy_version,
                     'schema_version':body.schema_version,'simulation':body.simulation,
                     'destination':destination}.items()))
+                require(envelope.get('proposal_evidence') == run.definition.get('proposal_evidence'))
+                if 'proposal_evidence' in run.definition:
+                    from .proposal_evidence import valid_binding
+                    require(valid_binding(run.definition['proposal_evidence']))
                 verified = action.status == 'verified'
                 if verified:
                     result = action.verification.get('result')

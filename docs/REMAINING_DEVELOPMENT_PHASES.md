@@ -30,3 +30,30 @@ Current source increments include phase orchestration, timed-workflow controls,
 due-poll monitoring and an opt-in isolated parser container. They do not remove
 runtime timeouts or provide production sign-off. General enterprise features listed
 above remain development work even with a fully passing synthetic run.
+
+## Connected-journey inspection and priorities — 21 December 2026
+
+The review used main `be0383df7001c6ceff77a6727669a4e06fdd7cbe`.
+The supplied workspace and partial legacy checkout have no Git metadata; they
+cannot establish an uncommitted Git diff. Repository branches/PRs were inspected
+through GitHub; development uses isolated disposable source copies and a focused
+branch. Existing operator databases and unrelated local files are not inputs.
+
+| Capability | Classification and evidence boundary |
+| --- | --- |
+| Scoped sessions, membership, payload-bound approvals, worker authorization, uncertain-outcome reconciliation | Implemented; selected control/dispatch/durable regressions are the verification entry points. Full-suite results remain separate from focused checks. |
+| Saved document-grounded model proposal to governed purchase | Simulated reference journey. Inspection reproduced a stale-document purchase dispatch after approval. The proposed repair pins document/passages through review and action envelopes, then checks current authority before new work. |
+| NAWA native handoff and independent native application membership | Missing on current main. PR #120 contains a proposed `nawa-reviewed-evidence-v0.1` schema explicitly labelled unimplemented. The inspected public NAWA portfolio tree exposes no implemented NEXUS transport contract. NEXUS login does not establish NAWA access. |
+| Synthetic source synchronization | PR #132 is independently reviewable and does not supply a customer connector. Its disposition and exact checks must be read from GitHub. |
+| Target identity, provider, immutable archive, operational recovery and release | Blocked on target-specific acceptance listed above; synthetic results do not close these gates. |
+
+| Priority | Deliverable | Acceptance criteria |
+| --- | --- | --- |
+| 1 | Carry document evidence authority from saved proposal through approval and dispatch | Changed versions, deleted sources, corrupt passages and lost requester/reviewer access prevent new effects; low-value policy-allowed purchases retain independent workflow review; unchanged requests execute; uncertain effects remain reconcilable without replay. |
+| 2 | Implement a bounded reference evidence handoff using an agreed NAWA contract | Versioned strict envelope, scoped producer identity, separate application entitlement, changed/withdrawn evidence handling and one connected synthetic journey. Resolve the proposed contract before claiming native NAWA integration. |
+| 3 | Complete target acceptance and measured operations | Named consenting reviewer, approved sandbox/provider, dated source/image/schema, representative workload, observed latency/recovery, release decision and rollback rehearsal. |
+
+PR #120 overlaps worker/runtime work and includes proposed NAWA documentation;
+it must be rebased/reviewed against this repair before integration. Older open
+review-slice PRs are not instructions to merge their entire historical chains.
+The current repair adds no schema migration, new framework or external service.

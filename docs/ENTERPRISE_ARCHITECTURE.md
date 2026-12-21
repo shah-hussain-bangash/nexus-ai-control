@@ -1,6 +1,6 @@
 # NEXUS AI Control enterprise architecture
 
-**Baseline** [0.16.2 candidate, schema 11](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/c89707b7812c9d92ee3de93d2c2863921b1955bd). See the [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) for the design rationale and the [generated roadmap](PRODUCTION_ROADMAP.md) for workstream status.
+**Inspected baseline:** [main before the document-authority repair, schema 12](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/be0383df7001c6ceff77a6727669a4e06fdd7cbe). See the [case study](case-study/NEXUS_AI_CONTROL_CASE_STUDY.md) for the design rationale and the [generated roadmap](PRODUCTION_ROADMAP.md) for workstream status.
 
 ## Runtime and trust boundaries
 
@@ -60,3 +60,5 @@ Start with one approved, reversible workflow in a dedicated sandbox. Assign the 
 | 5. Release decision | Release owner and independent reviewers | Recorded security and accessibility review, rollback rehearsal, open findings and an explicit decision for the intended users and data |
 
 The pilot and production acceptance artifacts belong with the intended environment and source revision. See [production acceptance](PRODUCTION_ACCEPTANCE.md) for the broader criteria.
+
+The [document proposal authority contract](PROPOSAL_EVIDENCE_ORIGIN.md#source-authority-through-new-action-dispatch) connects current source versions/access to workflow review and the action dispatch cutoff. It does not establish an implemented NAWA native handoff; that proposed integration remains separate.

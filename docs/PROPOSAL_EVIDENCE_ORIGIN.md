@@ -24,3 +24,69 @@ python scripts/export_production_roadmap.py --check
 ```
 
 The initial regression established that the original export omitted the immutable origin. Baseline and later results remain separately retained in the work folder outside this checkout. All checks use disposable synthetic databases and local synthetic business fixtures. No customer system or model provider is contacted. Frontend source is unchanged and is not rebuilt. No migration, merge, deployment, live UI acceptance, PostgreSQL execution or production acceptance is included. Broader development remains in `REMAINING_DEVELOPMENT_PHASES.md`.
+
+## Source authority through new-action dispatch
+
+New saved-model proposal reviews include server-owned `proposal_evidence` version
+1 in the immutable workflow definition. Document-library citations pin document ID,
+version, full-text digest, passage position and passage digest. No source text is
+copied into the action or audit event. A source-free/legacy-asset proposal carries
+an explicit empty pin list; it has no document-grounding claim.
+
+The review digest covers these pins. Generic workflow/action APIs cannot submit
+them. Each derived action copies the binding into its hashed approval envelope.
+The worker verifies its immutable parent binding and current requester access
+before dispatch. Required business reviewers and the immediately preceding
+independent workflow reviewer must retain account, approval and environment
+authority and source access. This also covers a small purchase allowed by the
+business threshold: the proposal's workflow review still applies.
+
+Checks also run at independent workflow and business approval, and before admitting
+new governed steps. Content/version changes, deletion, altered passage hashes or
+lost access stop the work with `PROPOSAL_EVIDENCE_CHANGED`. An old active
+model-derived workflow without a binding cannot be silently upgraded; create a
+new reviewed proposal. Historical exports remain readable, and generic manually
+authored workflows retain their existing behavior.
+
+API/source mutations and dispatch now share the organization admission mutex.
+The successful dispatch transaction is the cutoff: revocation before it blocks;
+revocation afterward cannot undo a call already authorized outside the transaction.
+The destination's scoped idempotency and receipt contract still governs effects.
+
+A recorded uncertain effect is never blindly retried because a source changed.
+Authoritative reconciliation and collection of an already-recorded result remain
+available. Further new actions require current evidence; the last output step may
+report a verified receipt after source changes. Removing retained model answer
+text does not erase or silently alter a committed review's source pins.
+
+The review screen can load the exact pinned passage through the existing
+versioned, permission-checked citation API. An inaccessible/changed source is not
+substituted with the newest text. Workflow/action records retain their existing
+workspace operational access rules; this increment does not implement native NAWA
+membership, customer ACL federation or retroactive erasure of operation records.
+
+### Reproduce the bounded journey
+
+Use an isolated checkout and disposable database:
+
+```text
+python -m pytest tests/test_proposal_source_dispatch.py tests/test_plan_proposals.py tests/test_durable.py tests/test_control_plane.py tests/test_reviewer_dispatch.py
+python -m pytest browser_tests/test_proposal_source.py
+```
+
+Build the frontend before browser tests. The dedicated CI workflow repeats selected
+regressions on Windows/Linux and PostgreSQL. Saved model outputs, fixture documents,
+connector effects and reviewer decisions in these tests are **simulated**; no
+provider or consenting human approval is asserted.
+
+Five-minute demonstration: (1) preview a saved synthetic proposal and read its
+pinned passage; (2) queue it and show the independent checkpoint; (3) record a
+disposable-account simulated review and business approval; (4) demonstrate one
+changed-source attempt blocked before the purchase; (5) in a separate unchanged
+case, lose the committed connector response and reconcile its receipt without a
+second purchase. The tests expose these cases separately so no blocked request is
+silently repurposed for the successful case.
+
+The initial regression observed a changed supporting document after both approvals
+while the synthetic purchase still dispatched. Preserve that failing result as
+the before-case; passing results must identify their repaired source and environment.

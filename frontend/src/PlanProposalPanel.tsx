@@ -32,6 +32,7 @@ export function PlanProposalPanel({
     value: Row;
     snapshot: ContextSnapshot;
   } | null>(null);
+  const [passage, setPassage] = useState<{ text: string; snapshot: ContextSnapshot } | null>(null);
   const [pending, setPending] = useState(() =>
     readRecovery(sessionStorage, scope),
   );
@@ -40,6 +41,7 @@ export function PlanProposalPanel({
     setBusy(true);
     setError("");
     setPreview(null);
+    setPassage(null);
     setConfirmation("");
     try {
       const value = await api("/v1/agent-plan-proposals/preview", "POST", {
@@ -52,6 +54,20 @@ export function PlanProposalPanel({
     } finally {
       setBusy(false);
     }
+  }
+  async function readPassage(source: Row) {
+    if (!preview || busy || !sessionContext.current(preview.snapshot)) return;
+    const snapshot = preview.snapshot;
+    setBusy(true); setError(""); setPassage(null);
+    try {
+      const value = await api("/v1/documents/" + encodeURIComponent(source.document_id) +
+        "/citations/" + source.document_version + "/" + source.chunk);
+      if (value.sha256 !== source.sha256 || value.content_hash !== source.document_sha256)
+        throw new Error("Source evidence changed. Preview a new proposal.");
+      if (sessionContext.current(snapshot)) setPassage({text: value.excerpt, snapshot});
+    } catch (e) {
+      if (sessionContext.current(snapshot)) setError((e as Error).message);
+    } finally {setBusy(false);}
   }
   async function queue() {
     if (!preview || !sessionContext.current(preview.snapshot)) return;
@@ -232,6 +248,20 @@ export function PlanProposalPanel({
           <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
             {JSON.stringify(preview.value.workflow, null, 2)}
           </pre>
+          <p>
+            {preview.value.proposal_evidence?.sources?.length
+              ? "Document-library evidence is pinned to this review. Current requester and reviewer access, document versions and passage hashes are checked again before new actions."
+              : "No document-library evidence is pinned to this proposal. Review its facts independently; this workflow has no document-grounding claim."}
+          </p>
+          {preview.value.proposal_evidence?.sources?.length > 0 && <ul aria-label="Pinned proposal evidence">
+            {preview.value.proposal_evidence.sources.map((source: Row) => (
+              <li key={source.document_id + ":" + source.chunk}>
+                Source {source.document_id} · version {source.document_version} · passage {source.chunk}
+                <button className="btn btn-outline" disabled={busy} onClick={() => void readPassage(source)}>Read pinned passage {source.chunk}</button>
+              </li>
+            ))}
+          </ul>}
+          {passage && sessionContext.current(passage.snapshot) && <blockquote aria-label="Pinned source passage">{passage.text}</blockquote>}
           <p>{preview.value.boundary}</p>
           <label>
             Type QUEUE REVIEWED PROPOSAL
