@@ -1,3 +1,11 @@
+export function purchaseArguments(supplier: string, amount: string, purpose: string) {
+  if (!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/.test(supplier))
+    throw Error("Enter a valid supplier reference of up to 64 characters.");
+  if (!/^\d{1,8}\.\d{2}$/.test(amount) || Number(amount) <= 0 ||
+      purpose.trim().length < 3 || purpose.length > 300)
+    throw Error("Enter a positive amount with two decimals and a purchase purpose.");
+  return {supplier_id: supplier, amount, currency: "USD" as const, purpose: purpose.trim()};
+}
 export function procurementRun(
   agentId: string,
   supplierTool: string,
@@ -25,16 +33,9 @@ export function procurementRun(
     },
   ];
   if (mode === "procurement") {
-    if (
-      !purchaseTool ||
-      !/^\d{1,8}\.\d{2}$/.test(amount) ||
-      Number(amount) <= 0 ||
-      purpose.trim().length < 3 ||
-      purpose.length > 300
-    )
-      throw Error(
-        "Enter a positive amount with two decimals and a purchase purpose.",
-      );
+    if (!purchaseTool)
+      throw Error("Enter a positive amount with two decimals and a purchase purpose.");
+    const purchaseArgs = purchaseArguments(supplier, amount, purpose);
     steps.push(
       { kind: "approval", label: "Independent workflow review" },
       {
@@ -44,12 +45,7 @@ export function procurementRun(
         request: {
           action: "purchase:create",
           resource: "purchase_requests",
-          arguments: {
-            supplier_id: supplier,
-            amount,
-            currency: "USD",
-            purpose: purpose.trim(),
-          },
+          arguments: purchaseArgs,
         },
       },
     );

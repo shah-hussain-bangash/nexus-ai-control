@@ -4,6 +4,14 @@ on:
     paths:
       - 'backend/nexus/reference_handoff.py'
       - 'backend/tests/test_reference_handoff.py'
+      - 'backend/tests/test_reference_intent_recovery.py'
+      - 'backend/browser_tests/test_reference_console.py'
+      - 'frontend/src/referenceEvidence.ts'
+      - 'frontend/src/ReferenceEvidencePicker.tsx'
+      - 'frontend/src/LiveWorkspaces.tsx'
+      - 'frontend/src/liveRequests.ts'
+      - 'frontend/src/liveIntent.ts'
+      - 'frontend/tests/referenceEvidence.test.ts'
       - 'backend/nexus/app.py'
       - 'backend/nexus/workbench.py'
       - 'backend/nexus/proposal_evidence.py'
@@ -38,7 +46,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install -r backend/requirements-dev.txt
-      - run: python -m pytest tests/test_reference_handoff.py tests/test_proposal_source_dispatch.py tests/test_plan_proposals.py tests/test_proposal_evidence_origin.py tests/test_durable.py tests/test_reviewer_dispatch.py tests/test_control_plane.py tests/test_tool_dispatch_contract.py tests/test_durable_evidence.py --junitxml=reference-handoff.xml
+      - run: python -m pytest tests/test_reference_handoff.py tests/test_reference_intent_recovery.py tests/test_proposal_source_dispatch.py tests/test_plan_proposals.py tests/test_proposal_evidence_origin.py tests/test_durable.py tests/test_reviewer_dispatch.py tests/test_control_plane.py tests/test_tool_dispatch_contract.py tests/test_durable_evidence.py --junitxml=reference-handoff.xml
         working-directory: backend
       - uses: actions/upload-artifact@v4
         if: always()
@@ -65,7 +73,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python -m pip install -r backend/requirements-dev.txt
-      - run: python -m pytest tests/test_reference_handoff.py tests/test_proposal_source_dispatch.py tests/test_plan_proposals.py tests/test_proposal_evidence_origin.py tests/test_durable.py tests/test_reviewer_dispatch.py tests/test_control_plane.py tests/test_tool_dispatch_contract.py tests/test_durable_evidence.py --junitxml=reference-handoff-postgresql.xml
+      - run: python -m pytest tests/test_reference_handoff.py tests/test_reference_intent_recovery.py tests/test_proposal_source_dispatch.py tests/test_plan_proposals.py tests/test_proposal_evidence_origin.py tests/test_durable.py tests/test_reviewer_dispatch.py tests/test_control_plane.py tests/test_tool_dispatch_contract.py tests/test_durable_evidence.py --junitxml=reference-handoff-postgresql.xml
         working-directory: backend
       - uses: actions/upload-artifact@v4
         if: always()
@@ -86,7 +94,7 @@ jobs:
       - run: npm ci && npm test && npm run build
         working-directory: frontend
       - run: python -m playwright install --with-deps chromium
-      - run: python -m pytest browser_tests/test_proposal_source.py browser_tests/test_governed_purchase.py --junitxml=reference-handoff-browser.xml
+      - run: python -m pytest browser_tests/test_reference_console.py browser_tests/test_proposal_source.py browser_tests/test_governed_purchase.py --junitxml=reference-handoff-browser.xml
         working-directory: backend
       - uses: actions/upload-artifact@v4
         if: always()
