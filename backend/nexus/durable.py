@@ -1,7 +1,7 @@
 """Persistent bounded workflows. Business effects use the existing governed outbox only."""
 from typing import Literal
 from fastapi import Request,Header,HTTPException,Query
-from pydantic import Field,model_validator,field_validator
+from pydantic import Field,model_validator,field_validator,model_serializer
 from sqlalchemy import select,update,func,and_,or_
 from .schemas import Strict,ActionInput,SupplierArguments
 from .db import DurableRun,DurableStep,Organization,Agent,Tool,Action,Approval,User,now,uid,public
@@ -10,6 +10,7 @@ from .runtime_context import environment_user_allowed,runtime_environment
 from .business_connector import connector_identity
 from .service import scoped,submit_action,audit,canonical
 from .durable_conditions import SupplierCondition, condition_result
+from .durable_waits import checkpoint_wait
 
 ACTIVE=('queued','processing','waiting_action','waiting_review','paused','cancelling','outcome_unknown')
 POLL=('queued','waiting_action','cancelling','outcome_unknown')
@@ -30,6 +31,13 @@ class StepInput(Strict):
     tool_id: str = Field(default='',max_length=64)
     request: ActionInput | None = None
     condition: SupplierCondition | None = None
+    delay_seconds: int | None = Field(default=None,strict=True,ge=1,le=3600)
+
+    @model_serializer(mode='wrap')
+    def preserve_immediate_wire(self,handler):
+        data=handler(self)
+        if self.delay_seconds is None:data.pop('delay_seconds',None)
+        return data
 
     @field_validator('label')
     @classmethod
@@ -39,6 +47,7 @@ class StepInput(Strict):
 
     @model_validator(mode='after')
     def action_fields(self):
+        if self.delay_seconds is not None and self.kind!='checkpoint':raise ValueError('Only checkpoints accept a bounded delay.')
         if self.kind=='governed_action' and (not self.tool_id or self.request is None):raise ValueError('A governed action requires its tool and immutable request.')
         if self.kind!='governed_action' and (self.tool_id or self.request is not None):raise ValueError('Only action steps accept tool requests.')
         if (self.kind=='condition')!=(self.condition is not None):raise ValueError('Only condition steps require a supplier allowlist condition.')
@@ -120,6 +129,7 @@ def serialize(db,run):
     current=next((s for s in steps if s.position==run.cursor),None)
     data['can_retry']=bool(run.status=='failed' and current and not current.action_id)
     data['scheduled_start_at']=run.definition.get('start_at')
+    data['next_checkpoint_at']=current.result.get('resume_at') if current and current.kind=='checkpoint' and current.status=='pending' else None
     data['boundary']='Persistent bounded execution with a pinned business destination. Autonomous model planning and arbitrary customer protocol mapping remain outside this engine.'
     return data
 
@@ -303,6 +313,19 @@ def run_flow_once(factory,settings):
             if run.cursor==0 and run.definition.get('start_at',0)>now():
                 # next_poll is a wake-up hint, not authority to start early.
                 touch(run,'queued');return True
+            wait_state={}
+            if definition['kind']=='checkpoint' and definition.get('delay_seconds') is not None:
+                try:wait_state,started,ready=checkpoint_wait(step.result,definition['delay_seconds'],now())
+                except (TypeError,ValueError):fail(409,'CHECKPOINT_WAIT_INCONSISTENT','The persisted checkpoint wait is inconsistent.')
+                if started:
+                    step.result=wait_state;step.updated=now();touch(run,'queued')
+                    run.next_poll=wait_state['resume_at']
+                    event(db,run,'worker','checkpoint_wait_started',{'resume_at':wait_state['resume_at']})
+                    return True
+                if not ready:
+                    # A wake-up hint never authorizes completing a wait early.
+                    run.status='queued';run.lease_token='';run.lease_until=0;run.next_poll=wait_state['resume_at']
+                    return True
             if definition['kind']=='condition':
                 try:
                     source=db.scalar(select(DurableStep).where(DurableStep.run_id==run.id,DurableStep.org_id==run.org_id,DurableStep.env==run.env,DurableStep.position==definition['condition']['source_step']))
@@ -322,7 +345,7 @@ def run_flow_once(factory,settings):
                 action=submit_action(db,settings,agent,tool,body,'run-'+run.id+'-'+str(run.cursor),'durable:'+author.id,author.id)
                 step.action_id=action.id;step.status='waiting_action';step.updated=now();touch(run,'waiting_action');event(db,run,'worker','action_submitted',{'action_id':action.id})
             else:
-                step.status='completed';step.result={'checkpoint':definition['label'],'completed_at':now()};step.updated=now();run.cursor+=1
+                step.status='completed';step.result={'checkpoint':definition['label'],'completed_at':now(),**wait_state};step.updated=now();run.cursor+=1
                 touch(run,'succeeded' if run.cursor==len(run.definition['steps']) else 'queued');event(db,run,'worker','checkpoint_completed')
         return True
     except HTTPException as exc:
@@ -331,6 +354,11 @@ def run_flow_once(factory,settings):
             if run:
                 run.error=exc.detail.get('code','CONTROL_FAILED') if isinstance(exc.detail,dict) else 'CONTROL_FAILED';touch(run,'failed')
                 step=step_for(db,run)
-                if step:step.status='failed';step.result={'error_code':run.error};step.updated=now()
+                if step:
+                    step.status='failed';step.updated=now()
+                    timed=(step.kind=='checkpoint' and run.cursor<len(run.definition['steps'])
+                           and run.definition['steps'][run.cursor].get('delay_seconds') is not None)
+                    # Retain the wait anchor across an operator-reviewed retry.
+                    if not timed:step.result={'error_code':run.error}
                 event(db,run,'worker','failed',{'code':run.error})
         return True

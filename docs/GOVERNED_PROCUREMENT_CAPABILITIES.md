@@ -76,3 +76,7 @@ The [completion claim checks](EXECUTION_COMPLETION_CLAIMS.md) prevent stale work
 ## Eight-phase synthetic reference verification
 
 The [phase validation runner](EIGHT_PHASE_SYNTHETIC_VALIDATION.md) executes selected existing regression coverage for all eight delivery phases with measured outcomes and source checkpoints. The [remaining phase register](REMAINING_DEVELOPMENT_PHASES.md) keeps missing software and target-specific acceptance explicit. Synthetic passes do not complete the whole roadmap.
+
+## Bounded timed checkpoints
+
+[Timed workflow checkpoints](TIMED_WORKFLOW_CHECKPOINTS.md) persist a one-time deadline inside the existing durable engine, honor pause/resume/cancel and recovery, and preserve approval-bound action dispatch. This adds bounded waiting; general graph/parallel planning and customer acceptance remain open.
