@@ -61,3 +61,12 @@ Session cookies are opaque references to database records. A copied session rema
 Exit **0**, `"passed": true` and `"steps_passed": 39` indicate success; exit **1** indicates failure. Each run prints a unique `synthetic-recovery-` JSON report path under ignored `backend/data/drills`. Format `nexus-synthetic-recovery-drill` contains fixed check outcomes, release/schema metadata and the fixture account count. It contains no keys, credentials, cookies, record contents, table hashes or private exception details. Logical comparisons use private counts/hashes internally. Reports are written only after normal workspace cleanup. Failed cleanup or report writing cannot claim success; an operating-system cleanup failure may leave disposable fixture files for local review. Cleanup is not secure erasure or memory zeroization. Older reports from the earlier single-workspace drill retain their original 31 checks and three-account fixture count.
 
 Successful reports set `synthetic_api_exercised: true`; they retain `active_database_restored: false`, `postgresql_restore_verified: false`, `customer_acceptance: false` and `production_ready: false`. These unsigned reports do not become authenticated evidence because the temporary archive authenticated successfully. Real application cutover/rollback, customer data/session/connector acceptance, PostgreSQL restore, scheduled/off-host retention, key custody and measured RPO/RTO remain separate work. Do not use disposable keys or fixture archives for actual recovery.
+
+
+## Reference workflow continuity
+
+For explicit application grants, review/withdrawal revisions, cancelled queue
+intents and pending approvals through a verified synthetic receipt in the
+recovered copy, use the separate
+[reference-state recovery drill](SYNTHETIC_REFERENCE_RECOVERY.md). Its observed
+fixture timings do not grant production RTO/RPO or deployment acceptance.
