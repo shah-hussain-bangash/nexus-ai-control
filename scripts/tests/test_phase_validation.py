@@ -133,6 +133,15 @@ class PhaseValidationTests(unittest.TestCase):
         self.assertTrue(all(row['status'] == 'not_run' for row in result['phases']))
         self.assertFalse(result['synthetic_passed'])
 
+    def test_private_dotenv_refuses_execution_and_preserves_config(self):
+        configured = self.project / '.env'
+        configured.write_text('NEXUS_DATABASE_URL=private-sentinel')
+        with self.assertRaises(ValueError), patch.object(runner, 'run_phase') as execute:
+            runner.run_phases(self.project, self.output)
+        execute.assert_not_called()
+        self.assertFalse(self.output.exists())
+        self.assertEqual(configured.read_text(), 'NEXUS_DATABASE_URL=private-sentinel')
+
     def test_existing_output_is_preserved(self):
         self.output.mkdir()
         sentinel = self.output / 'preserve'

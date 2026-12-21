@@ -105,6 +105,16 @@ python scripts/run_procurement_recovery_demo.py
 
 The [recovery walkthrough](docs/PROCUREMENT_RECOVERY_DEMO.md) simulates a committed purchase followed by a lost response, reopens the receipt store and verifies the original result. A successful run records **one synthetic purchase POST and one purchase**, with no replay. It starts no server and does not establish customer or production acceptance.
 
+## Eight-phase synthetic verification
+
+The [phase validation command](docs/EIGHT_PHASE_SYNTHETIC_VALIDATION.md) runs 37 fixed backend regression files across all eight delivery phases and produces observed test counts, timings and JUnit evidence. The selected integration is the synthetic reference system. Consult the [remaining development and acceptance work](docs/REMAINING_DEVELOPMENT_PHASES.md) before claiming completion.
+
+```sh
+python scripts/run_phase_validation.py
+```
+
+The default command only prints the plan. Execution requires `--run` and a new private `--output-dir`. Passing synthetic tests does not grant customer or production acceptance.
+
 ## Verification and release scope
 
 | Evidence | Observed result |

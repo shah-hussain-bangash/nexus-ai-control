@@ -43,7 +43,8 @@ PHASES = {
         "test_model_spending.py",
         "test_provider_failure.py",
         "test_model_uncertainty.py",
-        "test_cost_groups.py"
+        "test_cost_groups.py",
+        "test_runtime_context.py"
     ],
     "audit_retention": [
         "test_signed_audit.py",
@@ -202,6 +203,9 @@ def run_phases(project, output, selected=None):
     project = Path(project).resolve()
     output = Path(output).absolute()
     selected = tuple(PHASES if selected is None else selected)
+    for configured in (project / '.env', project / 'backend' / '.env'):
+        if configured.exists() or configured.is_symlink():
+            raise ValueError('operator_configuration_present')
     if not selected or len(set(selected)) != len(selected) or any(item not in PHASES for item in selected):
         raise ValueError('invalid_phase_selection')
     # Keep generated artifacts outside the source directories.
@@ -221,7 +225,10 @@ def run_phases(project, output, selected=None):
             rows.append({'id': phase, 'status': 'not_run', 'tests': 0, 'failures': 0,
                          'errors': 0, 'skipped': 0, 'elapsed_seconds': 0.0})
         else:
-            rows.append(run_phase(project, output, phase))
+            row = run_phase(project, output, phase)
+            rows.append(row)
+            print('Synthetic phase: {} status={} tests={}'.format(phase, row['status'], row['tests']),
+                  file=sys.stderr, flush=True)
     if before is not None:
         try:
             after = source_state(project)
