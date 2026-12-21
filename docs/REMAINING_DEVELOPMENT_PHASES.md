@@ -162,3 +162,19 @@ accepting a production recovery-time or data-loss target. No native/customer
 system, active database, deployment cutover or operator key is used. Existing
 recovery/readiness workstreams remain partial until their target acceptance
 evidence is supplied.
+
+
+## Versioned aggregate reference coverage
+
+The eight-phase synthetic runner now declares selection version 2, expanding
+from 38 to 46 regression files. It includes reference handoff/publication history,
+proposal source authority, pending-intent recovery, backup scheduling and the
+restored-reference-state drill. Plans and saved reports identify exact selected
+files and distinguish a requested subset from all eight phases.
+
+These are additional verification entry points for existing source increments.
+Observed results must be read from the exact-source run; a declared file list is
+not execution evidence. The fixed phase time limits, skip/failure handling and
+false development/customer/production acceptance flags remain in force.
+Native NAWA mapping and target acceptance above remain open. See
+[eight-phase validation](EIGHT_PHASE_SYNTHETIC_VALIDATION.md).

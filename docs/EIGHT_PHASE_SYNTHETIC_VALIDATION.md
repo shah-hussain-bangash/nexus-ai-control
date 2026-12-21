@@ -39,20 +39,22 @@ platform-specific skip produces an incomplete phase rather than a pass.
 
 | Phase | Regression files | Acceptance still open |
 | --- | ---: | --- |
-| 1. Customer integration | 3 | Customer ERP mappings, customer sandbox receipts and live integration acceptance. |
-| 2. Governed workflows | 6 | Representative long-running customer workflows and any required general graph/parallel planning or compensation. |
-| 3. Document AI and bilingual controls | 5 | Representative Arabic–English OCR/answer evaluation, enterprise source synchronization and parser/malware isolation. |
+| 1. Customer integration | 6 | Customer ERP mappings, customer sandbox receipts and live integration acceptance. |
+| 2. Governed workflows | 9 | Representative long-running customer workflows and any required general graph/parallel planning or compensation. |
+| 3. Document AI and bilingual controls | 5 | Representative Arabic–English OCR/answer evaluation, customer source synchronization and deployment acceptance of the opt-in parser/malware isolation runtime. |
 | 4. Identity and infrastructure controls | 5 | Deployed IdP/MFA, automated provisioning, managed secret custody/rotation and enforceable network isolation. |
 | 5. Model resilience and cost | 6 | Live provider behavior, provider-verified billing and model-specific fallback/streaming where required. |
 | 6. Audit and retention | 4 | Signing-key custody, immutable off-host archives and approved general retention policies. |
-| 7. Monitoring and recovery | 5 | Supervised external monitoring, verified live alert delivery, scheduled encrypted backups and measured deployment recovery. |
+| 7. Monitoring and recovery | 7 | Supervised external monitoring, verified live alert delivery, target supervision/off-host acceptance of the backup scheduler and measured deployment recovery. |
 | 8. Staging and release controls | 4 | Actual staging rollout/rollback, image/security triage, load/soak, accessibility/device testing and release sign-off. |
 
-There are 38 fixed backend regression files.
-The JSON plan lists their exact paths. Test counts are collected from each run,
+Selection version 2 contains 46 fixed backend regression files.
+Both the JSON plan and each JSON/Markdown report list the selected repository-relative paths. Reports also record `selection_version` and `all_phases_selected`; a subset pass never implies all eight phases ran. The declared file list describes coverage, not successful execution. Test counts are collected from each run,
 not hardcoded. The staging/release subset includes preflight, deployment-tooling
 safety, local launcher and planned-interface contracts. It does not execute a
 production deployment or replace the main frontend/browser/image CI jobs.
+
+The expanded selection includes reference handoff, publication recovery and history in phase 1; pending-intent recovery and proposal source authority in phase 2; and scheduled-backup controls plus the restored-reference-state drill in phase 7. These remain synthetic reference contracts. Native NAWA identity, customer integration and deployment acceptance remain open. Earlier 38-file artifacts retain their original coverage.
 
 ## Evidence and failures
 
@@ -62,8 +64,8 @@ prevents an overall pass. Remaining phases continue after a phase failure.
 
 Outputs:
 
-- `phase-report.json`: per-phase observed test counts, elapsed seconds and source checkpoints.
-- `phase-report.md`: human-readable result table.
+- `phase-report.json`: selection version, exact selected files, subset/all-phase indicator, per-phase observed test counts, elapsed seconds and source checkpoints.
+- `phase-report.md`: human-readable result table and declared file selection.
 - One JUnit XML file per executed phase.
 - Temporary synthetic pytest fixture directories, retained for private diagnosis.
 

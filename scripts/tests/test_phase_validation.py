@@ -64,6 +64,9 @@ class PhaseValidationTests(unittest.TestCase):
             self.assertNotIn('shell', options)
             self.assertEqual(options['cwd'], self.project / 'backend')
             self.assertEqual(options['timeout'], runner.TIMEOUT)
+            self.assertEqual(command[command.index('--junitxml') + 2:],
+                             [str(self.project / 'backend/tests' / name)
+                              for name in runner.PHASES['customer_integration']])
             report = Path(command[command.index('--junitxml') + 1])
             report.write_bytes(XML)
             return subprocess.CompletedProcess(command, 0)
@@ -100,6 +103,9 @@ class PhaseValidationTests(unittest.TestCase):
     def test_eight_passes_remain_synthetic_only_with_observed_totals(self):
         result = self.run_with()
         self.assertTrue(result['synthetic_passed'])
+        self.assertTrue(result['all_phases_selected'])
+        self.assertEqual(result['selection_version'], runner.SELECTION_VERSION)
+        self.assertEqual(result['test_files'], runner.selection_manifest(runner.PHASES))
         self.assertEqual((result['phases_requested'], result['phases_passed'], result['tests']), (8, 8, 8))
         self.assertFalse(result['all_development_complete'])
         self.assertFalse(result['customer_acceptance'])
@@ -130,6 +136,8 @@ class PhaseValidationTests(unittest.TestCase):
              patch.object(runner, 'run_phase') as execute:
             result = runner.run_phases(self.project, self.output)
         execute.assert_not_called()
+        self.assertEqual(result['tests'], 0)
+        self.assertEqual(result['test_files'], runner.selection_manifest(runner.PHASES))
         self.assertTrue(all(row['status'] == 'not_run' for row in result['phases']))
         self.assertFalse(result['synthetic_passed'])
 
@@ -180,6 +188,49 @@ class PhaseValidationTests(unittest.TestCase):
             self.assertEqual(runner.main(['--run', '--output-dir', str(self.output)]), 2)
         self.assertFalse(json.loads(output.getvalue())['synthetic_passed'])
         self.assertNotIn('private-sentinel', output.getvalue())
+
+    def test_reference_regressions_are_selected_and_all_declared_files_exist(self):
+        required = {
+            'customer_integration': {'test_reference_handoff.py',
+                'test_reference_publication_recovery.py', 'test_reference_published_history.py'},
+            'governed_workflows': {'test_reference_intent_recovery.py',
+                'test_proposal_source_dispatch.py', 'test_proposal_evidence_origin.py'},
+            'monitoring_recovery': {'test_backup_schedule.py', 'test_reference_recovery_drill.py'},
+        }
+        for phase, names in required.items():
+            self.assertTrue(names.issubset(runner.PHASES[phase]))
+        repository = Path(__file__).resolve().parents[2]
+        declared = [path for paths in runner.selection_manifest(runner.PHASES).values()
+                    for path in paths]
+        self.assertEqual(len(declared), len(set(declared)))
+        self.assertTrue(all((repository / path).is_file() for path in declared))
+
+    def test_subset_report_identifies_only_requested_files_and_keeps_boundaries(self):
+        selected = ['monitoring_recovery']
+        with patch.object(runner, 'source_state', side_effect=[STATE, STATE]), patch.object(
+                runner, 'run_phase', side_effect=self.fake_phase):
+            result = runner.run_phases(self.project, self.output, selected)
+        self.assertTrue(result['synthetic_passed'])
+        self.assertFalse(result['all_phases_selected'])
+        self.assertEqual(result['test_files'], runner.selection_manifest(selected))
+        saved = json.loads((self.output / 'phase-report.json').read_text())
+        self.assertEqual(saved, result)
+        markdown = (self.output / 'phase-report.md').read_text()
+        self.assertIn('All eight phases requested: false', markdown)
+        for path in result['test_files']['monitoring_recovery']:
+            self.assertIn(path, markdown)
+        self.assertNotIn('test_business_connector.py', markdown)
+        for flag in ('all_development_complete', 'customer_acceptance', 'production_ready'):
+            self.assertFalse(result[flag])
+
+    def test_subset_plan_is_versioned_and_does_not_execute(self):
+        output = io.StringIO()
+        with patch.object(runner, 'run_phases') as execute, contextlib.redirect_stdout(output):
+            self.assertEqual(runner.main(['--phase', 'governed_workflows']), 0)
+        execute.assert_not_called()
+        plan = json.loads(output.getvalue())
+        self.assertEqual(plan['selection_version'], runner.SELECTION_VERSION)
+        self.assertEqual(plan['test_files'], runner.selection_manifest(['governed_workflows']))
 
 
 if __name__ == '__main__':
