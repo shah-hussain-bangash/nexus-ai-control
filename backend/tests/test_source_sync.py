@@ -264,9 +264,10 @@ def test_durable_checkpoint_survives_application_restart(ctx):
         restarted.state.engine.dispose()
 
 
-def test_update_and_deletion_invalidate_saved_neural_vectors_in_same_transaction(ctx):
-    first = commit(ctx)
-    id = doc_id('northstar', 'staging', 'policy')
+@pytest.mark.parametrize('external_id,advances', [('policy', 1), ('terms', 2)])
+def test_update_and_deletion_invalidate_saved_neural_vectors_in_same_transaction(ctx, external_id, advances):
+    commit(ctx)
+    id = doc_id('northstar', 'staging', external_id)
     headers, owner = auth(ctx)
     with ctx['db'].begin() as db:
         source = db.get(KnowledgeDocument, id)
@@ -280,7 +281,8 @@ def test_update_and_deletion_invalidate_saved_neural_vectors_in_same_transaction
         db.add(NeuralVector(org_id='northstar', env='staging', index_id=index_id,
             document_id=id, document_version=1, position=chunk.position,
             chunk_hash=chunk.content_hash, vector=[1.0, 0.0]))
-    commit(ctx, 'reference-sync-key-0002')
+    for step in range(advances):
+        commit(ctx, 'reference-neural-sync-' + str(step))
     with ctx['db']() as db:
         assert db.get(NeuralIndex, index_id).status == 'invalidated'
         assert not db.scalars(select(NeuralVector).where(NeuralVector.index_id == index_id)).all()
