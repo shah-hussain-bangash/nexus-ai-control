@@ -8,7 +8,7 @@ async function sample(override?: string) {
     metricNames
       .map(
         (name, i) =>
-          `# HELP ${name} Test gauge.\n# TYPE ${name} gauge\n${name}{environment="staging"} ${i === 7 ? "1800000000.000" : "1"}\n`,
+          `# HELP ${name} Test gauge.\n# TYPE ${name} gauge\n${name}{environment="staging"} ${i === metricNames.length - 1 ? "1800000000.000" : "1"}\n`,
       )
       .join("");
   const hash = await crypto.subtle.digest(
@@ -25,7 +25,7 @@ async function sample(override?: string) {
     sampled_at: 1800000000,
     content,
     sha256,
-    metric_families: 8,
+    metric_families: metricNames.length,
     boundary: "Unsigned sample only.",
   };
 }
@@ -60,7 +60,7 @@ test("metrics download rejects invalid format, size and timestamps", async () =>
     { format: "html" },
     { content: value.content.replaceAll("\n", "\r\n") },
     { content: "x".repeat(20000) },
-    { metric_families: 9 },
+    { metric_families: metricNames.length + 1 },
     { sha256: "invalid" },
   ])
     await assert.rejects(verifyMetricsExport({ ...value, ...patch }, scope));
@@ -93,4 +93,13 @@ test("a recomputed checksum cannot hide wrong environment labels or unexpected s
       scope,
     ),
   );
+});
+
+test("due queued run gauge is mandatory in the fixed live export", async () => {
+  const value = await sample();
+  assert.equal(metricNames.length, 9);
+  assert.ok(value.content.includes('nexus_due_queued_agent_run_count{environment="staging"} 1'));
+  const missing = value.content.split("\n").filter((line) =>
+    !line.includes("nexus_due_queued_agent_run_count")).join("\n");
+  await assert.rejects(verifyMetricsExport(await sample(missing), scope), /series/);
 });

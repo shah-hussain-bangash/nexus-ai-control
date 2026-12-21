@@ -16,6 +16,7 @@ export const metricNames = [
   "nexus_expired_ingestion_lease_count",
   "nexus_expired_index_build_lease_count",
   "nexus_expired_agent_run_lease_count",
+  "nexus_due_queued_agent_run_count",
   "nexus_operational_sample_timestamp_seconds",
 ] as const;
 export async function verifyMetricsExport(
@@ -41,7 +42,7 @@ export async function verifyMetricsExport(
     new TextEncoder().encode(row.content).length > 16384 ||
     typeof row.sha256 !== "string" ||
     !/^[a-f0-9]{64}$/.test(row.sha256) ||
-    row.metric_families !== 8 ||
+    row.metric_families !== metricNames.length ||
     typeof row.boundary !== "string" ||
     row.boundary.length > 1000
   )

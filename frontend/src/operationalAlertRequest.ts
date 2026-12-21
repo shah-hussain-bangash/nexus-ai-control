@@ -26,6 +26,7 @@ export const alertMetrics = [
     "Expired agent run leases (count)",
     1000000,
   ],
+  ["due_queued_agent_run_count", "Due queued agent polls (count)", 1000000],
 ] as const;
 export type AlertRule = {
   metric: string;

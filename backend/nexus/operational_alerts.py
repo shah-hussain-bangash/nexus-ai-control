@@ -12,7 +12,7 @@ from .service import canonical, audit
 
 POLICY='operational_alert_policy'
 SAMPLE='operational_alert_sample'
-Metric=Literal['oldest_queued_action_age_seconds','unknown_action_count','unknown_inference_count','overdue_pending_inference_count','expired_ingestion_lease_count','expired_index_build_lease_count','expired_agent_run_lease_count']
+Metric=Literal['oldest_queued_action_age_seconds','unknown_action_count','unknown_inference_count','overdue_pending_inference_count','expired_ingestion_lease_count','expired_index_build_lease_count','expired_agent_run_lease_count','due_queued_agent_run_count']
 BOUNDARY='Manual point-in-time database thresholds in the current environment. No continuous monitoring, external notification, automatic remediation, worker heartbeat or SLO acceptance. A clear sample is not a health or production-readiness guarantee.'
 
 
@@ -38,7 +38,7 @@ class Note(Strict):
 
 class PolicyInput(Note):
     expected_version:int=Field(strict=True,ge=0)
-    rules:list[Rule]=Field(max_length=7)
+    rules:list[Rule]=Field(max_length=8)
     @model_validator(mode='after')
     def unique(self):
         if len({rule.metric for rule in self.rules})!=len(self.rules):raise ValueError('Use at most one rule per fixed signal.')
@@ -68,15 +68,16 @@ def signals(db,user):
     def count(model,*conditions):
         return select(func.count()).select_from(model).where(model.org_id==org,model.env==env,*conditions).scalar_subquery()
     oldest=select(func.min(Action.created)).where(Action.org_id==org,Action.env==env,Action.status=='queued').scalar_subquery()
-    # One statement keeps all seven database readings in a single snapshot.
+    # One statement keeps all eight database readings in a single snapshot.
     values=db.execute(select(oldest,
         count(Action,Action.status=='outcome_unknown'),
         count(InferenceCall,InferenceCall.status=='unknown'),
         count(InferenceCall,InferenceCall.status=='pending',InferenceCall.created<=timestamp-300),
         count(IngestionJob,IngestionJob.status=='processing',IngestionJob.lease_until<=timestamp),
         count(WorkbenchRun,WorkbenchRun.kind=='neural_index_job',WorkbenchRun.status=='processing',func.coalesce(WorkbenchRun.result['lease_until'].as_float(),0)<=timestamp),
-        count(DurableRun,DurableRun.status=='processing',DurableRun.lease_until<=timestamp))).one()
-    names=('oldest_queued_action_age_seconds','unknown_action_count','unknown_inference_count','overdue_pending_inference_count','expired_ingestion_lease_count','expired_index_build_lease_count','expired_agent_run_lease_count')
+        count(DurableRun,DurableRun.status=='processing',DurableRun.lease_until<=timestamp),
+        count(DurableRun,DurableRun.status=='queued',DurableRun.next_poll<=timestamp))).one()
+    names=('oldest_queued_action_age_seconds','unknown_action_count','unknown_inference_count','overdue_pending_inference_count','expired_ingestion_lease_count','expired_index_build_lease_count','expired_agent_run_lease_count','due_queued_agent_run_count')
     return {'sampled_at':timestamp,'values':dict(zip(names,[max(0,int(timestamp-values[0])) if values[0] is not None else 0,*values[1:]]))}
 
 

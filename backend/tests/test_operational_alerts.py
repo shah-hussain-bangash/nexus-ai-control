@@ -40,7 +40,7 @@ def call(ctx,status,created,org='northstar',env='staging',key='synthetic-call'):
 
 def test_default_disabled_gets_do_not_record_history(ctx):
     auth(ctx);data=ctx['client'].get(BASE).json()
-    assert data['policy']['version']==0 and data['live']['status']=='disabled' and len(data['live']['values'])==7
+    assert data['policy']['version']==0 and data['live']['status']=='disabled' and len(data['live']['values'])==8
     assert ctx['client'].get(BASE+'/history').json()['items']==[]
     with ctx['db']() as db:assert db.scalar(select(func.count()).select_from(WorkbenchRun))==0
     result=sample(ctx,version=0).json();assert result['status']=='disabled' and not result['stale_policy']
@@ -74,7 +74,7 @@ def test_fixed_metrics_scope_cutoff_and_expired_lease_boundaries(ctx,monkeypatch
         db.add(WorkbenchRun(org_id='northstar',env='staging',author_id='synthetic',kind='neural_index_job',status='processing',result={'lease_until':999,'private':'not disclosed'},duration_ms=0))
         db.add(DurableRun(org_id='northstar',env='staging',author_id='synthetic',agent_id='synthetic',generation=1,name='private-run',definition={},payload_hash='synthetic',idem_key='synthetic',request_digest='synthetic',status='processing',lease_until=1001))
     auth(ctx);reading=ctx['client'].get(BASE).json()['live']
-    assert reading['values']=={'oldest_queued_action_age_seconds':60,'unknown_action_count':0,'unknown_inference_count':0,'overdue_pending_inference_count':1,'expired_ingestion_lease_count':1,'expired_index_build_lease_count':1,'expired_agent_run_lease_count':0}
+    assert reading['values']=={'oldest_queued_action_age_seconds':60,'unknown_action_count':0,'unknown_inference_count':0,'overdue_pending_inference_count':1,'expired_ingestion_lease_count':1,'expired_index_build_lease_count':1,'expired_agent_run_lease_count':0,'due_queued_agent_run_count':0}
     assert 'private-title' not in str(reading) and 'private-run' not in str(reading)
     with ctx['db'].begin() as db:db.get(Action,submitted['id']).created=1001
     assert ctx['client'].get(BASE).json()['live']['values']['oldest_queued_action_age_seconds']==0

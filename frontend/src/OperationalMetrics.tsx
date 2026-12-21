@@ -47,7 +47,7 @@ export function OperationalMetrics() {
       <summary>Operational metrics export</summary>
       <CollectorAccessStatus />
       <p>
-        Export eight fixed Prometheus gauges for this workspace and environment.
+        Export nine fixed Prometheus gauges for this workspace and environment.
         Counts describe recorded operating conditions; they do not prove process
         uptime or production readiness. No record text or credentials are
         included.
@@ -70,7 +70,7 @@ export function OperationalMetrics() {
         <div>
           <p>
             Environment: {sample.value.scope.environment} · Sampled:{" "}
-            {new Date(sample.value.sampled_at * 1000).toISOString()} · Eight
+            {new Date(sample.value.sampled_at * 1000).toISOString()} · Nine
             gauge families.
           </p>
           <pre className="live-document">{sample.value.content}</pre>

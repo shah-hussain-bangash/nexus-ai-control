@@ -19,7 +19,7 @@ test("fixed alert rules preserve version and copy reviewed inputs", () => {
   rules[0].threshold = 99;
   assert.equal(request.rules[0].threshold, 1);
   assert.equal(request.expected_version, 2);
-  assert.equal(alertMetrics.length, 7);
+  assert.equal(alertMetrics.length, 8);
   assert.deepEqual(alertPolicyRequest(0, [], note).rules, []);
 });
 test("reject unknown, duplicate, fractional and out-of-range alert thresholds", () => {
@@ -82,4 +82,14 @@ test("policy and sample recovery keys are separate across users and environments
     scope,
     liveIntentScope("ops-alert-policy", "org", "user", "development"),
   );
+});
+
+test("the due queued polling signal can be reviewed with all eight fixed rules", () => {
+  const rules = alertMetrics.map(([metric]) => ({
+    metric, threshold: 1, enabled: true, severity: "warning" as const,
+  }));
+  const request = alertPolicyRequest(0, rules, note);
+  assert.equal(request.rules.length, 8);
+  assert.equal(request.rules.at(-1)?.metric, "due_queued_agent_run_count");
+  assert.throws(() => alertPolicyRequest(0, [...rules, rules[0]], note));
 });

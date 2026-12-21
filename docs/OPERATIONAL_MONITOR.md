@@ -21,9 +21,10 @@ mutex. Concurrent worker passes cannot create duplicate state or resample before
 the due time. No automatic discovery of workspaces, switching to another
 environment or fallback to staging is performed.
 
-A due pass reads the same seven fixed database signals used by manual checks:
+A due pass reads the same eight fixed database signals used by manual checks:
 oldest queued action age, unknown action/inference counts, overdue inference and
-expired ingestion/index/agent processing leases. One database statement takes
+expired ingestion/index/agent processing leases and queued durable runs with due
+polling hints. A due polling hint does not authorize checkpoint advancement. One database statement takes
 the signal snapshot. It never reads prompts, answers, source contents, provider
 credentials or private record identifiers into its result.
 

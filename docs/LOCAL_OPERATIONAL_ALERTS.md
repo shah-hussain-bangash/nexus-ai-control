@@ -1,17 +1,18 @@
 # Local operational alert thresholds
 
 Operations → Signals contains a **Local operational alert thresholds** panel.
-Owners configure up to seven fixed database signals per workspace/environment.
+Owners configure up to eight fixed database signals per workspace/environment.
 Users with `operate` permission can record a manual check. All authenticated
 environment members can inspect the same coarse signal counts and saved receipts.
 
 The signals are oldest queued action age in seconds, unknown action outcomes,
 unknown inference outcomes, inference pending for at least 300 seconds, and expired
-processing leases for ingestion, index construction and durable agent runs.
+processing leases for ingestion, index construction and durable agent runs, plus queued
+durable runs whose next polling hint is due.
 Counts include all matching rows in the selected environment; no record contents,
 prompts, identifiers, source titles, URLs or credentials are included. Leases at
 the sampling time count as expired. Future queue timestamps clamp to zero age.
-Each refresh reads all seven signals in one database statement.
+Each refresh reads all eight signals in one database statement.
 
 Rules fire when the value is **greater than or equal to** the positive integer
 threshold. Queue age is bounded to seven days (604800 seconds); count thresholds
@@ -34,7 +35,7 @@ Supported authenticated APIs:
 
 Policy changes serialize per workspace, reject stale versions, supersede the
 previous active revision, and preserve its payload. Samples store their policy
-version, timestamp, seven values and evaluated rules. Earlier-policy samples are
+version, timestamp, eight values and evaluated rules. Earlier-policy samples are
 marked `stale_policy`; they are never reinterpreted using new thresholds. Retrying
 the same intent returns its original receipt, including after a policy change.
 Changing the body with that key is rejected. Recovery cannot reactivate an old
@@ -72,3 +73,9 @@ owner-enabled [alert webhook delivery](ALERT_WEBHOOK_DELIVERY.md) feature.
 Recording a manual check does not itself send a notification. Periodic monitor
 observations can queue events only under the separately reviewed
 [automatic routing](AUTOMATIC_ALERT_ROUTING.md) feature; a separate worker sends.
+
+The `due_queued_agent_run_count` signal counts queued runs with a polling hint
+at or before the reading time. Future hints and paused runs are excluded. It
+does not imply that a timed checkpoint's actual deadline or permissions permit
+advancement. Existing policies remain unchanged until an owner reviews an update;
+historical sample values are retained with their original fields.
