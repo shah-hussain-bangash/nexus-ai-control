@@ -50,3 +50,21 @@ Development checks are in `backend/tests/test_durable_evidence.py` and
 privacy/read-only export, export permissions and scope, pending approvals,
 uncertain/cancelled/reconciled effects, inconsistent records and browser checksum
 and account binding. These checks are not formal pilot acceptance.
+
+## Recorded timed checkpoints
+
+Configured timed checkpoints include an optional `wait` section containing
+`delay_seconds`, `started_at_utc`, `resume_at_utc` and `completed_at_utc`.
+Times are UTC strings with six fractional digits. An unstarted or skipped wait
+has null timestamps. Started waits retain their anchor when paused, cancelled
+or failed. Completion requires a recorded completion at or after the deadline.
+The review dialog displays these recorded values; it does not run a countdown
+or infer live readiness from an exported file.
+
+Export validates the persisted deadline against the immutable configured delay.
+Partial, inconsistent and early-completion records return a conflict. Only
+allowlisted timing fields are included, with no raw checkpoint result or label.
+Legacy immediate checkpoints omit `wait` entirely. These optional format-1
+fields require the updated offline verifier; older reports remain supported.
+The unsigned snapshot cannot independently prove elapsed real time or a
+trustworthy system clock.

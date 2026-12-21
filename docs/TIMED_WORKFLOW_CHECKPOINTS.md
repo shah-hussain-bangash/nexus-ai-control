@@ -79,8 +79,9 @@ and an intermediate wait followed by independent purchase approval. No test
 needs to sleep through the requested delay. The focused Windows/Linux workflow
 and eight-phase matrix include the new coverage.
 
-Existing unsigned workflow evidence remains generic checkpoint evidence; it does
-not add an authenticated scheduling/timing attestation.
+[Workflow evidence](DURABLE_RUN_EVIDENCE.md) now includes allowlisted configured
+waits and recorded timing anchors, with matching offline and browser checks.
+These unsigned snapshots do not authenticate scheduling or elapsed real time.
 
 [Engine](../backend/nexus/durable.py) ·
 [Deadline helper](../backend/nexus/durable_waits.py) ·

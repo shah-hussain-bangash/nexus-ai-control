@@ -1,6 +1,6 @@
 """Offline format/checksum verification. No settings, database or network imports."""
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import hashlib
 import hmac
 import json
@@ -119,6 +119,24 @@ def verify_proposal_origin(value):
         sha256(value['preview_digest'])
 
 
+def verify_checkpoint_wait(value, status):
+    """Validate an optional recorded timing section, without asserting live state."""
+    fields(value,'delay_seconds started_at_utc resume_at_utc completed_at_utc')
+    require(status in ('pending','completed','cancelled','failed','skipped'))
+    integer(value['delay_seconds'],1);require(value['delay_seconds']<=3600)
+    started=value['started_at_utc'];deadline=value['resume_at_utc'];completed=value['completed_at_utc']
+    if started is None:
+        require(deadline is None and completed is None and status!='completed')
+    else:
+        require(status!='skipped' and deadline is not None)
+        beginning=utc(started);due=utc(deadline)
+        require(beginning>=datetime(1970,1,1,tzinfo=timezone.utc))
+        require(due-beginning==timedelta(seconds=value['delay_seconds']))
+        if status=='completed':
+            require(completed is not None and utc(completed)>=due)
+        else:require(completed is None)
+
+
 def verify_run_report(p, integrity, workspace, account, environment):
     fields(p, 'format format_version exported_at_utc source_release schema_version scope run connector steps boundary')
     require(p['format']=='nexus-durable-run-evidence' and type(p['format_version']) is int and p['format_version']==1)
@@ -145,11 +163,14 @@ def verify_run_report(p, integrity, workspace, account, environment):
         names='position kind status updated_at_utc action review'
         if 'condition' in step:names+=' condition'
         if 'skipped_by' in step:names+=' skipped_by'
+        if 'wait' in step:names+=' wait'
         fields(step,names);integer(step['position']);require(step['position']==position)
         utc(step['updated_at_utc'])
         require(step['kind'] in ('checkpoint','approval','governed_action','condition','output'))
         require(step['status'] in ('pending','waiting_action','waiting_review','outcome_unknown','completed',
             'cancelled','failed','rejected','expired','denied','verification_failed','blocked','changes_requested','skipped'))
+        if 'wait' in step:
+            require(step['kind']=='checkpoint');verify_checkpoint_wait(step['wait'],step['status'])
         action=step['action']
         if action is not None:
             require(step['kind']=='governed_action')
@@ -205,6 +226,7 @@ def verify_run_report(p, integrity, workspace, account, environment):
         'step_count':len(steps),'recorded_action_count':len(actions),'recorded_verified_actions':verified,
         'recorded_unverified_actions':len(actions)-verified,'recorded_condition_outcome_count':conditions,
         'skipped_step_count':skipped,'audit_history_included':False,
+        'recorded_timed_checkpoint_count':sum('wait' in step for step in steps),
         'proposal_origin_status':run.get('proposal_origin',{}).get('status','not_recorded'),
         'checksum':result,'boundary':BOUNDARY}
 
