@@ -44,7 +44,7 @@ Follow the [eight-capability delivery and acceptance plan](docs/GOVERNED_PROCURE
 
 **Procurement receipt validation:** the HTTP connector now uses [strict UTF-8 JSON decoding](docs/BUSINESS_RESPONSE_VALIDATION.md), rejecting ambiguous receipts while preserving uncertain outcomes for reconciliation.
 
-**Document intake controls:** operators can require an independent [ClamAV scan](docs/REQUIRED_MALWARE_SCAN.md) before parsing and publication. [Parser isolation](docs/ISOLATED_EXTRACTION.md) and encrypted maintenance scheduling are opt-in deployment options. Synthetic reference checks support development review; target signature-feed and deployment acceptance remain open.
+**Queued file intake controls:** operators can require an independent [ClamAV scan](docs/REQUIRED_MALWARE_SCAN.md) before parsing and publication. [Parser isolation](docs/ISOLATED_EXTRACTION.md) and encrypted maintenance scheduling are opt-in deployment options. Synthetic reference checks support development review; target signature-feed and deployment acceptance remain open.
 
 ## Running portal
 
