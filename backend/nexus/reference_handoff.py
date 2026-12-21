@@ -374,6 +374,20 @@ def register_reference_handoff(app, factory, settings, human):
                 WorkbenchRun.org_id == user.org_id, WorkbenchRun.env == runtime_environment(db, user.org_id),
                 WorkbenchRun.kind == ENTITLEMENT)).all()], 'boundary': BOUNDARY}
 
+    @app.get(BASE + '/published')
+    def published(request: Request):
+        with factory() as db:
+            user = actor(request, db)
+            environment = runtime_environment(db, user.org_id)
+            producer = entitled(db, user, user.org_id, environment, 'producer')
+            rows = db.scalars(select(WorkbenchRun).where(WorkbenchRun.org_id == user.org_id,
+                WorkbenchRun.env == environment, WorkbenchRun.kind == STATE,
+                WorkbenchRun.author_id == user.id).order_by(WorkbenchRun.created.desc(), WorkbenchRun.id).limit(100)).all()
+            return {'items': [{**view(row), 'producer_id': user.id,
+                'subject_ids': row.result['subject_ids'],
+                'can_withdraw': producer and row.result['event_type'] == 'evidence.reviewed' and row.result['revision'] < 20}
+                for row in rows], 'boundary': 'Own historical reference metadata only; no source text, renewed document access or effect approval.'}
+
     @app.post(BASE + '/events', dependencies=[Depends(strict_json)])
     def submit(body: Message, request: Request):
         with factory.begin() as db:

@@ -1,3 +1,4 @@
+import { ReferenceWithdrawals } from "./ReferenceWithdrawals";
 import { ReferencePublisher } from "./ReferencePublisher";
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import {
@@ -1241,6 +1242,7 @@ export function DocumentLibrary({ me }: { me: Row }) {
           </button>
         </div>
       )}
+      <ReferenceWithdrawals key={scope + ":withdrawals"} me={me} />
       <ReferencePublisher key={scope} me={me} document={detail} />
       <Suspense fallback={<p role="status">Loading document intake…</p>}>
         <IntakeQueue

@@ -11,6 +11,7 @@ export function liveIntentScope(
     | "run"
     | "reference-handoff"
     | "reference-publication"
+    | "reference-withdrawal"
     | "plan-proposal"
     | "answer-review"
     | "policy-promotion"
