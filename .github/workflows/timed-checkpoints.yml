@@ -1,0 +1,40 @@
+name: Timed workflow checkpoints
+on:
+  pull_request:
+    paths:
+      - 'backend/nexus/**'
+      - 'backend/tests/test_durable*.py'
+      - 'scripts/tests/test_timed_checkpoints.py'
+      - '.github/workflows/timed-checkpoints.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/nexus/durable.py'
+      - 'backend/nexus/durable_waits.py'
+      - 'backend/tests/test_durable_waits.py'
+      - '.github/workflows/timed-checkpoints.yml'
+permissions:
+  contents: read
+jobs:
+  checkpoints:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m unittest discover -s scripts/tests -p test_timed_checkpoints.py -v
+      - run: python -m pytest tests/test_durable.py tests/test_durable_schedule.py tests/test_durable_waits.py --junitxml=timed-checkpoints.xml
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timed-checkpoints-${{ matrix.os }}
+          path: backend/timed-checkpoints.xml
+          if-no-files-found: error

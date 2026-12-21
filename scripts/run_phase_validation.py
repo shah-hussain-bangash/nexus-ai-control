@@ -20,6 +20,7 @@ PHASES = {
     "governed_workflows": [
         "test_control_plane.py",
         "test_durable.py",
+        "test_durable_waits.py",
         "test_tool_dispatch_contract.py",
         "test_reviewer_dispatch.py",
         "test_execution_completion.py"

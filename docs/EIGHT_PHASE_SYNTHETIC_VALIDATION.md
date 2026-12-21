@@ -40,7 +40,7 @@ platform-specific skip produces an incomplete phase rather than a pass.
 | Phase | Regression files | Acceptance still open |
 | --- | ---: | --- |
 | 1. Customer integration | 3 | Customer ERP mappings, customer sandbox receipts and live integration acceptance. |
-| 2. Governed workflows | 5 | Representative long-running customer workflows and any required general graph/parallel planning or compensation. |
+| 2. Governed workflows | 6 | Representative long-running customer workflows and any required general graph/parallel planning or compensation. |
 | 3. Document AI and bilingual controls | 5 | Representative Arabic–English OCR/answer evaluation, enterprise source synchronization and parser/malware isolation. |
 | 4. Identity and infrastructure controls | 5 | Deployed IdP/MFA, automated provisioning, managed secret custody/rotation and enforceable network isolation. |
 | 5. Model resilience and cost | 6 | Live provider behavior, provider-verified billing and model-specific fallback/streaming where required. |
@@ -48,7 +48,7 @@ platform-specific skip produces an incomplete phase rather than a pass.
 | 7. Monitoring and recovery | 5 | Supervised external monitoring, verified live alert delivery, scheduled encrypted backups and measured deployment recovery. |
 | 8. Staging and release controls | 4 | Actual staging rollout/rollback, image/security triage, load/soak, accessibility/device testing and release sign-off. |
 
-There are 37 fixed backend regression files.
+There are 38 fixed backend regression files.
 The JSON plan lists their exact paths. Test counts are collected from each run,
 not hardcoded. The staging/release subset includes preflight, deployment-tooling
 safety, local launcher and planned-interface contracts. It does not execute a

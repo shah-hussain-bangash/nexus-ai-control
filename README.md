@@ -107,7 +107,7 @@ The [recovery walkthrough](docs/PROCUREMENT_RECOVERY_DEMO.md) simulates a commit
 
 ## Eight-phase synthetic verification
 
-The [phase validation command](docs/EIGHT_PHASE_SYNTHETIC_VALIDATION.md) runs 37 fixed backend regression files across all eight delivery phases and produces observed test counts, timings and JUnit evidence. The selected integration is the synthetic reference system. Consult the [remaining development and acceptance work](docs/REMAINING_DEVELOPMENT_PHASES.md) before claiming completion.
+The [phase validation command](docs/EIGHT_PHASE_SYNTHETIC_VALIDATION.md) runs 38 fixed backend regression files across all eight delivery phases and produces observed test counts, timings and JUnit evidence. The selected integration is the synthetic reference system. Consult the [remaining development and acceptance work](docs/REMAINING_DEVELOPMENT_PHASES.md) before claiming completion.
 
 ```sh
 python scripts/run_phase_validation.py
@@ -140,6 +140,7 @@ The [local pilot runbook](docs/LOCAL_PILOT_ACCEPTANCE.md) has the repeatable che
 
 - [Architecture decision record for pre-dispatch revalidation](docs/ADR-DISPATCH-REVALIDATION.md)
 - [Worker completion claims and late-result handling](docs/EXECUTION_COMPLETION_CLAIMS.md)
+- [Persisted timed workflow checkpoints](docs/TIMED_WORKFLOW_CHECKPOINTS.md)
 - [Current reviewer access revalidation at dispatch](docs/DISPATCH_REVIEWER_ACCESS.md)
 - [Current tool contract revalidation at dispatch](docs/DISPATCH_TOOL_CONTRACT.md)
 - [Implemented source and verification](docs/IMPLEMENTATION_REPORT.md)
