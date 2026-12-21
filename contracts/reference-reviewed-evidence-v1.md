@@ -28,7 +28,10 @@ Granting consumer access never adds a document ACL grant. Named consumers can
 see their event's recorded status, but source identifiers/hashes are withheld
 when the underlying source is not currently readable. The `evidence_current`
 field additionally checks current publisher/consumer authority, revision and
-expiry; it does not approve an action.
+expiry; it does not approve an action. Received events freeze the publisher's
+and named consumers' reference grant versions. Changing and restoring a grant
+cannot reactivate an older review; a fresh reviewed revision is required. These
+authority snapshots are server-owned and cannot be supplied in an event.
 
 ## Event schema and delivery
 

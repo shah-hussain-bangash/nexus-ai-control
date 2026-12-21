@@ -45,7 +45,7 @@ def entitled(db, user, org, environment, permission):
         return False
     row = record(db, org, environment, ENTITLEMENT, user.id)
     return bool(row and type(row.result) is dict and row.result.get('user_id') == user.id and
-                row.result.get(permission) is True)
+                row.result.get(permission) is True and type(row.result.get('version')) is int and row.result['version'] >= 1)
 
 
 class GrantInput(Strict):
@@ -116,6 +116,11 @@ def source_binding(source):
     return {'version': 1, 'sources': [value]}
 
 
+def grant_version(db, org, environment, user_id):
+    row = record(db, org, environment, ENTITLEMENT, user_id)
+    return row.result.get('version') if row and type(row.result) is dict else None
+
+
 def current(db, user, org, environment, reference, sources):
     row = record(db, org, environment, STATE, reference['evidence_id'])
     if not row or type(row.result) is not dict:
@@ -128,6 +133,12 @@ def current(db, user, org, environment, reference, sources):
             value.get('event_type') != 'evidence.reviewed' or type(value.get('expires_at')) is not int or
             value['expires_at'] <= now() or not entitled(db, producer, org, environment, 'producer') or
             not entitled(db, user, org, environment, 'consumer') or user.id not in value.get('subject_ids', [])):
+        return False
+    if (type(value.get('producer_grant_version')) is not int or
+            value['producer_grant_version'] != grant_version(db, org, environment, producer.id) or
+            type(value.get('consumer_grant_versions')) is not dict or
+            type(value['consumer_grant_versions'].get(user.id)) is not int or
+            value['consumer_grant_versions'][user.id] != grant_version(db, org, environment, user.id)):
         return False
     from .proposal_evidence import binding_current
     return binding_current(db, producer, org, environment, source_binding(value['source']))
@@ -196,7 +207,9 @@ def receive(db, user, body):
             WorkbenchRun.org_id == user.org_id, WorkbenchRun.env == environment, WorkbenchRun.kind == STATE))
         if count >= 100:
             fail(429, 'REFERENCE_CAPACITY', 'This bounded environment supports 100 reserved evidence identities.')
-    saved = {**value, 'fingerprint': fingerprint, 'producer_id': user.id}
+    saved = {**value, 'fingerprint': fingerprint, 'producer_id': user.id,
+             'producer_grant_version': grant_version(db, user.org_id, environment, user.id),
+             'consumer_grant_versions': {id: grant_version(db, user.org_id, environment, id) for id in body.subject_ids}}
     event = WorkbenchRun(id=record_id(user.org_id, environment, EVENT, body.evidence_id + ':' + str(body.revision)),
         org_id=user.org_id, env=environment, author_id=user.id, kind=EVENT, status='completed', duration_ms=0, result=saved)
     db.add(event)

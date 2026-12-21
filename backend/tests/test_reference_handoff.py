@@ -372,3 +372,28 @@ def test_source_numbers_must_fit_portable_database_integer_bounds(ctx, reference
     assert send(ctx, message).status_code == 422
     with ctx['db']() as db:
         assert db.scalar(select(func.count()).select_from(WorkbenchRun).where(WorkbenchRun.kind == EVENT)) == 0
+
+
+@pytest.mark.parametrize('subject', ['producer', 'consumer'])
+def test_restoring_a_grant_cannot_reactivate_an_old_approved_intent(ctx, reference, subject):
+    run, id = awaiting_purchase(ctx, reference)
+    assert approve(ctx).status_code == 200
+    if subject == 'producer':
+        grant(ctx, 'reference-publisher', version=1)
+        grant(ctx, 'reference-publisher', producer=True, version=2)
+    else:
+        grant(ctx, reference['owner'], version=1)
+        grant(ctx, reference['owner'], consumer=True, version=2)
+    auth(ctx)
+    detail = ctx['client'].get(BASE + '/' + reference['message']['evidence_id'])
+    assert not detail.json()['evidence_current']
+    run_once(ctx['db'], ctx['settings'], ctx['connector'])
+    with ctx['db']() as db:
+        assert db.get(Action, id).status == 'blocked'
+    assert ctx['connector'].count() == 0
+    # A fresh review revision can establish new authority, never revive revision 1.
+    renewed = {**reference['message'], 'revision': 2, 'review_ref': 'review-after-explicit-restoration'}
+    assert send(ctx, renewed).status_code == 200
+    auth(ctx)
+    fresh = ctx['client'].get(BASE + '/' + reference['message']['evidence_id'])
+    assert fresh.json()['evidence_current']
