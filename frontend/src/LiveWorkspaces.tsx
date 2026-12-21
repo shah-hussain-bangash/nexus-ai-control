@@ -571,7 +571,7 @@ export function DurableExecution({
             </p>
             <fieldset className="checkpoint-delay-field" disabled={busy}>
               <legend>Timed checkpoint</legend>
-              <label>
+              <label className="checkpoint-delay-toggle">
                 <input type="checkbox" checked={delayEnabled}
                   onChange={(event) => setDelayEnabled(event.target.checked)} />
                 {" "}Wait at the first checkpoint

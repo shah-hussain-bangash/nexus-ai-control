@@ -449,3 +449,16 @@
 }
 .checkpoint-wait h4, .checkpoint-wait p { margin: 0; }
 .checkpoint-wait time, .checkpoint-remaining { font-variant-numeric: tabular-nums; }
+
+.ops-dialog .checkpoint-delay-toggle {
+  flex-direction: row;
+  align-items: center;
+}
+.ops-dialog .checkpoint-delay-toggle input[type="checkbox"] {
+  flex: 0 0 20px;
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+}
