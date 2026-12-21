@@ -66,3 +66,17 @@ pending approvals, uncertain purchases, scheduled starts and conditional skips.
 The standalone check also runs with third-party packages, database modules and
 networking unavailable and an invalid local `.env`. Formal pilot/customer and
 deployment acceptance remain separate work.
+
+## Timed checkpoint metadata
+
+The updated verifier accepts the optional `wait` section on checkpoint steps.
+It checks a strict 1–3600 whole-second delay, complete start/deadline pairs,
+exact UTC duration and completion at or after the deadline. Unstarted/skipped
+waits retain null timestamps; cancelled and failed waits may retain their
+recorded anchor. Summary output adds `recorded_timed_checkpoint_count`,
+including configured waits which have not started.
+
+These checks compare recorded relationships. They do not establish clock
+accuracy, actual elapsed time, live workflow progress or authenticity. Old
+reports without timing sections remain readable. Update the verifier before
+checking new timing-bearing reports.

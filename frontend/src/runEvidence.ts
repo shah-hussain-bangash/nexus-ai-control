@@ -1,3 +1,4 @@
+import { validCheckpointWaitEvidence, type CheckpointWaitEvidence } from "./checkpointWaitEvidence.ts";
 import type { SessionContext } from "./sessionContext";
 import { canonicalEvidence } from "./supplierEvidence.ts";
 
@@ -21,6 +22,7 @@ export type RunEvidenceReport = {
       kind: string;
       status: string;
       action: null | { status: string; verified: boolean };
+      wait?: CheckpointWaitEvidence;
       condition?: {
         kind: string;
         source_step: number;
@@ -84,6 +86,8 @@ export async function verifyRunEvidence(
             step.condition.source_step < index &&
             step.condition.next_step ===
               (step.condition.matched ? index + 1 : p.steps.length - 1))) &&
+        (step.wait === undefined ||
+          (step.kind === "checkpoint" && validCheckpointWaitEvidence(step.wait, step.status))) &&
         (step.action === null ||
           (step.kind === "governed_action" &&
             typeof step.action.verified === "boolean" &&

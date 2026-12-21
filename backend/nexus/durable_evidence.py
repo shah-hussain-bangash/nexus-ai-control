@@ -10,7 +10,8 @@ from .service import canonical, verify
 from .schemas import ActionInput, SupplierArguments, PurchaseArguments
 from .check_evidence import require, timestamp
 from .durable_conditions import SupplierCondition, condition_result
-from .evidence_verifier import verify_proposal_origin
+from .evidence_verifier import verify_proposal_origin, verify_checkpoint_wait
+from .durable_waits import checkpoint_wait, finite_number
 
 BOUNDARY = ('Unsigned recorded-state snapshot, not authenticated evidence or current server state. '
     'Workflow completion does not establish customer acceptance or production readiness. '
@@ -44,6 +45,24 @@ def build_evidence(rows, actor):
             require(step.kind in ('checkpoint','approval','governed_action','condition','output'))
             item = {'position':position,'kind':step.kind,'status':step.status,
                     'updated_at_utc':timestamp(step.updated),'action':None,'review':None}
+            if 'delay_seconds' in definition:
+                delay=definition['delay_seconds']
+                require(step.kind=='checkpoint' and type(delay) is int and 1<=delay<=3600)
+                result=step.result
+                require(type(result) is dict)
+                timing={'delay_seconds':delay,'started_at_utc':None,'resume_at_utc':None,'completed_at_utc':None}
+                if 'wait_started_at' in result or 'resume_at' in result:
+                    state={key:result[key] for key in ('wait_started_at','resume_at')}
+                    checkpoint_wait(state,delay,0)
+                    timing['started_at_utc']=timestamp(state['wait_started_at'])
+                    timing['resume_at_utc']=timestamp(state['resume_at'])
+                if step.status=='completed':
+                    completed=result['completed_at']
+                    require(finite_number(completed) and 'resume_at' in result and completed>=result['resume_at'])
+                    timing['completed_at_utc']=timestamp(completed)
+                else:require('completed_at' not in result)
+                verify_checkpoint_wait(timing,step.status)
+                item['wait']=timing
             if step.action_id:
                 require(step.kind == 'governed_action' and action is not None)
                 envelope = action.envelope

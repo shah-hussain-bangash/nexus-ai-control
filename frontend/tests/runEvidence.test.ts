@@ -111,3 +111,22 @@ test("condition report validates the fixed route and boolean outcome", async () 
   value.payload.steps[2].condition!.next_step = 0;
   await assert.rejects(verifyRunEvidence(value, context, "run"), /format/);
 });
+
+test("timed checkpoint sections are checked before a run report is accepted", async () => {
+  const value: RunEvidenceReport = report();
+  const step = value.payload.steps[0];
+  step.status = "pending";
+  step.wait = {
+    delay_seconds: 60,
+    started_at_utc: "2026-12-21T06:00:00.123456Z",
+    resume_at_utc: "2026-12-21T06:01:00.123456Z",
+    completed_at_utc: null,
+  };
+  value.integrity.digest = createHash("sha256").update(canonicalEvidence(value.payload)).digest("hex");
+  assert.equal(await verifyRunEvidence(value, context, "run"), value);
+  step.wait.resume_at_utc = "2026-12-21T06:01:00.123457Z";
+  await assert.rejects(verifyRunEvidence(value, context, "run"), /format/);
+  step.wait.resume_at_utc = "2026-12-21T06:01:00.123456Z";
+  step.kind = "approval";
+  await assert.rejects(verifyRunEvidence(value, context, "run"), /format/);
+});

@@ -54,6 +54,17 @@ def test_timed_checkpoint_console_preserves_deadline_and_cancels(workspace):
             page.get_by_role("button", name=f"Confirm {command}", exact=True).click()
             expect(region.get_by_role("heading", name=heading, exact=True)).to_be_visible(timeout=15000)
             expect(region.locator("time")).to_have_attribute("datetime", deadline)
+        page.get_by_role("button", name="Review run evidence", exact=True).click()
+        snapshot = page.get_by_role("dialog", name="Run evidence snapshot", exact=True)
+        expect(snapshot).to_contain_text("Configured wait: 3600 seconds.")
+        expect(snapshot).to_contain_text("Recorded start:")
+        expect(snapshot).to_contain_text("Deadline:")
+        assert snapshot.locator("time").count() == 2
+        with page.expect_download() as download:
+            snapshot.get_by_role("button", name="Download run evidence JSON", exact=True).click()
+        assert download.value.suggested_filename == f"nexus-run-evidence-{run['id']}.json"
+        expect(snapshot).to_have_count(0)
+        assert ledger.count() == 0
         page.get_by_role("button", name="Cancel", exact=True).click()
         page.get_by_label("Operator / decision note").fill("Cancel before any synthetic business action")
         page.get_by_role("button", name="Confirm cancel", exact=True).click()

@@ -82,6 +82,20 @@ export function RunEvidencePanel({ id }: { id: string }) {
               <li key={step.position}>
                 Step {step.position + 1}: {step.kind.replaceAll("_", " ")} ·{" "}
                 {step.status.replaceAll("_", " ")}
+                {step.wait && (
+                  <p>
+                    Configured wait: {step.wait.delay_seconds} seconds.{" "}
+                    {step.wait.started_at_utc ? (
+                      <>
+                        Recorded start: <time dateTime={step.wait.started_at_utc}>{step.wait.started_at_utc}</time>.{" "}
+                        Deadline: <time dateTime={step.wait.resume_at_utc!}>{step.wait.resume_at_utc}</time>.
+                      </>
+                    ) : "Not started."}
+                    {step.wait.completed_at_utc && (
+                      <> Recorded completion: <time dateTime={step.wait.completed_at_utc}>{step.wait.completed_at_utc}</time>.</>
+                    )}
+                  </p>
+                )}
                 {step.action &&
                   ` · action ${step.action.status.replaceAll("_", " ")}`}
                 {step.condition &&
