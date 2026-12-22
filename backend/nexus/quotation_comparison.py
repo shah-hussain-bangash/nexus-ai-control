@@ -146,3 +146,13 @@ def register_quotation_comparison(app, factory, settings, human):
         with factory() as db:
             user = human(request, db, True, 'operate')
             return compare_documents(db, user, body)
+
+
+    @app.post('/v1/quotation-comparisons/evidence')
+    def comparison_evidence(body: QuotationComparison, request: Request, response: Response):
+        from .comparison_evidence import build_comparison_evidence
+        response.headers['Cache-Control'] = 'no-store'
+        with factory() as db:
+            user = human(request, db, True, 'operate')
+            comparison = compare_documents(db, user, body)
+            return build_comparison_evidence(body, comparison, user)

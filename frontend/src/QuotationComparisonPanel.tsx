@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { Modal } from "./RuntimeDialog";
+import { verifyComparisonEvidence, comparisonEvidenceFilename } from "./comparisonEvidence";
 import { sessionContext } from "./sessionContext";
 import { comparisonRequest, checkedComparison, type ComparisonResult } from "./quotationComparison";
 import type { SourcePin, QuotationDraft, QuotationLine } from "./quotationReview";
@@ -32,13 +33,14 @@ export function QuotationComparison({ initial }: { initial: Source }) {
   const [labels, setLabels] = useState<[string, string]>(["First quotation", "Second quotation"]);
   const [refs, setRefs] = useState([""]), [confirmed, setConfirmed] = useState(false);
   const [result, setResult] = useState<ComparisonResult | null>(null);
+  const [exportNotice, setExportNotice] = useState("");
   const sequence = useRef(0), active = useRef(true);
   useEffect(() => { active.current = true; return () => { active.current = false; sequence.current++; }; }, []);
   useEffect(() => sessionContext.subscribe(() => {
-    sequence.current++; setBusy(false); setResult(null); setConfirmed(false); setSources([null, null]); setOptions([]);
+    sequence.current++; setBusy(false); setResult(null); setConfirmed(false); setSources([null, null]); setOptions([]); setExportNotice("");
     setError("Workspace context changed. Reopen the comparison and read both sources again.");
   }), []);
-  function invalidate() { sequence.current++; setResult(null); setConfirmed(false); setError(""); }
+  function invalidate() { sequence.current++; setResult(null); setConfirmed(false); setError(""); setExportNotice(""); }
   function close() { invalidate(); setOpen(false); setBusy(false); }
   async function begin() {
     invalidate(); setOpen(true); setBusy(true); setSources([null, null]); setOptions([]);
@@ -100,7 +102,7 @@ export function QuotationComparison({ initial }: { initial: Source }) {
     setDrafts(previous => previous.map(value => ({ ...value, lines: value.lines.filter((_, index) => index !== row) })) as [QuotationDraft, QuotationDraft]);
   }
   async function compare(event: React.FormEvent) {
-    event.preventDefault(); setError(""); setResult(null);
+    event.preventDefault(); setError(""); setResult(null); setExportNotice("");
     const token = ++sequence.current, snapshot = sessionContext.capture();
     try {
       if (!sources[0] || !sources[1]) throw new Error("Read two different quotation sources first.");
@@ -112,6 +114,27 @@ export function QuotationComparison({ initial }: { initial: Source }) {
         setResult(checkedComparison(response, selected, request, snapshot.context));
     } catch (e) { if (active.current && sequence.current === token) { setError((e as Error).message); setConfirmed(false); } }
     finally { if (active.current && sequence.current === token) setBusy(false); }
+  }
+  async function downloadEvidence() {
+    if (!result || busy || !sources[0] || !sources[1]) return;
+    const selected: [Source,Source]=[sources[0],sources[1]];
+    const token=++sequence.current, snapshot=sessionContext.capture();
+    setError("");setExportNotice("");setBusy(true);
+    try {
+      const request=comparisonRequest(selected,drafts,labels,refs,confirmed);
+      const value=await api("/v1/quotation-comparisons/evidence","POST",request);
+      const report=await verifyComparisonEvidence(value,selected,request,snapshot.context);
+      if (!active.current || sequence.current !== token || !sessionContext.current(snapshot)) return;
+      const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{ type:"application/json" }));
+      const link=document.createElement("a");
+      link.href=url;link.download=comparisonEvidenceFilename(selected);
+      try { link.click(); } finally { setTimeout(() => URL.revokeObjectURL(url),1000); }
+      setExportNotice("Downloaded a private unsigned comparison snapshot. It grants no approval or current access.");
+    } catch (e) {
+      if (active.current && sequence.current === token && sessionContext.current(snapshot)) {
+        setError((e as Error).message);setResult(null);setConfirmed(false);
+      }
+    } finally { if (active.current && sequence.current === token) setBusy(false); }
   }
   return <>
     <button className="btn btn-outline" onClick={begin}>Compare two quotations</button>
@@ -126,6 +149,8 @@ export function QuotationComparison({ initial }: { initial: Source }) {
             <option value="">Select an indexed source</option>
             {options.map(option => <option key={option.id} value={option.id} disabled={sources[1-index]?.id === option.id}>{option.title}</option>)}
           </select></label>
+          <button type="button" className="btn btn-outline" disabled={busy || !sources[index]}
+            onClick={() => select(index,sources[index]!.id)}>Reread {side.toLowerCase()} source</button>
           <label>{side} label<input aria-label={side + " label"} required maxLength={80} value={labels[index]}
             onChange={e => { invalidate(); setLabels(previous => index === 0 ? [e.target.value, previous[1]] : [previous[0], e.target.value]); }} /></label>
           {sources[index] && <details><summary>Read {side.toLowerCase()} source text · version {sources[index]!.version}</summary>
@@ -163,12 +188,13 @@ export function QuotationComparison({ initial }: { initial: Source }) {
           Discounts, extra charges, mixed rates and currency conversion are outside this comparison.
           Each quotation uses the existing two-decimal half-up calculation policy.</p>
         <label><input type="checkbox" disabled={busy} checked={confirmed}
-          onChange={e => { sequence.current++; setResult(null); setError(""); setConfirmed(e.target.checked); }} />
+          onChange={e => { sequence.current++; setResult(null); setError(""); setExportNotice(""); setConfirmed(e.target.checked); }} />
           I compared both sources and mapped equivalent items, quantities and tax assumptions.</label>
         <button className="btn btn-primary" disabled={busy || !sources[0] || !sources[1] || !confirmed}>
           {busy ? "Reading or comparing…" : "Compare entered quotations"}</button>
       </form>
       {error && <p className="error" role="alert">{error}</p>}
+      {exportNotice && <p role="status">{exportNotice}</p>}
       {result && <section aria-label="Quotation comparison result">
         <h3>{result.comparable ? "Price comparison ready" : "Quotations need scope or arithmetic review"}</h3>
         {result.reasons.length > 0 && <ul>{result.reasons.map(reason => <li key={reason}>{reasonText(reason)}</li>)}</ul>}
@@ -190,6 +216,10 @@ export function QuotationComparison({ initial }: { initial: Source }) {
           <p>{result.lower_entered_total === "equal" ? "Entered totals are equal." :
             "Lower entered total: " + result.quotes[result.lower_entered_total === "first" ? 0 : 1].label + "."}</p>
         </>}
+        <p>The private export includes both quotations' entered labels, descriptions and amounts.
+          Export checks the source pair and access again. No comparison is stored on the server.</p>
+        <button type="button" className="btn btn-outline" disabled={busy}
+          onClick={downloadEvidence}>{busy ? "Preparing comparison evidence…" : "Download private comparison evidence JSON"}</button>
         <p>This is a point-in-time price comparison. Item equivalence, supplier identity and source values remain unverified.
           No recommendation, approval or purchase was created.</p>
       </section>}
