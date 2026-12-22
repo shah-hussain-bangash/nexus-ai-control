@@ -36,7 +36,8 @@ PHASES = {
         "test_arabic_search.py",
         "test_hybrid.py",
         "test_answer_evaluation.py",
-        "test_document_lifecycle.py"
+        "test_document_lifecycle.py",
+        "test_docx_tables.py"
     ],
     "identity_infrastructure": [
         "test_membership.py",
@@ -75,7 +76,7 @@ PHASES = {
         "test_interfaces.py"
     ]
 }
-SELECTION_VERSION = 2
+SELECTION_VERSION = 3
 TIMEOUT = 300
 MAX_XML = 2 * 1024 * 1024
 MAX_SOURCE_BYTES = 32 * 1024 * 1024

@@ -1,0 +1,49 @@
+name: DOCX quotation table intake
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'frontend/src/IntakeQueue.tsx'
+      - 'infra/extractor/**'
+      - '.github/workflows/docx-tables.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docx-tables:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Verify DOCX table extraction and reviewed publication boundaries
+        run: >-
+          python -m pytest -q
+          tests/test_docx_tables.py
+          tests/test_extraction_results.py
+          tests/test_ingestion_completion_deadlines.py
+          tests/test_container_extraction.py
+          tests/test_ingestion.py::test_real_docx_extraction_review_publication_acl_and_provenance
+          tests/test_ingestion.py::test_large_intake_route_keeps_other_request_limits
+          tests/test_ingestion.py::test_malformed_xml_and_large_archives_do_not_publish
+          --junitxml=docx-table-results.xml
+      - name: Check generated readiness documentation
+        run: python ../scripts/export_production_roadmap.py --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docx-table-results-${{ matrix.os }}
+          path: backend/docx-table-results.xml

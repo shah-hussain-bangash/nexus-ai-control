@@ -178,3 +178,14 @@ not execution evidence. The fixed phase time limits, skip/failure handling and
 false development/customer/production acceptance flags remain in force.
 Native NAWA mapping and target acceptance above remain open. See
 [eight-phase validation](EIGHT_PHASE_SYNTHETIC_VALIDATION.md).
+
+
+## DOCX quotation table context
+
+DOCX intake now preserves logical main-body table rows and cell positions in
+the existing review text, with bounded literal bilingual values and fixed
+failures for unsupported table structures. Human review, source provenance,
+ACLs, cancellation and expiry remain in force. This improves synthetic
+quotation review; it does not evaluate totals or accept representative document
+quality, rendering fidelity, OCR, customer or production gates.
+See [DOCX table intake](DOCX_TABLE_INTAKE.md).
