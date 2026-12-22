@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { api } from "./api";
 import { Modal } from "./RuntimeDialog";
 import { verifyComparisonEvidence, comparisonEvidenceFilename } from "./comparisonEvidence";
@@ -35,6 +35,10 @@ export function QuotationComparison({ initial }: { initial: Source }) {
   const [result, setResult] = useState<ComparisonResult | null>(null);
   const [exportNotice, setExportNotice] = useState("");
   const sequence = useRef(0), active = useRef(true);
+  const resultHeading = useRef<HTMLHeadingElement>(null), boundaryId = useId();
+  useEffect(() => {
+    if (open && result) resultHeading.current?.focus();
+  }, [open, result]);
   useEffect(() => { active.current = true; return () => { active.current = false; sequence.current++; }; }, []);
   useEffect(() => sessionContext.subscribe(() => {
     sequence.current++; setBusy(false); setResult(null); setConfirmed(false); setSources([null, null]); setOptions([]); setExportNotice("");
@@ -196,7 +200,7 @@ export function QuotationComparison({ initial }: { initial: Source }) {
       {error && <p className="error" role="alert">{error}</p>}
       {exportNotice && <p role="status">{exportNotice}</p>}
       {result && <section aria-label="Quotation comparison result">
-        <h3>{result.comparable ? "Price comparison ready" : "Quotations need scope or arithmetic review"}</h3>
+        <h3 ref={resultHeading} tabIndex={-1} className="quotation-result-heading" aria-describedby={boundaryId}>{result.comparable ? "Price comparison ready" : "Quotations need scope or arithmetic review"}</h3>
         {result.reasons.length > 0 && <ul>{result.reasons.map(reason => <li key={reason}>{reasonText(reason)}</li>)}</ul>}
         {!result.comparable && result.quotes.map((quote,index) => <details key={index}>
           <summary>{quote.label} arithmetic · {quote.review.currency}</summary>
@@ -220,7 +224,7 @@ export function QuotationComparison({ initial }: { initial: Source }) {
           Export checks the source pair and access again. No comparison is stored on the server.</p>
         <button type="button" className="btn btn-outline" disabled={busy}
           onClick={downloadEvidence}>{busy ? "Preparing comparison evidence…" : "Download private comparison evidence JSON"}</button>
-        <p>This is a point-in-time price comparison. Item equivalence, supplier identity and source values remain unverified.
+        <p id={boundaryId}>This is a point-in-time price comparison. Item equivalence, supplier identity and source values remain unverified.
           No recommendation, approval or purchase was created.</p>
       </section>}
     </Modal>}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { api } from "./api";
 import { Modal } from "./RuntimeDialog";
 import { sessionContext } from "./sessionContext";
@@ -15,6 +15,10 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
   const [error, setError] = useState(""), [busy, setBusy] = useState(false);
   const [exportNotice, setExportNotice] = useState("");
   const sequence = useRef(0), active = useRef(true);
+  const resultHeading = useRef<HTMLHeadingElement>(null), boundaryId = useId();
+  useEffect(() => {
+    if (open && result) resultHeading.current?.focus();
+  }, [open, result]);
   useEffect(() => { active.current = true; return () => { active.current = false; sequence.current++; }; }, []);
   useEffect(() => sessionContext.subscribe(() => {
     sequence.current++; setBusy(false); setResult(null); setExportNotice("");
@@ -121,7 +125,7 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
       {error && <p className="error" role="alert">{error}</p>}
       {exportNotice && <p role="status">{exportNotice}</p>}
       {result && <section aria-label="Quotation arithmetic result">
-        <h3>{result.arithmetic_consistent ? "Arithmetic consistent" : "Differences found"}</h3>
+        <h3 ref={resultHeading} tabIndex={-1} className="quotation-result-heading" aria-describedby={boundaryId}>{result.arithmetic_consistent ? "Arithmetic consistent" : "Differences found"}</h3>
         <p>Difference = stated minus calculated, in {result.currency}.</p>
         <table><thead><tr><th>Amount</th><th>Stated</th><th>Calculated</th><th>Difference</th></tr></thead>
           <tbody>
@@ -134,7 +138,7 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
           Export checks source access and version again; it stores no server-side quotation receipt.</p>
         <button className="btn btn-outline" disabled={busy}
           onClick={downloadEvidence}>{busy ? "Preparing quotation evidence…" : "Download private quotation evidence JSON"}</button>
-        <p>Source version {result.source.version} was current at calculation.
+        <p id={boundaryId}>Source version {result.source.version} was current at calculation.
           Entered values are not automatically verified against source text.
           No approval or purchase was created. A changed source needs a fresh review.</p>
       </section>}

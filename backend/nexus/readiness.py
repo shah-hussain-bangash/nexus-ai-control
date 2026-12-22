@@ -29,7 +29,7 @@ GATES = [
  ('recovery','Encrypted backup & recovery','Operations','partial','Quiesced snapshots, authenticated encrypted inspection, isolated SQLite recovery copies, opt-in declared-writer encrypted maintenance cycles, disposable SQLite drills and a CI PostgreSQL recovery rehearsal are implemented. A disposable reference-state recovery drill checks grants, withdrawn review pins, cancelled intents and pending independent approvals through one synthetic effect, with observed fixture-stage timings. Target supervisor/off-host/key-custody acceptance, deployment application/PostgreSQL recovery and measured production RPO/RTO remain.','operations'),
  ('cloud_delivery','Cloud deployment & rollback','Operations','partial','Reviewed images, TLS/private networking, staged rollout and recovery evidence.','operations'),
  ('security_load','Security & load acceptance','Validation','partial','Independent review, dependency/image scans, penetration and load/soak tests.','operations'),
- ('accessibility','Accessibility & device acceptance','Validation','partial','Readable text, keyboard/screen-reader checks and responsive device assessment.','operations'),
+ ('accessibility','Accessibility & device acceptance','Validation','partial','Quotation-review result headings receive visible focus with linked source/authority boundaries after valid arithmetic or comparison responses. Chromium regressions cover keyboard submission, native dialog tab boundaries, Escape, return to the opening control and late-response focus protection. Representative screen-reader, keyboard, contrast and responsive device acceptance across the target application remain.','operations'),
 ]
 
 

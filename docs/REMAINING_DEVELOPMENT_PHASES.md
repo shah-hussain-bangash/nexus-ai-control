@@ -262,3 +262,16 @@ supplier/item validity, actual independent review or purchase authority is
 established. Signed archives, immutable retention, native/customer integration
 and target acceptance remain open. See
 [offline comparison verification](OFFLINE_COMPARISON_VERIFICATION.md).
+
+
+## Quotation keyboard result navigation
+
+Single-quotation and comparison outcomes now receive visible heading focus,
+with linked source/authority descriptions. Connected Chromium cases cover
+matching and incompatible outcomes, native dialog Tab boundaries, Escape,
+return to the opening control and delayed-response focus protection.
+
+This advances the selected phase-8 accessibility foundation while preserving
+all workstream states and acceptance gates. Screen-reader, other-browser,
+contrast, zoom/reflow, device and representative application-wide acceptance
+remain open. See [quotation keyboard review](QUOTATION_KEYBOARD_REVIEW.md).
