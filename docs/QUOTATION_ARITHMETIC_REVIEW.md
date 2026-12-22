@@ -89,3 +89,43 @@ point-in-time private snapshot, not a current entitlement or trusted execution
 receipt. Later source/access changes cannot alter a file already downloaded.
 The operator supplies the file's storage, retention and sharing policy; immutable
 off-host archives and signing-key custody remain separate acceptance work.
+
+
+## Offline snapshot checking
+
+Use Python 3.12 or later to run the standard-library-only command below. No
+backend dependencies, runtime configuration, database, provider or NEXUS server
+are needed. The command reads the selected regular file with a 64 KiB limit and
+does not modify it. JSON must use UTF-8, unique keys, bounded nesting and safe
+integer numbers; entered amounts remain decimal strings.
+
+Replace the uppercase placeholders with independently recorded labels for the
+intended workspace/account and indexed source. The content hash is the indexed
+document text hash, rather than a binary DOCX checksum.
+
+```sh
+python scripts/verify_quotation_evidence.py quotation.json --expected-workspace WORKSPACE_ID --expected-account ACCOUNT_ID --expected-environment staging --expected-document DOCUMENT_ID --expected-version 1 --expected-content-hash CONTENT_SHA256
+```
+
+The checker validates exact fields/types, unsigned checksum metadata, matching
+labels, normalized entered values and the entire calculation, including every
+difference and rounding-policy label. Monetary calculations are shared with the
+API; they are not reimplemented in the CLI. The summary prints counts and
+consistency flags, without descriptions, amounts, account IDs or source hashes.
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | Packet is internally consistent, expected labels match and entered arithmetic matches. |
+| 1 | Packet is internally consistent and labels match, but it records arithmetic differences requiring review. |
+| 2 | Missing, oversized, malformed, inconsistent or unexpected packet/labels, or invalid command arguments. |
+
+A successful exit is not authenticity or approval. IDs and timestamps remain
+application-reported data; matching caller-supplied labels does not authenticate
+them. Every result keeps signature, source-freshness, source-value, independent
+human review and approval/production claims false. A historical file can remain
+internally consistent after its source has changed or become inaccessible.
+Current authorization still requires the live NEXUS controls.
+
+The CI subprocess tests use Python `-I -S -B` to demonstrate execution without
+site packages, operator Python paths or application settings. They use disposable
+synthetic files, including deliberately invalid local settings.
