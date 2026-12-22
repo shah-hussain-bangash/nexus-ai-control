@@ -33,6 +33,14 @@ const errorText: Record<string, string> = {
   MALWARE_SCAN_REQUIRED:
     "A fresh clear scan is required before publication. Rescan the retained source.",
 
+  DOCX_UNSUPPORTED_CONTENT:
+    "This main-body structure is unsupported. Export plain paragraphs and rectangular tables.",
+  DOCX_UNSUPPORTED_TABLE:
+    "Use rectangular DOCX tables without merged cells, nested tables or skipped columns.",
+  DOCX_TABLE_LIMIT: "DOCX supports at most eight tables. Split the document.",
+  DOCX_ROW_LIMIT: "DOCX supports 500 table rows in total. Split the document.",
+  DOCX_COLUMN_LIMIT: "DOCX supports at most 32 columns per table.",
+  DOCX_CELL_LIMIT: "A DOCX cell exceeds 2048 UTF-8 bytes. Shorten or split it.",
   TEXT_ENCODING:
     "Save this TXT or Markdown file as UTF-8, then upload it again.",
   TEXT_CONTROL_CHARACTERS:
@@ -353,6 +361,9 @@ export function IntakeQueue({
               ? "Malware scan required before parsing and publication"
               : "Malware scanning is not enabled"}
           </span>
+          {caps.docx_max_tables && (
+            <span>DOCX: {caps.docx_max_tables} tables · {caps.docx_max_rows} rows total</span>
+          )}
           <span>Review expires after 24 hours</span>
         </div>
       )}
@@ -457,6 +468,17 @@ export function IntakeQueue({
                   {detail.extraction.ocr_pages || 0}
                 </p>
               )}
+              {detail.extraction?.method === "docx-text" &&
+                detail.extraction.docx_tables !== undefined && (
+                  <p>
+                    DOCX tables: {detail.extraction.docx_tables} · rows:{" "}
+                    {detail.extraction.docx_rows} · maximum columns:{" "}
+                    {detail.extraction.docx_columns}. Table rows keep their cell
+                    positions and literal values. This main-body text view
+                    excludes headers, notes, images and page formatting.
+                    Compare it with the original document before publication.
+                  </p>
+                )}
               {detail.extraction?.method === "csv-text" && (
                 <p>
                   CSV records: {detail.extraction.csv_rows} · columns:{" "}

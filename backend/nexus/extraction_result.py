@@ -6,6 +6,7 @@ ERROR_CODES=frozenset({
     'FILE_SIZE_LIMIT','PDF_PAGE_LIMIT','EXTRACTED_TEXT_LIMIT','OCR_REQUIRED','OCR_DISABLED',
     'OCR_LANGUAGE_UNAVAILABLE','OCR_ENGINE_UNAVAILABLE','OCR_TIMEOUT','OCR_ENGINE_FAILED','IMAGE_LIMIT',
     'DOCX_CONTAINER_REJECTED','DOCX_CONTAINER_LIMIT','DOCX_XML_REJECTED','UNSUPPORTED_EXTRACTION_MODE',
+    'DOCX_UNSUPPORTED_CONTENT','DOCX_UNSUPPORTED_TABLE','DOCX_TABLE_LIMIT','DOCX_ROW_LIMIT','DOCX_COLUMN_LIMIT','DOCX_CELL_LIMIT',
     'CSV_TEXT_ENCODING','CSV_MALFORMED','CSV_ROW_LIMIT','CSV_COLUMN_LIMIT','CSV_COLUMN_MISMATCH','CSV_CELL_LIMIT',
     'TEXT_ENCODING','TEXT_CONTROL_CHARACTERS',
     'XLSX_CONTAINER_REJECTED','XLSX_CONTAINER_LIMIT','XLSX_XML_REJECTED','XLSX_MALFORMED',
@@ -15,7 +16,7 @@ ERROR_CODES=frozenset({
     'EXTRACTOR_CONTAINER_UNAVAILABLE','EXTRACTOR_CONTAINER_CLEANUP_FAILED',
     'EXTRACTOR_RESOURCE_OR_PROCESS_FAILURE','EXTRACTOR_RESULT_INVALID','REQUESTER_REVOKED','EXTRACTION_UNAVAILABLE',
 })
-INFO_FIELDS=frozenset({'method','pages','ocr_pages','review_required','extraction_mode','csv_rows','csv_columns','xlsx_sheets','xlsx_rows','xlsx_columns','text_encoding','text_rendering'})
+INFO_FIELDS=frozenset({'method','pages','ocr_pages','review_required','extraction_mode','csv_rows','csv_columns','xlsx_sheets','xlsx_rows','xlsx_columns','text_encoding','text_rendering','docx_tables','docx_rows','docx_columns'})
 
 
 def normalize_result(value):
@@ -31,6 +32,14 @@ def normalize_result(value):
     if type(info) is not dict or not set(info).issubset(INFO_FIELDS):return invalid
     try:
         if '\x00' in text or len(text.encode('utf-8'))>32768:return invalid
+        if any(k.startswith('docx_') for k in info):
+            if info.get('method')!='docx-text' or any(k.startswith(('csv_','xlsx_')) for k in info):return invalid
+            for key,maximum in (('docx_tables',8),('docx_rows',500),('docx_columns',32)):
+                if type(info.get(key)) is not int or not 0<=info[key]<=maximum:return invalid
+            if info['docx_tables']==0:
+                if info['docx_rows'] or info['docx_columns']:return invalid
+            elif not info['docx_columns'] or info['docx_rows']<info['docx_tables']:return invalid
+            if info.get('pages') is not None or type(info.get('ocr_pages')) is not int or info['ocr_pages']!=0 or info.get('review_required') is not True or info.get('extraction_mode')!='auto':return invalid
         if info.get('method') in ('plain-text','markdown-text') or 'text_encoding' in info or 'text_rendering' in info:
             if info.get('method') not in ('plain-text','markdown-text') or any(k.startswith(('csv_','xlsx_')) for k in info):return invalid
             if info.get('text_encoding')!='UTF-8' or info.get('text_rendering')!='literal':return invalid

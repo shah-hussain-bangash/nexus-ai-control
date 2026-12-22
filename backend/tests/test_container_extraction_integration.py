@@ -88,3 +88,27 @@ def test_wall_timeout_removes_a_stalled_container(ctx, tmp_path):
     job = type("Job", (), {"format":"txt", "language":"English", "extraction_mode":"auto"})()
     assert run_container(b"Synthetic bounded input", job, settings) == {"error_code": "EXTRACTION_TIMEOUT"}
     assert not subprocess.check_output(["docker", "ps", "-aq", "--filter", "name=nexus-extract-"], text=True).strip()
+
+
+@pytest.mark.parametrize("accepted", [True, False])
+def test_real_container_preserves_docx_table_review_protocol(ctx, accepted):
+    from test_docx_tables import document, quote, table
+    settings = ctx["settings"]
+    settings.ingestion_extraction_backend = "container"
+    settings.ingestion_container_image = IMAGE
+    body = quote() if accepted else table([["a", "b"], ["c"]])
+    record = create(ctx, payload(data=document(body), filename="quotation.docx", language="Bilingual"))
+    assert run_ingestion_once(ctx["db"], settings)
+    parsed = detail(ctx, record["id"])
+    assert ctx["client"].get("/v1/documents").json()["items"] == []
+    if accepted:
+        assert parsed["status"] == "awaiting_review", parsed
+        assert parsed["extraction"]["docx_tables"] == 1
+        assert parsed["extraction"]["docx_rows"] == 3
+        assert 'Table 1 Row 2: ["مضخة docxquoteneedle","001","125.00"]' in parsed["extracted_text"]
+        assert publish(ctx, parsed).status_code == 200
+    else:
+        assert parsed["status"] == "failed" and parsed["error_code"] == "DOCX_UNSUPPORTED_TABLE"
+        assert "extracted_text" not in parsed
+        assert publish(ctx, parsed).status_code == 409
+    assert not subprocess.check_output(["docker", "ps", "-aq", "--filter", "name=nexus-extract-"], text=True).strip()

@@ -10,11 +10,10 @@ from pathlib import Path
 import subprocess
 import sys
 import warnings
-import zipfile
-import xml.etree.ElementTree as ET
 from .csv_extraction import csv_file,CsvError
 from .xlsx_extraction import xlsx_file,XlsxError
 from .text_extraction import text_file,TextError
+from .docx_extraction import docx_file,DocxError
 
 MAX_TEXT=32768
 MAX_PIXELS=8000000
@@ -68,21 +67,6 @@ def pdf_file(path,root,config):
                 text.append(value);bounded('\n\n'.join(text))
         return bounded('\n\n'.join(text)),{'method':'pdf-ocr' if used else 'pdf-text','pages':len(pdf),'ocr_pages':used,'review_required':True,'extraction_mode':config['mode']}
 
-def docx_file(path,root,config):
-    if config['mode']=='ocr':raise ExtractError('UNSUPPORTED_EXTRACTION_MODE')
-    with zipfile.ZipFile(path) as archive:
-        entries=archive.infolist()
-        if len(entries)>200 or any(e.flag_bits&1 or e.filename.lower().endswith('vbaproject.bin') for e in entries):raise ExtractError('DOCX_CONTAINER_REJECTED')
-        item=archive.getinfo('word/document.xml')
-        if item.file_size>1048576 or item.file_size>100*max(1,item.compress_size):raise ExtractError('DOCX_CONTAINER_LIMIT')
-        raw=archive.read(item)
-        xml=raw.decode('utf-8')
-        if '<!DOCTYPE' in xml.upper() or '<!ENTITY' in xml.upper():raise ExtractError('DOCX_XML_REJECTED')
-        root_xml=ET.fromstring(xml);parts=[]
-        for paragraph in root_xml.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p'):
-            parts.append(''.join(node.text or '' for node in paragraph.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t')))
-        return bounded('\n'.join(parts)),{'method':'docx-text','pages':None,'ocr_pages':0,'review_required':True}
-
 def main():
     # Limits apply before native PDF/image parsing. Windows needs equivalent
     # deployment memory limits; the parent enforces a process-tree wall timeout.
@@ -98,7 +82,7 @@ def main():
         text,info=(pdf_file if ext=='pdf' else docx_file if ext=='docx' else csv_file if ext=='csv' else xlsx_file if ext=='xlsx' else text_file if ext in ('txt','md') else image_file)(source,root,config)
         if not text:raise ExtractError('NO_EXTRACTABLE_TEXT')
         result={'text':text,'info':info}
-    except (ExtractError,CsvError,XlsxError,TextError) as exc:result={'error_code':str(exc)}
+    except (ExtractError,CsvError,XlsxError,TextError,DocxError) as exc:result={'error_code':str(exc)}
     except Exception:result={'error_code':'UNSUPPORTED_OR_MALFORMED_FILE'}
     output.write_text(json.dumps(result,ensure_ascii=False),encoding='utf-8')
 
