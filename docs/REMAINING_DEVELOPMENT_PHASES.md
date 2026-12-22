@@ -247,3 +247,18 @@ No supplier recommendation, verified semantic mapping, saved comparison,
 workflow or purchase approval is introduced. Customer quote quality, supplier
 identity/terms and target acceptance remain open. See
 [two-source comparison](QUOTATION_COMPARISON.md).
+
+
+## Offline comparison consistency
+
+The private two-source comparison export now has its own standard-library
+verifier. It checks independently supplied ordered source/version/hash/label
+pins and basket references, recomputes both arithmetic reviews and the comparison,
+and distinguishes comparable, incompatible and invalid packets by exit status.
+The API and offline command share their calculation and bounded input contracts.
+
+The file remains unsigned and historical. No live source access, freshness,
+supplier/item validity, actual independent review or purchase authority is
+established. Signed archives, immutable retention, native/customer integration
+and target acceptance remain open. See
+[offline comparison verification](OFFLINE_COMPARISON_VERIFICATION.md).

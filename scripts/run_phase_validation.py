@@ -63,7 +63,8 @@ PHASES = {
         "test_run_evidence_verifier.py",
         "test_quotation_evidence.py",
         "test_quotation_verifier.py",
-        "test_comparison_evidence.py"
+        "test_comparison_evidence.py",
+        "test_comparison_verifier.py"
     ],
     "monitoring_recovery": [
         "test_operational_monitor.py",
@@ -81,7 +82,7 @@ PHASES = {
         "test_interfaces.py"
     ]
 }
-SELECTION_VERSION = 8
+SELECTION_VERSION = 9
 TIMEOUT = 300
 MAX_XML = 2 * 1024 * 1024
 MAX_SOURCE_BYTES = 32 * 1024 * 1024
