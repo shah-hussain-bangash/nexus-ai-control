@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { api } from "./api";
 import { Modal } from "./RuntimeDialog";
+import { QuotationTable } from "./QuotationTable";
 import { verifyComparisonEvidence, comparisonEvidenceFilename } from "./comparisonEvidence";
 import { sessionContext } from "./sessionContext";
 import { comparisonRequest, checkedComparison, type ComparisonResult } from "./quotationComparison";
@@ -143,6 +144,7 @@ export function QuotationComparison({ initial }: { initial: Source }) {
   return <>
     <button className="btn btn-outline" onClick={begin}>Compare two quotations</button>
     {open && <Modal title="Compare two quotation sources" onClose={close}>
+      <div className="quotation-review-content">
       <p>Map the same ordered basket from two sources. Enter values you compared with the originals.
         Price arithmetic does not verify item equivalence, supplier identity, terms or tax treatment, and creates no approval or purchase.</p>
       <form onSubmit={compare}>
@@ -204,19 +206,19 @@ export function QuotationComparison({ initial }: { initial: Source }) {
         {result.reasons.length > 0 && <ul>{result.reasons.map(reason => <li key={reason}>{reasonText(reason)}</li>)}</ul>}
         {!result.comparable && result.quotes.map((quote,index) => <details key={index}>
           <summary>{quote.label} arithmetic · {quote.review.currency}</summary>
-          <table><thead><tr><th>Amount</th><th>Stated</th><th>Calculated</th><th>Difference</th></tr></thead>
-            <tbody>{quote.review.lines.map(row => <tr key={row.position}><th>Line {row.position}</th>
+          <QuotationTable label={quote.label + " arithmetic amounts"}><table><thead><tr><th scope="col">Amount</th><th scope="col">Stated</th><th scope="col">Calculated</th><th scope="col">Difference</th></tr></thead>
+            <tbody>{quote.review.lines.map(row => <tr key={row.position}><th scope="row">Line {row.position}</th>
               <td>{row.stated}</td><td>{row.calculated}</td><td>{row.difference}</td></tr>)}
-              {(["subtotal","tax","total"] as const).map(name => <tr key={name}><th>{name}</th>
+              {(["subtotal","tax","total"] as const).map(name => <tr key={name}><th scope="row">{name}</th>
                 <td>{quote.review.summary[name].stated}</td><td>{quote.review.summary[name].calculated}</td><td>{quote.review.summary[name].difference}</td></tr>)}
-            </tbody></table>
+            </tbody></table></QuotationTable>
         </details>)}
         {result.comparable && result.totals && <>
           <p>Differences are second quotation minus first, in {result.currency}.</p>
-          <table><thead><tr><th>Mapped item</th><th>{result.quotes[0].label}</th><th>{result.quotes[1].label}</th><th>Difference</th></tr></thead>
-            <tbody>{result.rows.map(row => <tr key={row.position}><th>{row.item_ref}</th><td>{row.first}</td><td>{row.second}</td><td>{row.difference}</td></tr>)}
-              {(["subtotal","tax","total"] as const).map(name => <tr key={name}><th>{name}</th>
-                <td>{result.totals![name].first}</td><td>{result.totals![name].second}</td><td>{result.totals![name].difference}</td></tr>)}</tbody></table>
+          <QuotationTable label="Quotation comparison amounts"><table><thead><tr><th scope="col">Mapped item</th><th scope="col">{result.quotes[0].label}</th><th scope="col">{result.quotes[1].label}</th><th scope="col">Difference</th></tr></thead>
+            <tbody>{result.rows.map(row => <tr key={row.position}><th scope="row">{row.item_ref}</th><td>{row.first}</td><td>{row.second}</td><td>{row.difference}</td></tr>)}
+              {(["subtotal","tax","total"] as const).map(name => <tr key={name}><th scope="row">{name}</th>
+                <td>{result.totals![name].first}</td><td>{result.totals![name].second}</td><td>{result.totals![name].difference}</td></tr>)}</tbody></table></QuotationTable>
           <p>{result.lower_entered_total === "equal" ? "Entered totals are equal." :
             "Lower entered total: " + result.quotes[result.lower_entered_total === "first" ? 0 : 1].label + "."}</p>
         </>}
@@ -227,6 +229,7 @@ export function QuotationComparison({ initial }: { initial: Source }) {
         <p id={boundaryId}>This is a point-in-time price comparison. Item equivalence, supplier identity and source values remain unverified.
           No recommendation, approval or purchase was created.</p>
       </section>}
+      </div>
     </Modal>}
   </>;
 }

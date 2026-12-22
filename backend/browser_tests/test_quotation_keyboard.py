@@ -36,6 +36,8 @@ def test_keyboard_submission_focuses_single_quote_outcome_and_boundary(workspace
         submit=dialog.get_by_role('button',name='Check entered totals',exact=True)
         submit.focus();page.keyboard.press('Enter')
         check_result_focus(page,dialog.get_by_role('heading',name=title,exact=True))
+        expect(dialog.get_by_role('region',name='Quotation arithmetic amounts',exact=True)).to_be_focused()
+        page.keyboard.press('Tab')
         expect(dialog.get_by_role('button',name='Download private quotation evidence JSON',exact=True)).to_be_focused()
         assert ledger.count()==0 and errors==[]
         browser.close()

@@ -8,7 +8,11 @@ boundary below the result.
 
 This makes a newly calculated outcome reachable without searching past the
 entire form. Headings stay outside normal tab order; after reaching the result,
-Tab continues to its next available control. Editing values clears the old
+Tab continues to a named amount-table region or the next available control.
+Amount tables have explicit row/column headers and a visible focus outline.
+At narrow widths, their overflow scrolls inside the region rather than widening
+the dialog. Focus the region and use the left/right arrow keys to read additional
+columns, then Tab to continue. Editing values clears the old
 result and still requires renewed confirmation before another calculation.
 Existing error alerts and download status messages retain their roles.
 
@@ -24,6 +28,23 @@ Existing error alerts and download status messages retain their roles.
 The change uses the existing native `dialog` and close lifecycle, with React
 refs for the result heading and generated IDs for its description. It does not
 add a second focus trap or new keyboard shortcuts.
+
+## Narrow quotation layouts
+
+Both quotation forms constrain nested fieldsets, legends and inputs to the
+dialog width. Long entered labels and source text wrap. Arithmetic amounts keep
+their decimal text intact inside a horizontal scroll region.
+
+The [responsive Chromium cases](../backend/browser_tests/test_quotation_reflow.py)
+exercise 320 px and 640 px viewports for single arithmetic, comparable quotes
+and an incompatible quote's expanded arithmetic. They check that visible form
+controls stay inside the dialog, amount regions expose row/column headers and
+focus indicators, narrow tables scroll with ArrowRight, and Escape restores
+the opening control. All six cases require zero synthetic purchases.
+
+These are viewport checks in desktop Chromium, rather than mobile hardware or
+browser-zoom acceptance. Other-browser, touch, actual zoom/reflow and assistive
+technology review remain open.
 
 ## Verification and limits
 

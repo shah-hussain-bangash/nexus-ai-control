@@ -275,3 +275,15 @@ This advances the selected phase-8 accessibility foundation while preserving
 all workstream states and acceptance gates. Screen-reader, other-browser,
 contrast, zoom/reflow, device and representative application-wide acceptance
 remain open. See [quotation keyboard review](QUOTATION_KEYBOARD_REVIEW.md).
+
+
+## Narrow quotation tables
+
+Single and comparison quotation dialogs now constrain their forms/source text
+to the dialog width and expose wide amounts in named keyboard-scroll regions
+with explicit row/column headers. Additional Chromium viewport regressions
+cover 320 px and 640 px single, comparable and incompatible outcomes.
+
+This is a further phase-8 UI foundation, without changing workstream delivery
+states or accepting actual devices, zoom, other browsers, screen readers or
+production deployment. See [quotation keyboard review](QUOTATION_KEYBOARD_REVIEW.md).

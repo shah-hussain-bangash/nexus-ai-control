@@ -468,3 +468,52 @@
   outline-offset: 4px;
   border-radius: 2px;
 }
+
+.quotation-review-content,
+.quotation-review-content form,
+.quotation-review-content fieldset,
+.quotation-review-content section,
+.quotation-review-content details {
+  min-width: 0;
+  max-width: 100%;
+}
+.quotation-review-content {
+  overflow-wrap: anywhere;
+}
+.quotation-review-content legend {
+  max-width: 100%;
+  white-space: normal;
+}
+.quotation-review-content input,
+.quotation-review-content select {
+  min-width: 0;
+  max-width: 100%;
+}
+.quotation-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  margin-block: 12px;
+  border: 1px solid #4b7294;
+  border-radius: 6px;
+}
+.quotation-table-scroll:focus {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+.quotation-table-scroll table {
+  width: 100%;
+  min-width: 36rem;
+}
+.quotation-table-scroll th {
+  overflow-wrap: anywhere;
+}
+.quotation-table-scroll td {
+  white-space: nowrap;
+}
+
+.quotation-review-content pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

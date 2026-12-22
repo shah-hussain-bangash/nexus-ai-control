@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { api } from "./api";
 import { Modal } from "./RuntimeDialog";
+import { QuotationTable } from "./QuotationTable";
 import { sessionContext } from "./sessionContext";
 import { verifyQuotationEvidence, quotationEvidenceFilename } from "./quotationEvidence";
 import { quotationRequest, checkedQuotationResult, type QuotationDraft, type QuotationLine, type QuotationResult, type SourcePin } from "./quotationReview";
@@ -77,6 +78,7 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
       Check quotation arithmetic
     </button>
     {open && <Modal title="Review quotation arithmetic" onClose={close}>
+      <div className="quotation-review-content">
       <p>Enter values you compared with the quotation. This checks arithmetic only.
         It does not verify extracted facts, tax treatment or supplier validity, and grants no purchase approval.</p>
       <p>Source version {source.version} · {source.env}</p>
@@ -127,13 +129,13 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
       {result && <section aria-label="Quotation arithmetic result">
         <h3 ref={resultHeading} tabIndex={-1} className="quotation-result-heading" aria-describedby={boundaryId}>{result.arithmetic_consistent ? "Arithmetic consistent" : "Differences found"}</h3>
         <p>Difference = stated minus calculated, in {result.currency}.</p>
-        <table><thead><tr><th>Amount</th><th>Stated</th><th>Calculated</th><th>Difference</th></tr></thead>
+        <QuotationTable label="Quotation arithmetic amounts"><table><thead><tr><th scope="col">Amount</th><th scope="col">Stated</th><th scope="col">Calculated</th><th scope="col">Difference</th></tr></thead>
           <tbody>
-            {result.lines.map(row => <tr key={row.position}><th>Line {row.position}</th>
+            {result.lines.map(row => <tr key={row.position}><th scope="row">Line {row.position}</th>
               <td>{row.stated}</td><td>{row.calculated}</td><td>{row.difference}</td></tr>)}
-            {(["subtotal", "tax", "total"] as const).map(name => <tr key={name}><th>{name}</th>
+            {(["subtotal", "tax", "total"] as const).map(name => <tr key={name}><th scope="row">{name}</th>
               <td>{result.summary[name].stated}</td><td>{result.summary[name].calculated}</td><td>{result.summary[name].difference}</td></tr>)}
-          </tbody></table>
+          </tbody></table></QuotationTable>
         <p>The private JSON export includes entered descriptions and amounts.
           Export checks source access and version again; it stores no server-side quotation receipt.</p>
         <button className="btn btn-outline" disabled={busy}
@@ -142,6 +144,7 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
           Entered values are not automatically verified against source text.
           No approval or purchase was created. A changed source needs a fresh review.</p>
       </section>}
+      </div>
     </Modal>}
   </>;
 }
