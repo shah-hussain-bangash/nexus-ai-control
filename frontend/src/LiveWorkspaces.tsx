@@ -32,6 +32,7 @@ import { CheckpointWaitStatus } from "./CheckpointWaitStatus";
 import { withSupplierCondition } from "./supplierCondition";
 import { DocumentCopyReview } from "./DocumentCopyReview";
 import { QuotationReview } from "./QuotationReview";
+import { QuotationComparison } from "./QuotationComparison";
 const RetrievalQuality = lazy(() =>
   import("./RetrievalQuality").then((m) => ({ default: m.RetrievalQuality })),
 );
@@ -1412,6 +1413,10 @@ export function DocumentLibrary({ me }: { me: Row }) {
                 source={{ id: detail.id, version: detail.version, content_hash: detail.content_hash,
                   env: detail.env, content: detail.content }} />}
 
+              {canEdit && <QuotationComparison
+                key={`comparison:${me.user.org_id}:${me.user.id}:${me.environment}:${detail.id}:${detail.version}:${detail.content_hash}`}
+                initial={{ id:detail.id, version:detail.version, content_hash:detail.content_hash,
+                  env:detail.env, content:detail.content }} />}
               <div className="live-actions">
                 {canEdit && detail.can_manage && (
                   <>
