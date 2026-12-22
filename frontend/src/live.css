@@ -462,3 +462,9 @@
   margin: 0;
   padding: 0;
 }
+
+.ops-dialog .quotation-result-heading:focus {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}

@@ -148,7 +148,7 @@
       "title": "Accessibility & device acceptance",
       "area": "Validation",
       "delivery": "partial",
-      "required_evidence": "Readable text, keyboard/screen-reader checks and responsive device assessment.",
+      "required_evidence": "Quotation-review result headings receive visible focus with linked source/authority boundaries after valid arithmetic or comparison responses. Chromium regressions cover keyboard submission, native dialog tab boundaries, Escape, return to the opening control and late-response focus protection. Representative screen-reader, keyboard, contrast and responsive device acceptance across the target application remain.",
       "workspace": "operations"
     }
   ]

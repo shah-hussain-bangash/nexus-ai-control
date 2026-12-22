@@ -57,6 +57,10 @@ versions and content hashes for the later offline check.
 The downloaded JSON is unsigned and historical. No saved comparison, audit row,
 provider call, workflow, approval or purchase is created by this review.
 
+Keyboard users can submit an enabled calculation with Enter and reach the new
+outcome heading directly. Escape closes the dialog and restores the opening
+control. See [keyboard behavior and acceptance limits](QUOTATION_KEYBOARD_REVIEW.md).
+
 ## Check incompatible and historical outcomes
 
 | Exercise | Expected behavior |

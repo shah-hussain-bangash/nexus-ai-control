@@ -23,7 +23,7 @@ Source states: **1 implemented awaiting acceptance, 17 partial, 0 not implemente
 | Encrypted backup & recovery | partial | Quiesced snapshots, authenticated encrypted inspection, isolated SQLite recovery copies, opt-in declared-writer encrypted maintenance cycles, disposable SQLite drills and a CI PostgreSQL recovery rehearsal are implemented. A disposable reference-state recovery drill checks grants, withdrawn review pins, cancelled intents and pending independent approvals through one synthetic effect, with observed fixture-stage timings. Target supervisor/off-host/key-custody acceptance, deployment application/PostgreSQL recovery and measured production RPO/RTO remain. |
 | Cloud deployment & rollback | partial | Reviewed images, TLS/private networking, staged rollout and recovery evidence. |
 | Security & load acceptance | partial | Independent review, dependency/image scans, penetration and load/soak tests. |
-| Accessibility & device acceptance | partial | Readable text, keyboard/screen-reader checks and responsive device assessment. |
+| Accessibility & device acceptance | partial | Quotation-review result headings receive visible focus with linked source/authority boundaries after valid arithmetic or comparison responses. Chromium regressions cover keyboard submission, native dialog tab boundaries, Escape, return to the opening control and late-response focus protection. Representative screen-reader, keyboard, contrast and responsive device acceptance across the target application remain. |
 
 Implementation order for a team pilot:
 
