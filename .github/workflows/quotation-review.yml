@@ -4,6 +4,7 @@ on:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'scripts/**'
       - '.github/workflows/quotation-review.yml'
   workflow_dispatch:
 permissions:
@@ -35,7 +36,7 @@ jobs:
       - name: Verify arithmetic and source lifecycle
         working-directory: backend
         run: >-
-          python -m pytest -q tests/test_quotation_review.py tests/test_quotation_evidence.py tests/test_quotation_verifier.py tests/test_quotation_comparison.py tests/test_comparison_evidence.py tests/test_documents.py
+          python -m pytest -q tests/test_quotation_review.py tests/test_quotation_evidence.py tests/test_quotation_verifier.py tests/test_quotation_comparison.py tests/test_comparison_evidence.py tests/test_comparison_verifier.py tests/test_documents.py
           tests/test_document_lifecycle.py tests/test_document_environment_context.py
           --junitxml=quotation-review-results.xml
       - name: Record observed test counts
@@ -44,7 +45,7 @@ jobs:
         run: >-
           python -c "import xml.etree.ElementTree as E; r=E.parse('quotation-review-results.xml').getroot(); print({'tests':len(list(r.iter('testcase'))),'failures':len(list(r.iter('failure'))),'errors':len(list(r.iter('error'))),'skipped':len(list(r.iter('skipped')))})"
       - name: Verify standard-library offline CLI in isolated subprocesses
-        run: python -m unittest discover -s scripts/tests -p test_quotation_evidence_cli.py -v
+        run: python -m unittest discover -s scripts/tests -p 'test_*evidence_cli.py' -v
       - run: python scripts/export_production_roadmap.py --check
       - uses: actions/upload-artifact@v4
         if: always()

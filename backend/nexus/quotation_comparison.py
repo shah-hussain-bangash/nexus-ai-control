@@ -1,28 +1,14 @@
 """Read-only comparison of two manually mapped quotations from one source snapshot."""
-from decimal import Context, Decimal, ROUND_HALF_UP, localcontext
 from fastapi import Request, Response
 from pydantic import Field, field_validator, model_validator
 from sqlalchemy import select
 from .schemas import Strict
 from .quotation_review import QuotationReview, calculate
-from .quotation_values import money
+from .comparison_values import calculate_comparison, label
 from .db import KnowledgeDocument
 from .documents import can_read
 from .runtime_context import runtime_environment
 from .security import digest, fail
-
-
-def label(value, maximum):
-    if any(ord(c) < 32 or ord(c) == 127 for c in value):
-        raise ValueError('Use a visible single-line comparison label.')
-    value = value.strip()
-    if not value or len(value) > maximum:
-        raise ValueError('Use a visible single-line comparison label.')
-    try:
-        value.encode('utf-8')
-    except UnicodeError:
-        raise ValueError('Use valid Unicode in comparison labels.') from None
-    return value
 
 
 class ComparedQuotation(Strict):
@@ -66,51 +52,7 @@ class QuotationComparison(Strict):
 
 
 def comparison_result(body, reviews, scope):
-    first, second = [quote.values for quote in body.quotes]
-    reasons = []
-    for name, review in zip(('first', 'second'), reviews):
-        if not review['arithmetic_consistent']:
-            reasons.append('arithmetic:' + name)
-    same_currency = first.currency == second.currency
-    if not same_currency:
-        reasons.append('currency_mismatch')
-    if not len(first.lines) == len(second.lines) == len(body.item_refs):
-        reasons.append('line_count_mismatch')
-    else:
-        for index, (left, right) in enumerate(zip(first.lines, second.lines), 1):
-            if Decimal(left.quantity) != Decimal(right.quantity):
-                reasons.append('quantity:' + str(index))
-    if Decimal(first.tax_percent) != Decimal(second.tax_percent):
-        reasons.append('tax_rate_mismatch')
-    rows = []
-    totals = None
-    lower = None
-    if not reasons:
-        with localcontext(Context(prec=38, rounding=ROUND_HALF_UP)):
-            for index, reference in enumerate(body.item_refs):
-                left = reviews[0]['lines'][index]['calculated']
-                right = reviews[1]['lines'][index]['calculated']
-                rows.append({'position':index+1, 'item_ref':reference,
-                             'first':left, 'second':right,
-                             'difference':money(Decimal(right)-Decimal(left))})
-            totals = {}
-            for name in ('subtotal', 'tax', 'total'):
-                left = reviews[0]['summary'][name]['calculated']
-                right = reviews[1]['summary'][name]['calculated']
-                totals[name] = {'first':left, 'second':right,
-                                'difference':money(Decimal(right)-Decimal(left))}
-            difference = Decimal(totals['total']['difference'])
-            lower = 'second' if difference < 0 else 'first' if difference > 0 else 'equal'
-    return {'format':'nexus-quotation-comparison-v1', 'scope':scope,
-            'quotes':[{'label':quote.label,'review':review} for quote,review in zip(body.quotes,reviews)],
-            'item_refs':body.item_refs, 'comparable':not reasons, 'reasons':reasons,
-            'currency':first.currency if same_currency else None,
-            'rows':rows, 'totals':totals, 'lower_entered_total':lower,
-            'values_verified_from_source':False, 'item_equivalence_verified':False,
-            'supplier_identity_verified':False, 'approval_granted':False, 'purchase_created':False,
-            'provider_calls':0, 'all_development_complete':False,
-            'customer_acceptance':False, 'production_ready':False,
-            'boundary':'Point-in-time price arithmetic for manually mapped items only. Item equivalence, entered source facts, supplier identity, terms, tax legality and purchase authority require separate review. No recommendation, approval, workflow or purchase is created.'}
+    return calculate_comparison(body.model_dump(mode='json'), reviews, scope)
 
 
 def compare_documents(db, user, body):

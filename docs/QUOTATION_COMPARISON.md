@@ -77,8 +77,12 @@ quotation's values remain available for review.
 
 The new `nexus-quotation-comparison-evidence` format is intentionally separate
 from single-quotation evidence. The existing offline single-quotation verifier
-does not accept it; offline pair verification is not implemented. Signed archives,
-retention enforcement, independent review and customer acceptance remain open.
+does not accept it. A separate [offline comparison verifier](OFFLINE_COMPARISON_VERIFICATION.md)
+now checks both ordered source pins, quotation labels, mapped references, recorded
+arithmetic and comparison outcome with independently supplied expected labels.
+It shares the API's standard-library calculation and does not consult live access
+or source state. Signed archives, retention enforcement, independent review and
+customer acceptance remain open.
 
 [Backend tests](../backend/tests/test_quotation_comparison.py) ·
 [Frontend protocol](../frontend/src/quotationComparison.ts) ·
