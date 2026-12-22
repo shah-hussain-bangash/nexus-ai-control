@@ -52,9 +52,33 @@ Authority/identity/equivalence/source-value/acceptance flags stay false. Current
 business execution and independent approval remain separate.
 
 This format is not a single-quotation export and is not an input to the offline
-single-quotation verifier. Saved comparison receipts, comparison export,
-automated item mapping, supplier verification and customer acceptance remain
-separate scope.
+single-quotation verifier. Saved comparison receipts, automated item mapping,
+supplier verification and customer acceptance remain separate scope.
+
+## Private comparison export
+
+After comparison, **Download private comparison evidence JSON** calls
+`POST /v1/quotation-comparisons/evidence`. It repeats CSRF, operating permission,
+both source/access/pin checks and all calculations. It includes the exact entered
+labels, descriptions, amounts, mapped references, opaque account/workspace scope
+and source pins. Original source text and account names/emails/credentials are
+excluded. Treat entered content as private.
+
+Both comparable and incompatible outcomes can be downloaded; incompatible
+outcomes retain reasons and withhold ranking. The browser checks the packet
+shape, request/context/source pins, arithmetic and standard SHA-256 checksum
+before download. The checksum is unsigned and provides no authenticity or future
+access claim. No comparison or receipt is saved on the server. Closing the dialog
+or changing context discards late replies.
+
+**Reread first/second quotation source** fetches the current source and clears
+that quotation's entered values, the result and common confirmation. The other
+quotation's values remain available for review.
+
+The new `nexus-quotation-comparison-evidence` format is intentionally separate
+from single-quotation evidence. The existing offline single-quotation verifier
+does not accept it; offline pair verification is not implemented. Signed archives,
+retention enforcement, independent review and customer acceptance remain open.
 
 [Backend tests](../backend/tests/test_quotation_comparison.py) ·
 [Frontend protocol](../frontend/src/quotationComparison.ts) ·
