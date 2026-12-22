@@ -3,7 +3,8 @@
 A current source pin identifies the reviewed document snapshot, not the origin
 or truth of each typed number. This endpoint grants no execution authority.
 """
-from decimal import Context, Decimal, ROUND_HALF_UP, localcontext
+from decimal import Decimal
+from .quotation_values import calculate_values, money
 from typing import Annotated, Literal
 from fastapi import Request, Response
 from pydantic import Field, field_validator
@@ -69,46 +70,8 @@ class QuotationReview(Strict):
         return value
 
 
-def money(value):
-    return format(value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP), '.2f')
-
-
 def calculate(body):
-    # A fresh explicit context avoids inherited precision, traps or rounding.
-    with localcontext(Context(prec=38, rounding=ROUND_HALF_UP)):
-        rows = []
-        subtotal = Decimal('0')
-        mismatches = []
-        for index, line in enumerate(body.lines, 1):
-            calculated = Decimal(money(Decimal(line.quantity) * Decimal(line.unit_price)))
-            subtotal += calculated
-            difference = Decimal(line.stated_total) - calculated
-            if difference:
-                mismatches.append('line:' + str(index))
-            rows.append({'position': index, 'calculated': money(calculated),
-                         'stated': money(Decimal(line.stated_total)),
-                         'difference': money(difference), 'matches': not difference})
-        tax = Decimal(money(subtotal * Decimal(body.tax_percent) / Decimal('100')))
-        total = subtotal + tax
-        summary = {}
-        for name, computed, stated in (
-            ('subtotal', subtotal, body.stated_subtotal),
-            ('tax', tax, body.stated_tax),
-            ('total', total, body.stated_total),
-        ):
-            difference = Decimal(stated) - computed
-            summary[name] = {'calculated': money(computed),
-                             'stated': money(Decimal(stated)),
-                             'difference': money(difference), 'matches': not difference}
-            if difference:
-                mismatches.append(name)
-        return {'format': 'nexus-quotation-arithmetic-v1', 'currency': body.currency,
-                'rounding': 'ROUND_HALF_UP: each line to 2 decimals; tax once on calculated subtotal',
-                'lines': rows, 'summary': summary, 'mismatches': mismatches,
-                'arithmetic_consistent': not mismatches,
-                'values_verified_from_source': False, 'approval_granted': False,
-                'purchase_created': False, 'provider_calls': 0,
-                'boundary': 'Reviewer-entered values only; source snapshot and arithmetic are checked, not extraction accuracy, tax legality, supplier validity or purchase authority.'}
+    return calculate_values(body.model_dump())
 
 
 def review_document(db, user, identifier, body):

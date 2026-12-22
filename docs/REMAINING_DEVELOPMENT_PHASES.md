@@ -220,3 +220,17 @@ retention service or purchase approval. The indexed text version/hash identifies
 the source snapshot at request time; later access or content changes are not
 reflected in an already downloaded file. See
 [quotation arithmetic review](QUOTATION_ARITHMETIC_REVIEW.md).
+
+
+## Offline quotation snapshot consistency
+
+A standard-library-only command checks the exported quotation format, checksum,
+independently supplied account/source labels and the exact arithmetic. The API
+and offline verifier share the same bounded input contract and calculation
+implementation. Matching arithmetic, recorded differences and invalid packets
+have distinct exit statuses.
+
+The verifier reads only the selected file and loads no API, database, provider
+or runtime settings. It does not authenticate labels or attest current source
+state, actual human review, supplier/tax validity, purchase authority or target
+acceptance. See [quotation review](QUOTATION_ARITHMETIC_REVIEW.md).
