@@ -54,6 +54,12 @@ Signed archives, server-side receipts, retention enforcement, supplier/item
 verification, consenting independent review, native/customer integration and
 deployment acceptance remain open.
 
+The [guided synthetic walkthrough](QUOTATION_REVIEW_WALKTHROUGH.md) connects
+source review, a real browser download and this CLI. Its
+[browser round-trip regression](../backend/browser_tests/test_comparison_offline_roundtrip.py)
+runs the isolated command on the actual UTF-8 downloaded file, with independent
+expected source/account/basket labels and zero synthetic purchases.
+
 [Comparison export](QUOTATION_COMPARISON.md) ·
 [Verifier](../backend/nexus/comparison_verifier.py) ·
 [Contract regressions](../backend/tests/test_comparison_verifier.py) ·

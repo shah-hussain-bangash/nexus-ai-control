@@ -48,6 +48,13 @@ Follow the [eight-capability delivery and acceptance plan](docs/GOVERNED_PROCURE
 
 **Queued file intake controls:** operators can require an independent [ClamAV scan](docs/REQUIRED_MALWARE_SCAN.md) before parsing and publication. [Parser isolation](docs/ISOLATED_EXTRACTION.md) and encrypted maintenance scheduling are opt-in deployment options. Synthetic reference checks support development review; target signature-feed and deployment acceptance remain open.
 
+**Quotation review and evidence:** follow the [synthetic quotation walkthrough](docs/QUOTATION_REVIEW_WALKTHROUGH.md)
+to read two sources, enter a mapped basket, compare exact arithmetic, download a
+private unsigned snapshot and check that actual browser file through the
+[offline comparison verifier](docs/OFFLINE_COMPARISON_VERIFICATION.md).
+Arithmetic and scope mismatches withhold ranking. This review creates no saved
+comparison, supplier recommendation, workflow, approval or purchase.
+
 ## Running portal
 
 Captured on 26 November 2026 from the authenticated React console, FastAPI API and execution worker at [the source revision under review](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/c89707b7812c9d92ee3de93d2c2863921b1955bd). The run used a disposable local database, demo accounts and the synthetic connector.
