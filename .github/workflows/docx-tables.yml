@@ -40,6 +40,10 @@ jobs:
           tests/test_ingestion.py::test_large_intake_route_keeps_other_request_limits
           tests/test_ingestion.py::test_malformed_xml_and_large_archives_do_not_publish
           --junitxml=docx-table-results.xml
+      - name: Report observed regression counts
+        if: always()
+        run: >-
+          python -c "import xml.etree.ElementTree as E; r=E.parse('docx-table-results.xml').getroot(); print({'tests':len(list(r.iter('testcase'))),'failures':len(list(r.iter('failure'))),'errors':len(list(r.iter('error'))),'skipped':len(list(r.iter('skipped')))})"
       - name: Check generated readiness documentation
         run: python ../scripts/export_production_roadmap.py --check
       - uses: actions/upload-artifact@v4

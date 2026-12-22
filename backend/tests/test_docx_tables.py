@@ -87,7 +87,6 @@ def test_multiple_tables_plain_paragraphs_tabs_breaks_and_multiline_cells(tmp_pa
     (table([['a']]).replace('<w:tr>', '<w:tr><w:trPr><w:gridBefore w:val="1"/></w:trPr>', 1), 'DOCX_UNSUPPORTED_TABLE'),
     ('<w:tbl/>', 'DOCX_UNSUPPORTED_TABLE'),
     ('<w:sdt>' + paragraph('wrapped') + '</w:sdt>', 'DOCX_UNSUPPORTED_CONTENT'),
-    (table([[' ']]), 'NO_EXTRACTABLE_TEXT'),
     (table([['ع'*1025]]), 'DOCX_CELL_LIMIT'),
     (table([['x']*33]), 'DOCX_COLUMN_LIMIT'),
     (table([['x']])*9, 'DOCX_TABLE_LIMIT'),
@@ -98,6 +97,14 @@ def test_multiple_tables_plain_paragraphs_tabs_breaks_and_multiline_cells(tmp_pa
 def test_unsupported_tables_and_declared_bounds_fail_without_partial_text(tmp_path, body, code):
     with pytest.raises(DocxError, match='^'+code+'$'):
         parse(tmp_path, paragraph('prefix must not be returned')+body)
+
+
+def test_blank_tables_do_not_create_text_but_keep_positions_alongside_real_text(tmp_path):
+    with pytest.raises(DocxError, match='NO_EXTRACTABLE_TEXT'):
+        parse(tmp_path, table([[' ']]))
+    text, info = parse(tmp_path, paragraph('Visible source') + table([['', ' ']]))
+    assert text == 'Visible source\nTable 1 Row 1: [""," "]'
+    assert info['docx_tables'] == 1 and info['docx_columns'] == 2
 
 
 def test_exact_table_row_column_and_utf8_cell_limits(tmp_path):
