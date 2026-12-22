@@ -44,17 +44,17 @@ platform-specific skip produces an incomplete phase rather than a pass.
 | 3. Document AI and bilingual controls | 7 | Representative Arabic–English OCR/answer evaluation, customer source synchronization and deployment acceptance of the opt-in parser/malware isolation runtime. |
 | 4. Identity and infrastructure controls | 5 | Deployed IdP/MFA, automated provisioning, managed secret custody/rotation and enforceable network isolation. |
 | 5. Model resilience and cost | 6 | Live provider behavior, provider-verified billing and model-specific fallback/streaming where required. |
-| 6. Audit and retention | 4 | Signing-key custody, immutable off-host archives and approved general retention policies. |
+| 6. Audit and retention | 5 | Signing-key custody, immutable off-host archives and approved general retention policies. |
 | 7. Monitoring and recovery | 7 | Supervised external monitoring, verified live alert delivery, target supervision/off-host acceptance of the backup scheduler and measured deployment recovery. |
 | 8. Staging and release controls | 4 | Actual staging rollout/rollback, image/security triage, load/soak, accessibility/device testing and release sign-off. |
 
-Selection version 4 contains 48 fixed backend regression files.
+Selection version 5 contains 49 fixed backend regression files.
 Both the JSON plan and each JSON/Markdown report list the selected repository-relative paths. Reports also record `selection_version` and `all_phases_selected`; a subset pass never implies all eight phases ran. The declared file list describes coverage, not successful execution. Test counts are collected from each run,
 not hardcoded. The staging/release subset includes preflight, deployment-tooling
 safety, local launcher and planned-interface contracts. It does not execute a
 production deployment or replace the main frontend/browser/image CI jobs.
 
-The expanded selection includes reference handoff, publication recovery and history in phase 1; pending-intent recovery and proposal source authority in phase 2; and scheduled-backup controls plus the restored-reference-state drill in phase 7. These remain synthetic reference contracts. Native NAWA identity, customer integration and deployment acceptance remain open. Version 3 added bounded DOCX quotation-table and reviewed-publication coverage in phase 3. Version 4 adds source-linked reviewer-entered quotation arithmetic, strict numeric contracts and current-source access checks. Earlier 38-file, version-2 46-file and version-3 47-file artifacts retain their original coverage.
+The expanded selection includes reference handoff, publication recovery and history in phase 1; pending-intent recovery and proposal source authority in phase 2; and scheduled-backup controls plus the restored-reference-state drill in phase 7. These remain synthetic reference contracts. Native NAWA identity, customer integration and deployment acceptance remain open. Version 3 added bounded DOCX quotation-table and reviewed-publication coverage in phase 3. Version 4 adds source-linked reviewer-entered quotation arithmetic, strict numeric contracts and current-source access checks. Version 5 adds private quotation snapshot export and renewed source-authority checks in phase 6. Earlier 38-file, version-2 46-file, version-3 47-file and version-4 48-file artifacts retain their original coverage.
 
 ## Evidence and failures
 
