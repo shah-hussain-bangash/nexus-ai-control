@@ -6,6 +6,7 @@ import { comparisonRequest, checkedComparison, type ComparisonResult } from "./q
 import type { SourcePin, QuotationDraft, QuotationLine } from "./quotationReview";
 type Source = SourcePin & { content: string };
 type Option = { id: string; title: string };
+type SourcePage = { items: { id: string; title: string; env: string }[]; next_offset: number | null };
 const blankLine = (): QuotationLine => ({ description: "", quantity: "", unit_price: "", stated_total: "" });
 const blank = (): QuotationDraft => ({ currency: "AED", lines: [blankLine()], stated_subtotal: "",
   tax_percent: "", stated_tax: "", stated_total: "", compared_with_source: false });
@@ -49,7 +50,7 @@ export function QuotationComparison({ initial }: { initial: Source }) {
       let offset: number | null = 0;
       for (let page = 0; page < 4 && offset !== null; page++) {
         if (!active.current || sequence.current !== token || !sessionContext.current(snapshot)) return;
-        const data = await api("/v1/documents?limit=50&offset=" + offset);
+        const data: SourcePage = await api<SourcePage>("/v1/documents?limit=50&offset=" + offset);
         if (!Array.isArray(data.items) || data.items.length > 50 ||
             (data.next_offset !== null && (!Number.isSafeInteger(data.next_offset) || data.next_offset <= offset)))
           throw new Error("The source list could not be verified.");

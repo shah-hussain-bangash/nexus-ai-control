@@ -31,8 +31,8 @@ import { withCheckpointDelay } from "./checkpointDelay";
 import { CheckpointWaitStatus } from "./CheckpointWaitStatus";
 import { withSupplierCondition } from "./supplierCondition";
 import { DocumentCopyReview } from "./DocumentCopyReview";
-import { QuotationReview } from "./QuotationReview";
-import { QuotationComparison } from "./QuotationComparison";
+import { QuotationReview } from "./QuotationReview.tsx";
+import { QuotationComparison } from "./QuotationComparisonPanel";
 const RetrievalQuality = lazy(() =>
   import("./RetrievalQuality").then((m) => ({ default: m.RetrievalQuality })),
 );
