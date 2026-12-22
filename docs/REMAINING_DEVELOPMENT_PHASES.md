@@ -166,7 +166,7 @@ evidence is supplied.
 
 ## Versioned aggregate reference coverage
 
-The eight-phase synthetic runner now declares selection version 2, expanding
+The aggregate reference-coverage increment introduced selection version 2, expanding
 from 38 to 46 regression files. It includes reference handoff/publication history,
 proposal source authority, pending-intent recovery, backup scheduling and the
 restored-reference-state drill. Plans and saved reports identify exact selected
@@ -203,3 +203,20 @@ number extraction is introduced.
 This is selected synthetic document-quality tooling, not acceptance of source
 facts, legal tax treatment, customer quote formats or independent human review.
 See [quotation arithmetic review](QUOTATION_ARITHMETIC_REVIEW.md).
+
+
+## Private quotation review snapshots
+
+The quotation review can export its entered values and fresh calculation into a
+private unsigned JSON snapshot. The export request repeats current source,
+scope and operating-reader checks. Browser validation pins the file to the exact
+entered request and account context, checks its checksum and refuses unexpected
+fields or approval/acceptance claims. Closed or superseded requests cannot
+trigger a later download.
+
+This is an explicit download of private descriptions and amounts. It saves no
+server-side quotation receipt and supplies no signature, immutable archive,
+retention service or purchase approval. The indexed text version/hash identifies
+the source snapshot at request time; later access or content changes are not
+reflected in an already downloaded file. See
+[quotation arithmetic review](QUOTATION_ARITHMETIC_REVIEW.md).

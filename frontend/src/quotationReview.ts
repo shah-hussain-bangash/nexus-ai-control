@@ -30,7 +30,7 @@ export function quotationRequest(source: SourcePin, draft: QuotationDraft): Quot
   if (!Array.isArray(draft.lines) || draft.lines.length < 1 || draft.lines.length > 25)
     throw new Error("Enter between one and 25 quotation lines.");
   for (const line of draft.lines) {
-    if (typeof line.description !== "string" || !line.description.trim() || line.description.length > 120 ||
+    if (typeof line.description !== "string" || !line.description.trim() || line.description.length > 120 || /[\u0000-\u001f\u007f\uD800-\uDFFF]/u.test(line.description) ||
         !decimal(line.quantity, quantity) || !/[1-9]/.test(line.quantity) ||
         !decimal(line.unit_price, money) || !decimal(line.stated_total, money))
       throw new Error("Use visible line descriptions and plain nonnegative decimal amounts; quantities must be positive.");

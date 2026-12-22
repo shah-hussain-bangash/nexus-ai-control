@@ -58,3 +58,34 @@ publication and purchase approval remain separate human decisions.
 
 Synthetic tests do not accept customer document quality, tax treatment,
 independent-human review or production deployment.
+
+
+## Private evidence download
+
+After checking the entered totals, select **Download private quotation evidence
+JSON**. Consistent and mismatched arithmetic can both be exported. The new
+`POST /v1/documents/{id}/quotation-review/evidence` request reruns source,
+scope, permission and comparison checks and recomputes the calculation before
+preparing a file. A changed or inaccessible source prevents export and clears
+the previous displayed result.
+
+The file contains the entered descriptions/amounts, calculation and differences,
+indexed source version/content hash, exporting account/workspace/environment
+IDs, application release and UTC export timestamp. Source text, original file
+contents, ingestion metadata, account names, emails and credentials are excluded.
+Descriptions are single-line valid Unicode without control characters; numeric
+strings retain their entered precision. Leading/trailing description whitespace
+is normalized by the existing request model.
+
+The browser checks exact request/context pins, allowlisted fields, false
+approval/acceptance flags and the existing sorted-ASCII-JSON SHA-256 checksum
+before starting the download. It discards closed, superseded or changed-context
+requests. Exported data is not added to browser storage or a server-side quote
+table. This does not establish source-value accuracy or independent human review.
+
+The checksum detects accidental changes; the file has no authenticated signature.
+Its account IDs and timestamp are application-reported metadata. It is a
+point-in-time private snapshot, not a current entitlement or trusted execution
+receipt. Later source/access changes cannot alter a file already downloaded.
+The operator supplies the file's storage, retention and sharing policy; immutable
+off-host archives and signing-key custody remain separate acceptance work.

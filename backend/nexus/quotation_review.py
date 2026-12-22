@@ -27,6 +27,12 @@ class QuotationLine(Strict):
     def visible(cls, value):
         if not value.strip():
             raise ValueError('Use a visible line description.')
+        if any(ord(char) < 32 or ord(char) == 127 for char in value):
+            raise ValueError('Use a single-line description without control characters.')
+        try:
+            value.encode('utf-8')
+        except UnicodeError:
+            raise ValueError('Use valid Unicode in the line description.') from None
         return value.strip()
 
     @field_validator('quantity')
@@ -124,3 +130,13 @@ def register_quotation_review(app, factory, settings, human):
         with factory() as db:
             user = human(request, db, True, 'operate')
             return review_document(db, user, id, body)
+
+
+    @app.post('/v1/documents/{id}/quotation-review/evidence')
+    def quotation_review_evidence(id: str, body: QuotationReview, request: Request, response: Response):
+        from .quotation_evidence import build_evidence
+        response.headers['Cache-Control'] = 'no-store'
+        with factory() as db:
+            user = human(request, db, True, 'operate')
+            review = review_document(db, user, id, body)
+            return build_evidence(body, review, user)

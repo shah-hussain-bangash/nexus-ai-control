@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { Modal } from "./RuntimeDialog";
+import { sessionContext } from "./sessionContext";
+import { verifyQuotationEvidence, quotationEvidenceFilename } from "./quotationEvidence";
 import { quotationRequest, checkedQuotationResult, type QuotationDraft, type QuotationLine, type QuotationResult, type SourcePin } from "./quotationReview";
 const emptyLine = (): QuotationLine => ({ description: "", quantity: "", unit_price: "", stated_total: "" });
 const emptyDraft = (): QuotationDraft => ({
@@ -11,19 +13,25 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
   const [open, setOpen] = useState(false), [draft, setDraft] = useState(emptyDraft);
   const [result, setResult] = useState<QuotationResult | null>(null);
   const [error, setError] = useState(""), [busy, setBusy] = useState(false);
+  const [exportNotice, setExportNotice] = useState("");
   const sequence = useRef(0), active = useRef(true);
   useEffect(() => { active.current = true; return () => { active.current = false; sequence.current++; }; }, []);
+  useEffect(() => sessionContext.subscribe(() => {
+    sequence.current++; setBusy(false); setResult(null); setExportNotice("");
+    setDraft(previous => ({ ...previous, compared_with_source: false }));
+    setError("Workspace context changed. Refresh the source before reviewing or exporting.");
+  }), []);
   function change(next: QuotationDraft, attestationOnly = false) {
-    sequence.current++; setDraft(attestationOnly ? next : { ...next, compared_with_source: false }); setResult(null); setError("");
+    sequence.current++; setDraft(attestationOnly ? next : { ...next, compared_with_source: false }); setResult(null); setError(""); setExportNotice("");
   }
   function close() {
-    sequence.current++; setOpen(false); setBusy(false); setResult(null); setError("");
+    sequence.current++; setOpen(false); setBusy(false); setResult(null); setError(""); setExportNotice("");
   }
   function line(index: number, field: keyof QuotationLine, value: string) {
     change({ ...draft, lines: draft.lines.map((row, i) => i === index ? { ...row, [field]: value } : row) });
   }
   async function check(event: React.FormEvent) {
-    event.preventDefault(); setError(""); setResult(null);
+    event.preventDefault(); setError(""); setResult(null); setExportNotice("");
     const token = ++sequence.current;
     try {
       const request = quotationRequest(source, draft);
@@ -33,6 +41,29 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
         setResult(checkedQuotationResult(value, source, request));
     } catch (e) {
       if (active.current && sequence.current === token) setError((e as Error).message);
+    } finally {
+      if (active.current && sequence.current === token) setBusy(false);
+    }
+  }
+  async function downloadEvidence() {
+    if (!result || busy) return;
+    const token = ++sequence.current, snapshot = sessionContext.capture();
+    setError(""); setExportNotice(""); setBusy(true);
+    try {
+      const request = quotationRequest(source, draft);
+      const value = await api("/v1/documents/" + encodeURIComponent(source.id) + "/quotation-review/evidence", "POST", request);
+      const report = await verifyQuotationEvidence(value, source, request, snapshot.context);
+      if (!active.current || sequence.current !== token || !sessionContext.current(snapshot)) return;
+      const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url; link.download = quotationEvidenceFilename(source);
+      try { link.click(); } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+      setExportNotice("Downloaded a private unsigned quotation snapshot. Its checksum is not proof of authenticity or purchase approval.");
+    } catch (e) {
+      if (active.current && sequence.current === token && sessionContext.current(snapshot)) {
+        setError((e as Error).message); setResult(null);
+        setDraft(previous => ({ ...previous, compared_with_source: false }));
+      }
     } finally {
       if (active.current && sequence.current === token) setBusy(false);
     }
@@ -88,6 +119,7 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
         </button>
       </form>
       {error && <p className="error" role="alert">{error}</p>}
+      {exportNotice && <p role="status">{exportNotice}</p>}
       {result && <section aria-label="Quotation arithmetic result">
         <h3>{result.arithmetic_consistent ? "Arithmetic consistent" : "Differences found"}</h3>
         <p>Difference = stated minus calculated, in {result.currency}.</p>
@@ -98,6 +130,10 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
             {(["subtotal", "tax", "total"] as const).map(name => <tr key={name}><th>{name}</th>
               <td>{result.summary[name].stated}</td><td>{result.summary[name].calculated}</td><td>{result.summary[name].difference}</td></tr>)}
           </tbody></table>
+        <p>The private JSON export includes entered descriptions and amounts.
+          Export checks source access and version again; it stores no server-side quotation receipt.</p>
+        <button className="btn btn-outline" disabled={busy}
+          onClick={downloadEvidence}>{busy ? "Preparing quotation evidence…" : "Download private quotation evidence JSON"}</button>
         <p>Source version {result.source.version} was current at calculation.
           Entered values are not automatically verified against source text.
           No approval or purchase was created. A changed source needs a fresh review.</p>
