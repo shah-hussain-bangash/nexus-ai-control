@@ -11,7 +11,7 @@ from .quotation_verifier import canonical, unicode_text
 from .quotation_values import calculate_values, InvalidQuotationValues
 from .comparison_values import validate_comparison, calculate_comparison, label, InvalidComparisonValues
 
-MAX_BYTES=131072
+MAX_BYTES=262144
 BOUNDARY=('Unsigned comparison consistency only. Expected labels and item references are caller-supplied; '
           'no identity, source freshness, source values, item equivalence, supplier validity, actual human review, '
           'tax legality, approval, customer acceptance or production readiness is established.')
@@ -38,7 +38,7 @@ def verify_comparison_report(raw,expected):
         raise InvalidEvidence('Unsupported comparison input or expected labels.') from None
 
 def _verify_comparison_report(raw,expected):
-    require(type(raw) is bytes and 0<len(raw)<=MAX_BYTES,'Comparison evidence exceeds its 128 KiB input limit.')
+    require(type(raw) is bytes and 0<len(raw)<=MAX_BYTES,'Comparison evidence exceeds its 256 KiB input limit.')
     for value in (expected.workspace_id,expected.account_id,expected.environment):
         unicode_text(value,100)
     sources=(expected.first,expected.second)

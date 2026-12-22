@@ -2,7 +2,7 @@
 
 Use `python scripts/verify_comparison_evidence.py --help` from a clean checkout.
 The command needs only Python 3.12+ and the standard library. It reads one selected
-regular JSON file, up to 128 KiB, and prints a bounded summary to stdout.
+regular JSON file, up to 256 KiB, and prints a bounded summary to stdout.
 It loads no API, database, provider, runtime settings or dotenv configuration.
 The existing single-quotation command retains its original format and behavior.
 

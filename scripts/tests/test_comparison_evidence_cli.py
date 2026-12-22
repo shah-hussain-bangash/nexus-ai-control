@@ -108,7 +108,7 @@ class ComparisonEvidenceCliTests(unittest.TestCase):
 
     def test_missing_oversized_and_directory_inputs_exit_two(self):
         self.file.unlink();self.assertEqual(self.run_cli()[0].returncode,2)
-        self.file.write_bytes(b'x'*131073);self.assertEqual(self.run_cli()[0].returncode,2)
+        self.file.write_bytes(b'x'*262145);self.assertEqual(self.run_cli()[0].returncode,2)
         self.file.unlink();self.file.mkdir();self.assertEqual(self.run_cli()[0].returncode,2)
 
 if __name__=='__main__':
