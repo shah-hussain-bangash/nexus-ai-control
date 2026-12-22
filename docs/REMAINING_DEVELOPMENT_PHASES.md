@@ -234,3 +234,16 @@ The verifier reads only the selected file and loads no API, database, provider
 or runtime settings. It does not authenticate labels or attest current source
 state, actual human review, supplier/tax validity, purchase authority or target
 acceptance. See [quotation review](QUOTATION_ARITHMETIC_REVIEW.md).
+
+
+## Two-source mapped quotation comparison
+
+An operating reader can manually map one basket across two current readable
+source quotations and compare exact price arithmetic. Both sources and ACLs are
+read in one database query; unsupported scope/arithmetic differences withhold
+combined price deltas. Editing inputs invalidates prior results and confirmation.
+
+No supplier recommendation, verified semantic mapping, saved comparison,
+workflow or purchase approval is introduced. Customer quote quality, supplier
+identity/terms and target acceptance remain open. See
+[two-source comparison](QUOTATION_COMPARISON.md).

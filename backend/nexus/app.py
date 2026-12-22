@@ -538,6 +538,8 @@ def create_app(settings=None):
     register_documents(app,factory,settings,human)
     from .quotation_review import register_quotation_review
     register_quotation_review(app,factory,settings,human)
+    from .quotation_comparison import register_quotation_comparison
+    register_quotation_comparison(app,factory,settings,human)
     from .retrieval_checks import register_retrieval_checks
     register_retrieval_checks(app,factory,settings,human)
     from .runtime_operations import register_runtime_operations
