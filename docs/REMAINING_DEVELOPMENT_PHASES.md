@@ -189,3 +189,17 @@ ACLs, cancellation and expiry remain in force. This improves synthetic
 quotation review; it does not evaluate totals or accept representative document
 quality, rendering fidelity, OCR, customer or production gates.
 See [DOCX table intake](DOCX_TABLE_INTAKE.md).
+
+
+## Source-linked quotation arithmetic
+
+Operating readers can compare manually entered quotation line amounts, subtotal,
+one entered tax rate and grand total from an indexed source. The stateless
+calculation uses explicit decimal rounding, current source version/hash and
+existing access scope. Editing inputs invalidates the prior comparison and
+requires renewed confirmation. No approval, purchase, saved receipt or automatic
+number extraction is introduced.
+
+This is selected synthetic document-quality tooling, not acceptance of source
+facts, legal tax treatment, customer quote formats or independent human review.
+See [quotation arithmetic review](QUOTATION_ARITHMETIC_REVIEW.md).

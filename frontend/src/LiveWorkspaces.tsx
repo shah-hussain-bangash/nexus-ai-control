@@ -31,6 +31,7 @@ import { withCheckpointDelay } from "./checkpointDelay";
 import { CheckpointWaitStatus } from "./CheckpointWaitStatus";
 import { withSupplierCondition } from "./supplierCondition";
 import { DocumentCopyReview } from "./DocumentCopyReview";
+import { QuotationReview } from "./QuotationReview";
 const RetrievalQuality = lazy(() =>
   import("./RetrievalQuality").then((m) => ({ default: m.RetrievalQuality })),
 );
@@ -1406,6 +1407,11 @@ export function DocumentLibrary({ me }: { me: Row }) {
               )}
               <pre className="live-document">{detail.content}</pre>
               <DocumentCopyReview key={`${detail.id}:${detail.version}`} id={detail.id} version={detail.version} onOpen={inspect} />
+              {canEdit && <QuotationReview
+                key={`${me.user.org_id}:${me.user.id}:${me.environment}:${detail.id}:${detail.version}:${detail.content_hash}`}
+                source={{ id: detail.id, version: detail.version, content_hash: detail.content_hash,
+                  env: detail.env, content: detail.content }} />}
+
               <div className="live-actions">
                 {canEdit && detail.can_manage && (
                   <>
