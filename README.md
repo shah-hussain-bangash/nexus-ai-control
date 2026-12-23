@@ -55,6 +55,11 @@ private unsigned snapshot and check that actual browser file through the
 Arithmetic and scope mismatches withhold ranking. This review creates no saved
 comparison, supplier recommendation, workflow, approval or purchase.
 
+**Typed numeral review:** [preview and explicitly apply supported Arabic-Indic digit conversions](docs/TYPED_QUOTATION_NUMERALS.md)
+in quotation forms, then renew the source-review confirmation. Grouping, spaces,
+mixed digit families and unsupported notation need manual editing. This converts
+typed characters; it does not recognize or correct OCR.
+
 ## Running portal
 
 Captured on 26 November 2026 from the authenticated React console, FastAPI API and execution worker at [the source revision under review](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/c89707b7812c9d92ee3de93d2c2863921b1955bd). The run used a disposable local database, demo accounts and the synthetic connector.
@@ -118,7 +123,7 @@ The [recovery walkthrough](docs/PROCUREMENT_RECOVERY_DEMO.md) simulates a commit
 
 ## Eight-phase synthetic verification
 
-The [phase validation command](docs/EIGHT_PHASE_SYNTHETIC_VALIDATION.md) runs 38 fixed backend regression files across all eight delivery phases and produces observed test counts, timings and JUnit evidence. The selected integration is the synthetic reference system. Consult the [remaining development and acceptance work](docs/REMAINING_DEVELOPMENT_PHASES.md) before claiming completion.
+The [phase validation command](docs/EIGHT_PHASE_SYNTHETIC_VALIDATION.md) runs the version-9 selection of 53 fixed backend regression files across all eight delivery phases and produces observed test counts, timings and JUnit evidence. The selected integration is the synthetic reference system. Consult the [remaining development and acceptance work](docs/REMAINING_DEVELOPMENT_PHASES.md) before claiming completion.
 
 ```sh
 python scripts/run_phase_validation.py
