@@ -71,6 +71,14 @@ control. See [keyboard behavior and acceptance limits](QUOTATION_KEYBOARD_REVIEW
 | Replace the second source after downloading a version-1 packet. | The old file can still pass its original consistency check, with freshness false. A new export using stale dialog pins returns **409** and downloads nothing. |
 | Use **Reread second quotation source** after replacement. | That quotation's entered values, the result and common confirmation are cleared. Read the new source, reenter values and confirm again. |
 
+## Browser-engine coverage
+
+The [quotation browser matrix](QUOTATION_BROWSER_MATRIX.md) runs the same
+download, offline round-trip, keyboard and narrow-viewport cases through
+Chromium, Firefox and WebKit on Linux. Inspect the exact source run before
+claiming a pass. This does not accept actual Safari, mobile hardware,
+screen readers, customer integration or production deployment.
+
 ## Reproducible verification
 
 The [connected browser regression](../backend/browser_tests/test_comparison_offline_roundtrip.py)

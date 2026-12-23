@@ -287,3 +287,16 @@ cover 320 px and 640 px single, comparable and incompatible outcomes.
 This is a further phase-8 UI foundation, without changing workstream delivery
 states or accepting actual devices, zoom, other browsers, screen readers or
 production deployment. See [quotation keyboard review](QUOTATION_KEYBOARD_REVIEW.md).
+
+
+## Quotation browser-engine verification
+
+The focused quotation workflow now has independent Chromium, Firefox and WebKit
+Linux jobs running the same 32 journeys, with explicit engine selection and
+separate JUnit artifacts. Assertions for downloads, offline checking, keyboard
+behavior and narrow layouts remain identical across engines.
+
+This expands the phase-8 verification entry point without changing delivery
+states or accepting installed browsers/devices, screen readers, application-wide
+accessibility, native/customer integration or production deployment. See
+[quotation browser matrix](QUOTATION_BROWSER_MATRIX.md).
