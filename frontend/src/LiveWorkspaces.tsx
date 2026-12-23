@@ -1162,6 +1162,8 @@ export function DocumentLibrary({ me }: { me: Row }) {
           expected_version: detail.version,
           note,
         });
+        // Successful deletion supersedes every detail read started before its acknowledgement.
+        detailReads.current++;
         setDetail(null);
         setResults(null);
         setNotice(

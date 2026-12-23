@@ -320,7 +320,9 @@ remain open. See [typed quotation numerals](TYPED_QUOTATION_NUMERALS.md).
 Document upload/replacement now retains its busy dialog through the post-write
 source refresh. Acknowledged writes clear the old selection; failed detail reads
 leave it unavailable for review without resubmitting the write. Superseded detail
-responses cannot overwrite newer selections. The reference-revision lifecycle
+responses cannot overwrite newer selections. Successful deletion also invalidates
+pending detail replies so they cannot refill the deleted source. Historical
+reference metadata remains unchanged. The reference-revision lifecycle
 still requires explicit current-source review and both independent approval gates.
 
 See [source refresh behavior and regression evidence](REFERENCE_SOURCE_REFRESH.md).
