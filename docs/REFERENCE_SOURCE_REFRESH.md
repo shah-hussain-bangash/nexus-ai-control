@@ -1,0 +1,46 @@
+# Document write acknowledgement and source refresh
+
+The broader browser suite exposed a timing race after source replacement:
+the upload dialog closed after the successful content PUT, while the document
+list/detail GETs were still pending. A fast reference-revision review could
+therefore request a citation using the previous selected version. The server
+correctly refused that stale read, leaving no passage available for review.
+
+The document UI now separates write acknowledgement from source refresh:
+
+- A successful write clears the selected document and prior search results.
+- The existing dialog remains busy through the list and detail refresh, with
+  **Write acknowledged. Refreshing indexed source details before review.**
+- Only after that refresh attempt settles does the dialog close. If detail
+  refresh fails, the committed write stays acknowledged and no source remains
+  selected; the operator must select the source again.
+- Detail reads have a monotonic request ticket and current-context check. A
+  read started before mutation or superseded by another inspection cannot
+  overwrite the later selected source or its error state.
+
+The change does not retry a content write, replace an original idempotency key,
+upgrade a recorded citation automatically, publish reference metadata, restore
+withdrawn evidence or approve a workflow. A new reference revision still needs
+an explicit current passage read, recipient selection and review confirmation.
+Current-source checks and both independent approval gates remain in force.
+
+## Verification
+
+[Deterministic browser cases](../backend/browser_tests/test_reference_source_refresh.py)
+hold a version-2 detail reply after successful replacement, simulate a failed
+detail refresh after acknowledgement and deliver a pre-mutation version-1 reply
+late. They require one content PUT, explicit version-2 passage review, unchanged
+recorded reference revision and zero purchases.
+
+The previously failing
+[withdraw/replace/review/new-workflow lifecycle](../backend/browser_tests/test_reference_revision.py)
+remains unchanged. It must continue refusing old workflow pins, then allow only
+a fresh reviewed revision and two simulated independent approvals to reach one
+verified synthetic purchase.
+
+The [reference workflow](../.github/workflows/reference-handoff.yml) retains its
+existing Linux/Windows/PostgreSQL backend cases and connected browser scope,
+adding the three refresh cases. Read the exact-head Actions results before
+claiming a pass. This synthetic UI repair does not accept native NAWA/customer
+integration, representative document quality, consenting-human review or target
+deployment.

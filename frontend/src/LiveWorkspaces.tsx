@@ -915,12 +915,14 @@ export function DocumentLibrary({ me }: { me: Row }) {
     [managing, setManaging] = useState(""),
     [note, setNote] = useState(""),
     [leave, setLeave] = useState(false);
+  const [refreshingSource, setRefreshingSource] = useState(false);
   const [revisionReview,setRevisionReview] = useState<PublishedReference|null>(null);
   const [referenceHistoryVersion,setReferenceHistoryVersion] = useState(0);
   const scope = liveIntentScope("document", me.user.org_id, me.user.id, me.environment);
   const [pendingUpload, setPendingUpload] = useState(() =>
     pendingIntent(scope),
   );
+  const detailReads = useRef(0);
   const pending = useRef<() => void>(() => {}),
     canEdit = me.permissions?.includes("operate");
   const updateScope =
@@ -982,6 +984,7 @@ export function DocumentLibrary({ me }: { me: Row }) {
   async function upload(e: React.FormEvent) {
     e.preventDefault();
     if (!content) return;
+    detailReads.current++;
     setBusy(true);
     setError("");
     try {
@@ -1016,10 +1019,11 @@ export function DocumentLibrary({ me }: { me: Row }) {
       );
       if (replacing) setUpdateIntent(null);
       else setPendingUpload(null);
-      setUploading(false);
-      setReplacing(null);
+      detailReads.current++;
+      setDetail(null);
       setResults(null);
       setContent("");
+      setRefreshingSource(true);
       setNotice(
         replacing
           ? "Source replaced and reindexed. Access grants preserved; prior citations require a fresh search."
@@ -1028,11 +1032,14 @@ export function DocumentLibrary({ me }: { me: Row }) {
       setOffset(0);
       await load();
       await inspect(created.id);
+      setUploading(false);
+      setReplacing(null);
     } catch (e) {
       if (replacing) setUpdateIntent(pendingIntent(updateScope));
       else setPendingUpload(pendingIntent(scope));
       setError((e as Error).message);
     } finally {
+      setRefreshingSource(false);
       setBusy(false);
     }
   }
@@ -1110,14 +1117,19 @@ export function DocumentLibrary({ me }: { me: Row }) {
     }
   }
   async function inspect(id: string) {
+    const ticket = ++detailReads.current, snapshot = sessionContext.capture();
+    const current = () => detailReads.current === ticket && sessionContext.current(snapshot);
     try {
       const source = await api("/v1/documents/" + id);
+      if (!current()) return;
       setDetail(source);
       setError("");
       return source;
     } catch (e) {
-      setError((e as Error).message);
-      setDetail(null);
+      if (current()) {
+        setError((e as Error).message);
+        setDetail(null);
+      }
     }
   }
   async function search(e: React.FormEvent) {
@@ -1572,10 +1584,11 @@ export function DocumentLibrary({ me }: { me: Row }) {
                 {error}
               </p>
             )}
+            {refreshingSource && <p role="status">Write acknowledged. Refreshing indexed source details before review.</p>}
             <footer>
               <button className="btn btn-primary" disabled={busy || !content}>
                 {busy
-                  ? "Indexing document…"
+                  ? refreshingSource ? "Refreshing indexed source…" : "Indexing document…"
                   : replacing
                     ? "Replace and reindex document"
                     : "Upload and index document"}

@@ -15,6 +15,7 @@ on:
       - 'frontend/src/referenceRevision.ts'
       - 'frontend/tests/referenceRevision.test.ts'
       - 'backend/browser_tests/test_reference_revision.py'
+      - 'backend/browser_tests/test_reference_source_refresh.py'
       - 'frontend/src/ReferenceWithdrawals.tsx'
       - 'frontend/tests/referenceWithdrawal.test.ts'
       - 'backend/tests/test_reference_published_history.py'
@@ -113,7 +114,7 @@ jobs:
       - run: npm ci && npm test && npm run build
         working-directory: frontend
       - run: python -m playwright install --with-deps chromium
-      - run: python -m pytest browser_tests/test_reference_revision.py browser_tests/test_reference_withdrawal.py browser_tests/test_reference_publisher.py browser_tests/test_reference_access.py browser_tests/test_reference_console.py browser_tests/test_proposal_source.py browser_tests/test_governed_purchase.py --junitxml=reference-handoff-browser.xml
+      - run: python -m pytest browser_tests/test_reference_source_refresh.py browser_tests/test_reference_revision.py browser_tests/test_reference_withdrawal.py browser_tests/test_reference_publisher.py browser_tests/test_reference_access.py browser_tests/test_reference_console.py browser_tests/test_proposal_source.py browser_tests/test_governed_purchase.py --junitxml=reference-handoff-browser.xml
         working-directory: backend
       - uses: actions/upload-artifact@v4
         if: always()
