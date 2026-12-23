@@ -14,6 +14,10 @@ The document UI now separates write acknowledgement from source refresh:
 - Only after that refresh attempt settles does the dialog close. If detail
   refresh fails, the committed write stays acknowledged and no source remains
   selected; the operator must select the source again.
+- Successful deletion also advances the detail-read ticket before clearing the
+  selected source. A successful GET delayed from before deletion cannot refill
+  deleted content or re-enable review controls. Deletion still uses its existing
+  version check; it does not withdraw historical reference metadata automatically.
 - Detail reads have a monotonic request ticket and current-context check. A
   read started before mutation or superseded by another inspection cannot
   overwrite the later selected source or its error state.
@@ -30,7 +34,11 @@ Current-source checks and both independent approval gates remain in force.
 hold a version-2 detail reply after successful replacement, simulate a failed
 detail refresh after acknowledgement and deliver a pre-mutation version-1 reply
 late. They require one content PUT, explicit version-2 passage review, unchanged
-recorded reference revision and zero purchases.
+recorded reference revision and zero purchases. The deletion case captures a
+successful version-1 GET, deletes the source through the UI, then delivers that
+old reply. It requires the details and review controls to stay empty, the current
+citation to return 404, unchanged historical metadata, one DELETE and zero
+purchases.
 
 The previously failing
 [withdraw/replace/review/new-workflow lifecycle](../backend/browser_tests/test_reference_revision.py)
@@ -40,7 +48,7 @@ verified synthetic purchase.
 
 The [reference workflow](../.github/workflows/reference-handoff.yml) retains its
 existing Linux/Windows/PostgreSQL backend cases and connected browser scope,
-adding the three refresh cases. Read the exact-head Actions results before
-claiming a pass. This synthetic UI repair does not accept native NAWA/customer
+adding the three refresh cases and a delayed-reply deletion case. Read the
+exact-head Actions results before claiming a pass. This synthetic UI repair does not accept native NAWA/customer
 integration, representative document quality, consenting-human review or target
 deployment.

@@ -103,3 +103,44 @@ def test_pre_mutation_detail_reply_cannot_replace_the_refreshed_source(workspace
         check_revision(owner,origin,evidence,document)
         assert errors==[] and ledger.count()==0
         browser.close()
+
+
+def test_late_detail_reply_cannot_restore_a_successfully_deleted_source(workspace):
+    origin,password,ledger=workspace
+    with sync_playwright() as p:
+        browser,owner,evidence,document,errors=begin(p,origin,password)
+        held={};deletions=[]
+        owner.on('request',lambda request:deletions.append(request.url)
+            if request.method=='DELETE' and request.url.endswith('/v1/documents/'+document) else None)
+        def hold(route):
+            held['response']=route.fetch();held['route']=route
+        owner.route('**/v1/documents/'+document,hold,times=1)
+        owner.get_by_role('region',name='Authorized documents',exact=True).get_by_role('button').filter(
+            has_text='Synthetic operator reference').click()
+        held_reply(owner,held)
+        assert held['response'].json()['version']==1
+        owner.get_by_role('button',name='Delete document',exact=True).click()
+        dialog=owner.get_by_role('dialog',name='Delete this document?',exact=True)
+        dialog.get_by_label('Access / deletion note',exact=True).fill('Delete the synthetic source after its detail was requested.')
+        with owner.expect_response(lambda r:r.request.method=='DELETE' and r.url==origin+'/v1/documents/'+document) as deleted:
+            dialog.get_by_role('button',name='Confirm deletion',exact=True).click()
+        assert deleted.value.status==200
+        expect(dialog).to_have_count(0)
+        expect(owner.get_by_role('heading',name='Inspect an authorized source',exact=True)).to_be_visible()
+        expect(owner.get_by_role('region',name='Authorized documents',exact=True)).to_contain_text('No documents in this view')
+        with owner.expect_response(lambda r:r.request.method=='GET' and r.url==origin+'/v1/documents/'+document) as delivered:
+            held['route'].fulfill(response=held['response'])
+        delivered.value.finished()
+        owner.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+        # The old successful GET must not repopulate content or re-enable review controls.
+        expect(owner.get_by_role('heading',name='Inspect an authorized source',exact=True)).to_be_visible()
+        expect(owner.locator('pre.live-document')).to_have_count(0)
+        expect(owner.get_by_role('button',name='Replace content',exact=True)).to_have_count(0)
+        publisher=owner.get_by_role('region',name='Reference evidence publication',exact=True)
+        expect(publisher).to_contain_text('Inspect a document in the library below')
+        expect(publisher.locator('button').filter(has_text='Read publication passage')).to_be_disabled()
+        assert call(owner,origin,'/v1/documents/'+document+'/citations/1/1').status==404
+        records=call(owner,origin,BASE+'/published').json()['items']
+        assert len(records)==1 and records[0]['evidence_id']==evidence and records[0]['revision']==1
+        assert len(deletions)==1 and errors==[] and ledger.count()==0
+        browser.close()
