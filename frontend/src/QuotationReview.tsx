@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { api } from "./api";
 import { Modal } from "./RuntimeDialog";
 import { QuotationTable } from "./QuotationTable";
+import { QuotationNumeralPreview } from "./QuotationNumeralPreview";
 import { sessionContext } from "./sessionContext";
 import { verifyQuotationEvidence, quotationEvidenceFilename } from "./quotationEvidence";
 import { quotationRequest, checkedQuotationResult, type QuotationDraft, type QuotationLine, type QuotationResult, type SourcePin } from "./quotationReview";
@@ -114,6 +115,7 @@ export function QuotationReview({ source }: { source: SourcePin & { content: str
           return <label key={name}>{labels[name]}<input aria-label={labels[name]} required disabled={busy} inputMode="decimal"
             value={draft[name]} onChange={e => change({ ...draft, [name]: e.target.value })} /></label>;
         })}
+        <QuotationNumeralPreview label="Quotation" draft={draft} disabled={busy} onApply={next => change(next)} />
         <label><input type="checkbox" disabled={busy} checked={draft.compared_with_source}
           onChange={e => change({ ...draft, compared_with_source: e.target.checked }, true)} />
           I compared these entered values with the quotation.</label>

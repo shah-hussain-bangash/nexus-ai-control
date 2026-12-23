@@ -71,6 +71,13 @@ control. See [keyboard behavior and acceptance limits](QUOTATION_KEYBOARD_REVIEW
 | Replace the second source after downloading a version-1 packet. | The old file can still pass its original consistency check, with freshness false. A new export using stale dialog pins returns **409** and downloads nothing. |
 | Use **Reread second quotation source** after replacement. | That quotation's entered values, the result and common confirmation are cleared. Read the new source, reenter values and confirm again. |
 
+## Typed Arabic-Indic numeric input
+
+For supported typed Arabic-Indic digits, use the explicit
+[preview-and-apply conversion](TYPED_QUOTATION_NUMERALS.md), then renew the
+source-review confirmation. Grouping, spaces and mixed families within a value
+are refused for manual editing. This does not extract numbers or correct OCR.
+
 ## Browser-engine coverage
 
 The [quotation browser matrix](QUOTATION_BROWSER_MATRIX.md) runs the same

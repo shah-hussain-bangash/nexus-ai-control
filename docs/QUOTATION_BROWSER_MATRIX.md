@@ -1,9 +1,9 @@
 # Quotation browser-engine verification
 
 The focused [quotation workflow](../.github/workflows/quotation-review.yml)
-runs the same seven regression files in three independent Linux jobs:
+runs the same eight regression files in three independent Linux jobs:
 Chromium, Firefox and WebKit. No assertion is skipped or weakened by engine.
-The scope is quotation arithmetic, comparison, private downloads, the actual-file
+The scope is typed-numeral preview/apply, quotation arithmetic, comparison, private downloads, the actual-file
 offline CLI round trip, keyboard focus and the 320 px/640 px viewport checks.
 
 | Configuration | Behavior |
@@ -22,9 +22,9 @@ publishes separate `quotation-browser-chromium`, `quotation-browser-firefox`
 and `quotation-browser-webkit` JUnit artifacts. The matrix continues after an
 individual engine fails so all outcomes remain reviewable.
 
-The [same 32 synthetic journeys](../.github/workflows/quotation-review.yml)
+The [same 38 synthetic journeys](../.github/workflows/quotation-review.yml)
 include eight keyboard cases and six narrow-viewport cases. When all jobs pass,
-that is 96 browser-journey executions, rather than 96 distinct scenarios.
+that is 114 browser-journey executions, rather than 114 distinct scenarios.
 Read the exact-head run and JUnit results before claiming a pass.
 
 ## Reproduce a selected subset on Linux
@@ -38,7 +38,7 @@ python -m playwright install --with-deps firefox
 NEXUS_TEST_BROWSER=firefox python -m pytest browser_tests/test_quotation_keyboard.py
 ```
 
-Use the exact seven-file pytest command in the workflow for the complete scope.
+Use the exact eight-file pytest command in the workflow for the complete scope.
 Choose a new disposable workspace through the existing test fixture; tests
 must not use a customer database, identity provider or procurement account.
 

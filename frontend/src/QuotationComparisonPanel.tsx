@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { api } from "./api";
 import { Modal } from "./RuntimeDialog";
 import { QuotationTable } from "./QuotationTable";
+import { QuotationNumeralPreview } from "./QuotationNumeralPreview";
 import { verifyComparisonEvidence, comparisonEvidenceFilename } from "./comparisonEvidence";
 import { sessionContext } from "./sessionContext";
 import { comparisonRequest, checkedComparison, type ComparisonResult } from "./quotationComparison";
@@ -190,6 +191,8 @@ export function QuotationComparison({ initial }: { initial: Source }) {
               onChange={e => edit(index,{ ...drafts[index], [key]:e.target.value })} /></label>;
           })}
         </fieldset>)}
+        {sides.map((side,index) => <QuotationNumeralPreview key={side} label={side} draft={drafts[index]}
+          disabled={busy || !sources[index]} onApply={next => edit(index,next)} />)}
         <p>Use one to 25 mapped items, the same currency, quantities and one entered tax rate.
           Discounts, extra charges, mixed rates and currency conversion are outside this comparison.
           Each quotation uses the existing two-decimal half-up calculation policy.</p>

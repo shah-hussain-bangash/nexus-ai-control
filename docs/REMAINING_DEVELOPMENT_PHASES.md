@@ -292,7 +292,7 @@ production deployment. See [quotation keyboard review](QUOTATION_KEYBOARD_REVIEW
 ## Quotation browser-engine verification
 
 The focused quotation workflow now has independent Chromium, Firefox and WebKit
-Linux jobs running the same 32 journeys, with explicit engine selection and
+Linux jobs running the same 38 journeys, with explicit engine selection and
 separate JUnit artifacts. Assertions for downloads, offline checking, keyboard
 behavior and narrow layouts remain identical across engines.
 
@@ -300,3 +300,16 @@ This expands the phase-8 verification entry point without changing delivery
 states or accepting installed browsers/devices, screen readers, application-wide
 accessibility, native/customer integration or production deployment. See
 [quotation browser matrix](QUOTATION_BROWSER_MATRIX.md).
+
+
+## Explicit typed quotation numerals
+
+Quotation forms now offer a literal Arabic-Indic/extended-digit and decimal
+separator preview, with explicit apply, whole-preview refusal of unsupported
+notation and renewed source-review confirmation before calculation. The API,
+exact arithmetic, source pins and evidence formats remain unchanged.
+
+This supports manual bilingual entry, rather than OCR recognition or correction.
+Naturally spaced/grouped financial notation, unfamiliar supplier layouts,
+representative bilingual validation, independent review and target acceptance
+remain open. See [typed quotation numerals](TYPED_QUOTATION_NUMERALS.md).
