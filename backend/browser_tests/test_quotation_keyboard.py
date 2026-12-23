@@ -1,14 +1,14 @@
 """Keyboard behavior in real quotation dialogs; no assistive-technology acceptance claim."""
-import os
 import time
 import pytest
 from playwright.sync_api import expect, sync_playwright
 from test_governed_purchase import workspace, sign_in
+from quotation_browser import launch_quotation_browser
 from test_quotation_review import setup as single_setup
 from test_quotation_comparison import setup as comparison_setup, CONFIRM
 
 def browser_page(playwright,origin,password):
-    browser=playwright.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+    browser=launch_quotation_browser(playwright)
     page=browser.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
     sign_in(page,origin,'owner@nexus.local',password)
     return browser,page,errors

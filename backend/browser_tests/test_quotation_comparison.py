@@ -1,10 +1,10 @@
 """Connected two-quote UI comparison is source-bound and creates no business effects."""
 import base64
-import os
 import re
 import time
 from playwright.sync_api import expect, sync_playwright
 from test_governed_purchase import workspace, sign_in
+from quotation_browser import launch_quotation_browser
 from test_reference_console import call
 
 CONFIRM='I compared both sources and mapped equivalent items, quantities and tax assumptions.'
@@ -39,7 +39,7 @@ def setup(page,origin):
 def test_user_compares_current_quotes_then_currency_edit_withholds_ranking(workspace):
     origin,password,ledger=workspace
     with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+        browser=launch_quotation_browser(p)
         page=browser.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
         sign_in(page,origin,'owner@nexus.local',password)
         _,dialog=setup(page,origin)
@@ -65,7 +65,7 @@ def test_user_compares_current_quotes_then_currency_edit_withholds_ranking(works
 def test_a_changed_second_source_blocks_comparison_without_disclosing_partial_results(workspace):
     origin,password,ledger=workspace
     with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+        browser=launch_quotation_browser(p)
         page=browser.new_page();sign_in(page,origin,'owner@nexus.local',password)
         documents,dialog=setup(page,origin)
         response=call(page,origin,'/v1/documents/'+documents[1]['id']+'/content','PUT',
@@ -85,7 +85,7 @@ def test_a_changed_second_source_blocks_comparison_without_disclosing_partial_re
 def test_late_comparison_reply_is_discarded_after_the_dialog_closes(workspace):
     origin,password,ledger=workspace
     with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+        browser=launch_quotation_browser(p)
         page=browser.new_page();sign_in(page,origin,'owner@nexus.local',password)
         _,dialog=setup(page,origin)
         held={}

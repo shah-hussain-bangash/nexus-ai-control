@@ -35,20 +35,21 @@ Both quotation forms constrain nested fieldsets, legends and inputs to the
 dialog width. Long entered labels and source text wrap. Arithmetic amounts keep
 their decimal text intact inside a horizontal scroll region.
 
-The [responsive Chromium cases](../backend/browser_tests/test_quotation_reflow.py)
+The [responsive browser cases](../backend/browser_tests/test_quotation_reflow.py)
 exercise 320 px and 640 px viewports for single arithmetic, comparable quotes
 and an incompatible quote's expanded arithmetic. They check that visible form
 controls stay inside the dialog, amount regions expose row/column headers and
 focus indicators, narrow tables scroll with ArrowRight, and Escape restores
 the opening control. All six cases require zero synthetic purchases.
 
-These are viewport checks in desktop Chromium, rather than mobile hardware or
-browser-zoom acceptance. Other-browser, touch, actual zoom/reflow and assistive
-technology review remain open.
+The [browser-engine matrix](QUOTATION_BROWSER_MATRIX.md) applies these same cases
+to Chromium, Firefox and WebKit on Linux. These are viewport checks, rather than
+mobile hardware or browser-zoom acceptance. Actual installed browsers/platforms,
+touch, zoom/reflow and assistive technology review remain open.
 
 ## Verification and limits
 
-The [connected Chromium tests](../backend/browser_tests/test_quotation_keyboard.py)
+The [connected browser tests](../backend/browser_tests/test_quotation_keyboard.py)
 cover eight outcomes: single-quote matching/differing arithmetic; comparable and
 currency-incompatible comparison; and both dialog types for Tab/Escape/return
 and delayed-response focus protection. They use the real console/API and
@@ -58,7 +59,8 @@ The focused workflow also retains the quotation export/offline round trips.
 The fixed backend eight-phase selection remains version 9 / 53 files; these
 keyboard cases are additional browser coverage.
 
-This is a bounded accessibility implementation and automated Chromium check.
+This is a bounded accessibility implementation with an automated
+[three-engine verification entry point](QUOTATION_BROWSER_MATRIX.md).
 It is not WCAG conformance or completed accessibility acceptance. Actual
 screen-reader announcements and reading order, other browsers/platforms,
 representative keyboard tasks, contrast, zoom/reflow, responsive devices and

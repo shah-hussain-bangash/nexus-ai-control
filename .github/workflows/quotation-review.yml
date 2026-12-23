@@ -53,6 +53,12 @@ jobs:
           name: quotation-review-${{ matrix.os }}
           path: backend/quotation-review-results.xml
   quotation-browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      NEXUS_TEST_BROWSER: ${{ matrix.browser }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -68,12 +74,12 @@ jobs:
       - run: npm ci && npm test && npm run build
         working-directory: frontend
       - run: python -m pip install -r backend/requirements-browser.txt
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
       - name: Verify actual quotation review console journeys
         working-directory: backend
         run: python -m pytest browser_tests/test_quotation_review.py browser_tests/test_quotation_evidence.py browser_tests/test_quotation_comparison.py browser_tests/test_comparison_evidence.py browser_tests/test_comparison_offline_roundtrip.py browser_tests/test_quotation_keyboard.py browser_tests/test_quotation_reflow.py --junitxml=quotation-browser-results.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: quotation-browser
+          name: quotation-browser-${{ matrix.browser }}
           path: backend/quotation-browser-results.xml

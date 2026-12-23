@@ -1,11 +1,11 @@
 """Real console quotation review never creates purchase authority or effects."""
 import base64
-import os
 import re
 import time
 import pytest
 from playwright.sync_api import expect, sync_playwright
 from test_governed_purchase import workspace, sign_in
+from quotation_browser import launch_quotation_browser
 from test_reference_console import call
 
 TITLE = 'Synthetic quotation arithmetic source'
@@ -32,7 +32,7 @@ def setup(page, origin):
 def test_quotation_review_matches_values_then_invalidates_result_and_attestation_on_edit(workspace):
     origin, password, ledger = workspace
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+        browser = launch_quotation_browser(p)
         page = browser.new_page()
         errors = []; page.on('pageerror', lambda error: errors.append(str(error)))
         sign_in(page, origin, 'owner@nexus.local', password)
@@ -56,7 +56,7 @@ def test_quotation_review_matches_values_then_invalidates_result_and_attestation
 def test_changed_document_is_refused_before_an_old_review_can_be_displayed(workspace):
     origin, password, ledger = workspace
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+        browser = launch_quotation_browser(p)
         page = browser.new_page()
         sign_in(page, origin, 'owner@nexus.local', password)
         document, dialog = setup(page, origin)
@@ -77,7 +77,7 @@ def test_changed_document_is_refused_before_an_old_review_can_be_displayed(works
 def test_reply_after_closing_the_review_does_not_reappear_in_a_fresh_form(workspace):
     origin, password, ledger = workspace
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get('NEXUS_TEST_CHROMIUM') or None)
+        browser = launch_quotation_browser(p)
         page = browser.new_page()
         sign_in(page, origin, 'owner@nexus.local', password)
         _, dialog = setup(page, origin)
