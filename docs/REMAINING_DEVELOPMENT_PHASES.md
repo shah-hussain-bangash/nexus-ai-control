@@ -313,3 +313,16 @@ This supports manual bilingual entry, rather than OCR recognition or correction.
 Naturally spaced/grouped financial notation, unfamiliar supplier layouts,
 representative bilingual validation, independent review and target acceptance
 remain open. See [typed quotation numerals](TYPED_QUOTATION_NUMERALS.md).
+
+
+## Committed-source refresh before reference review
+
+Document upload/replacement now retains its busy dialog through the post-write
+source refresh. Acknowledged writes clear the old selection; failed detail reads
+leave it unavailable for review without resubmitting the write. Superseded detail
+responses cannot overwrite newer selections. The reference-revision lifecycle
+still requires explicit current-source review and both independent approval gates.
+
+See [source refresh behavior and regression evidence](REFERENCE_SOURCE_REFRESH.md).
+This repairs a broader-CI source-refresh race without changing source authority,
+workstream delivery states, acceptance counts or production readiness.
