@@ -61,14 +61,14 @@ def test_write_acknowledgement_waits_for_detail_refresh_and_never_reposts_on_rea
         expect(dialog.get_by_role('status')).to_contain_text('Write acknowledged.')
         expect(dialog.get_by_role('button',name='Refreshing indexed source…',exact=True)).to_be_disabled()
         publisher=owner.locator('section[aria-label="Reference evidence publication"]')
-        expect(publisher.locator('fieldset').first).to_be_disabled()
+        expect(publisher.locator('button').filter(has_text='Read publication passage')).to_be_disabled()
         expect(publisher).to_contain_text('Inspect a document in the library below')
         if refresh=='ready':held['route'].fulfill(response=held['response'])
         else:held['route'].fulfill(status=503,content_type='application/json',
             body=json.dumps({'error':{'code':'SYNTHETIC_REFRESH_UNAVAILABLE','message':'Synthetic source detail refresh unavailable.'}}))
         expect(dialog).to_have_count(0)
         if refresh=='unavailable':
-            expect(publisher.locator('fieldset').first).to_be_disabled()
+            expect(publisher.locator('button').filter(has_text='Read publication passage')).to_be_disabled()
             expect(owner.get_by_role('alert')).to_contain_text('Synthetic source detail refresh unavailable.')
             current=call(owner,origin,'/v1/documents/'+document)
             assert current.status==200 and current.json()['version']==2
@@ -95,8 +95,10 @@ def test_pre_mutation_detail_reply_cannot_replace_the_refreshed_source(workspace
         expect(dialog).to_have_count(0)
         publisher=owner.get_by_role('region',name='Reference evidence publication',exact=True)
         expect(publisher).to_contain_text('version 2')
-        held['route'].fulfill(response=held['response'])
-        owner.wait_for_timeout(250)
+        with owner.expect_response(lambda r:r.url==origin+'/v1/documents/'+document) as delivered:
+            held['route'].fulfill(response=held['response'])
+        delivered.value.finished()
+        owner.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
         expect(publisher).to_contain_text('version 2')
         check_revision(owner,origin,evidence,document)
         assert errors==[] and ledger.count()==0
