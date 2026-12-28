@@ -52,3 +52,24 @@ adding the three refresh cases and a delayed-reply deletion case. Read the
 exact-head Actions results before claiming a pass. This synthetic UI repair does not accept native NAWA/customer
 integration, representative document quality, consenting-human review or target
 deployment.
+
+
+## Reload readiness for original metadata recovery
+
+The full browser run on PR #155 reached the new page during reload but timed
+out waiting for the browser's global `load` event before checking recovery.
+The logs do not identify which resource held that event open. The focused
+reference run passed, so the full-run failure remains recorded separately.
+
+The two existing later-revision recovery cases now wait for
+`DOMContentLoaded` and the authenticated workspace navigation. Each reload
+also receives a test-only hidden image whose response stays deliberately
+pending through producer revocation, original-delivery recovery/retry,
+receipt identity, exactly one revision and zero-purchase assertions. Both cases
+require the document to remain in the `interactive` state until those checks
+finish, then release the image.
+
+This establishes the test's readiness condition without raising timeouts,
+retrying the failed job, skipping recovery checks or changing application code.
+It does not establish the original stalled resource or accept application-wide
+performance, accessibility, customer integration or production deployment.
