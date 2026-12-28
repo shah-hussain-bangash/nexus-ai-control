@@ -120,25 +120,26 @@ def reload_for_reference_recovery(page,origin):
     held={}
     def hold(route):
         held['route']=route
-    def decorate(route):
-        headers={key:value for key,value in route.request.headers.items()
-            if key not in ('if-none-match','if-modified-since')}
-        response=route.fetch(headers=headers)
-        assert response.status==200
-        markup=response.text()
-        assert '</body>' in markup
-        markup=markup.replace('</body>',
-            '<img hidden alt="" src="/__synthetic_reload_pending_image"></body>')
-        page_headers=dict(response.headers)
-        page_headers.pop('content-encoding',None)
-        page_headers['content-length']=str(len(markup.encode('utf-8')))
-        route.fulfill(response=response,headers=page_headers,body=markup)
     page.route(asset,hold,times=1)
-    page.route(origin+'/',decorate,times=1)
-    with page.expect_request(asset):
+    # Start the resource from the new document, independently of HTTP cache,
+    # the current hash route or an intercepted HTML response's representation.
+    page.add_init_script("""
+        document.addEventListener('DOMContentLoaded', () => {
+            const image = document.createElement('img');
+            image.id = 'synthetic-recovery-pending-image';
+            image.hidden = true;
+            image.alt = '';
+            image.loading = 'eager';
+            image.src = '/__synthetic_reload_pending_image';
+            document.body.append(image);
+        }, {once: true});
+    """)
+    with page.expect_request(asset) as requested:
         page.reload(wait_until='domcontentloaded')
+    assert requested.value.resource_type=='image'
     expect(page.get_by_role('link',name='AI command center',exact=True)).to_be_visible()
     assert 'route' in held
+    assert page.locator('#synthetic-recovery-pending-image').evaluate('(image) => !image.complete')
     assert page.evaluate('document.readyState')=='interactive'
     return held['route']
 
