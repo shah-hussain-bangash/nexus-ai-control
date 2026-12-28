@@ -114,6 +114,36 @@ def test_stale_review_revision_needs_fresh_history_selection_and_never_changes_i
         browser.close()
 
 
+def reload_for_reference_recovery(page,origin):
+    """Application readiness is separate from a nonessential resource's load event."""
+    asset=origin+'/__synthetic_reload_pending_image'
+    held={}
+    def hold(route):
+        held['route']=route
+    page.route(asset,hold,times=1)
+    # Start the resource from the new document, independently of HTTP cache,
+    # the current hash route or an intercepted HTML response's representation.
+    page.add_init_script("""
+        document.addEventListener('DOMContentLoaded', () => {
+            const image = document.createElement('img');
+            image.id = 'synthetic-recovery-pending-image';
+            image.hidden = true;
+            image.alt = '';
+            image.loading = 'eager';
+            image.src = '/__synthetic_reload_pending_image';
+            document.body.append(image);
+        }, {once: true});
+    """)
+    with page.expect_request(asset) as requested:
+        page.reload(wait_until='domcontentloaded')
+    assert requested.value.resource_type=='image'
+    expect(page.get_by_role('link',name='AI command center',exact=True)).to_be_visible()
+    assert 'route' in held
+    assert page.locator('#synthetic-recovery-pending-image').evaluate('(image) => !image.complete')
+    assert page.evaluate('document.readyState')=='interactive'
+    return held['route']
+
+
 @pytest.mark.parametrize('arrival',['committed','not_arrived'])
 def test_later_review_metadata_survives_reload_and_producer_revocation_without_duplicate_revision(workspace,arrival):
     origin,password,ledger=workspace
@@ -135,7 +165,7 @@ def test_later_review_metadata_survives_reload_and_producer_revocation_without_d
         owner.route('**/reference-evidence/events',lose_reply,times=1)
         panel.get_by_role('button',name='Publish reviewed reference metadata',exact=True).click()
         expect(panel.get_by_text('Original metadata delivery awaiting confirmation:',exact=False)).to_be_visible()
-        owner.reload()
+        pending_image=reload_for_reference_recovery(owner,origin)
         owner.get_by_role('link',name='Document library',exact=True).click()
         access=access_panel(owner)
         save_change(owner,access,admin,False,True)
@@ -159,4 +189,8 @@ def test_later_review_metadata_survives_reload_and_producer_revocation_without_d
         history=call(owner,origin,BASE+'/published').json()['items']
         assert len(history)==1 and history[0]['evidence_id']==evidence_id and history[0]['revision']==2
         assert ledger.count()==0
+        # Both arrival cases must finish all recovery checks while the decorative image is pending.
+        assert owner.evaluate('document.readyState')=='interactive'
+        pending_image.fulfill(status=200,content_type='image/svg+xml',
+            body='<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>')
         browser.close()

@@ -52,3 +52,33 @@ adding the three refresh cases and a delayed-reply deletion case. Read the
 exact-head Actions results before claiming a pass. This synthetic UI repair does not accept native NAWA/customer
 integration, representative document quality, consenting-human review or target
 deployment.
+
+
+## Reload readiness for original metadata recovery
+
+The full browser run on PR #155 reached the new page during reload but timed
+out waiting for the browser's global `load` event before checking recovery.
+The logs do not identify which resource held that event open. The focused
+reference run passed, so the full-run failure remains recorded separately.
+
+The two existing later-revision recovery cases now wait for
+`DOMContentLoaded` and the authenticated workspace navigation. A document-start
+script registers an eager, test-only hidden image at DOMContentLoaded. Its image
+request must be observed and the element must remain incomplete. Its response
+stays deliberately pending through producer revocation, original-delivery recovery/retry,
+receipt identity, exactly one revision and zero-purchase assertions. Both cases
+require the document to remain in the `interactive` state until those checks
+finish, then release the image.
+
+The first fixture revision rewrote the intercepted HTML response to insert the
+image. The focused run then timed out waiting for the image request in the
+not-arrived case, although the full browser job passed. The logs do not explain
+the missing request. The document-start fixture removes HTML interception,
+conditional-header handling and response-length rewriting; the recovery and
+pending-resource assertions remain required. Read the final source's CI result
+before reporting this repair as verified.
+
+This establishes the test's readiness condition without raising timeouts,
+retrying the failed job, skipping recovery checks or changing application code.
+It does not establish the original stalled resource or accept application-wide
+performance, accessibility, customer integration or production deployment.
